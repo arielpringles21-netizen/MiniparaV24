@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.24.6 — Central Perk 2° Piso, Pool & Dardos</title>
+<title>Mini Para V.24.6 — Central Perk 2° Piso (Pool, Dardos & Bolos) & Tejo en La Plaza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -3698,6 +3698,139 @@
     border-radius: 12px; background: #3f9148; touch-action: none; cursor: grab;
   }
   .soccer-canvas:active { cursor: grabbing; }
+
+  /* BOLOS (ESTILO PLATO ALTA CALIDAD EN CENTRAL PERK 2° PISO) */
+  .bowl-top-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 4px;
+  }
+  .bowl-pcard {
+    background: linear-gradient(180deg, #2b3248 0%, #1e2333 100%);
+    color: #fffdf9; border: 2px solid #4d5a7a; border-radius: 13px;
+    padding: 5px 6px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .bowl-pcard.active-turn {
+    border-color: #38bdf8;
+    background: linear-gradient(180deg, #2d3e61 0%, #1f2b45 100%);
+    box-shadow: 0 0 0 2px rgba(56,189,248,0.32), 0 2px 0 #141926;
+  }
+  .bowl-phead {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    font-size: 10.5px; font-weight: 900;
+  }
+  .bowl-turn-pill {
+    background: #2596ff; color: #fffdf9; border-radius: 999px;
+    padding: 1px 6px; font-size: 8.6px; font-weight: 900; white-space: nowrap;
+  }
+  .bowl-score-chip {
+    background: #f5c518; color: #1f171c; border-radius: 999px;
+    padding: 1px 6px; font-size: 10px; font-weight: 900;
+    font-family: "Fredoka", sans-serif;
+  }
+  .bowl-frames-mini {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px;
+  }
+  .bowl-fbox {
+    background: #fffdf9; color: #1f171c; border: 1.5px solid #1b2130; border-radius: 6px;
+    overflow: hidden; text-align: center; font-family: "Fredoka", sans-serif;
+  }
+  .bowl-fhdr {
+    background: #f5c518; color: #1f171c; font-size: 8.5px; font-weight: 900;
+    padding: 0.5px 0; border-bottom: 1.2px solid #1b2130; line-height: 1.15;
+  }
+  .bowl-fbox.cur .bowl-fhdr { background: #2596ff; color: #fffdf9; }
+  .bowl-frolls {
+    display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #cbd5e1;
+    font-size: 9px; font-weight: 900; min-height: 14px; line-height: 14px;
+  }
+  .bowl-frolls.three { grid-template-columns: 1fr 1fr 1fr; }
+  .bowl-frolls span { border-right: 1px solid #cbd5e1; }
+  .bowl-frolls span:last-child { border-right: none; }
+  .bowl-frolls span.split {
+    background: radial-gradient(circle, transparent 48%, #1f171c 53%, #1f171c 64%, transparent 69%);
+  }
+  .bowl-ftot { font-size: 9.8px; font-weight: 900; line-height: 14px; min-height: 14px; }
+  .bowl-sheet-10 {
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
+    background: #1b2030; border: 1.6px solid #485473; border-radius: 9px;
+    padding: 3px; margin-bottom: 4px;
+  }
+  .bowl-s10-c {
+    background: #fffdf9; color: #1f171c; border-radius: 4px; text-align: center;
+    overflow: hidden; font-family: "Fredoka", sans-serif;
+  }
+  .bowl-s10-c.cur { box-shadow: inset 0 0 0 1.4px #2596ff; background: #fff9e6; }
+  .bowl-s10-n { font-size: 6.8px; font-weight: 900; background: #f5c518; line-height: 1.1; }
+  .bowl-s10-c.cur .bowl-s10-n { background: #2596ff; color: #fffdf9; }
+  .bowl-s10-r { font-size: 7.4px; font-weight: 900; line-height: 1.25; min-height: 10px; letter-spacing: -0.4px; }
+  .bowl-s10-t { font-size: 7.6px; font-weight: 900; line-height: 1.2; min-height: 10px; background: #eef2f7; }
+  .bowling-stage-wrap {
+    background: #171b27; padding: 5px; border-radius: 18px;
+    border: 2.4px solid var(--ink); margin: 3px auto 5px;
+    width: 306px; max-width: 100%;
+    box-shadow: 0 5px 0 rgba(59,35,44,0.28);
+  }
+  .bowling-canvas {
+    width: 296px; height: 374px; max-width: 100%; display: block; margin: 0 auto;
+    border-radius: 12px; background: #191d2a; touch-action: none; cursor: grab;
+  }
+  .bowling-canvas:active { cursor: grabbing; }
+  .aim-pos-bar {
+    display: flex; align-items: center; gap: 5px; margin: 0 auto 5px;
+    max-width: 306px; background: var(--soft); border: 1.8px solid var(--ink);
+    border-radius: 12px; padding: 4px 7px;
+  }
+  .aim-pos-bar input[type="range"] {
+    flex: 1; accent-color: #d97592; cursor: pointer; height: 18px; margin: 0;
+  }
+  .aim-spin-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    max-width: 306px; margin: 0 auto 5px;
+  }
+  .tejo-style-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    max-width: 306px; margin: 0 auto 5px;
+  }
+  .play-cond-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    max-width: 306px; margin: 0 auto 4px;
+    background: #23293d; color: #fffdf9; border: 1.6px solid #485473;
+    border-radius: 10px; padding: 3px 8px; font-size: 9.8px; font-weight: 800;
+  }
+  .play-cond-bar.tejo-wind {
+    background: #fff9ec; color: var(--ink); border-color: var(--ink);
+  }
+
+  /* TEJO ARGENTINO 2D TOP-DOWN (LA PLAZA — IDENTIDAD COZY MINI PARA) */
+  .tejo-hud-grid {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center;
+    margin-bottom: 5px;
+  }
+  .tejo-pcard {
+    background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-radius: 13px;
+    padding: 5px 7px; display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; font-weight: 900;
+  }
+  .tejo-pcard.active-turn {
+    background: #fff4d6; border-width: 2.3px;
+    box-shadow: 0 2px 0 rgba(92,50,66,0.2);
+  }
+  .tejo-discs-row {
+    display: flex; gap: 3px; align-items: center; min-height: 12px;
+  }
+  .tejo-pip {
+    width: 10px; height: 10px; border-radius: 50%; border: 1.4px solid var(--ink);
+    display: inline-block;
+  }
+  .tejo-stage-wrap {
+    background: #5d9b52; padding: 5px; border-radius: 18px;
+    border: 2.4px solid var(--ink); margin: 3px auto 5px;
+    width: 306px; max-width: 100%;
+    box-shadow: 0 4px 0 rgba(92,50,66,0.2);
+  }
+  .tejo-canvas {
+    width: 296px; height: 396px; max-width: 100%; display: block; margin: 0 auto;
+    border-radius: 12px; background: #ebd094; touch-action: none; cursor: grab;
+  }
+  .tejo-canvas:active { cursor: grabbing; }
 </style>
 </head>
 <body>
@@ -3983,11 +4116,11 @@
             </button>
           </div>
           <div style="margin-top:7px;background:var(--soft);border:1.5px dashed var(--ink);border-radius:11px;padding:6px 8px;font-size:10.5px;font-weight:800;color:var(--muted);text-align:center;display:flex;flex-direction:column;gap:5px;">
-            <div>♟️⚽ <b>Ajedrez & Fútbol:</b> exclusivos de <b>🌳 La Plaza</b>.</div>
-            <div>🎱🎯 <b>Pool 8-Ball & Dardos:</b> exclusivos del <b>2° Piso de Central Perk</b>.</div>
+            <div>♟️⚽🥏 <b>Ajedrez, Fútbol & Tejo:</b> exclusivos de <b>🌳 La Plaza</b>.</div>
+            <div>🎱🎯🎳 <b>Pool, Dardos & Bolos:</b> exclusivos del <b>2° Piso de Central Perk</b>.</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
-              <button type="button" class="n-btn" style="background:var(--sage);padding:5px 6px;font-size:10.4px;" data-act="enterLaPlaza">🌳 Ir a La Plaza (♟️⚽)</button>
-              <button type="button" class="n-btn" style="background:var(--lav);padding:5px 6px;font-size:10.4px;" data-act="enterCafeF2">⬆️ Ir 2° Piso Café (🎱🎯)</button>
+              <button type="button" class="n-btn" style="background:var(--sage);padding:5px 6px;font-size:10.4px;" data-act="enterLaPlaza">🌳 La Plaza (♟️⚽🥏)</button>
+              <button type="button" class="n-btn" style="background:var(--lav);padding:5px 6px;font-size:10.4px;" data-act="enterCafeF2">⬆️ 2° Piso Café (🎱🎯🎳)</button>
             </div>
           </div>
         </div>
@@ -4260,6 +4393,7 @@ const CATALOG = [
   { id:'cp_stairs_down', name:'Escalera a Planta Baja', cat:'cafe_only', price:0, w:1, h:1, action:'go_cafe_f1' },
   { id:'cp_pool_table', name:'Mesa de Pool 8-Ball', cat:'cafe_only', price:0, w:2, h:2, action:'play_cp_pool' },
   { id:'cp_dartboard', name:'Diana de Dardos', cat:'cafe_only', price:0, w:1, h:1, action:'play_cp_darts' },
+  { id:'cp_bowling_lane', name:'Pista de Bolos', cat:'cafe_only', price:0, w:1, h:2, action:'play_cp_bowling' },
   { id:'bts_poster', name:'Póster de BTS', cat:'y2k', price:60, action:'admire_bts' },
   { id:'rack', name:'Perchero Showroom', cat:'cozy', price:85, action:'showroom_look' },
   { id:'mirror', name:'Espejo Chic', cat:'cozy', price:75, action:'showroom_look' },
@@ -5028,7 +5162,9 @@ const ACHIEVEMENTS = [
   { id:'ach_plaza_viva', icon:'⛲', title:'Habitual de La Plaza', desc:'Alimentá palomas, pedí deseo en la Fuente o tocá música en La Plaza', reward:75, check: s => !!((s.statsGames?.pigeonBest || 0) > 0 || (s.statsGames?.buskBest || 0) > 0 || (s.seasons?.plaza?.fountainWishDay || 0) > 0), prog: s => ((s.statsGames?.pigeonBest || 0) > 0 || (s.statsGames?.buskBest || 0) > 0 || (s.seasons?.plaza?.fountainWishDay || 0) > 0) ? '1/1' : '0/1' },
   { id:'ach_pool', icon:'🎱', title:'Rey del Paño', desc:'Ganá 1 partida de Pool 8-Ball en el 2° Piso de Central Perk', reward:90, check: s => (s.statsGames?.poolW || 0) >= 1, prog: s => `${Math.min(s.statsGames?.poolW || 0, 1)}/1` },
   { id:'ach_darts', icon:'🎯', title:'Ojo de Halcón', desc:'Ganá 1 partida de Dardos en el 2° Piso de Central Perk', reward:80, check: s => (s.statsGames?.dartsW || 0) >= 1, prog: s => `${Math.min(s.statsGames?.dartsW || 0, 1)}/1` },
-  { id:'ach_soccer', icon:'⚽', title:'Crack de la Canchita', desc:'Ganá 1 partido de Fútbol en La Plaza', reward:85, check: s => (s.statsGames?.soccerW || 0) >= 1, prog: s => `${Math.min(s.statsGames?.soccerW || 0, 1)}/1` }
+  { id:'ach_soccer', icon:'⚽', title:'Crack de la Canchita', desc:'Ganá 1 partido de Fútbol en La Plaza', reward:85, check: s => (s.statsGames?.soccerW || 0) >= 1, prog: s => `${Math.min(s.statsGames?.soccerW || 0, 1)}/1` },
+  { id:'ach_bowling', icon:'🎳', title:'Rey del Strike', desc:'Ganá 1 partida de Bolos en el 2° Piso de Central Perk', reward:90, check: s => (s.statsGames?.bowlingW || 0) >= 1, prog: s => `${Math.min(s.statsGames?.bowlingW || 0, 1)}/1` },
+  { id:'ach_tejo', icon:'🥏', title:'Campeón del Tejo', desc:'Ganá 1 partido de Tejo Argentino en La Plaza', reward:85, check: s => (s.statsGames?.tejoW || 0) >= 1, prog: s => `${Math.min(s.statsGames?.tejoW || 0, 1)}/1` }
 ];
 
 /* =========================================================
@@ -5309,7 +5445,7 @@ function defaultState() {
     theme: { activeId: 'strawberry_milk', customThemes: [], draft: null },
     seenTips: {},
     guideDay1: { dismissed: false, steps: { cook: false, job: false, hood: false, deco: false } },
-    statsGames: { unoW:0, unoL:0, seaW:0, seaL:0, escobaW:0, escobaL:0, trucoW:0, trucoL:0, desconfioW:0, desconfioL:0, kartW:0, kartL:0, kartBestLap:0, chessW:0, chessL:0, poolW:0, poolL:0, dartsW:0, dartsL:0, dartsBest:0, pigeonBest:0, buskBest:0, buskLevel:1, designBest:0, baristaMemLevel:1, minesweeperLevel:1, minesweeperW:0, ballLevel:1, dogsLevel:1, ballDogsLevel:1, dogsBest:0, wordleW:0, wordleStreak:0, wordleBestStreak:0, wordleDailyDay:0, skateLevel:1, skateBest:0, golfHole:1, golfW:0, solitaireW:0, cookLevel:1, lastResult:'' },
+    statsGames: { unoW:0, unoL:0, seaW:0, seaL:0, escobaW:0, escobaL:0, trucoW:0, trucoL:0, desconfioW:0, desconfioL:0, kartW:0, kartL:0, kartBestLap:0, chessW:0, chessL:0, poolW:0, poolL:0, dartsW:0, dartsL:0, dartsBest:0, soccerW:0, soccerL:0, bowlingW:0, bowlingL:0, bowlingBest:0, tejoW:0, tejoL:0, pigeonBest:0, buskBest:0, buskLevel:1, designBest:0, baristaMemLevel:1, minesweeperLevel:1, minesweeperW:0, ballLevel:1, dogsLevel:1, ballDogsLevel:1, dogsBest:0, wordleW:0, wordleStreak:0, wordleBestStreak:0, wordleDailyDay:0, skateLevel:1, skateBest:0, golfHole:1, golfW:0, solitaireW:0, cookLevel:1, lastResult:'' },
     seenSituations: [],
     seenSocialEvents: [],
     galleryItems: [],
@@ -5366,7 +5502,9 @@ const MISSION_POOL = [
   { text:'🏎️ Corré una carrera en Brisa Kart o un hoyo de Mini Golf', target:'sport_game', reward:70 },
   { text:'🎱 Jugá al Pool 8-Ball en el 2° Piso de Central Perk', target:'cafe_pool', reward:75 },
   { text:'🎯 Jugá a los Dardos en el 2° Piso de Central Perk', target:'cafe_darts', reward:70 },
-  { text:'⚽ Jugá un partido de Fútbol en La Plaza', target:'plaza_soccer', reward:75 }
+  { text:'⚽ Jugá un partido de Fútbol en La Plaza', target:'plaza_soccer', reward:75 },
+  { text:'🎳 Jugá una partida de Bolos en el 2° Piso de Central Perk', target:'cafe_bowling', reward:75 },
+  { text:'🥏 Jugá un partido de Tejo Argentino en La Plaza', target:'plaza_tejo', reward:75 }
 ];
 
 function generateDailyMissions(count=3) {
@@ -5536,7 +5674,7 @@ function migrateParsedState(parsed) {
   if (!Number.isFinite(merged.statsGames.baristaMemLevel) || merged.statsGames.baristaMemLevel < 1) merged.statsGames.baristaMemLevel = 1;
   if (!Number.isFinite(merged.statsGames.minesweeperLevel) || merged.statsGames.minesweeperLevel < 1) merged.statsGames.minesweeperLevel = 1;
   if (!Number.isFinite(merged.statsGames.minesweeperW)) merged.statsGames.minesweeperW = 0;
-  ['chessW','chessL','poolW','poolL','dartsW','dartsL','dartsBest','soccerW','soccerL','pigeonBest','buskBest','mkWins','desconfioW','desconfioL','designBest'].forEach(k => { if (!Number.isFinite(merged.statsGames[k])) merged.statsGames[k] = 0; });
+  ['chessW','chessL','poolW','poolL','dartsW','dartsL','dartsBest','soccerW','soccerL','bowlingW','bowlingL','bowlingBest','tejoW','tejoL','pigeonBest','buskBest','mkWins','desconfioW','desconfioL','designBest'].forEach(k => { if (!Number.isFinite(merged.statsGames[k])) merged.statsGames[k] = 0; });
   if (!Number.isFinite(merged.statsGames.buskLevel) || merged.statsGames.buskLevel < 1) merged.statsGames.buskLevel = 1;
   if (!['f','m','x'].includes(merged.para.gender)) merged.para.gender = 'f';
   if (![0, 1, 2].includes(merged.settings.clockSpeed)) merged.settings.clockSpeed = 1;
@@ -6616,6 +6754,8 @@ function markProgress(target, detail = null) {
     if (detail === 'pool') extraTargets.add('cafe_pool');
     if (detail === 'darts') extraTargets.add('cafe_darts');
     if (detail === 'soccer') { extraTargets.add('plaza_soccer'); extraTargets.add('sport_game'); }
+    if (detail === 'bowling') { extraTargets.add('cafe_bowling'); extraTargets.add('sport_game'); }
+    if (detail === 'tejo') { extraTargets.add('plaza_tejo'); extraTargets.add('sport_game'); }
   }
   for (const m of state.missions) {
     if (!m.done && extraTargets.has(m.target)) {
@@ -9837,7 +9977,7 @@ function enterCafeF2() {
   switchTab('home', false);
   sfx.happy();
   saveState(true);
-  toast('🎱🎯 ¡Subiste al 2° Piso de Central Perk! Tocá la mesa de Pool o la diana de Dardos para jugar.');
+  toast('🎱🎯🎳 ¡Subiste al 2° Piso de Central Perk! Tocá el Pool, los Dardos o la Pista de Bolos para jugar.');
 }
 
 function talkToBarista() {
@@ -12012,9 +12152,10 @@ function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
   const s = `stroke="#594336" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"`;
   const sThin = `stroke="#594336" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"`;
   const isWide = dims && dims.w > 1 && dims.h === 1;
+  const isTall = dims && dims.w === 1 && dims.h > 1;
   const isBig = dims && dims.w > 1 && dims.h > 1;
-  const wAttr = isWide ? Math.round(size * 1.56) : (isBig ? Math.round(size * 1.18) : size);
-  const hAttr = isWide ? Math.round(size * 0.96) : (isBig ? Math.round(size * 1.18) : size);
+  const wAttr = isWide ? Math.round(size * 1.56) : (isTall ? Math.round(size * 0.96) : (isBig ? Math.round(size * 1.18) : size));
+  const hAttr = isWide ? Math.round(size * 0.96) : (isTall ? Math.round(size * 1.66) : (isBig ? Math.round(size * 1.18) : size));
 
   const wideMap = {
     bed_canopy: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 112 68">
@@ -12248,6 +12389,39 @@ function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
       <line x1="16" y1="96" x2="64" y2="96" stroke="#e6c294" stroke-width="3" stroke-linecap="round"/>
       <line x1="56" y1="96" x2="64" y2="96" stroke="#593524" stroke-width="3" stroke-linecap="round"/>
     </svg>`,
+    cp_bowling_lane: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 64 116">
+      <ellipse cx="32" cy="109" rx="25" ry="5" fill="rgba(43,34,30,0.28)"/>
+      <rect x="6" y="5" width="52" height="104" rx="9" fill="#5c3242" ${s}/>
+      <rect x="9" y="8" width="46" height="98" rx="6" fill="#7c5670" ${sThin}/>
+      <rect x="11" y="10" width="6" height="94" rx="2" fill="#46526b"/>
+      <rect x="47" y="10" width="6" height="94" rx="2" fill="#46526b"/>
+      <rect x="17" y="10" width="30" height="94" rx="2" fill="#f0cfa0" ${sThin}/>
+      <line x1="24.5" y1="10" x2="24.5" y2="104" stroke="#d9ae78" stroke-width="1"/>
+      <line x1="32" y1="10" x2="32" y2="104" stroke="#d9ae78" stroke-width="1"/>
+      <line x1="39.5" y1="10" x2="39.5" y2="104" stroke="#d9ae78" stroke-width="1"/>
+      <rect x="17" y="10" width="30" height="7" fill="#432838"/>
+      <!-- 10 bolos en formación triangular vista desde arriba -->
+      <circle cx="22" cy="21" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="28.7" cy="21" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="35.3" cy="21" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="42" cy="21" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="25.3" cy="27" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="32" cy="27" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="38.7" cy="27" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="28.7" cy="33" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="35.3" cy="33" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <circle cx="32" cy="39" r="2.3" fill="#fffdf9" stroke="#d95368" stroke-width="1"/>
+      <!-- Flechas de guía -->
+      <polygon points="32,69 29.5,74 34.5,74" fill="#d97592"/>
+      <polygon points="24,73 21.8,77.5 26.2,77.5" fill="#d97592"/>
+      <polygon points="40,73 37.8,77.5 42.2,77.5" fill="#d97592"/>
+      <line x1="17" y1="86" x2="47" y2="86" stroke="#5c3242" stroke-width="1.6"/>
+      <!-- Bola de bolos -->
+      <circle cx="32" cy="95" r="6.8" fill="#e85a71" stroke="#5c3242" stroke-width="1.7"/>
+      <circle cx="30" cy="92.6" r="1.1" fill="#3b232c"/>
+      <circle cx="33.8" cy="92.6" r="1.1" fill="#3b232c"/>
+      <circle cx="31.9" cy="95.5" r="1.1" fill="#3b232c"/>
+    </svg>`,
     patio_pool: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 112 68">
       <ellipse cx="56" cy="54" rx="48" ry="11" fill="rgba(60,90,70,0.2)"/>
       <rect x="8" y="16" width="96" height="40" rx="20" fill="#f7a8be" ${s}/>
@@ -12321,7 +12495,7 @@ function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
       <text x="56" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#594336">1</text>
     </svg>`
   };
-  if ((isWide || (isBig && id === 'cp_pool_table')) && wideMap[id]) return (typeof applyFurnColorVariant === "function") ? applyFurnColorVariant(wideMap[id], id, colorVar) : wideMap[id];
+  if ((isWide || isTall || (isBig && id === 'cp_pool_table')) && wideMap[id]) return (typeof applyFurnColorVariant === "function") ? applyFurnColorVariant(wideMap[id], id, colorVar) : wideMap[id];
 
   const map = {
     bed_canopy: wideMap.bed_canopy.replace(`width="${wAttr}" height="${hAttr}"`, `width="${size}" height="${size}"`),
@@ -12590,6 +12764,7 @@ function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
       <rect x="13" y="1" width="22" height="11" rx="4" fill="#3c2238" stroke="#b9e2c7" stroke-width="1.5"/>
       <text x="24" y="8.8" text-anchor="middle" font-size="6.8" font-weight="900" fill="#b9e2c7">⬇️ PB</text>
     </svg>`,
+    cp_bowling_lane: wideMap.cp_bowling_lane.replace(`width="${wAttr}" height="${hAttr}"`, `width="${size}" height="${size}"`),
     cp_dartboard: `<svg width="${size}" height="${size}" viewBox="0 0 48 48">
       <ellipse cx="24" cy="43" rx="12" ry="3.2" fill="rgba(35,18,28,0.28)"/>
       <rect x="21.5" y="28" width="5" height="14" rx="2" fill="#6b422a" ${sThin}/>
@@ -14194,6 +14369,7 @@ const CAFE_PLAZA_INTERIOR = [
 
 const CAFE_PLAZA_F2_INTERIOR = [
   { id:'cp_stairs_down',       x:0, y:0 },
+  { id:'cp_bowling_lane',      x:0, y:1 },
   { id:'cp_pool_table',        x:2, y:1 },
   { id:'cp_dartboard',         x:5, y:0 },
   { id:'central_sofa',         x:0, y:4 },
@@ -14474,11 +14650,11 @@ function renderEntities() {
     const baseTile = gsz >= 8 ? 34 : (gsz === 7 ? 40 : 46);
     const svgSz = Math.round(baseTile * (dims.w > 1 && dims.h > 1 ? 1.42 : (isMulti ? 1.14 : 0.98)));
     const trans = `scaleX(${f.flip ? -1 : 1})${f.rotated ? ' rotate(90deg)' : ''}`;
-    const isCpInteractive = (isCafe && f.id === 'cp_stairs_up') || (isCafeF2 && (f.id === 'cp_stairs_down' || f.id === 'cp_pool_table' || f.id === 'cp_dartboard'));
+    const isCpInteractive = (isCafe && f.id === 'cp_stairs_up') || (isCafeF2 && (f.id === 'cp_stairs_down' || f.id === 'cp_pool_table' || f.id === 'cp_dartboard' || f.id === 'cp_bowling_lane'));
     const showFurnLbl = isCpInteractive || (isEditableHouse() && !decorateMode && state.settings && state.settings.furnLabels);
     const catMeta = showFurnLbl ? CATALOG.find(c => c.id === f.id) : null;
     const shortLblMap = {
-      cp_stairs_up:'⬆️ 2° Piso', cp_stairs_down:'⬇️ Planta Baja', cp_pool_table:'🎱 Pool 8-Ball', cp_dartboard:'🎯 Dardos',
+      cp_stairs_up:'⬆️ 2° Piso', cp_stairs_down:'⬇️ Planta Baja', cp_pool_table:'🎱 Pool', cp_dartboard:'🎯 Dardos', cp_bowling_lane:'🎳 Bolos',
       bed:'Cama', wardrobe:'Placard', dining_table:'Comedor', kitchen:'Cocina',
       shower:'Ducha', toilet:'Inodoro', vanity:'Lavabo', bathtub:'Bañera',
       washer:'Lavarropas', laundry_shelf:'Lavadero', bath_rug:'Alfombra',
@@ -14944,10 +15120,11 @@ function renderRoomActions() {
   }
   if (visitingHouseId === 'cafe_plaza_f2') {
     wrap.innerHTML = `
-      <div class="cp-f2-banner-pill">🎱 Central Perk · 2° Piso Lounge — Pool 8-Ball & Dardos 🎯</div>
-      <button class="act-btn sage" data-act="startPoolGame">🎱 Pool 8-Ball</button>
-      <button class="act-btn butter" data-act="startDartsGame">🎯 Dardos</button>
-      <button class="act-btn lav" data-act="enterCafe">⬇️ Planta Baja</button>
+      <div class="cp-f2-banner-pill">🎱 Central Perk · 2° Piso Lounge — Pool, Dardos & Bolos 🎳</div>
+      <button class="act-btn sage" data-act="openPoolHub">🎱 Pool</button>
+      <button class="act-btn butter" data-act="openDartsHub">🎯 Dardos</button>
+      <button class="act-btn sky" data-act="openBowlingHub">🎳 Bolos</button>
+      <button class="act-btn lav" data-act="enterCafe">⬇️ P. Baja</button>
       <button class="act-btn peach" data-act="leaveHouse">🚪 Salir</button>
     `;
     return;
@@ -16364,9 +16541,11 @@ function executeFurnAction(uid, fid, fx, fy) {
   } else if (item.action === 'go_cafe_f1') {
     enterCafe();
   } else if (item.action === 'play_cp_pool') {
-    startPoolGame();
+    openPoolHubModal();
   } else if (item.action === 'play_cp_darts') {
-    startDartsGame();
+    openDartsHubModal();
+  } else if (item.action === 'play_cp_bowling') {
+    openBowlingHubModal();
   } else if (item.action === 'central_perk_couch') {
     runRoomAction(fx, fy, '☕ Descansando en el sillón de Central Perk…', 850, ['☕', '🛋️', '💛'], () => {
       state.stats.energy = clamp(state.stats.energy + 18, 0, 100);
@@ -17810,7 +17989,8 @@ function renderGamesView() {
       `🧪 Botellas: Nv.${g.ballLevel || 1} · 🛹 Patineta: Nv.${g.skateLevel || 1} (Récord ${g.skateBest})<br/>` +
       `🧠 Memoria Sid/Polo: Nv.${g.dogsLevel || 1} · 💣 Buscaminas: ${g.minesweeperW || 0}G (Nv.${g.minesweeperLevel || 1})<br/>` +
       `☕ Recetas Barista: Nv.${g.baristaMemLevel || 1} · 🎾 Pelota: Nv.${g.ballDogsLevel || 1} · 🔍 Cocina: Nv.${g.cookLevel || 1}<br/>` +
-      `🎱 Pool: ${g.poolW || 0}G/${g.poolL || 0}P · 🎯 Dardos: ${g.dartsW || 0}G/${g.dartsL || 0}P · ⚽ Fútbol: ${g.soccerW || 0}G/${g.soccerL || 0}P<br/>` +
+      `🎱 Pool: ${g.poolW || 0}G/${g.poolL || 0}P · 🎯 Dardos: ${g.dartsW || 0}G/${g.dartsL || 0}P · 🎳 Bolos: ${g.bowlingW || 0}G/${g.bowlingL || 0}P${g.bowlingBest?` (Mejor: ${g.bowlingBest})`:''}<br/>` +
+      `⚽ Fútbol: ${g.soccerW || 0}G/${g.soccerL || 0}P · 🥏 Tejo: ${g.tejoW || 0}G/${g.tejoL || 0}P<br/>` +
       `🎸 Música en La Plaza: Nv.${g.buskLevel || 1} · 🐦 Palomas: ${g.pigeonBest || 0} pts`;
   }
 }
@@ -17887,6 +18067,24 @@ let wordleOpen = false;
    INSTRUCCIONES INLINE (ℹ️) PARA TODOS LOS MINIJUEGOS
    ========================================================= */
 const GAME_HELP_DB = {
+  bowling: {
+    title: '🎳 Cómo jugar Bolos Pro (Pulso + Péndulo + Aceite)',
+    steps: [
+      '<b>1. Ubicá la bola y leé el aceite:</b> usá la barra inferior para posicionarte y mirá el tipo de pista (<b>Normal</b>, <b>Seca 🔥</b> o <b>Aceitosa</b>).',
+      '<b>2. Esperá el Péndulo de Precisión:</b> justo debajo de la línea de falta se mueve una aguja brillante. <b>Deslizá HACIA ARRIBA</b> justo cuando pase por el <b>centro verde/dorado (🎯)</b> para un soltado limpio. Si soltás en amarillo o rojo, la bola se desvía.',
+      '<b>3. Sensibilidad real y Rosca en "J":</b> cualquier inclinación del dedo va directo a la pista (¡cuidado con las canaletas!). Curvá el gesto en <b>J</b> o elegí <b>Rosca Izq/Der</b> para doblar al pasar la zona aceitada.',
+      '<b>4. Buscá el Pocket:</b> tirar recto al centro puede abrir un <b>Split</b>. ¡Entrar en ángulo entre el pino 1 y 3 (o 1 y 2) con fuerza media-alta clava <b>STRIKE (X)</b>!'
+    ]
+  },
+  tejo: {
+    title: '🥏 Cómo jugar Tejo Argentino (Fácil o Normal · A 10 Puntos)',
+    steps: [
+      '<b>1. Elegí tu estilo en el menú:</b> en <b>🎯 Normal (Realista)</b> tirás el bochín por el aire, hay viento en los banderines y elegís entre <b>🎈 Arrimar</b> y <b>💥 Tejazo</b> deslizando hacia arriba. En <b>✨ Fácil (Clásico)</b> el bochín ya está en la arena, no hay viento y arrastrás hacia atrás con guía punteada.',
+      '<b>2. 4 tejos por jugador:</b> turnos alternados (8 tiros por ronda) buscando quedar más cerca del bochín que el rival.',
+      '<b>3. Estrategia:</b> en Normal los globitos saltan por encima de otros tejos y se clavan en la arena, mientras que los tejazos rasantes patinan fuerte para correr fichas rivales y mover el bochín.',
+      '<b>4. Conteo de puntos:</b> al terminar los 8 tiros, suma <b>+1 punto cada tejo propio</b> más cerca del bochín que el mejor del rival (empate = 0). ¡Gana quien llegue a <b>10 puntos</b>!'
+    ]
+  },
   soccer: {
     title: '⚽ Cómo jugar Fútbol (Con Pases por Turnos)',
     steps: [
@@ -18169,6 +18367,8 @@ function closeModal() {
   if (typeof stopPoolLoop === 'function') stopPoolLoop();
   if (typeof stopDartsLoop === 'function') stopDartsLoop();
   if (typeof stopSoccerLoop === 'function') stopSoccerLoop();
+  if (typeof stopBowlingLoop === 'function') stopBowlingLoop();
+  if (typeof stopTejoLoop === 'function') stopTejoLoop();
   if (typeof boxingMatch !== 'undefined' && boxingMatch && boxingMatch.sparring) boxingMatch = null;
   if (typeof stopFairGameLoop === 'function') stopFairGameLoop();
   if (typeof stopPigeonGameLoop === 'function') stopPigeonGameLoop();
@@ -25881,8 +26081,15 @@ function importSaveCode(rawCode) {
   if (typeof resetFootballModalDraft === 'function') resetFootballModalDraft();
     if (typeof stopPoolLoop === 'function') stopPoolLoop();
     if (typeof stopDartsLoop === 'function') stopDartsLoop();
+    if (typeof stopSoccerLoop === 'function') stopSoccerLoop();
+    if (typeof stopBowlingLoop === 'function') stopBowlingLoop();
+    if (typeof stopTejoLoop === 'function') stopTejoLoop();
     if (typeof poolGame !== 'undefined') poolGame = null;
     if (typeof dartsGame !== 'undefined') dartsGame = null;
+    if (typeof soccerGame !== 'undefined') soccerGame = null;
+    if (typeof bowlingGame !== 'undefined') bowlingGame = null;
+    if (typeof tejoGame !== 'undefined') tejoGame = null;
+    if (typeof desconfio !== 'undefined') desconfio = null;
     if (typeof chessGame !== 'undefined') chessGame = null;
     if (typeof zodiacPromptedInSession !== 'undefined') zodiacPromptedInSession = false;
     visitingHouseId = null;
@@ -25946,8 +26153,14 @@ function resetNewGame(keepMemoriesArchive = true) {
   if (typeof stopPoolLoop === 'function') stopPoolLoop();
   if (typeof stopDartsLoop === 'function') stopDartsLoop();
   if (typeof stopSoccerLoop === 'function') stopSoccerLoop();
+  if (typeof stopBowlingLoop === 'function') stopBowlingLoop();
+  if (typeof stopTejoLoop === 'function') stopTejoLoop();
   if (typeof poolGame !== 'undefined') poolGame = null;
   if (typeof dartsGame !== 'undefined') dartsGame = null;
+  if (typeof soccerGame !== 'undefined') soccerGame = null;
+  if (typeof bowlingGame !== 'undefined') bowlingGame = null;
+  if (typeof tejoGame !== 'undefined') tejoGame = null;
+  if (typeof desconfio !== 'undefined') desconfio = null;
   if (typeof fairGame !== 'undefined') fairGame = null;
   if (typeof pigeonGame !== 'undefined') pigeonGame = null;
   if (typeof fountainGame !== 'undefined') fountainGame = null;
@@ -26766,78 +26979,50 @@ document.addEventListener('click', async (e) => {
     case 'enterQuinta':
       enterQuinta(false);
       break;
+    case 'openSoccerHub':
     case 'startPlazaSoccer':
-      startPlazaSoccerGame();
+      openSoccerHubModal();
+      break;
+    case 'soccerHubOpt':
+      setSoccerHubOpt(target.dataset.skey, target.dataset.sval);
+      break;
+    case 'soccerLaunch':
+      startPlazaSoccerGame(
+        soccerSetup.mode,
+        soccerSetup.rivalId,
+        soccerSetup.targetGoals,
+        soccerSetup.diff,
+        soccerSetup.myClubId,
+        soccerSetup.oppClubId,
+        soccerSetup.passMode
+      );
       break;
     case 'soccerRestart':
       startPlazaSoccerGame(
-        soccerGame?.mode || 'bot',
-        soccerGame?.rivalId || null,
-        soccerGame?.targetGoals || 3,
-        soccerGame?.diff || 'normal',
-        soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null,
-        soccerGame ? soccerGame.passMode : true
-      );
-      break;
-    case 'soccerSetMode':
-      startPlazaSoccerGame(
-        target.dataset.pmode || 'bot',
-        soccerGame?.rivalId || null,
-        soccerGame?.targetGoals || 3,
-        soccerGame?.diff || 'normal',
-        soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null,
-        soccerGame ? soccerGame.passMode : true
-      );
-      break;
-    case 'soccerSetGoals':
-      startPlazaSoccerGame(
-        soccerGame?.mode || 'bot',
-        soccerGame?.rivalId || null,
-        Number(target.dataset.goals || 3),
-        soccerGame?.diff || 'normal',
-        soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null,
-        soccerGame ? soccerGame.passMode : true
-      );
-      break;
-    case 'soccerSetDiff':
-      startPlazaSoccerGame(
-        soccerGame?.mode || 'bot',
-        soccerGame?.rivalId || null,
-        soccerGame?.targetGoals || 3,
-        target.dataset.diff || 'normal',
-        soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null,
-        soccerGame ? soccerGame.passMode : true
-      );
-      break;
-    case 'soccerTogglePassMode':
-      startPlazaSoccerGame(
-        soccerGame?.mode || 'bot',
-        soccerGame?.rivalId || null,
-        soccerGame?.targetGoals || 3,
-        soccerGame?.diff || 'normal',
-        soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null,
-        !(soccerGame ? soccerGame.passMode : true)
+        soccerGame?.mode || soccerSetup.mode,
+        soccerGame?.rivalId || soccerSetup.rivalId,
+        soccerGame?.targetGoals || soccerSetup.targetGoals,
+        soccerGame?.diff || soccerSetup.diff,
+        soccerGame?.myClubId || soccerSetup.myClubId,
+        soccerGame?.oppClubId || soccerSetup.oppClubId,
+        soccerGame ? soccerGame.passMode : soccerSetup.passMode
       );
       break;
     case 'enterCafeF2':
       enterCafeF2();
       break;
+    case 'openPoolHub':
     case 'startPoolGame':
-      startPoolGame();
+      openPoolHubModal();
+      break;
+    case 'poolHubOpt':
+      setPoolHubOpt(target.dataset.pkey, target.dataset.pval);
+      break;
+    case 'poolLaunch':
+      startPoolGame(poolSetup.mode, poolSetup.rivalId, poolSetup.diff);
       break;
     case 'poolRestart':
-      startPoolGame(poolGame?.mode || 'bot', poolGame?.rivalId || null, poolGame?.diff || 'normal');
-      break;
-    case 'poolMode':
-      startPoolGame(target.dataset.pmode || 'bot', poolGame?.rivalId || null, poolGame?.diff || 'normal');
-      break;
-    case 'poolSetDiff':
-      startPoolGame(poolGame?.mode || 'bot', poolGame?.rivalId || null, target.dataset.diff || 'normal');
+      startPoolGame(poolGame?.mode || poolSetup.mode, poolGame?.rivalId || poolSetup.rivalId, poolGame?.diff || poolSetup.diff);
       break;
     case 'poolFineAim':
       poolNudgeAim(Number(target.dataset.deg || 0));
@@ -26845,23 +27030,58 @@ document.addEventListener('click', async (e) => {
     case 'poolPlaceDone':
       poolConfirmCuePlace();
       break;
+    case 'openDartsHub':
     case 'startDartsGame':
-      startDartsGame();
+      openDartsHubModal();
+      break;
+    case 'dartsHubOpt':
+      setDartsHubOpt(target.dataset.dkey, target.dataset.dval);
+      break;
+    case 'dartsLaunch':
+      startDartsGame(dartsSetup.rule, dartsSetup.mode, dartsSetup.rivalId, dartsSetup.doubleOut, dartsSetup.diff);
       break;
     case 'dartsRestart':
-      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, dartsGame?.diff || 'normal');
+      startDartsGame(dartsGame?.rule || dartsSetup.rule, dartsGame?.mode || dartsSetup.mode, dartsGame?.rivalId || dartsSetup.rivalId, dartsGame ? !!dartsGame.doubleOut : !!dartsSetup.doubleOut, dartsGame?.diff || dartsSetup.diff);
       break;
-    case 'dartsSetRule':
-      startDartsGame(target.dataset.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, dartsGame?.diff || 'normal');
+    case 'openBowlingHub':
+      openBowlingHubModal();
       break;
-    case 'dartsSetMode':
-      startDartsGame(dartsGame?.rule || '301', target.dataset.pmode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, dartsGame?.diff || 'normal');
+    case 'bowlHubOpt':
+      setBowlingHubOpt(target.dataset.bkey, target.dataset.bval);
       break;
-    case 'dartsToggleDouble':
-      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !dartsGame?.doubleOut, dartsGame?.diff || 'normal');
+    case 'bowlLaunch':
+      startBowlingGame();
       break;
-    case 'dartsSetDiff':
-      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, target.dataset.diff || 'normal');
+    case 'bowlRestart':
+      startBowlingGame();
+      break;
+    case 'bowlSetSpin':
+      if (bowlingGame && !bowlingGame.over && !bowlingGame.ball.moving) {
+        bowlingGame.spinChoice = Number(target.dataset.spin || 0);
+        sfx.click();
+        bowlSyncDom();
+        bowlDraw();
+      }
+      break;
+    case 'openTejoHub':
+      openTejoHubModal();
+      break;
+    case 'tejoHubOpt':
+      setTejoHubOpt(target.dataset.tkey, target.dataset.tval);
+      break;
+    case 'tejoLaunch':
+      startTejoGame();
+      break;
+    case 'tejoRestart':
+      startTejoGame();
+      break;
+    case 'tejoSetStyle':
+      if (tejoGame && !tejoGame.over && !tejoGame.moving) {
+        tejoGame.throwStyle = target.dataset.tstyle === 'drive' ? 'drive' : 'lob';
+        sfx.click();
+        tejoSyncDom();
+        tejoDraw();
+      }
       break;
     case 'openQuintaDeco':
       if (!isQuintaVisit()) enterQuinta(true);
@@ -27993,7 +28213,7 @@ document.addEventListener('click', async (e) => {
     case 'solTab': solTapTableau(Number(target.dataset.col), Number(target.dataset.idx)); break;
     case 'solAuto': solAutoFoundation(); break;
     case 'solUndo': solUndo(); break;
-    case 'toggleGameHelp': toggleGameHelp(target.dataset.gkey); break;
+    case 'toggleGameHelp': toggleGameHelp(target.dataset.gkey || target.dataset.ghelp || target.dataset.game); break;
     case 'startMiniGolf': openOrResumeGame('golf', () => startMiniGolf(null, null)); break;
     case 'startGolfMode':
       startGolfMode(target.dataset.nid || null, Number(target.dataset.rounds) || 3, target.dataset.hole ? Number(target.dataset.hole) : null);
@@ -36946,6 +37166,19 @@ function renderPlazaPropSVG(pid, size = 54) {
       <circle cx="32" cy="33" r="3.4" fill="#fffdf9" stroke="#594336" stroke-width="1.3"/>
       <circle cx="32" cy="33" r="1.3" fill="#2b221e"/>
     </svg>`,
+    tejo_court: `<svg width="${size}" height="${size}" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="56" rx="26" ry="5" fill="rgba(43,34,30,0.2)"/>
+      <rect x="6" y="14" width="52" height="38" rx="6" fill="#c7955d" ${s}/>
+      <rect x="10" y="18" width="44" height="30" rx="3" fill="#f3d89c" stroke="#594336" stroke-width="1.3"/>
+      <rect x="13" y="21" width="38" height="24" rx="1.5" fill="none" stroke="#fffdf9" stroke-width="1.4"/>
+      <line x1="32" y1="21" x2="32" y2="45" stroke="#fffdf9" stroke-width="1.3" stroke-dasharray="3 2"/>
+      <circle cx="42" cy="32" r="2.6" fill="#fffdf9" stroke="#d9a126" stroke-width="1.2"/>
+      <circle cx="39" cy="27" r="4.1" fill="#57b6e6" stroke="#594336" stroke-width="1.2"/>
+      <circle cx="45" cy="37" r="4.1" fill="#f06d7a" stroke="#594336" stroke-width="1.2"/>
+      <circle cx="21" cy="35" r="4.1" fill="#57b6e6" stroke="#594336" stroke-width="1.2"/>
+      <polygon points="10,14 15,10 15,16" fill="#74bce8" stroke="#594336" stroke-width="1"/>
+      <polygon points="54,14 49,10 49,16" fill="#74bce8" stroke="#594336" stroke-width="1"/>
+    </svg>`,
     chess_table: `<svg width="${size}" height="${size}" viewBox="0 0 64 64">
       <ellipse cx="32" cy="55" rx="20" ry="5" fill="rgba(89,67,54,0.16)"/>
       <rect x="7" y="34" width="11" height="16" rx="3.5" fill="#d9cfc4" ${s}/>
@@ -37170,7 +37403,8 @@ function renderLaPlazaSceneEntities(layer, posStyle) {
   const fixedProps = [
     { id:'fountain',     x:2.3,  y:2.0,  w:1.4,  h:1.3,  label:'⛲ Fuente Deseos', act:'openFountainGame' },
     { id:'chess_table',  x:0.08, y:3.35, w:1.3,  h:1.2,  label:'♟️ Ajedrez',       act:'openChessHub' },
-    { id:'soccer_pitch', x:2.28, y:4.55, w:1.45, h:1.25, label:'⚽ Canchita', act:'startPlazaSoccer' },
+    { id:'tejo_court',   x:0.08, y:4.55, w:1.45, h:1.2,  label:'🥏 Tejo',          act:'openTejoHub' },
+    { id:'soccer_pitch', x:2.28, y:4.55, w:1.45, h:1.25, label:'⚽ Canchita',      act:'openSoccerHub' },
     { id:'plaza_bench',  x:4.55, y:3.35, w:1.35, h:1.2,  label:'🪑 Banco & 🎸',    act:'openBenchMenu' }
   ];
   fixedProps.forEach(fp => {
@@ -37244,7 +37478,8 @@ function renderLaPlazaActions() {
   return `
     ${festBtn}
     ${cupBtn}
-    <button class="act-btn sage" data-act="startPlazaSoccer">⚽ Fútbol</button>
+    <button class="act-btn sage" data-act="openSoccerHub">⚽ Fútbol</button>
+    <button class="act-btn butter" data-act="openTejoHub">🥏 Tejo</button>
     <button class="act-btn lav" data-act="openChessHub">♟️ Ajedrez</button>
     <button class="act-btn sky" data-act="startPigeonGame">🐦 Palomas</button>
     <button class="act-btn" style="background:#fff4d6;" data-act="openFountainGame">⛲ Fuente</button>
@@ -42015,6 +42250,44 @@ function poolGetActiveRivalDefault() {
   return (selectedRivalId && NEIGHBORS[selectedRivalId]) ? selectedRivalId : 'tomi';
 }
 
+let poolSetup = { mode: 'bot', rivalId: 'tomi', diff: 'normal' };
+
+function openPoolHubModal() {
+  stopPoolLoop();
+  wordleOpen = false;
+  if (!poolSetup.rivalId || !NEIGHBORS[poolSetup.rivalId]) poolSetup.rivalId = poolGetActiveRivalDefault();
+  const nbOpts = Object.values(NEIGHBORS).map(nb => `<button type="button" class="n-btn" style="padding:4px 7px;font-size:10.5px;${poolSetup.rivalId===nb.id?'background:var(--butter);':''}" data-act="poolHubOpt" data-pkey="rivalId" data-pval="${nb.id}">${escapeHtml(nb.name)}</button>`).join('');
+  openModal(`
+    <h2>🎱 Pool 8-Ball · Central Perk <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="pool" title="Cómo jugar Pool">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <div id="game-help-slot"></div>
+    <div style="background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:11px;font-weight:800;">
+      🏆 Partidas ganadas: <b>${state.statsGames.poolW || 0}</b> · Lisas (1–7) vs Rayadas (9–15) · Bola 8 con tronera cantada.
+    </div>
+    <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">1) Elegí contra quién jugar:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+      <button type="button" class="btn-full ${poolSetup.mode==='bot'?'sage':'soft'}" style="padding:8px;font-size:11.5px;" data-act="poolHubOpt" data-pkey="mode" data-pval="bot">🤖 Vs. Vecino</button>
+      <button type="button" class="btn-full ${poolSetup.mode==='local'?'sage':'soft'}" style="padding:8px;font-size:11.5px;" data-act="poolHubOpt" data-pkey="mode" data-pval="local">👥 2P Local</button>
+    </div>
+    ${poolSetup.mode === 'bot' ? `
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${nbOpts}</div>
+      <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">2) Dificultad del rival:</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;">
+        <button type="button" class="btn-full ${poolSetup.diff==='easy'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="poolHubOpt" data-pkey="diff" data-pval="easy">😊 Fácil</button>
+        <button type="button" class="btn-full ${poolSetup.diff==='normal'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="poolHubOpt" data-pkey="diff" data-pval="normal">🎱 Normal</button>
+        <button type="button" class="btn-full ${poolSetup.diff==='hard'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="poolHubOpt" data-pkey="diff" data-pval="hard">🔥 Difícil</button>
+      </div>` : ''}
+    <button class="btn-full peach" style="padding:11px;font-size:13.5px;" data-act="poolLaunch">🎱 ¡Empezar Partida!</button>
+  `);
+}
+
+function setPoolHubOpt(key, val) {
+  sfx.click();
+  if (key === 'mode') poolSetup.mode = val === 'local' ? 'local' : 'bot';
+  else if (key === 'rivalId' && NEIGHBORS[val]) poolSetup.rivalId = val;
+  else if (key === 'diff' && ['easy','normal','hard'].includes(val)) poolSetup.diff = val;
+  openPoolHubModal();
+}
+
 function startPoolGame(mode = 'bot', rivalIdOverride = null, diffOverride = null) {
   stopPoolLoop();
   wordleOpen = false;
@@ -42150,23 +42423,11 @@ function renderPoolModal() {
   if (poolListenersCleanup) { poolListenersCleanup(); poolListenersCleanup = null; }
   const grpLabel = (idx) => g.groups[idx] === 'solid' ? '● Lisas 1–7' : (g.groups[idx] === 'stripe' ? '◐ Rayadas 9–15' : 'Abierta');
   const isHumanTurn = !g.over && !g.moving && !(g.mode === 'bot' && g.turn === 1);
-  const rivalOpts = Object.values(NEIGHBORS).map(n => `<option value="${n.id}" ${n.id === g.rivalId ? 'selected' : ''}>${escapeHtml(n.name)}</option>`).join('');
   const callout = poolGetGroupCalloutMeta();
 
   openModal(`
-    <h2>🎱 Pool 8-Ball <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="pool" title="Cómo jugar Pool 8-Ball">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <h2>🎱 Pool 8-Ball <span class="modal-hdr-btns"><button class="info-x" style="background:var(--lav);" data-act="openPoolHub" title="Cambiar rival o dificultad">⚙️</button><button class="info-x" data-act="toggleGameHelp" data-ghelp="pool" title="Cómo jugar Pool 8-Ball">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
     <div id="game-help-slot"></div>
-    <div style="display:flex;gap:5px;align-items:center;margin-bottom:4px;flex-wrap:wrap;">
-      <button type="button" class="n-btn" style="flex:1;padding:4px 6px;font-size:10.5px;background:${g.mode==='bot'?'var(--butter)':'var(--soft)'};" data-act="poolMode" data-pmode="bot">🤖 Vs. Vecino</button>
-      <button type="button" class="n-btn" style="flex:1;padding:4px 6px;font-size:10.5px;background:${g.mode==='local'?'var(--butter)':'var(--soft)'};" data-act="poolMode" data-pmode="local">👥 2 Jugadores</button>
-      ${g.mode === 'bot' ? `<select id="pool-rival-sel" style="padding:4px 6px;border:1.8px solid var(--ink);border-radius:10px;font-size:10.5px;font-weight:800;background:var(--card);color:var(--ink);">${rivalOpts}</select>` : ''}
-    </div>
-    ${g.mode === 'bot' ? `
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:5px;">
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='easy'?'var(--sage)':'var(--soft)'};" data-act="poolSetDiff" data-diff="easy">😊 Fácil</button>
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='normal'?'var(--sage)':'var(--soft)'};" data-act="poolSetDiff" data-diff="normal">🎱 Normal</button>
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='hard'?'var(--sage)':'var(--soft)'};" data-act="poolSetDiff" data-diff="hard">🔥 Difícil</button>
-    </div>` : ''}
 
     <div class="pool-hud-players">
       <div class="pool-pcard ${g.turn === 0 && !g.over ? 'active-turn' : ''}">
@@ -42214,8 +42475,6 @@ function renderPoolModal() {
 }
 
 function bindPoolInputs() {
-  const sel = document.getElementById('pool-rival-sel');
-  if (sel) sel.onchange = () => startPoolGame('bot', sel.value, poolGame?.diff || 'normal');
   const cv = document.getElementById('pool-canvas');
   const rail = document.getElementById('pool-power-rail');
   if (!cv || !rail || !poolGame) return;
@@ -42693,7 +42952,7 @@ function poolFinish(winnerIdx, reason) {
     state.stats.fun = clamp(state.stats.fun + 20, 0, 100);
     g.botLine = `🏆 ¡Ganó ${g.names[winnerIdx]} en Modo 2 Jugadores!`;
   }
-  g.banner = `${won ? '🏆 ¡GANASTE!' : `🏆 Ganó ${g.names[winnerIdx]}`} · ${reason}${rewardTxt}`;
+  g.banner = `${(g.mode === 'bot' && won) ? '🏆 ¡GANASTE!' : `🏆 ¡Ganó ${g.names[winnerIdx]}!`} · ${reason}${rewardTxt}`;
   g.bannerType = 'normal';
   renderPoolModal();
   poolDraw();
@@ -43196,6 +43455,52 @@ function dartsGetCheckoutRoute(rem, doubleOut, dartsLeft = 3) {
   }
 }
 
+let dartsSetup = { rule: '301', doubleOut: false, mode: 'bot', rivalId: 'tomi', diff: 'normal' };
+
+function openDartsHubModal() {
+  stopDartsLoop();
+  wordleOpen = false;
+  if (!dartsSetup.rivalId || !NEIGHBORS[dartsSetup.rivalId]) dartsSetup.rivalId = poolGetActiveRivalDefault();
+  const nbOpts = Object.values(NEIGHBORS).map(nb => `<button type="button" class="n-btn" style="padding:4px 7px;font-size:10.5px;${dartsSetup.rivalId===nb.id?'background:var(--butter);':''}" data-act="dartsHubOpt" data-dkey="rivalId" data-dval="${nb.id}">${escapeHtml(nb.name)}</button>`).join('');
+  openModal(`
+    <h2>🎯 Dardos · Central Perk <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="darts" title="Cómo jugar Dardos">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <div id="game-help-slot"></div>
+    <div style="background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:11px;font-weight:800;">
+      🏆 Partidas ganadas: <b>${state.statsGames.dartsW || 0}</b> · Bajá a 0 exacto con puntería táctil.
+    </div>
+    <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">1) Reglas:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5px;margin-bottom:8px;">
+      <button type="button" class="btn-full ${dartsSetup.rule==='301'?'butter':'soft'}" style="padding:7px 4px;font-size:11px;" data-act="dartsHubOpt" data-dkey="rule" data-dval="301">🎯 301</button>
+      <button type="button" class="btn-full ${dartsSetup.rule==='501'?'butter':'soft'}" style="padding:7px 4px;font-size:11px;" data-act="dartsHubOpt" data-dkey="rule" data-dval="501">🏆 501</button>
+      <button type="button" class="btn-full ${dartsSetup.doubleOut?'lav':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="dartsHubOpt" data-dkey="doubleOut" data-dval="${dartsSetup.doubleOut?'0':'1'}">${dartsSetup.doubleOut?'✅ Doble Out':'Cierre Simple'}</button>
+    </div>
+    <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">2) Elegí contra quién jugar:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+      <button type="button" class="btn-full ${dartsSetup.mode==='bot'?'sage':'soft'}" style="padding:7px;font-size:11px;" data-act="dartsHubOpt" data-dkey="mode" data-dval="bot">🤖 Vs. Vecino</button>
+      <button type="button" class="btn-full ${dartsSetup.mode==='local'?'sage':'soft'}" style="padding:7px;font-size:11px;" data-act="dartsHubOpt" data-dkey="mode" data-dval="local">👥 2P Local</button>
+    </div>
+    ${dartsSetup.mode === 'bot' ? `
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${nbOpts}</div>
+      <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">3) Dificultad del rival:</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;">
+        <button type="button" class="btn-full ${dartsSetup.diff==='easy'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="dartsHubOpt" data-dkey="diff" data-dval="easy">😊 Fácil</button>
+        <button type="button" class="btn-full ${dartsSetup.diff==='normal'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="dartsHubOpt" data-dkey="diff" data-dval="normal">🎯 Normal</button>
+        <button type="button" class="btn-full ${dartsSetup.diff==='hard'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="dartsHubOpt" data-dkey="diff" data-dval="hard">🔥 Difícil</button>
+      </div>` : ''}
+    <button class="btn-full peach" style="padding:11px;font-size:13.5px;" data-act="dartsLaunch">🎯 ¡Empezar Partida!</button>
+  `);
+}
+
+function setDartsHubOpt(key, val) {
+  sfx.click();
+  if (key === 'rule') dartsSetup.rule = val === '501' ? '501' : '301';
+  else if (key === 'doubleOut') dartsSetup.doubleOut = val === '1';
+  else if (key === 'mode') dartsSetup.mode = val === 'local' ? 'local' : 'bot';
+  else if (key === 'rivalId' && NEIGHBORS[val]) dartsSetup.rivalId = val;
+  else if (key === 'diff' && ['easy','normal','hard'].includes(val)) dartsSetup.diff = val;
+  openDartsHubModal();
+}
+
 function startDartsGame(rule = '301', mode = 'bot', rivalIdOverride = null, doubleOut = false, diffOverride = null) {
   stopDartsLoop();
   wordleOpen = false;
@@ -43330,7 +43635,6 @@ function renderDartsModal() {
   if (!g) return;
   if (dartsListenersCleanup) { dartsListenersCleanup(); dartsListenersCleanup = null; }
   const isHumanTurn = !g.over && !(g.mode === 'bot' && g.turn === 1);
-  const rivalOpts = Object.values(NEIGHBORS).map(n => `<option value="${n.id}" ${n.id === g.rivalId ? 'selected' : ''}>${escapeHtml(n.name)}</option>`).join('');
   const co = isHumanTurn ? dartsGetCheckoutRoute(g.scores[g.turn], g.doubleOut, g.dartsLeft) : null;
 
   const chipsHtml = [0, 1, 2].map(i => {
@@ -43340,22 +43644,8 @@ function renderDartsModal() {
   }).join('') + `<div class="darts-chip sum">Σ ${g.turnTotal}</div>`;
 
   openModal(`
-    <h2>🎯 Dardos <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="darts" title="Cómo jugar Dardos">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <h2>🎯 Dardos ${g.rule}${g.doubleOut?' (Doble)':''} <span class="modal-hdr-btns"><button class="info-x" style="background:var(--lav);" data-act="openDartsHub" title="Cambiar regla, rival o dificultad">⚙️</button><button class="info-x" data-act="toggleGameHelp" data-ghelp="darts" title="Cómo jugar Dardos">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
     <div id="game-help-slot"></div>
-    <div style="display:flex;gap:4px;margin-bottom:5px;flex-wrap:wrap;align-items:center;">
-      <button type="button" class="n-btn" style="padding:4px 7px;font-size:10px;background:${g.rule==='301'?'var(--sage)':'var(--soft)'};" data-act="dartsSetRule" data-rule="301">🎯 301</button>
-      <button type="button" class="n-btn" style="padding:4px 7px;font-size:10px;background:${g.rule==='501'?'var(--sage)':'var(--soft)'};" data-act="dartsSetRule" data-rule="501">🏆 501</button>
-      <button type="button" class="n-btn" style="padding:4px 7px;font-size:10px;background:${g.doubleOut?'var(--lav)':'var(--soft)'};" data-act="dartsToggleDouble" title="Cerrar solo en Doble o Bullseye">${g.doubleOut ? '✅ Doble Out' : 'Cierre Simple'}</button>
-      <button type="button" class="n-btn" style="padding:4px 6px;font-size:10px;background:${g.mode==='bot'?'var(--butter)':'var(--soft)'};" data-act="dartsSetMode" data-pmode="bot">🤖</button>
-      <button type="button" class="n-btn" style="padding:4px 6px;font-size:10px;background:${g.mode==='local'?'var(--butter)':'var(--soft)'};" data-act="dartsSetMode" data-pmode="local">👥 2P</button>
-      ${g.mode === 'bot' ? `<select id="darts-rival-sel" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);flex:1;min-width:74px;">${rivalOpts}</select>` : ''}
-    </div>
-    ${g.mode === 'bot' ? `
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:5px;">
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='easy'?'var(--sage)':'var(--soft)'};" data-act="dartsSetDiff" data-diff="easy">😊 Fácil</button>
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='normal'?'var(--sage)':'var(--soft)'};" data-act="dartsSetDiff" data-diff="normal">🎯 Normal</button>
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='hard'?'var(--sage)':'var(--soft)'};" data-act="dartsSetDiff" data-diff="hard">🔥 Difícil</button>
-    </div>` : ''}
 
     <div class="darts-score-grid">
       <div class="darts-pcard ${g.turn === 0 && !g.over ? 'active-turn' : ''}">
@@ -43419,8 +43709,6 @@ function dartsSyncHeaderDom() {
 }
 
 function bindDartsInputs() {
-  const sel = document.getElementById('darts-rival-sel');
-  if (sel) sel.onchange = () => startDartsGame(dartsGame.rule, 'bot', sel.value, dartsGame.doubleOut, dartsGame.diff || 'normal');
   const cv = document.getElementById('darts-canvas');
   if (!cv || !dartsGame) return;
 
@@ -43693,7 +43981,7 @@ function dartsFinish(winnerIdx, reason) {
     state.stats.fun = clamp(state.stats.fun + 18, 0, 100);
     g.botLine = `🏆 ¡Ganó ${g.names[winnerIdx]} en Modo 2 Jugadores!`;
   }
-  g.banner = `${won ? '🏆 ¡GANASTE!' : `🏆 Ganó ${g.names[winnerIdx]}`} · ${reason}${rewardTxt}`;
+  g.banner = `${(g.mode === 'bot' && won) ? '🏆 ¡GANASTE!' : `🏆 ¡Ganó ${g.names[winnerIdx]}!`} · ${reason}${rewardTxt}`;
   renderDartsModal();
   dartsDraw();
 }
@@ -44164,6 +44452,70 @@ function soccerCreateFormation(kickoffTeam = 0) {
   return { discs, ball };
 }
 
+let soccerSetup = { mode: 'bot', rivalId: 'bruno', targetGoals: 3, diff: 'normal', myClubId: null, oppClubId: null, passMode: true };
+
+function openSoccerHubModal() {
+  stopSoccerLoop();
+  wordleOpen = false;
+  const list = (typeof ARG_CLUBS !== 'undefined' && Array.isArray(ARG_CLUBS)) ? ARG_CLUBS : [];
+  if (!soccerSetup.rivalId || !NEIGHBORS[soccerSetup.rivalId]) soccerSetup.rivalId = NEIGHBORS.bruno ? 'bruno' : 'mateo';
+  if (!soccerSetup.myClubId || !list.some(c => c.id === soccerSetup.myClubId)) {
+    soccerSetup.myClubId = (state.para?.clubId && list.some(c => c.id === state.para.clubId)) ? state.para.clubId : (list[0]?.id || 'boca');
+  }
+  if (!soccerSetup.oppClubId || soccerSetup.oppClubId === soccerSetup.myClubId || !list.some(c => c.id === soccerSetup.oppClubId)) {
+    soccerSetup.oppClubId = soccerPickOpponentClub(soccerSetup.myClubId, soccerSetup.rivalId);
+  }
+  const nbOpts = Object.values(NEIGHBORS).map(nb => `<button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;${soccerSetup.rivalId===nb.id?'background:var(--butter);':''}" data-act="soccerHubOpt" data-skey="rivalId" data-sval="${nb.id}">${escapeHtml(nb.name)}</button>`).join('');
+  const myClubOpts = list.map(c => `<option value="${c.id}" ${c.id===soccerSetup.myClubId?'selected':''}>${c.badge} ${escapeHtml(c.short)}</option>`).join('');
+  const oppClubOpts = list.filter(c => c.id !== soccerSetup.myClubId).map(c => `<option value="${c.id}" ${c.id===soccerSetup.oppClubId?'selected':''}>${c.badge} ${escapeHtml(c.short)}</option>`).join('');
+
+  openModal(`
+    <h2>⚽ Fútbol de La Plaza <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="soccer" title="Cómo jugar Fútbol">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <div id="game-help-slot"></div>
+    <div style="background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:7px 10px;margin-bottom:8px;font-size:11px;font-weight:800;">
+      🏆 Partidos ganados: <b>${state.statsGames.soccerW || 0}</b> · Armá pases entre compañeros para recuperar turno y buscar el gol.
+    </div>
+    <div style="font-size:11px;font-weight:900;margin-bottom:4px;">1) Reglas del partido:</div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:5px;margin-bottom:8px;">
+      <button type="button" class="btn-full ${soccerSetup.passMode?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="soccerHubOpt" data-skey="passMode" data-sval="${soccerSetup.passMode?'0':'1'}">${soccerSetup.passMode?'⚡ Con Pases':'🎯 1 Tiro'}</button>
+      <button type="button" class="btn-full ${soccerSetup.targetGoals===3?'sage':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="soccerHubOpt" data-skey="targetGoals" data-sval="3">3 Goles</button>
+      <button type="button" class="btn-full ${soccerSetup.targetGoals===5?'sage':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="soccerHubOpt" data-skey="targetGoals" data-sval="5">5 Goles</button>
+    </div>
+    <div style="font-size:11px;font-weight:900;margin-bottom:4px;">2) Clubes:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+      <select id="soc-hub-myclub" style="padding:6px;border:1.8px solid var(--ink);border-radius:10px;font-size:11px;font-weight:800;background:var(--card);color:var(--ink);">${myClubOpts}</select>
+      <select id="soc-hub-oppclub" style="padding:6px;border:1.8px solid var(--ink);border-radius:10px;font-size:11px;font-weight:800;background:var(--card);color:var(--ink);">${oppClubOpts}</select>
+    </div>
+    <div style="font-size:11px;font-weight:900;margin-bottom:4px;">3) Rival y dificultad:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px;">
+      <button type="button" class="btn-full ${soccerSetup.mode==='bot'?'lav':'soft'}" style="padding:7px;font-size:11px;" data-act="soccerHubOpt" data-skey="mode" data-sval="bot">🤖 Vs. Vecino</button>
+      <button type="button" class="btn-full ${soccerSetup.mode==='local'?'lav':'soft'}" style="padding:7px;font-size:11px;" data-act="soccerHubOpt" data-skey="mode" data-sval="local">👥 2P Local</button>
+    </div>
+    ${soccerSetup.mode === 'bot' ? `
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px;">${nbOpts}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px;">
+        <button type="button" class="btn-full ${soccerSetup.diff==='easy'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="soccerHubOpt" data-skey="diff" data-sval="easy">😊 Fácil</button>
+        <button type="button" class="btn-full ${soccerSetup.diff==='normal'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="soccerHubOpt" data-skey="diff" data-sval="normal">⚽ Normal</button>
+        <button type="button" class="btn-full ${soccerSetup.diff==='hard'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="soccerHubOpt" data-skey="diff" data-sval="hard">🔥 Difícil</button>
+      </div>` : ''}
+    <button class="btn-full peach" style="padding:11px;font-size:13.5px;" data-act="soccerLaunch">⚽ ¡Empezar Partido!</button>
+  `);
+  const sMy = document.getElementById('soc-hub-myclub');
+  if (sMy) sMy.onchange = () => { soccerSetup.myClubId = sMy.value; if (soccerSetup.oppClubId === sMy.value) soccerSetup.oppClubId = soccerPickOpponentClub(sMy.value, soccerSetup.rivalId); openSoccerHubModal(); };
+  const sOpp = document.getElementById('soc-hub-oppclub');
+  if (sOpp) sOpp.onchange = () => { soccerSetup.oppClubId = sOpp.value; };
+}
+
+function setSoccerHubOpt(key, val) {
+  sfx.click();
+  if (key === 'mode') soccerSetup.mode = val === 'local' ? 'local' : 'bot';
+  else if (key === 'rivalId' && NEIGHBORS[val]) soccerSetup.rivalId = val;
+  else if (key === 'targetGoals') soccerSetup.targetGoals = Number(val) === 5 ? 5 : 3;
+  else if (key === 'diff' && ['easy','normal','hard'].includes(val)) soccerSetup.diff = val;
+  else if (key === 'passMode') soccerSetup.passMode = val === '1';
+  openSoccerHubModal();
+}
+
 function startPlazaSoccerGame(mode = 'bot', rivalIdOverride = null, targetGoals = 3, diffOverride = null, myClubOverride = null, oppClubOverride = null, passModeOverride = null) {
   stopSoccerLoop();
   wordleOpen = false;
@@ -44234,17 +44586,13 @@ function renderSoccerModal() {
   const g = soccerGame;
   if (!g) return;
   if (soccerListenersCleanup) { soccerListenersCleanup(); soccerListenersCleanup = null; }
-  const rivalOpts = Object.values(NEIGHBORS).map(n => `<option value="${n.id}" ${n.id === g.rivalId ? 'selected' : ''}>${escapeHtml(n.name)}</option>`).join('');
-  const allClubs = (typeof ARG_CLUBS !== 'undefined' && Array.isArray(ARG_CLUBS)) ? ARG_CLUBS : [];
-  const myClubOpts = allClubs.map(c => `<option value="${c.id}" ${c.id === g.myClubId ? 'selected' : ''}>${c.badge} ${escapeHtml(c.short)}</option>`).join('');
-  const oppClubOpts = allClubs.filter(c => c.id !== g.myClubId).map(c => `<option value="${c.id}" ${c.id === g.oppClubId ? 'selected' : ''}>${c.badge} ${escapeHtml(c.short)}</option>`).join('');
   const c0 = g.clubs[0];
   const c1 = g.clubs[1];
   const isTurn0 = g.turn === 0 && !g.over;
   const isTurn1 = g.turn === 1 && !g.over;
 
   openModal(`
-    <h2>⚽ Fútbol <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="soccer" title="Cómo jugar Fútbol">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <h2>⚽ Fútbol <span class="modal-hdr-btns"><button class="info-x" style="background:var(--lav);" data-act="openSoccerHub" title="Cambiar equipos, rival o dificultad">⚙️</button><button class="info-x" data-act="toggleGameHelp" data-ghelp="soccer" title="Cómo jugar Fútbol">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
     <div id="game-help-slot"></div>
 
     <div style="background:#263c2c;color:#fffdf9;border:2px solid var(--ink);border-radius:16px;padding:7px 9px;margin-bottom:5px;box-shadow:0 3px 0 rgba(59,35,44,0.22);">
@@ -44266,27 +44614,6 @@ function renderSoccerModal() {
       </div>
     </div>
 
-    <div style="display:flex;gap:4px;margin-bottom:4px;flex-wrap:wrap;align-items:center;">
-      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.passMode?'var(--butter)':'var(--soft)'};" data-act="soccerTogglePassMode">${g.passMode ? '⚡ Con Pases' : '🎯 1 Tiro'}</button>
-      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.targetGoals===3?'var(--sage)':'var(--soft)'};" data-act="soccerSetGoals" data-goals="3">3 Goles</button>
-      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.targetGoals===5?'var(--sage)':'var(--soft)'};" data-act="soccerSetGoals" data-goals="5">5 Goles</button>
-      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.mode==='bot'?'var(--lav)':'var(--soft)'};" data-act="soccerSetMode" data-pmode="bot">🤖 Bot</button>
-      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.mode==='local'?'var(--lav)':'var(--soft)'};" data-act="soccerSetMode" data-pmode="local">👥 2P</button>
-    </div>
-
-    ${g.mode === 'bot' ? `
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px;">
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='easy'?'var(--sage)':'var(--soft)'};" data-act="soccerSetDiff" data-diff="easy">😊 Fácil</button>
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='normal'?'var(--sage)':'var(--soft)'};" data-act="soccerSetDiff" data-diff="normal">⚽ Normal</button>
-      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='hard'?'var(--sage)':'var(--soft)'};" data-act="soccerSetDiff" data-diff="hard">🔥 Difícil</button>
-    </div>` : ''}
-
-    <div style="display:grid;grid-template-columns:${g.mode === 'bot' ? '1fr 1fr 0.9fr' : '1fr 1fr'};gap:4px;margin-bottom:4px;align-items:center;">
-      <select id="soccer-myclub-sel" title="Tu equipo" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);">${myClubOpts}</select>
-      <select id="soccer-oppclub-sel" title="Equipo rival" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);">${oppClubOpts}</select>
-      ${g.mode === 'bot' ? `<select id="soccer-rival-sel" title="Vecino rival" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);">${rivalOpts}</select>` : ''}
-    </div>
-
     <div class="pool-banner" id="soccer-banner-el">${escapeHtml(g.banner)}</div>
 
     <div class="soccer-stage-wrap">
@@ -44304,22 +44631,6 @@ function renderSoccerModal() {
 }
 
 function bindSoccerInputs() {
-  const selRival = document.getElementById('soccer-rival-sel');
-  if (selRival) {
-    selRival.onchange = () => startPlazaSoccerGame('bot', selRival.value, soccerGame.targetGoals, soccerGame.diff, soccerGame.myClubId, soccerGame.oppClubId, soccerGame.passMode);
-  }
-  const selMyClub = document.getElementById('soccer-myclub-sel');
-  if (selMyClub) {
-    selMyClub.onchange = () => {
-      const nextMy = selMyClub.value;
-      const nextOpp = soccerGame.oppClubId === nextMy ? soccerPickOpponentClub(nextMy, soccerGame.rivalId) : soccerGame.oppClubId;
-      startPlazaSoccerGame(soccerGame.mode, soccerGame.rivalId, soccerGame.targetGoals, soccerGame.diff, nextMy, nextOpp, soccerGame.passMode);
-    };
-  }
-  const selOppClub = document.getElementById('soccer-oppclub-sel');
-  if (selOppClub) {
-    selOppClub.onchange = () => startPlazaSoccerGame(soccerGame.mode, soccerGame.rivalId, soccerGame.targetGoals, soccerGame.diff, soccerGame.myClubId, selOppClub.value, soccerGame.passMode);
-  }
 
   const cv = document.getElementById('soccer-canvas');
   if (!cv || !soccerGame) return;
@@ -44775,7 +45086,7 @@ function soccerFinish(winnerIdx) {
     state.stats.fun = clamp(state.stats.fun + 20, 0, 100);
     g.botLine = `🏆 ¡Ganó ${cWin.badge} ${g.names[winnerIdx]} (${g.scores[0]} - ${g.scores[1]})!`;
   }
-  g.banner = `${won ? `🏆 ¡GANASTE CON ${cWin.short.toUpperCase()}!` : `🏆 Ganó ${cWin.badge} ${g.names[winnerIdx]}`} (${g.scores[0]} - ${g.scores[1]})${rewardTxt}`;
+  g.banner = `${(g.mode === 'bot' && won) ? `🏆 ¡GANASTE CON ${cWin.short.toUpperCase()}!` : `🏆 ¡Ganó ${cWin.badge} ${g.names[winnerIdx]}!`} (${g.scores[0]} - ${g.scores[1]})${rewardTxt}`;
   renderSoccerModal();
   soccerDraw();
 }
@@ -45089,6 +45400,2463 @@ function soccerDraw() {
     ctx.restore();
   }
 }
+
+/* ---------------------------------------------------------
+   🎳 BOLOS PRO ESTILO PLATO — PÉNDULO DE PRECISIÓN + SWIPE SENSIBLE + ACEITE + SPLITS REALES
+   - Modo Bot preseleccionado por defecto (Bot primero, 2P Local segundo)
+   - Lanzamiento desafiante de verdad:
+     1) Péndulo de Soltado en vivo (verde/dorado = perfecto, amarillo = desvío leve, rojo = tirón fuerte)
+     2) Swipe hacia arriba con sensibilidad real (sin auto-centrado tramposo) + rosca natural en "J"
+     3) Física realista: pegar recto de lleno al medio abre Split (7-10/8-10); entrar al pocket en ángulo
+        con velocidad ideal (62%-90%) explota los 10 en STRIKE!
+   --------------------------------------------------------- */
+const BOWL_CW = 296, BOWL_CH = 374;
+const BOWL_LANE_HALF = 100;
+const BOWL_PIT_Y = 535;
+const BOWL_START_Y = 24;
+const BOWL_BALL_R = 15.0;
+const BOWL_PIN_R = 8.0;
+
+const BOWL_OIL_PATTERNS = [
+  { id:'normal', label:'Normal',   oilLen:245, hookMult:1.00, hint:'Curva equilibrada al final de la pista' },
+  { id:'dry',    label:'Seca 🔥',  oilLen:170, hookMult:1.35, hint:'Muerde antes · ¡la curva dobla fuerte!' },
+  { id:'oily',   label:'Aceitosa', oilLen:320, hookMult:0.72, hint:'Patina más largo · curva suave al fondo' }
+];
+
+let bowlingSetup = { frames: 10, mode: 'bot', rivalId: 'tomi', diff: 'normal' };
+let bowlingGame = null;
+let bowlingRaf = null;
+let bowlingBotTimer = null;
+let bowlingListenersCleanup = null;
+let bowlBgCanvas = null;
+
+function stopBowlingLoop() {
+  if (bowlingRaf) { cancelAnimationFrame(bowlingRaf); bowlingRaf = null; }
+  if (bowlingBotTimer) { clearTimeout(bowlingBotTimer); bowlingBotTimer = null; }
+  if (bowlingListenersCleanup) { bowlingListenersCleanup(); bowlingListenersCleanup = null; }
+}
+
+function openBowlingHubModal() {
+  stopBowlingLoop();
+  wordleOpen = false;
+  if (!bowlingSetup.rivalId || !NEIGHBORS[bowlingSetup.rivalId]) bowlingSetup.rivalId = poolGetActiveRivalDefault();
+  const nbOpts = Object.values(NEIGHBORS).map(nb => `<button type="button" class="n-btn" style="padding:4px 7px;font-size:10.5px;${bowlingSetup.rivalId===nb.id?'background:var(--butter);':''}" data-act="bowlHubOpt" data-bkey="rivalId" data-bval="${nb.id}">${escapeHtml(nb.name)}</button>`).join('');
+  openModal(`
+    <h2>🎳 Bolos · Central Perk <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="bowling" title="Cómo jugar Bolos">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <div id="game-help-slot"></div>
+    <div style="background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:11px;font-weight:800;">
+      🏆 Victorias: <b>${state.statsGames.bowlingW || 0}</b>${state.statsGames.bowlingBest ? ` · Récord: <b>${state.statsGames.bowlingBest}</b>` : ''} · <b>Deslizá hacia arriba</b> justo en la zona verde del péndulo y buscá el pocket con rosca.
+    </div>
+    <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">1) Elegí modo de juego:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+      <button type="button" class="btn-full ${bowlingSetup.mode==='bot'?'sage':'soft'}" style="padding:8px;font-size:11px;" data-act="bowlHubOpt" data-bkey="mode" data-bval="bot">🤖 Vs. Vecino (Bot)</button>
+      <button type="button" class="btn-full ${bowlingSetup.mode==='local'?'sage':'soft'}" style="padding:8px;font-size:11px;" data-act="bowlHubOpt" data-bkey="mode" data-bval="local">👥 2 Jugadores (Local)</button>
+    </div>
+    ${bowlingSetup.mode === 'bot' ? `
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${nbOpts}</div>
+      <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">2) Dificultad del rival:</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px;">
+        <button type="button" class="btn-full ${bowlingSetup.diff==='easy'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="bowlHubOpt" data-bkey="diff" data-bval="easy">😊 Fácil</button>
+        <button type="button" class="btn-full ${bowlingSetup.diff==='normal'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="bowlHubOpt" data-bkey="diff" data-bval="normal">🎳 Normal</button>
+        <button type="button" class="btn-full ${bowlingSetup.diff==='hard'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="bowlHubOpt" data-bkey="diff" data-bval="hard">🔥 Difícil</button>
+      </div>` : ''}
+    <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">${bowlingSetup.mode==='bot'?'3)':'2)'} Rondas:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+      <button type="button" class="btn-full ${bowlingSetup.frames===10?'butter':'soft'}" style="padding:7px;font-size:11px;" data-act="bowlHubOpt" data-bkey="frames" data-bval="10">🎳 10 Rondas (Oficial)</button>
+      <button type="button" class="btn-full ${bowlingSetup.frames===5?'butter':'soft'}" style="padding:7px;font-size:11px;" data-act="bowlHubOpt" data-bkey="frames" data-bval="5">⚡ 5 Rondas (Rápido)</button>
+    </div>
+    <button class="btn-full peach" style="padding:11px;font-size:13.5px;" data-act="bowlLaunch">🎳 ¡Empezar Partida!</button>
+  `);
+}
+
+function setBowlingHubOpt(key, val) {
+  sfx.click();
+  if (key === 'frames') bowlingSetup.frames = Number(val) === 5 ? 5 : 10;
+  else if (key === 'mode') bowlingSetup.mode = val === 'local' ? 'local' : 'bot';
+  else if (key === 'rivalId' && NEIGHBORS[val]) bowlingSetup.rivalId = val;
+  else if (key === 'diff' && ['easy','normal','hard'].includes(val)) bowlingSetup.diff = val;
+  openBowlingHubModal();
+}
+
+function bowlProj(px, py) {
+  const t = clamp(py / 520, -0.08, 1.06);
+  const zCurve = Math.pow(Math.max(0, t), 0.78);
+  const scale = 1.0 - zCurve * 0.56;
+  const sy = 336 - zCurve * 212;
+  const halfLanePx = 104 * scale;
+  const sx = BOWL_CW / 2 + (px / BOWL_LANE_HALF) * halfLanePx;
+  return { x: sx, y: sy, scale, halfLanePx };
+}
+
+function bowlEnsureBgCanvas() {
+  if (bowlBgCanvas) return bowlBgCanvas;
+  const off = document.createElement('canvas');
+  off.width = BOWL_CW;
+  off.height = BOWL_CH;
+  const ctx = off.getContext('2d');
+
+  const bgG = ctx.createLinearGradient(0, 0, 0, BOWL_CH);
+  bgG.addColorStop(0, '#181e2e');
+  bgG.addColorStop(0.32, '#22283a');
+  bgG.addColorStop(1, '#121622');
+  ctx.fillStyle = bgG;
+  ctx.fillRect(0, 0, BOWL_CW, BOWL_CH);
+
+  const maskY = 8, maskH = 90;
+  const drawSideMask = (x, w) => {
+    const mg = ctx.createLinearGradient(0, maskY, 0, maskY + maskH);
+    mg.addColorStop(0, '#9a7a36'); mg.addColorStop(0.55, '#7a5d26'); mg.addColorStop(1, '#4f3a18');
+    ctx.fillStyle = mg;
+    ctx.fillRect(x, maskY + 4, w, maskH - 8);
+    ctx.strokeStyle = '#2c2214'; ctx.lineWidth = 2; ctx.strokeRect(x, maskY + 4, w, maskH - 8);
+  };
+  drawSideMask(0, 32);
+  drawSideMask(BOWL_CW - 32, 32);
+
+  const mG = ctx.createLinearGradient(0, maskY, 0, maskY + maskH);
+  mG.addColorStop(0, '#e3be68');
+  mG.addColorStop(0.48, '#c79c43');
+  mG.addColorStop(1, '#846224');
+  ctx.fillStyle = mG;
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(30, maskY, BOWL_CW - 60, maskH, 11) : ctx.rect(30, maskY, BOWL_CW - 60, maskH);
+  ctx.fill();
+  ctx.strokeStyle = '#2d2316'; ctx.lineWidth = 2.6; ctx.stroke();
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(32, maskY + 2, BOWL_CW - 64, maskH - 4, 9) : ctx.rect(32, maskY + 2, BOWL_CW - 64, maskH - 4);
+  ctx.clip();
+  ctx.strokeStyle = 'rgba(255, 240, 185, 0.25)'; ctx.lineWidth = 1.6;
+  for (let x = 32; x < BOWL_CW - 32; x += 14) {
+    for (let y = maskY + 6; y < maskY + maskH; y += 11) {
+      ctx.beginPath(); ctx.moveTo(x, y + 5); ctx.lineTo(x + 7, y); ctx.lineTo(x + 14, y + 5); ctx.stroke();
+    }
+  }
+  const spotG = ctx.createRadialGradient(BOWL_CW / 2, maskY + 34, 16, BOWL_CW / 2, maskY + 44, 118);
+  spotG.addColorStop(0, 'rgba(255, 248, 210, 0.24)'); spotG.addColorStop(1, 'rgba(30, 20, 10, 0.36)');
+  ctx.fillStyle = spotG; ctx.fillRect(30, maskY, BOWL_CW - 60, maskH);
+  ctx.restore();
+
+  const barG = ctx.createLinearGradient(0, 0, 0, 10);
+  barG.addColorStop(0, '#6084b0'); barG.addColorStop(0.5, '#9ec3eb'); barG.addColorStop(1, '#263854');
+  ctx.fillStyle = barG; ctx.fillRect(0, 0, BOWL_CW, 9);
+
+  const cx = BOWL_CW / 2;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.34)';
+  ctx.beginPath(); ctx.moveTo(cx - 48, 20); ctx.lineTo(cx + 48, 20); ctx.lineTo(cx, 88); ctx.closePath(); ctx.fill();
+  const shG = ctx.createLinearGradient(0, 16, 0, 84);
+  shG.addColorStop(0, '#4f8db0'); shG.addColorStop(1, '#2a516e');
+  ctx.fillStyle = shG;
+  ctx.beginPath(); ctx.moveTo(cx - 45, 18); ctx.lineTo(cx + 45, 18); ctx.lineTo(cx, 84); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#f6d57f'; ctx.lineWidth = 3.2; ctx.lineJoin = 'round'; ctx.stroke();
+
+  [[-15, 28, -0.22], [0, 22, 0], [15, 28, 0.22]].forEach(([ox, oy, rot]) => {
+    ctx.save(); ctx.translate(cx + ox, oy + 14); ctx.rotate(rot);
+    ctx.fillStyle = '#fffdf9';
+    ctx.beginPath(); ctx.ellipse(0, 4, 4.6, 11.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -8.5, 3.3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#473c3a'; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.fillStyle = '#d93038';
+    ctx.fillRect(-3.1, -4.4, 6.2, 2.0); ctx.fillRect(-3.3, -1.5, 6.6, 1.5);
+    ctx.restore();
+  });
+
+  const ebG = ctx.createRadialGradient(cx - 4, 47, 2, cx, 53, 14);
+  ebG.addColorStop(0, '#ff8f96'); ebG.addColorStop(0.45, '#e02430'); ebG.addColorStop(1, '#750b14');
+  ctx.fillStyle = ebG; ctx.beginPath(); ctx.arc(cx, 53, 13.5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#330c12'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.beginPath(); ctx.ellipse(cx - 4.2, 47.5, 3.8, 2.1, -0.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#290a0e';
+  ctx.beginPath(); ctx.arc(cx + 2, 48.5, 1.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 5.2, 50.5, 1.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 1.5, 52.5, 1.2, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle = '#0d1018'; ctx.fillRect(0, 96, BOWL_CW, 42);
+  const rimG = ctx.createLinearGradient(0, 95, 0, 104);
+  rimG.addColorStop(0, '#729bc4'); rimG.addColorStop(0.5, '#3b5370'); rimG.addColorStop(1, '#121724');
+  ctx.fillStyle = rimG;
+  ctx.beginPath(); ctx.moveTo(0, 96); ctx.quadraticCurveTo(cx, 108, BOWL_CW, 96);
+  ctx.lineTo(BOWL_CW, 103); ctx.quadraticCurveTo(cx, 115, 0, 103); ctx.closePath(); ctx.fill();
+
+  const pitGlow = ctx.createRadialGradient(cx, 128, 8, cx, 132, 74);
+  pitGlow.addColorStop(0, 'rgba(130, 196, 255, 0.24)'); pitGlow.addColorStop(1, 'rgba(10, 14, 24, 0)');
+  ctx.fillStyle = pitGlow; ctx.fillRect(40, 100, BOWL_CW - 80, 56);
+
+  const drawSideGutter = (side) => {
+    const rOutN = bowlProj(side * 144, -40), rInN = bowlProj(side * 124, -40);
+    const rInF = bowlProj(side * 124, 535), rOutF = bowlProj(side * 144, 535);
+    const rg = ctx.createLinearGradient(rOutN.x, 0, rInN.x, 0);
+    rg.addColorStop(0, '#1b2230'); rg.addColorStop(0.5, '#7391b5'); rg.addColorStop(1, '#2a374d');
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.moveTo(rOutN.x, BOWL_CH); ctx.lineTo(rInN.x, BOWL_CH);
+    ctx.lineTo(rInF.x, rInF.y); ctx.lineTo(rOutF.x, rOutF.y); ctx.closePath(); ctx.fill();
+
+    const gInN = bowlProj(side * 100, -40), gInF = bowlProj(side * 100, 535);
+    const gg = ctx.createLinearGradient(rInN.x, 0, gInN.x, 0);
+    gg.addColorStop(0, '#0d111a'); gg.addColorStop(0.32, '#2d3f59');
+    gg.addColorStop(0.58, '#8eb0d6'); gg.addColorStop(0.84, '#1b2436'); gg.addColorStop(1, '#080b12');
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.moveTo(rInN.x, BOWL_CH); ctx.lineTo(gInN.x, BOWL_CH);
+    ctx.lineTo(gInF.x, gInF.y); ctx.lineTo(rInF.x, rInF.y); ctx.closePath(); ctx.fill();
+  };
+  drawSideGutter(-1);
+  drawSideGutter(1);
+
+  const pNL = bowlProj(-100, -40), pNR = bowlProj(100, -40);
+  const pFL = bowlProj(-100, 535), pFR = bowlProj(100, 535);
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(pNL.x, BOWL_CH); ctx.lineTo(pNR.x, BOWL_CH);
+  ctx.lineTo(pFR.x, pFR.y); ctx.lineTo(pFL.x, pFL.y); ctx.closePath(); ctx.clip();
+
+  const laneBaseG = ctx.createLinearGradient(0, pFL.y, 0, BOWL_CH);
+  laneBaseG.addColorStop(0, '#c69257'); laneBaseG.addColorStop(0.28, '#e3b87a');
+  laneBaseG.addColorStop(0.70, '#dca96a'); laneBaseG.addColorStop(1, '#c79355');
+  ctx.fillStyle = laneBaseG; ctx.fillRect(0, pFL.y - 4, BOWL_CW, BOWL_CH - pFL.y + 8);
+
+  const plankCols = ['#e5bc82', '#d7a466', '#ecc68c', '#cfa062', '#e0b174', '#d4a163'];
+  const NUM_STRIPS = 12, stripW = 200 / NUM_STRIPS;
+  for (let i = 0; i < NUM_STRIPS; i++) {
+    const x0 = -100 + i * stripW, x1 = x0 + stripW, offset = (i % 3) * 28;
+    for (let s = 0; s < 6; s++) {
+      const y0 = Math.max(-40, -40 + s * 98 - offset), y1 = Math.min(540, y0 + 98);
+      const a0 = bowlProj(x0, y0), a1 = bowlProj(x1, y0), b0 = bowlProj(x0, y1), b1 = bowlProj(x1, y1);
+      ctx.fillStyle = plankCols[(i * 5 + s * 3) % plankCols.length];
+      ctx.globalAlpha = 0.42;
+      ctx.beginPath(); ctx.moveTo(a0.x, a0.y); ctx.lineTo(a1.x, a1.y); ctx.lineTo(b1.x, b1.y); ctx.lineTo(b0.x, b0.y); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(110, 68, 30, 0.22)'; ctx.lineWidth = 0.8;
+      ctx.beginPath(); ctx.moveTo(b0.x, b0.y); ctx.lineTo(b1.x, b1.y); ctx.stroke();
+    }
+    const vN = bowlProj(x0, -40), vF = bowlProj(x0, 535);
+    ctx.strokeStyle = 'rgba(112, 70, 32, 0.24)'; ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.moveTo(vN.x, BOWL_CH); ctx.lineTo(vF.x, vF.y); ctx.stroke();
+  }
+
+  const shL = ctx.createLinearGradient(pNL.x, 0, pNL.x + 14, 0);
+  shL.addColorStop(0, 'rgba(30, 18, 10, 0.34)'); shL.addColorStop(1, 'rgba(30, 18, 10, 0)');
+  ctx.fillStyle = shL; ctx.fillRect(pNL.x - 4, pFL.y, 26, BOWL_CH);
+  const shR = ctx.createLinearGradient(pNR.x, 0, pNR.x - 14, 0);
+  shR.addColorStop(0, 'rgba(30, 18, 10, 0.34)'); shR.addColorStop(1, 'rgba(30, 18, 10, 0)');
+  ctx.fillStyle = shR; ctx.fillRect(pNR.x - 22, pFL.y, 26, BOWL_CH);
+
+  const fL = bowlProj(-100, 44), fR = bowlProj(100, 44);
+  ctx.strokeStyle = 'rgba(65, 36, 18, 0.58)'; ctx.lineWidth = 2.2;
+  ctx.beginPath(); ctx.moveTo(fL.x, fL.y); ctx.lineTo(fR.x, fR.y); ctx.stroke();
+
+  for (let i = -3; i <= 3; i++) {
+    const dp = bowlProj(i * 25, 24);
+    ctx.fillStyle = 'rgba(72, 42, 20, 0.45)';
+    ctx.beginPath(); ctx.arc(dp.x, dp.y, 2.2 * dp.scale, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const arrows = [[-56, 112], [-28, 132], [0, 152], [28, 132], [56, 112]];
+  for (const [ax, ay] of arrows) {
+    const ap = bowlProj(ax, ay);
+    const sz = 6.2 * ap.scale;
+    ctx.fillStyle = '#a81e24';
+    ctx.beginPath();
+    ctx.moveTo(ap.x, ap.y - sz * 1.45);
+    ctx.lineTo(ap.x - sz * 0.72, ap.y + sz * 0.65);
+    ctx.lineTo(ap.x + sz * 0.72, ap.y + sz * 0.65);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+
+  bowlBgCanvas = off;
+  return off;
+}
+
+function bowlCreatePins() {
+  const rows = [
+    { y: 422, xs: [0] },
+    { y: 446, xs: [-15.8, 15.8] },
+    { y: 470, xs: [-31.6, 0, 31.6] },
+    { y: 494, xs: [-47.4, -15.8, 15.8, 47.4] }
+  ];
+  const pins = [];
+  let id = 1;
+  for (const row of rows) {
+    for (const x of row.xs) {
+      pins.push({ id: id++, x, y: row.y, vx: 0, vy: 0, r: BOWL_PIN_R, down: false, tilt: 0, tiltDir: 1, removed: false });
+    }
+  }
+  return pins;
+}
+
+function bowlCheckIsSplit(pins) {
+  const up = pins.filter(p => !p.down && !p.removed);
+  if (up.length < 2 || up.length > 4) return false;
+  if (up.some(p => p.id === 1)) return false;
+  const xs = up.map(p => p.x).sort((a, b) => a - b);
+  return (xs[xs.length - 1] - xs[0]) >= 42;
+}
+
+function bowlComputeScoreSheet(rolls, totalFrames) {
+  const frames = [];
+  let rIdx = 0, running = 0;
+  for (let f = 0; f < totalFrames; f++) {
+    const isLast = (f === totalFrames - 1);
+    const fObj = { rolls: [], labels: [], total: null, split: false };
+    if (!isLast) {
+      if (rIdx >= rolls.length) { frames.push(fObj); continue; }
+      const r1 = rolls[rIdx];
+      if (r1.pins === 10) {
+        fObj.rolls = [10]; fObj.labels = ['', 'X'];
+        if (rIdx + 2 < rolls.length) {
+          running += 10 + rolls[rIdx + 1].pins + rolls[rIdx + 2].pins;
+          fObj.total = running;
+        }
+        rIdx += 1;
+      } else {
+        fObj.rolls = [r1.pins]; fObj.split = !!r1.split;
+        fObj.labels = [r1.pins === 0 ? '-' : String(r1.pins), ''];
+        if (rIdx + 1 < rolls.length) {
+          const r2 = rolls[rIdx + 1];
+          fObj.rolls.push(r2.pins);
+          if (r1.pins + r2.pins === 10) {
+            fObj.labels[1] = '/';
+            if (rIdx + 2 < rolls.length) {
+              running += 10 + rolls[rIdx + 2].pins;
+              fObj.total = running;
+            }
+          } else {
+            fObj.labels[1] = r2.pins === 0 ? '-' : String(r2.pins);
+            running += r1.pins + r2.pins;
+            fObj.total = running;
+          }
+          rIdx += 2;
+        } else rIdx += 1;
+      }
+    } else {
+      const rem = rolls.slice(rIdx);
+      fObj.rolls = rem.map(x => x.pins);
+      fObj.split = !!(rem[0] && rem[0].split);
+      fObj.labels = ['', '', ''];
+      if (rem[0]) fObj.labels[0] = rem[0].pins === 10 ? 'X' : (rem[0].pins === 0 ? '-' : String(rem[0].pins));
+      if (rem[1]) {
+        if (rem[0].pins === 10) fObj.labels[1] = rem[1].pins === 10 ? 'X' : (rem[1].pins === 0 ? '-' : String(rem[1].pins));
+        else fObj.labels[1] = (rem[0].pins + rem[1].pins === 10) ? '/' : (rem[1].pins === 0 ? '-' : String(rem[1].pins));
+      }
+      if (rem[2]) {
+        if (rem[1] && rem[0].pins === 10 && rem[1].pins < 10 && rem[1].pins + rem[2].pins === 10) fObj.labels[2] = '/';
+        else fObj.labels[2] = rem[2].pins === 10 ? 'X' : (rem[2].pins === 0 ? '-' : String(rem[2].pins));
+      }
+      const needThird = rem.length >= 2 && (rem[0].pins === 10 || (rem[0].pins + rem[1].pins === 10));
+      if ((needThird && rem.length >= 3) || (!needThird && rem.length >= 2)) {
+        running += rem.reduce((s, x) => s + x.pins, 0);
+        fObj.total = running;
+      }
+    }
+    frames.push(fObj);
+  }
+  let score = 0;
+  for (const fr of frames) if (fr.total !== null) score = fr.total;
+  return { frames, score };
+}
+
+function bowlGetNeedleVal(g, now) {
+  // Péndulo suave [-1, 1]; oscila más ágil en tiros 1° (para Strike) y algo más calmo en 2° tiro (Spare)
+  const freq = g.rollInFrame === 0 ? 0.0029 : 0.0023;
+  return Math.sin((now - g.meterStart) * freq);
+}
+
+function startBowlingGame() {
+  stopBowlingLoop();
+  wordleOpen = false;
+  const rid = (bowlingSetup.rivalId && NEIGHBORS[bowlingSetup.rivalId]) ? bowlingSetup.rivalId : poolGetActiveRivalDefault();
+  const rival = NEIGHBORS[rid] || NEIGHBORS.tomi;
+  const p2Input = document.getElementById('game-p2-name');
+  const p2Name = bowlingSetup.mode === 'local' ? ((p2Input && p2Input.value.trim()) || 'Jugador 2') : rival.name;
+  const totalFrames = bowlingSetup.frames === 5 ? 5 : 10;
+  const oil = BOWL_OIL_PATTERNS[Math.floor(Math.random() * BOWL_OIL_PATTERNS.length)];
+
+  bowlingGame = {
+    totalFrames,
+    mode: bowlingSetup.mode,
+    diff: bowlingSetup.diff || 'normal',
+    rivalId: rival.id,
+    rival,
+    names: [state.para?.name || 'Vos', p2Name],
+    rolls: [[], []],
+    turn: 0,
+    frameIdx: 0,
+    rollInFrame: 0,
+    standingBefore: 10,
+    spinChoice: 0,
+    oil,
+    meterStart: performance.now(),
+    lastRelease: null, // { needle, quality }
+    pins: bowlCreatePins(),
+    ball: { x: 0, y: BOWL_START_Y, vx: 0, vy: 0, hook: 0, spinVal: 0, r: BOWL_BALL_R, spinAng: 0, moving: false, inGutter: false, inPit: false, hitHead: false, trail: [] },
+    swiping: false,
+    swipePts: [],
+    hintText: '',
+    hintUntil: 0,
+    confetti: [],
+    settledAt: 0,
+    splashText: '',
+    splashColor: '#ffe066',
+    splashUntil: 0,
+    banner: '🎳 Deslizá HACIA ARRIBA justo cuando el péndulo pase por el centro verde (🎯).',
+    botLine: bowlingSetup.mode === 'bot' ? `${rival.name}: "¡Pista ${oil.label.toLowerCase()} hoy! A ver ese pulso 🎳"` : `👥 2 Jugadores · ${totalFrames} rondas`,
+    over: false,
+    winner: null
+  };
+  renderBowlingModal();
+  bowlStartLoop();
+}
+
+function renderBowlingCardsHtml() {
+  const g = bowlingGame;
+  if (!g) return '';
+  return [0, 1].map(pIdx => {
+    const sh = bowlComputeScoreSheet(g.rolls[pIdx], g.totalFrames);
+    const isAct = !g.over && g.turn === pIdx;
+    const curF = Math.min(g.totalFrames - 1, g.frameIdx);
+    const showF = curF === 0 ? [0, 1] : [curF - 1, curF];
+    const boxes = showF.map(fi => {
+      const fr = sh.frames[fi] || { labels: ['', ''], total: null, split: false };
+      const isLast = (fi === g.totalFrames - 1);
+      const isCur = isAct && fi === g.frameIdx;
+      return `<div class="bowl-fbox ${isCur ? 'cur' : ''}">
+        <div class="bowl-fhdr">${fi + 1}</div>
+        <div class="bowl-frolls ${isLast ? 'three' : ''}">
+          <span class="${fr.split ? 'split' : ''}">${fr.labels[0] || ''}</span>
+          <span>${fr.labels[1] || ''}</span>
+          ${isLast ? `<span>${fr.labels[2] || ''}</span>` : ''}
+        </div>
+        <div class="bowl-ftot">${fr.total !== null ? fr.total : ''}</div>
+      </div>`;
+    }).join('');
+    return `<div class="bowl-pcard ${isAct ? 'active-turn' : ''}">
+      <div class="bowl-phead">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${pIdx===0?'🔴':'🔵'} ${escapeHtml(g.names[pIdx])}</span>
+        ${isAct ? `<span class="bowl-turn-pill">Tu turno</span>` : `<span class="bowl-score-chip">${sh.score}</span>`}
+      </div>
+      <div class="bowl-frames-mini">${boxes}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderBowlingStrip10Html() {
+  const g = bowlingGame;
+  if (!g) return '';
+  const pIdx = g.over ? 0 : g.turn;
+  const sh = bowlComputeScoreSheet(g.rolls[pIdx], g.totalFrames);
+  const cells = [];
+  for (let f = 0; f < g.totalFrames; f++) {
+    const fr = sh.frames[f] || { labels: [], total: null };
+    const isCur = !g.over && f === g.frameIdx;
+    const lbl = fr.labels.filter(Boolean).join('') || '·';
+    cells.push(`<div class="bowl-s10-c ${isCur ? 'cur' : ''}">
+      <div class="bowl-s10-n">${f + 1}</div>
+      <div class="bowl-s10-r">${lbl}</div>
+      <div class="bowl-s10-t">${fr.total !== null ? fr.total : ''}</div>
+    </div>`);
+  }
+  return cells.join('');
+}
+
+function renderBowlingModal() {
+  const g = bowlingGame;
+  if (!g) return;
+  if (bowlingListenersCleanup) { bowlingListenersCleanup(); bowlingListenersCleanup = null; }
+  const isHumanTurn = !g.over && !g.ball.moving && !g.settledAt && !(g.mode === 'bot' && g.turn === 1);
+
+  openModal(`
+    <h2>🎳 BOLOS (${g.totalFrames}R) <span class="modal-hdr-btns"><button class="info-x" style="background:var(--lav);" data-act="openBowlingHub" title="Configurar modo o dificultad">⚙️</button><button class="info-x" data-act="toggleGameHelp" data-ghelp="bowling" title="Cómo jugar Bolos">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <div id="game-help-slot"></div>
+
+    <div class="bowl-top-bar" id="bowl-hud-el">${renderBowlingCardsHtml()}</div>
+    <div class="bowl-sheet-10" id="bowl-strip10-el" style="grid-template-columns:repeat(${g.totalFrames},1fr);">${renderBowlingStrip10Html()}</div>
+    <div class="play-cond-bar" id="bowl-oil-el">
+      <span>🛢️ Aceite: <b>${escapeHtml(g.oil.label)}</b></span>
+      <span style="opacity:0.86;">${escapeHtml(g.oil.hint)}</span>
+    </div>
+    <div class="pool-banner" id="bowl-banner-el">${escapeHtml(g.banner)}</div>
+
+    <div class="bowling-stage-wrap">
+      <canvas id="bowling-canvas" class="bowling-canvas" width="${BOWL_CW}" height="${BOWL_CH}"></canvas>
+    </div>
+
+    <div class="aim-pos-bar">
+      <span style="font-size:10px;font-weight:900;white-space:nowrap;">◀ Salida</span>
+      <input type="range" id="bowl-pos-slider" min="-74" max="74" step="2" value="${Math.round(g.ball.x)}" ${!isHumanTurn ? 'disabled' : ''}/>
+      <span style="font-size:10px;font-weight:900;white-space:nowrap;">▶</span>
+    </div>
+
+    <div class="aim-spin-row" id="bowl-spin-el">
+      <button type="button" class="n-btn" style="padding:4px 4px;font-size:10px;background:${g.spinChoice===-1?'var(--butter)':'var(--soft)'};" data-act="bowlSetSpin" data-spin="-1">↩️ Rosca Izq</button>
+      <button type="button" class="n-btn" style="padding:4px 4px;font-size:10px;background:${g.spinChoice===0?'var(--sage)':'var(--soft)'};" data-act="bowlSetSpin" data-spin="0">⬆️ Libre/J</button>
+      <button type="button" class="n-btn" style="padding:4px 4px;font-size:10px;background:${g.spinChoice===1?'var(--butter)':'var(--soft)'};" data-act="bowlSetSpin" data-spin="1">Rosca Der ↪️</button>
+    </div>
+
+    <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;">
+      <div style="font-size:10.5px;color:var(--muted);font-weight:800;flex:1;min-width:0;" id="bowl-bot-el">${escapeHtml(g.botLine)}</div>
+      <button type="button" class="n-btn" style="background:var(--lav);padding:5px 8px;font-size:10.5px;white-space:nowrap;" data-act="openBowlingHub">⚙️ Menú</button>
+      <button type="button" class="n-btn" style="background:${g.over?'var(--sage)':'var(--soft)'};padding:5px 9px;font-size:10.5px;white-space:nowrap;" data-act="bowlRestart">${g.over ? '🔄 Revancha' : '🔄 Reiniciar'}</button>
+    </div>
+  `, null, 'game');
+
+  bindBowlingInputs();
+  bowlDraw();
+}
+
+function bowlSyncDom() {
+  const g = bowlingGame;
+  if (!g) return;
+  const hEl = document.getElementById('bowl-hud-el');
+  if (hEl) hEl.innerHTML = renderBowlingCardsHtml();
+  const s10 = document.getElementById('bowl-strip10-el');
+  if (s10) s10.innerHTML = renderBowlingStrip10Html();
+  const oEl = document.getElementById('bowl-oil-el');
+  if (oEl) oEl.innerHTML = `<span>🛢️ Aceite: <b>${escapeHtml(g.oil.label)}</b></span><span style="opacity:0.86;">${escapeHtml(g.oil.hint)}</span>`;
+  const bEl = document.getElementById('bowl-banner-el');
+  if (bEl) bEl.textContent = g.banner;
+  const botEl = document.getElementById('bowl-bot-el');
+  if (botEl) botEl.textContent = g.botLine;
+  const sl = document.getElementById('bowl-pos-slider');
+  const isHumanTurn = !g.over && !g.ball.moving && !g.settledAt && !(g.mode === 'bot' && g.turn === 1);
+  if (sl) { sl.value = String(Math.round(g.ball.x)); sl.disabled = !isHumanTurn; }
+  const spEl = document.getElementById('bowl-spin-el');
+  if (spEl) {
+    spEl.innerHTML = `
+      <button type="button" class="n-btn" style="padding:4px 4px;font-size:10px;background:${g.spinChoice===-1?'var(--butter)':'var(--soft)'};" data-act="bowlSetSpin" data-spin="-1">↩️ Rosca Izq</button>
+      <button type="button" class="n-btn" style="padding:4px 4px;font-size:10px;background:${g.spinChoice===0?'var(--sage)':'var(--soft)'};" data-act="bowlSetSpin" data-spin="0">⬆️ Libre/J</button>
+      <button type="button" class="n-btn" style="padding:4px 4px;font-size:10px;background:${g.spinChoice===1?'var(--butter)':'var(--soft)'};" data-act="bowlSetSpin" data-spin="1">Rosca Der ↪️</button>`;
+  }
+}
+
+function bowlAnalyzeSwipe(pts, presetSpin) {
+  if (!pts || pts.length < 2) return null;
+  const p0 = pts[0], pEnd = pts[pts.length - 1];
+  const totalDy = p0.y - pEnd.y;
+  if (totalDy < -16) return { wrongDir: true };
+  if (totalDy < 18) return null;
+
+  const midIdx = Math.max(1, Math.floor(pts.length * 0.5));
+  const pMid = pts[midIdx];
+  const dx1 = pMid.x - p0.x, dy1 = Math.max(8, p0.y - pMid.y);
+  const dx2 = pEnd.x - pMid.x, dy2 = Math.max(8, pMid.y - pEnd.y);
+  const slope1 = dx1 / dy1;
+  const slope2 = dx2 / dy2;
+
+  // Sensibilidad real (sin auto-centrado tramposo): una mano torcida desvía de verdad!
+  const overallSlope = (pEnd.x - p0.x) / Math.max(18, totalDy);
+  const slope = clamp((overallSlope * 0.68 + slope1 * 0.32) * 0.78, -0.68, 0.68);
+
+  // Rosca natural por curva en "J"
+  const bend = clamp((slope2 - slope1) * 0.52, -0.95, 0.95);
+  const spinVal = clamp(presetSpin * 0.98 + (Math.abs(bend) > 0.14 ? bend : 0), -1.25, 1.25);
+
+  // Rango real de potencia (0.22 lento .. 1.0 bomba)
+  const tNow = pEnd.t;
+  let ref = p0;
+  for (let i = pts.length - 2; i >= 0; i--) {
+    ref = pts[i];
+    if (tNow - ref.t >= 120) break;
+  }
+  const dtMs = Math.max(18, tNow - ref.t);
+  const distTail = Math.hypot(pEnd.x - ref.x, pEnd.y - ref.y);
+  const velPxMs = distTail / dtMs;
+  const lenFactor = clamp((totalDy - 18) / 145, 0, 1);
+  const velFactor = clamp((velPxMs - 0.14) / 1.45, 0, 1);
+  const power01 = clamp(0.18 + velFactor * 0.50 + lenFactor * 0.32, 0.22, 1.0);
+
+  return { slope, power01, spinVal, wrongDir: false };
+}
+
+function bindBowlingInputs() {
+  const sl = document.getElementById('bowl-pos-slider');
+  if (sl) {
+    sl.oninput = () => {
+      if (!bowlingGame || bowlingGame.over || bowlingGame.ball.moving || bowlingGame.settledAt) return;
+      if (bowlingGame.mode === 'bot' && bowlingGame.turn === 1) return;
+      bowlingGame.ball.x = clamp(Number(sl.value), -74, 74);
+      bowlDraw();
+    };
+  }
+  const cv = document.getElementById('bowling-canvas');
+  if (!cv || !bowlingGame) return;
+
+  const getPt = (e) => {
+    const r = cv.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * BOWL_CW,
+      y: ((e.clientY - r.top) / r.height) * BOWL_CH,
+      t: performance.now()
+    };
+  };
+
+  let activePtr = null;
+
+  const onDown = (e) => {
+    const g = bowlingGame;
+    if (!g || g.over || g.ball.moving || g.settledAt) return;
+    if (g.mode === 'bot' && g.turn === 1) return;
+    e.preventDefault();
+    const pt = getPt(e);
+    if (pt.y < 165) return;
+    activePtr = e.pointerId;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    g.swiping = true;
+    g.swipePts = [pt];
+  };
+
+  const onMove = (e) => {
+    const g = bowlingGame;
+    if (!g || !g.swiping || (activePtr !== null && e.pointerId !== activePtr)) return;
+    e.preventDefault();
+    const pt = getPt(e);
+    g.swipePts.push(pt);
+    if (g.swipePts.length > 26) g.swipePts.shift();
+  };
+
+  const onUp = (e) => {
+    const g = bowlingGame;
+    if (!g || !g.swiping || (activePtr !== null && e.pointerId !== activePtr)) return;
+    if (activePtr !== null) {
+      try { cv.releasePointerCapture(activePtr); } catch (_) {}
+      activePtr = null;
+    }
+    const pt = getPt(e);
+    g.swipePts.push(pt);
+    const pts = g.swipePts;
+    g.swiping = false;
+    g.swipePts = [];
+
+    const first = pts[0];
+    if (Math.hypot(pt.x - first.x, pt.y - first.y) < 14 && pt.y >= 265) {
+      const p0 = bowlProj(0, BOWL_START_Y);
+      g.ball.x = clamp(((pt.x - BOWL_CW / 2) / p0.halfLanePx) * BOWL_LANE_HALF, -74, 74);
+      bowlSyncDom();
+      bowlDraw();
+      return;
+    }
+
+    const res = bowlAnalyzeSwipe(pts, g.spinChoice);
+    if (res && res.wrongDir) {
+      g.hintText = '⬆️ ¡Deslizá HACIA ARRIBA para lanzar!';
+      g.hintUntil = performance.now() + 1400;
+      sfx.nope();
+    } else if (res && !g.over && !g.ball.moving) {
+      // Leer el péndulo de precisión justo al soltar la bola
+      const needle = bowlGetNeedleVal(g, performance.now());
+      const absN = Math.abs(needle);
+      let releaseErr = 0, quality = 'perfect';
+      if (absN <= 0.22) {
+        releaseErr = 0; quality = 'perfect';
+      } else if (absN <= 0.56) {
+        releaseErr = Math.sign(needle) * ((absN - 0.22) / 0.34) * 0.38;
+        quality = 'good';
+      } else {
+        releaseErr = Math.sign(needle) * (0.38 + ((absN - 0.56) / 0.44) * 0.52);
+        quality = 'bad';
+      }
+      g.lastRelease = { needle, quality, at: performance.now() };
+      bowlLaunchBall(res.slope, res.power01, res.spinVal, releaseErr, quality);
+    }
+  };
+
+  cv.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+
+  bowlingListenersCleanup = () => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+  };
+}
+
+function bowlLaunchBall(slope, power01, spinVal = 0, releaseErr = 0, quality = 'perfect') {
+  const g = bowlingGame;
+  if (!g || g.over || g.ball.moving) return;
+  const pwr = clamp(power01, 0.22, 1.0);
+  const vy = 5.8 + pwr * 9.6;
+  const effSlope = clamp(slope + releaseErr * 0.165, -0.72, 0.72);
+  const vx = effSlope * vy;
+  const oil = g.oil || BOWL_OIL_PATTERNS[0];
+  const speedHookFactor = 1.28 - pwr * 0.44;
+  const effSpin = clamp(spinVal + releaseErr * 0.18, -1.35, 1.35);
+
+  g.ball.y = BOWL_START_Y;
+  g.ball.vx = vx;
+  g.ball.vy = vy;
+  g.ball.spinVal = effSpin;
+  g.ball.hook = effSpin * 0.145 * oil.hookMult * speedHookFactor;
+  g.ball.moving = true;
+  g.ball.inGutter = false;
+  g.ball.inPit = false;
+  g.ball.hitHead = false;
+  g.ball.trail = [];
+  g.settledAt = 0;
+
+  const qLbl = quality === 'perfect' ? '🎯 Soltado Perfecto' : (quality === 'good' ? '⚠️ Leve desvío' : '❌ Desviado');
+  const spLbl = Math.abs(effSpin) > 0.28 ? (effSpin < 0 ? ' · ↩️ Izq' : ' · ↪️ Der') : '';
+  g.banner = `🎳 ${g.names[g.turn]}: ${qLbl} · ${Math.round(pwr * 100)}%${spLbl}`;
+  if (quality === 'perfect') playTone(560, 0.08, 'sine', 0.055, 760);
+  else playTone(170 + pwr * 95, 0.12, 'triangle', 0.06, 105);
+  bowlSyncDom();
+}
+
+function bowlSpawnConfetti() {
+  const g = bowlingGame;
+  if (!g) return;
+  const cols = ['#ffe066', '#ff5e78', '#38bdf8', '#7ef29d', '#fffdf9', '#c084fc'];
+  g.confetti = [];
+  for (let i = 0; i < 44; i++) {
+    g.confetti.push({
+      x: BOWL_CW / 2 + (Math.random() - 0.5) * 160,
+      y: 165 + (Math.random() - 0.5) * 35,
+      vx: (Math.random() - 0.5) * 4.8,
+      vy: -2.5 - Math.random() * 4.0,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.25,
+      col: cols[i % cols.length],
+      w: 5.5 + Math.random() * 4,
+      h: 3 + Math.random() * 3,
+      life: 1
+    });
+  }
+}
+
+function bowlStartLoop() {
+  if (bowlingRaf) { cancelAnimationFrame(bowlingRaf); bowlingRaf = null; }
+  const step = () => {
+    if (!bowlingGame || !document.getElementById('bowling-canvas')) { bowlingRaf = null; return; }
+    bowlStepPhysics();
+    bowlDraw();
+    bowlingRaf = requestAnimationFrame(step);
+  };
+  bowlingRaf = requestAnimationFrame(step);
+}
+
+function bowlStepPhysics() {
+  const g = bowlingGame;
+  if (!g) return;
+  const b = g.ball;
+  const oil = g.oil || BOWL_OIL_PATTERNS[0];
+
+  if (g.confetti.length) {
+    for (const c of g.confetti) { c.x += c.vx; c.y += c.vy; c.vy += 0.14; c.rot += c.vr; c.life -= 0.014; }
+    g.confetti = g.confetti.filter(c => c.life > 0);
+  }
+
+  if (b.moving) {
+    const SUBS = 6;
+    const dt = 1 / SUBS;
+    const activePins = g.pins.filter(p => !p.removed);
+
+    for (let s = 0; s < SUBS; s++) {
+      if (!b.inPit) {
+        if (!b.inGutter) {
+          if (b.y > 60) {
+            const grip = b.y < oil.oilLen ? 0.16 : 1.0;
+            b.vx += b.hook * grip * dt;
+          }
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (Math.abs(b.x) > 95) {
+            b.inGutter = true;
+            b.x = Math.sign(b.x) * 112;
+            b.vx = 0; b.hook = 0;
+            playTone(130, 0.14, 'sawtooth', 0.04, 85);
+          }
+        } else {
+          b.y += Math.max(5.2, b.vy * 0.94) * dt;
+        }
+        b.spinAng += (b.vy * 0.095) * dt;
+        if (b.y >= BOWL_PIT_Y) {
+          b.y = BOWL_PIT_Y; b.vx = 0; b.vy = 0; b.inPit = true;
+        }
+      }
+
+      for (const p of activePins) {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.down) p.tilt = Math.min(1.5, p.tilt + 0.13 * dt);
+        if (p.x < -118) { p.x = -118; p.vx = Math.abs(p.vx) * 0.42; }
+        else if (p.x > 118) { p.x = 118; p.vx = -Math.abs(p.vx) * 0.42; }
+        if (p.y > BOWL_PIT_Y - 4) { p.y = BOWL_PIT_Y - 4; p.vy = -Math.abs(p.vy) * 0.28; }
+        else if (p.y < 320) { p.y = 320; p.vy = Math.abs(p.vy) * 0.36; }
+      }
+
+      if (!b.inGutter && !b.inPit) {
+        const mB = 3.1, mP = 1.0;
+        for (const p of activePins) {
+          const dx = p.x - b.x, dy = p.y - b.y;
+          const minD = b.r + p.r;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 0 && d2 < minD * minD) {
+            const dist = Math.sqrt(d2);
+            const nx = dx / dist, ny = dy / dist;
+            const ov = minD - dist;
+            const preBx = b.x, preVx = b.vx, preVy = b.vy;
+            b.x -= nx * ov * (mP / (mB + mP)); b.y -= ny * ov * (mP / (mB + mP));
+            p.x += nx * ov * (mB / (mB + mP)); p.y += ny * ov * (mB / (mB + mP));
+
+            const vn = (p.vx - b.vx) * nx + (p.vy - b.vy) * ny;
+            if (vn < 0) {
+              const imp = -(1 + 0.78) * vn / ((1 / mB) + (1 / mP));
+              b.vx -= (imp / mB) * nx; b.vy -= (imp / mB) * ny;
+              p.vx += (imp / mP) * nx; p.vy += (imp / mP) * ny;
+
+              if (p.id === 1 && !b.hitHead) {
+                b.hitHead = true;
+                const off = Math.abs(preBx - p.x);
+                const entryAng = Math.abs(preVx) / Math.max(1.0, preVy);
+                if (off < 5.8 && entryAng < 0.065) {
+                  // Golpe recto al medio -> Split / deja esquinas!
+                  p.vx *= 0.08; b.vx *= 0.12; b.vy *= 0.88;
+                } else if (off >= 6.0 && off <= 16.5 && (entryAng >= 0.055 || Math.abs(b.spinVal) >= 0.42) && preVy >= 9.5 && preVy <= 14.5) {
+                  // Entrada limpia al pocket -> explosión simétrica para STRIKE!
+                  const side = preBx > p.x ? -1 : 1;
+                  p.vx += side * 8.2; p.vy *= 0.72; b.vx += side * 1.4;
+                  for (const p2 of activePins) {
+                    if (p2.id === 2 || p2.id === 3 || p2.id === 5) {
+                      const spreadDir = p2.x > 0 ? 1 : (p2.x < 0 ? -1 : side);
+                      p2.vx += spreadDir * 4.6 + side * 1.6;
+                      p2.vy += 5.4;
+                    }
+                  }
+                }
+              }
+              if (!p.down && Math.hypot(p.vx, p.vy) > 2.1) {
+                p.down = true; p.tiltDir = nx >= 0 ? 1 : -1;
+                playTone(620 + Math.random() * 240, 0.055, 'triangle', 0.05, 340);
+              }
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < activePins.length; i++) {
+        const a = activePins[i];
+        for (let j = i + 1; j < activePins.length; j++) {
+          const c = activePins[j];
+          const dx = c.x - a.x, dy = c.y - a.y;
+          const minD = (a.down || c.down) ? (BOWL_PIN_R * 2.26) : (BOWL_PIN_R * 2.02);
+          const d2 = dx * dx + dy * dy;
+          if (d2 > 0 && d2 < minD * minD) {
+            const dist = Math.sqrt(d2);
+            const nx = dx / dist, ny = dy / dist;
+            const ov = (minD - dist) * 0.51;
+            a.x -= nx * ov; a.y -= ny * ov;
+            c.x += nx * ov; c.y += ny * ov;
+            const vn = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+            if (vn < 0) {
+              const imp = -(1 + 0.74) * vn * 0.5;
+              a.vx -= imp * nx; a.vy -= imp * ny;
+              c.vx += imp * nx; c.vy += imp * ny;
+              if (!a.down && Math.hypot(a.vx, a.vy) > 2.02) {
+                a.down = true; a.tiltDir = nx <= 0 ? 1 : -1;
+                playTone(670 + Math.random() * 200, 0.045, 'triangle', 0.04, 380);
+              }
+              if (!c.down && Math.hypot(c.vx, c.vy) > 2.02) {
+                c.down = true; c.tiltDir = nx >= 0 ? 1 : -1;
+                playTone(670 + Math.random() * 200, 0.045, 'triangle', 0.04, 380);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (!b.inPit && !b.inGutter) {
+      b.trail.push({ x: b.x, y: b.y });
+      if (b.trail.length > 18) b.trail.shift();
+    }
+
+    let anyMoving = false;
+    if (!b.inPit) {
+      b.vx *= 0.994; b.vy *= 0.994;
+      if (Math.hypot(b.vx, b.vy) < 0.22) { b.vx = 0; b.vy = 0; }
+      else anyMoving = true;
+    }
+    for (const p of activePins) {
+      const f = p.down ? 0.88 : 0.83;
+      p.vx *= f; p.vy *= f;
+      if (Math.hypot(p.vx, p.vy) < 0.18) { p.vx = 0; p.vy = 0; }
+      else anyMoving = true;
+    }
+
+    if (!anyMoving) {
+      b.moving = false;
+      g.settledAt = performance.now();
+    }
+  } else if (g.settledAt) {
+    for (const p of g.pins) {
+      if (p.down && !p.removed) p.tilt = Math.min(1.5, p.tilt + 0.12);
+    }
+    if (performance.now() - g.settledAt >= 480) {
+      g.settledAt = 0;
+      bowlResolveRoll();
+    }
+  }
+}
+
+function bowlResolveRoll() {
+  const g = bowlingGame;
+  if (!g || g.over) return;
+  const pIdx = g.turn;
+  const standingNow = g.pins.filter(p => !p.down && !p.removed).length;
+  const knocked = Math.max(0, g.standingBefore - standingNow);
+  const isLast = (g.frameIdx === g.totalFrames - 1);
+  const isSplit = (!isLast && g.rollInFrame === 0 && knocked > 0 && knocked < 10 && bowlCheckIsSplit(g.pins));
+
+  g.rolls[pIdx].push({ pins: knocked, split: isSplit });
+
+  let frameOver = false;
+  let resetAllPins = false;
+
+  if (!isLast) {
+    if (g.rollInFrame === 0) {
+      if (knocked === 10) {
+        g.splashText = 'STRIKE!'; g.splashColor = '#ffe066'; g.splashUntil = performance.now() + 1350;
+        bowlSpawnConfetti(); sfx.happy();
+        g.banner = `🔥 ¡STRIKE de ${g.names[pIdx]}! (+10 y bonus en los próximos 2 tiros)`;
+        frameOver = true;
+      } else {
+        if (knocked === 0) {
+          g.splashText = 'CANALETA'; g.splashColor = '#f8b7c4'; g.splashUntil = performance.now() + 900; sfx.nope();
+        } else if (isSplit) {
+          g.splashText = 'SPLIT!'; g.splashColor = '#fca5a5'; g.splashUntil = performance.now() + 950; sfx.nope();
+        }
+        g.rollInFrame = 1;
+        g.standingBefore = standingNow;
+        g.pins.forEach(p => { if (p.down) p.removed = true; });
+        g.banner = `${g.names[pIdx]} derribó ${knocked}${isSplit ? ' (¡SPLIT!)' : ''} · ¡2° tiro para el Spare (${standingNow} restantes)!`;
+      }
+    } else {
+      if (standingNow === 0) {
+        g.splashText = 'SPARE!'; g.splashColor = '#7ef29d'; g.splashUntil = performance.now() + 1250;
+        bowlSpawnConfetti(); sfx.happy();
+        g.banner = `✨ ¡SPARE de ${g.names[pIdx]}! (+10 y bonus en el próximo tiro)`;
+      } else {
+        g.banner = `${g.names[pIdx]} sumó ${10 - standingNow} en la ronda ${g.frameIdx + 1}.`;
+      }
+      frameOver = true;
+    }
+  } else {
+    const sh = bowlComputeScoreSheet(g.rolls[pIdx], g.totalFrames);
+    const lf = sh.frames[g.totalFrames - 1];
+    const rCount = lf.rolls.length;
+    if (rCount === 1) {
+      if (knocked === 10) {
+        g.splashText = 'STRIKE!'; g.splashColor = '#ffe066'; g.splashUntil = performance.now() + 1250;
+        bowlSpawnConfetti(); sfx.happy();
+        g.rollInFrame = 1; g.standingBefore = 10; resetAllPins = true;
+        g.banner = `🔥 ¡STRIKE en ronda final! ${g.names[pIdx]} tiene 2 tiros extra.`;
+      } else {
+        g.rollInFrame = 1; g.standingBefore = standingNow;
+        g.pins.forEach(p => { if (p.down) p.removed = true; });
+        g.banner = `Ronda final · 2° tiro de ${g.names[pIdx]} (${standingNow} restantes).`;
+      }
+    } else if (rCount === 2) {
+      const sum2 = lf.rolls[0] + lf.rolls[1];
+      if (lf.rolls[0] === 10 || sum2 === 10) {
+        if (knocked === 10 || (lf.rolls[0] < 10 && sum2 === 10)) {
+          g.splashText = (lf.rolls[0] === 10 && knocked === 10) ? 'DOUBLE!' : 'SPARE!';
+          g.splashColor = '#7ef29d'; g.splashUntil = performance.now() + 1200;
+          bowlSpawnConfetti(); sfx.happy();
+        }
+        g.rollInFrame = 2;
+        if (standingNow === 0) { g.standingBefore = 10; resetAllPins = true; }
+        else { g.standingBefore = standingNow; g.pins.forEach(p => { if (p.down) p.removed = true; }); }
+        g.banner = `🌟 ¡Tiro extra final para ${g.names[pIdx]}!`;
+      } else frameOver = true;
+    } else {
+      if (knocked === 10) {
+        g.splashText = 'STRIKE!'; g.splashColor = '#ffe066'; g.splashUntil = performance.now() + 1200;
+        bowlSpawnConfetti(); sfx.happy();
+      }
+      frameOver = true;
+    }
+  }
+
+  g.ball.x = 0; g.ball.y = BOWL_START_Y;
+  g.ball.vx = 0; g.ball.vy = 0; g.ball.hook = 0; g.ball.spinVal = 0;
+  g.ball.inGutter = false; g.ball.inPit = false; g.ball.trail = [];
+  g.meterStart = performance.now();
+
+  if (frameOver) {
+    if (g.turn === 0) g.turn = 1;
+    else { g.turn = 0; g.frameIdx++; }
+    if (g.frameIdx >= g.totalFrames) { bowlFinishMatch(); return; }
+    g.rollInFrame = 0; g.standingBefore = 10;
+    g.pins = bowlCreatePins();
+    g.banner = g.mode === 'bot' && g.turn === 1
+      ? `⏳ Ronda ${g.frameIdx + 1}/${g.totalFrames} · Turno de ${g.names[1]}…`
+      : `🎳 Ronda ${g.frameIdx + 1}/${g.totalFrames} · Turno de ${g.names[g.turn]} · Soltá en el centro verde (🎯).`;
+  } else if (resetAllPins) {
+    g.pins = bowlCreatePins();
+  }
+
+  bowlSyncDom();
+  if (!g.over && g.mode === 'bot' && g.turn === 1) bowlScheduleBotRoll();
+}
+
+function bowlScheduleBotRoll() {
+  const g = bowlingGame;
+  if (!g || g.over || g.turn !== 1) return;
+  const diff = g.diff || 'normal';
+  g.botLine = `${g.rival.name} estudia el aceite y prepara el lanzamiento… 🎳`;
+  bowlSyncDom();
+
+  bowlingBotTimer = setTimeout(() => {
+    if (!bowlingGame || bowlingGame.over || bowlingGame.turn !== 1) return;
+    const up = g.pins.filter(p => !p.down && !p.removed);
+    const oil = g.oil || BOWL_OIL_PATTERNS[0];
+    let sx = 0, slope = 0, spinVal = 0, pwr = 0.78, rErr = 0, q = 'good';
+
+    if (up.length === 10) {
+      if (diff === 'hard') {
+        const side = Math.random() < 0.5 ? 1 : -1;
+        sx = side * (oil.id === 'dry' ? 40 : (oil.id === 'oily' ? 18 : 26));
+        spinVal = -side * 1.0;
+        slope = side * 0.02 + (Math.random() - 0.5) * 0.022;
+        pwr = 0.76 + Math.random() * 0.07;
+        rErr = (Math.random() - 0.5) * 0.14; q = Math.abs(rErr) < 0.06 ? 'perfect' : 'good';
+      } else if (diff === 'normal') {
+        const side = Math.random() < 0.5 ? 1 : -1;
+        sx = side * (22 + Math.random() * 14);
+        spinVal = -side * (0.70 + Math.random() * 0.30);
+        slope = (Math.random() - 0.5) * 0.08;
+        pwr = 0.68 + Math.random() * 0.20;
+        rErr = (Math.random() - 0.5) * 0.36; q = Math.abs(rErr) < 0.10 ? 'perfect' : 'good';
+      } else {
+        sx = (Math.random() - 0.5) * 56;
+        slope = (Math.random() - 0.5) * 0.22;
+        spinVal = (Math.random() - 0.5) * 0.75;
+        pwr = 0.42 + Math.random() * 0.44;
+        rErr = (Math.random() - 0.5) * 0.68; q = Math.abs(rErr) > 0.35 ? 'bad' : 'good';
+      }
+    } else if (up.length) {
+      const tx = up.reduce((s, p) => s + p.x, 0) / up.length;
+      const ty = up.reduce((s, p) => s + p.y, 0) / up.length;
+      const err = diff === 'easy' ? 42 : (diff === 'hard' ? 6 : 19);
+      sx = clamp(tx * 0.5 + (Math.random() - 0.5) * 28, -62, 62);
+      const aimX = tx + (Math.random() - 0.5) * err * 2;
+      slope = clamp((aimX - sx) / Math.max(120, ty - BOWL_START_Y), -0.45, 0.45);
+      pwr = diff === 'easy' ? (0.45 + Math.random() * 0.35) : (0.74 + Math.random() * 0.16);
+      rErr = (Math.random() - 0.5) * (diff === 'hard' ? 0.12 : (diff === 'normal' ? 0.32 : 0.62));
+      q = Math.abs(rErr) < 0.10 ? 'perfect' : (Math.abs(rErr) < 0.35 ? 'good' : 'bad');
+    }
+    g.ball.x = clamp(sx, -74, 74);
+    bowlLaunchBall(slope, pwr, spinVal, rErr, q);
+  }, 660);
+}
+
+function bowlFinishMatch() {
+  const g = bowlingGame;
+  if (!g) return;
+  g.over = true;
+  if (bowlingBotTimer) { clearTimeout(bowlingBotTimer); bowlingBotTimer = null; }
+  const s0 = bowlComputeScoreSheet(g.rolls[0], g.totalFrames).score;
+  const s1 = bowlComputeScoreSheet(g.rolls[1], g.totalFrames).score;
+  const draw = s0 === s1;
+  const winnerIdx = s0 >= s1 ? 0 : 1;
+  g.winner = draw ? -1 : winnerIdx;
+  const won = s0 > s1;
+  let rewardTxt = '';
+
+  if (g.mode === 'bot') {
+    if (s0 > (state.statsGames.bowlingBest || 0)) state.statsGames.bowlingBest = s0;
+    if (won) {
+      state.statsGames.bowlingW = (state.statsGames.bowlingW || 0) + 1;
+      const rw = addGameCoins(g.totalFrames === 10 ? 130 : 85);
+      changeRel(g.rivalId, 8);
+      markNeighborActivity(g.rivalId, 'play');
+      rewardTxt = ` (+${rw} 🪙 · +8 amistad)`;
+      g.botLine = `${g.rival.name}: "¡Tremendos strikes! Me ganaste ${s0} a ${s1} 🎳👏"`;
+      bowlSpawnConfetti(); sfx.happy();
+    } else if (draw) {
+      const rw = addGameCoins(45);
+      changeRel(g.rivalId, 5);
+      markNeighborActivity(g.rivalId, 'play');
+      rewardTxt = ` (+${rw} 🪙 empate)`;
+      g.botLine = `${g.rival.name}: "¡Empate clavado en ${s0}! ¡Revancha ya! 🎳🤝"`;
+      sfx.happy();
+    } else {
+      state.statsGames.bowlingL = (state.statsGames.bowlingL || 0) + 1;
+      addCoins(25);
+      changeRel(g.rivalId, 4);
+      markNeighborActivity(g.rivalId, 'play');
+      rewardTxt = ' (+25 🪙 por jugar)';
+      g.botLine = `${g.rival.name}: "¡Esta pista es mía (${s1} a ${s0})! Revancha cuando quieras 🎳😎"`;
+      sfx.nope();
+    }
+    state.stats.fun = clamp(state.stats.fun + 24, 0, 100);
+    state.stats.social = clamp(state.stats.social + 16, 0, 100);
+    advanceClockMinutes(35);
+    markProgress('game', 'bowling');
+    if (typeof renderGamesView === 'function') renderGamesView();
+    saveState(true);
+  } else {
+    bowlSpawnConfetti(); sfx.happy();
+    state.stats.fun = clamp(state.stats.fun + 22, 0, 100);
+    g.botLine = draw ? `🤝 ¡Empate en ${s0} puntos!` : `🏆 ¡Ganó ${g.names[winnerIdx]} (${Math.max(s0,s1)} a ${Math.min(s0,s1)})!`;
+  }
+  g.banner = draw
+    ? `🤝 ¡EMPATE ${s0} - ${s1}!${rewardTxt}`
+    : `${(g.mode === 'bot' && won) ? '🏆 ¡GANASTE!' : `🏆 ¡Ganó ${g.names[winnerIdx]}!`} (${s0} - ${s1})${rewardTxt}`;
+  renderBowlingModal();
+}
+
+function bowlDraw() {
+  const cv = document.getElementById('bowling-canvas');
+  if (!cv || !bowlingGame) return;
+  const ctx = cv.getContext('2d');
+  const g = bowlingGame;
+  const now = performance.now();
+  const oil = g.oil || BOWL_OIL_PATTERNS[0];
+
+  ctx.drawImage(bowlEnsureBgCanvas(), 0, 0);
+
+  // Brillo sutil de la zona aceitada sobre la madera
+  const oNL = bowlProj(-72, 44), oNR = bowlProj(72, 44);
+  const oFL = bowlProj(-72, oil.oilLen), oFR = bowlProj(72, oil.oilLen);
+  ctx.save();
+  const oilG = ctx.createLinearGradient(0, oFL.y, 0, oNL.y);
+  oilG.addColorStop(0, 'rgba(180, 225, 255, 0.22)');
+  oilG.addColorStop(1, 'rgba(255, 250, 225, 0.08)');
+  ctx.fillStyle = oilG;
+  ctx.beginPath();
+  ctx.moveTo(oNL.x, oNL.y); ctx.lineTo(oNR.x, oNR.y);
+  ctx.lineTo(oFR.x, oFR.y); ctx.lineTo(oFL.x, oFL.y);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // Estela de la bola rodando
+  if (g.ball.trail && g.ball.trail.length > 1) {
+    ctx.save();
+    for (let i = 1; i < g.ball.trail.length; i++) {
+      const a = bowlProj(g.ball.trail[i - 1].x, g.ball.trail[i - 1].y);
+      const b = bowlProj(g.ball.trail[i].x, g.ball.trail[i].y);
+      ctx.strokeStyle = `rgba(255, 240, 180, ${(i / g.ball.trail.length) * 0.35})`;
+      ctx.lineWidth = Math.max(2, 10 * b.scale * (i / g.ball.trail.length));
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  const isHumanTurn = !g.over && !g.ball.moving && !g.settledAt && !(g.mode === 'bot' && g.turn === 1);
+
+  // PÉNDULO DE PRECISIÓN DE SOLTADO (en vivo sobre la zona de aproximación)
+  if (isHumanTurn) {
+    const mW = 158, mH = 11, mX = (BOWL_CW - mW) / 2, mY = 276;
+    const needle = bowlGetNeedleVal(g, now);
+    const nx = mX + ((needle + 1) / 2) * mW;
+    ctx.save();
+    // Base oscura
+    ctx.fillStyle = 'rgba(16, 20, 32, 0.88)';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(mX - 4, mY - 4, mW + 8, mH + 8, 9) : ctx.rect(mX - 4, mY - 4, mW + 8, mH + 8);
+    ctx.fill();
+    ctx.strokeStyle = '#60759c'; ctx.lineWidth = 1.4; ctx.stroke();
+
+    // Zonas de color: Rojo (bordes) -> Amarillo -> Verde/Dorado (centro perfecto)
+    const drawSeg = (fromNorm, toNorm, col) => {
+      const x0 = mX + ((fromNorm + 1) / 2) * mW;
+      const x1 = mX + ((toNorm + 1) / 2) * mW;
+      ctx.fillStyle = col;
+      ctx.fillRect(x0, mY, x1 - x0, mH);
+    };
+    drawSeg(-1.0, -0.56, '#e84b5c');
+    drawSeg(-0.56, -0.22, '#f5c518');
+    drawSeg(-0.22,  0.22, '#4ade80');
+    drawSeg( 0.22,  0.56, '#f5c518');
+    drawSeg( 0.56,  1.0,  '#e84b5c');
+
+    // Marca central 🎯
+    ctx.fillStyle = '#fffdf9';
+    ctx.fillRect(BOWL_CW / 2 - 1, mY - 1, 2, mH + 2);
+
+    // Aguja brillante en movimiento
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#141926';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(nx - 3.5, mY - 4, 7, mH + 8, 3.5) : ctx.rect(nx - 3.5, mY - 4, 7, mH + 8);
+    ctx.fill(); ctx.stroke();
+
+    // Etiqueta chiquita
+    ctx.fillStyle = 'rgba(255,253,249,0.88)';
+    ctx.font = '900 8.5px Nunito, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🎯 SOLTADO · DESLIZÁ HACIA ARRIBA', BOWL_CW / 2, mY - 8);
+    ctx.restore();
+  }
+
+  // Gesto activo de Swipe (flecha muy corta en salida, sin línea trampa)
+  if (isHumanTurn && g.swiping && g.swipePts.length >= 2) {
+    const pts = g.swipePts;
+    const p0 = pts[0], pEnd = pts[pts.length - 1];
+    const dyUp = p0.y - pEnd.y;
+    ctx.save();
+    ctx.strokeStyle = dyUp >= 18 ? 'rgba(255, 224, 102, 0.85)' : 'rgba(248, 183, 196, 0.72)';
+    ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+
+    if (dyUp >= 18) {
+      const prev = bowlAnalyzeSwipe(pts, g.spinChoice);
+      if (prev && !prev.wrongDir) {
+        const bStart = bowlProj(g.ball.x, BOWL_START_Y);
+        const shortTip = bowlProj(g.ball.x + prev.slope * 72, BOWL_START_Y + 72);
+        const angScr = Math.atan2(shortTip.y - bStart.y, shortTip.x - bStart.x);
+        const col = prev.power01 > 0.88 ? '#ff5e78' : (prev.power01 > 0.56 ? '#ffe066' : '#7ef29d');
+        ctx.strokeStyle = col; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(bStart.x, bStart.y); ctx.lineTo(shortTip.x, shortTip.y); ctx.stroke();
+        ctx.save(); ctx.translate(shortTip.x, shortTip.y); ctx.rotate(angScr + Math.PI / 2);
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(0, -7.5); ctx.lineTo(-5.5, 3.5); ctx.lineTo(5.5, 3.5); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
+  // 10 pinos 3D ordenados del fondo hacia adelante
+  const sortedPins = [...g.pins].filter(p => !p.removed).sort((a, b) => b.y - a.y);
+  for (const p of sortedPins) {
+    const pp = bowlProj(p.x, p.y);
+    const h = 38 * pp.scale, w = 12 * pp.scale;
+    ctx.save();
+    ctx.translate(pp.x, pp.y);
+    ctx.fillStyle = 'rgba(0,0,0,0.34)';
+    ctx.beginPath(); ctx.ellipse(0, 2, w * 0.65, 2.8 * pp.scale, 0, 0, Math.PI * 2); ctx.fill();
+    if (p.down) ctx.rotate(p.tilt * (p.tiltDir || 1));
+
+    const pg = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+    pg.addColorStop(0, '#cfd6e0'); pg.addColorStop(0.36, '#ffffff'); pg.addColorStop(0.72, '#ebeef5'); pg.addColorStop(1, '#a9b3c2');
+    ctx.fillStyle = pg;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.34, 0);
+    ctx.quadraticCurveTo(-w * 0.56, -h * 0.32, -w * 0.22, -h * 0.66);
+    ctx.quadraticCurveTo(-w * 0.32, -h * 0.88, 0, -h);
+    ctx.quadraticCurveTo(w * 0.32, -h * 0.88, w * 0.22, -h * 0.66);
+    ctx.quadraticCurveTo(w * 0.56, -h * 0.32, w * 0.34, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#3b3332'; ctx.lineWidth = 1.05; ctx.stroke();
+    ctx.fillStyle = '#dc2832';
+    ctx.fillRect(-w * 0.24, -h * 0.72, w * 0.48, h * 0.068);
+    ctx.fillRect(-w * 0.26, -h * 0.61, w * 0.52, h * 0.056);
+    ctx.restore();
+  }
+
+  // Bola 3D glossy con agujeros girando
+  if (!g.ball.inPit) {
+    const bp = bowlProj(g.ball.x, g.ball.y);
+    const br = 20.5 * bp.scale;
+    const isP1 = g.turn === 0;
+    ctx.save();
+    if (isHumanTurn && !g.swiping) {
+      const pulse = 0.5 + 0.5 * Math.sin(now / 260);
+      ctx.beginPath(); ctx.arc(bp.x, bp.y, br + 3.5 + pulse * 2.5, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 224, 102, 0.85)'; ctx.lineWidth = 2.2; ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.38)';
+    ctx.beginPath(); ctx.ellipse(bp.x + 2, bp.y + br * 0.76, br * 0.94, br * 0.35, 0, 0, Math.PI * 2); ctx.fill();
+
+    const bg = ctx.createRadialGradient(bp.x - br * 0.32, bp.y - br * 0.36, br * 0.1, bp.x, bp.y, br);
+    if (isP1) { bg.addColorStop(0, '#ff9aa0'); bg.addColorStop(0.38, '#e32430'); bg.addColorStop(1, '#6b0a12'); }
+    else { bg.addColorStop(0, '#93c5fd'); bg.addColorStop(0.38, '#2563eb'); bg.addColorStop(1, '#172e6e'); }
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bp.x, bp.y, br, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#211216'; ctx.lineWidth = 1.5; ctx.stroke();
+
+    const hy = Math.sin(g.ball.spinAng) * br * 0.36;
+    if (Math.cos(g.ball.spinAng) > -0.2) {
+      ctx.fillStyle = 'rgba(18, 10, 14, 0.82)';
+      [[-3.3, -2.5], [3.3, -2.5], [0, 3.2]].forEach(([ox, oy]) => {
+        ctx.beginPath(); ctx.arc(bp.x + ox * bp.scale, bp.y + hy + oy * bp.scale, 1.95 * bp.scale, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath(); ctx.ellipse(bp.x - br * 0.32, bp.y - br * 0.35, br * 0.26, br * 0.14, -0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  for (const c of g.confetti) {
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+    ctx.globalAlpha = clamp(c.life, 0, 1); ctx.fillStyle = c.col;
+    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); ctx.restore();
+  }
+  if (g.splashText && now < g.splashUntil) {
+    ctx.save(); ctx.translate(BOWL_CW / 2, 178); ctx.rotate(-0.045);
+    ctx.font = 'italic 900 36px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8; ctx.strokeStyle = '#1b355e'; ctx.strokeText(g.splashText, 0, 0);
+    ctx.fillStyle = '#ffffff'; ctx.fillText(g.splashText, 0, -1); ctx.restore();
+  }
+  if (g.hintText && now < g.hintUntil) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(26, 32, 48, 0.92)';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(24, 214, BOWL_CW - 48, 32, 12) : ctx.rect(24, 214, BOWL_CW - 48, 32);
+    ctx.fill();
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#ffe066'; ctx.font = '900 11px Nunito, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(g.hintText, BOWL_CW / 2, 230);
+    ctx.restore();
+  }
+}
+
+/* ---------------------------------------------------------
+   🥏 TEJO ARGENTINO (LA PLAZA — MODO NORMAL REALISTA + MODO FÁCIL CLÁSICO)
+   - Modo Bot (Don Alberto) preseleccionado por defecto; 2P Local al final
+   - Elegible en el menú:
+     * 🎯 Normal (Realista): lanzamiento del bochín por el aire, 🎈 Arrimar vs 💥 Tejazo,
+       viento en los banderines, deslizar hacia arriba sin línea trampa
+     * ✨ Fácil (Clásico): bochín ya ubicado en la arena, sin viento, arrastrar hacia atrás
+       con línea guía punteada y deslizamiento suave por la arena
+   --------------------------------------------------------- */
+const TEJO_CW = 296, TEJO_CH = 396;
+const TEJO_L = 30, TEJO_R = 266, TEJO_T = 24, TEJO_B = 326;
+const TEJO_LAUNCH_Y = 354;
+const TEJO_BOCHIN_INIT_X = TEJO_CW / 2;
+const TEJO_BOCHIN_INIT_Y = 122;
+const TEJO_R_DISC = 12.0;
+const TEJO_R_BOCHIN = 7.6;
+const TEJO_DISCS_PER_ROUND = 4;
+const TEJO_TARGET_PTS = 10;
+
+let tejoSetup = { mode: 'alberto', rivalId: 'ricky', diff: 'normal', gameplay: 'normal' };
+let tejoGame = null;
+let tejoRaf = null;
+let tejoBotTimer = null;
+let tejoListenersCleanup = null;
+let tejoSandBgCanvas = null;
+
+function stopTejoLoop() {
+  if (tejoRaf) { cancelAnimationFrame(tejoRaf); tejoRaf = null; }
+  if (tejoBotTimer) { clearTimeout(tejoBotTimer); tejoBotTimer = null; }
+  if (tejoListenersCleanup) { tejoListenersCleanup(); tejoListenersCleanup = null; }
+}
+
+function openTejoHubModal() {
+  stopTejoLoop();
+  wordleOpen = false;
+  if (!tejoSetup.rivalId || !NEIGHBORS[tejoSetup.rivalId]) tejoSetup.rivalId = NEIGHBORS.ricky ? 'ricky' : 'mateo';
+  if (!tejoSetup.gameplay) tejoSetup.gameplay = 'normal';
+  const nbOpts = Object.values(NEIGHBORS).map(nb => `<button type="button" class="n-btn" style="padding:4px 7px;font-size:10.5px;${tejoSetup.rivalId===nb.id?'background:var(--butter);':''}" data-act="tejoHubOpt" data-tkey="rivalId" data-tval="${nb.id}">${escapeHtml(nb.name)}</button>`).join('');
+  openModal(`
+    <h2>🥏 Tejo Argentino · La Plaza <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="tejo" title="Cómo jugar Tejo">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <div id="game-help-slot"></div>
+    <div style="background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:11px;font-weight:800;">
+      🏆 Partidos ganados: <b>${state.statsGames.tejoW || 0}</b> · 4 tejos por ronda · Turnos alternados · ¡A <b>10 puntos</b>! 🇦🇷
+    </div>
+    <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">1) Elegí contra quién jugar:</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px;">
+      <button type="button" class="btn-full ${tejoSetup.mode==='alberto'?'sage':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="mode" data-tval="alberto">👴 Don Alberto</button>
+      <button type="button" class="btn-full ${tejoSetup.mode==='neighbor'?'sage':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="mode" data-tval="neighbor">👤 Vecino</button>
+      <button type="button" class="btn-full ${tejoSetup.mode==='local'?'sage':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="mode" data-tval="local">👥 2P Local</button>
+    </div>
+    ${tejoSetup.mode === 'neighbor' ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">${nbOpts}</div>` : ''}
+    <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">2) Estilo de lanzamiento:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+      <button type="button" class="btn-full ${tejoSetup.gameplay==='normal'?'lav':'soft'}" style="padding:7px 5px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="gameplay" data-tval="normal">🎯 Normal (Aire + Viento)</button>
+      <button type="button" class="btn-full ${tejoSetup.gameplay==='easy'?'lav':'soft'}" style="padding:7px 5px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="gameplay" data-tval="easy">✨ Fácil (Clásico)</button>
+    </div>
+    ${tejoSetup.mode !== 'local' ? `
+      <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">3) Dificultad del rival:</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;">
+        <button type="button" class="btn-full ${tejoSetup.diff==='easy'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="diff" data-tval="easy">😊 Fácil</button>
+        <button type="button" class="btn-full ${tejoSetup.diff==='normal'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="diff" data-tval="normal">🥏 Normal</button>
+        <button type="button" class="btn-full ${tejoSetup.diff==='hard'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="tejoHubOpt" data-tkey="diff" data-tval="hard">🔥 Difícil</button>
+      </div>` : ''}
+    <button class="btn-full peach" style="padding:11px;font-size:13.5px;" data-act="tejoLaunch">🥏 ¡Empezar Partido!</button>
+  `);
+}
+
+function setTejoHubOpt(key, val) {
+  sfx.click();
+  if (key === 'mode') tejoSetup.mode = ['alberto','neighbor','local'].includes(val) ? val : 'alberto';
+  else if (key === 'rivalId' && NEIGHBORS[val]) tejoSetup.rivalId = val;
+  else if (key === 'diff' && ['easy','normal','hard'].includes(val)) tejoSetup.diff = val;
+  else if (key === 'gameplay') tejoSetup.gameplay = val === 'easy' ? 'easy' : 'normal';
+  openTejoHubModal();
+}
+
+function tejoRollWind() {
+  const presets = [
+    { x: 0.0,   y: 0.0,   label: '🍃 Calma' },
+    { x: 0.35,  y: 0.0,   label: '💨 Brisa Der →' },
+    { x: -0.35, y: 0.0,   label: '💨 Brisa Izq ←' },
+    { x: 0.62,  y: 0.0,   label: '🌬️ Viento Der ➔' },
+    { x: -0.62, y: 0.0,   label: '🌬️ Viento Izq ⬅' },
+    { x: 0.0,   y: 0.32,  label: '🌬️ En contra ↓' },
+    { x: 0.0,   y: -0.32, label: '💨 A favor ↑' }
+  ];
+  return presets[Math.floor(Math.random() * presets.length)];
+}
+
+function tejoEnsureSandBg() {
+  if (tejoSandBgCanvas) return tejoSandBgCanvas;
+  const off = document.createElement('canvas');
+  off.width = TEJO_CW;
+  off.height = TEJO_CH;
+  const ctx = off.getContext('2d');
+
+  ctx.fillStyle = '#6db362'; ctx.fillRect(0, 0, TEJO_CW, TEJO_CH);
+  ctx.fillStyle = '#5fa355';
+  for (let i = 0; i < 36; i++) {
+    ctx.beginPath(); ctx.ellipse((i * 79) % TEJO_CW, (i * 113) % TEJO_CH, 15, 7, 0.2, 0, Math.PI * 2); ctx.fill();
+  }
+
+  ctx.fillStyle = '#a36f44';
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(18, 14, TEJO_CW - 36, TEJO_CH - 22, 12) : ctx.rect(18, 14, TEJO_CW - 36, TEJO_CH - 22);
+  ctx.fill(); ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 2.4; ctx.stroke();
+
+  const sg = ctx.createLinearGradient(0, 20, 0, TEJO_CH - 14);
+  sg.addColorStop(0, '#f7e0ad'); sg.addColorStop(0.55, '#eed296'); sg.addColorStop(1, '#e0c07e');
+  ctx.fillStyle = sg;
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(24, 20, TEJO_CW - 48, TEJO_CH - 34, 8) : ctx.rect(24, 20, TEJO_CW - 48, TEJO_CH - 34);
+  ctx.fill();
+
+  let seed = 2026;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < 620; i++) {
+    const sx = 26 + rnd() * (TEJO_CW - 52), sy = 22 + rnd() * (TEJO_CH - 38);
+    ctx.fillStyle = i % 3 === 0 ? 'rgba(255,252,240,0.48)' : 'rgba(165,118,62,0.22)';
+    ctx.fillRect(sx, sy, 1.5, 1.5);
+  }
+
+  ctx.fillStyle = 'rgba(130, 88, 42, 0.14)';
+  ctx.fillRect(TEJO_L, TEJO_B, TEJO_R - TEJO_L, TEJO_CH - TEJO_B - 14);
+
+  ctx.strokeStyle = '#fffdf9'; ctx.lineWidth = 2.6;
+  ctx.strokeRect(TEJO_L, TEJO_T, TEJO_R - TEJO_L, TEJO_B - TEJO_T);
+
+  const midY = (TEJO_T + TEJO_B) / 2;
+  ctx.strokeStyle = 'rgba(255, 253, 249, 0.72)'; ctx.lineWidth = 1.8;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(TEJO_L, midY); ctx.lineTo(TEJO_R, midY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  [[TEJO_L, TEJO_T], [TEJO_R, TEJO_T], [TEJO_L, midY], [TEJO_R, midY], [TEJO_L, TEJO_B], [TEJO_R, TEJO_B]].forEach(([px, py]) => {
+    ctx.fillStyle = '#7d4d2a'; ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 1.2; ctx.stroke();
+  });
+
+  tejoSandBgCanvas = off;
+  return off;
+}
+
+function startTejoGame() {
+  stopTejoLoop();
+  wordleOpen = false;
+  const rid = (tejoSetup.rivalId && NEIGHBORS[tejoSetup.rivalId]) ? tejoSetup.rivalId : (NEIGHBORS.ricky ? 'ricky' : 'mateo');
+  const isBot = tejoSetup.mode !== 'local';
+  const isEasy = tejoSetup.gameplay === 'easy';
+  const rivalName = tejoSetup.mode === 'alberto' ? 'Don Alberto'
+    : (tejoSetup.mode === 'local' ? ((document.getElementById('game-p2-name')?.value.trim()) || 'Jugador 2')
+    : (NEIGHBORS[rid]?.name || 'Ricky'));
+
+  tejoGame = {
+    mode: tejoSetup.mode,
+    gameplay: isEasy ? 'easy' : 'normal',
+    isBot,
+    rivalId: rid,
+    diff: tejoSetup.diff || 'normal',
+    targetPts: TEJO_TARGET_PTS,
+    names: [state.para?.name || 'Vos', rivalName],
+    scores: [0, 0],
+    roundNum: 1,
+    roundStarter: 0,
+    turn: 0,
+    phase: isEasy ? 'throw' : 'bochin',
+    throwStyle: 'lob',
+    wind: isEasy ? { x: 0, y: 0, label: '🍃 Sin viento (Fácil)' } : tejoRollWind(),
+    left: [TEJO_DISCS_PER_ROUND, TEJO_DISCS_PER_ROUND],
+    bochin: isEasy ? { x: TEJO_BOCHIN_INIT_X, y: TEJO_BOCHIN_INIT_Y, vx: 0, vy: 0, z: 0, vz: 0, r: TEJO_R_BOCHIN, isBochin: true, airborne: false, sandFric: 0.962 } : null,
+    discs: [],
+    trails: [],
+    puffs: [],
+    moving: false,
+    launchX: TEJO_CW / 2,
+    swiping: false,
+    swipePts: [],
+    dragging: false,
+    aimAngle: -Math.PI / 2,
+    aimPower: 0,
+    hintText: '',
+    hintUntil: 0,
+    scoringMeta: null,
+    roundSummaryText: '',
+    banner: isEasy
+      ? '✨ Ronda 1 (Fácil) · Arrastrá hacia atrás para apuntar al bochín (a 10 puntos).'
+      : '🟡 Ronda 1 · Deslizá HACIA ARRIBA para lanzar el BOCHÍN a la cancha.',
+    botLine: tejoSetup.mode === 'alberto'
+      ? (isEasy ? 'Don Alberto: "¡Modo clásico en la arena! Primero a 10 tantos 🇦🇷🥏"' : 'Don Alberto: "¡Tirá el bochín a la arena y arrancamos a 10 tantos! 🇦🇷🥏"')
+      : (isBot ? `${rivalName}: "¡4 tejos cada uno, a 10 puntos! Vamos a ver ese pulso 🥏"` : `👥 2P Local · Modo ${isEasy ? 'Fácil' : 'Normal'} · A 10 puntos`),
+    over: false,
+    winner: null
+  };
+  renderTejoModal();
+  tejoStartLoop();
+}
+
+function renderTejoHudHtml() {
+  const g = tejoGame;
+  if (!g) return '';
+  const pips = (team) => {
+    const col = team === 0 ? '#57b6e6' : '#f06d7a';
+    let s = '';
+    for (let i = 0; i < g.left[team]; i++) s += `<span class="tejo-pip" style="background:${col};"></span>`;
+    return s || `<span style="font-size:9px;opacity:0.65;">0 tejos</span>`;
+  };
+  return `
+    <div class="tejo-pcard ${!g.over && g.turn === 0 ? 'active-turn' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🩵 ${escapeHtml(g.names[0])}</span>
+        <span style="background:var(--butter);border:1.3px solid var(--ink);border-radius:99px;padding:0 6px;font-size:12px;font-family:Fredoka,sans-serif;">${g.scores[0]}</span>
+      </div>
+      <div class="tejo-discs-row">${pips(0)}</div>
+    </div>
+    <div style="text-align:center;font-size:9.5px;font-weight:900;color:var(--muted);line-height:1.25;">
+      Ronda ${g.roundNum}<br/>Meta: ${g.targetPts}
+    </div>
+    <div class="tejo-pcard ${!g.over && g.turn === 1 ? 'active-turn' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">❤️ ${escapeHtml(g.names[1])}</span>
+        <span style="background:var(--butter);border:1.3px solid var(--ink);border-radius:99px;padding:0 6px;font-size:12px;font-family:Fredoka,sans-serif;">${g.scores[1]}</span>
+      </div>
+      <div class="tejo-discs-row">${pips(1)}</div>
+    </div>`;
+}
+
+function renderTejoModal() {
+  const g = tejoGame;
+  if (!g) return;
+  if (tejoListenersCleanup) { tejoListenersCleanup(); tejoListenersCleanup = null; }
+  const isEasy = g.gameplay === 'easy';
+  const isHumanTurn = !g.over && !g.moving && (g.phase === 'bochin' || (g.phase === 'throw' && g.left[g.turn] > 0)) && !(g.isBot && g.turn === 1);
+
+  openModal(`
+    <h2>🥏 TEJO ${isEasy ? '(Fácil)' : '(Normal)'} <span class="modal-hdr-btns"><button class="info-x" style="background:var(--lav);" data-act="openTejoHub" title="Configurar modo o estilo">⚙️</button><button class="info-x" data-act="toggleGameHelp" data-ghelp="tejo" title="Cómo jugar Tejo">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <div id="game-help-slot"></div>
+
+    <div class="tejo-hud-grid" id="tejo-hud-el">${renderTejoHudHtml()}</div>
+    <div class="play-cond-bar tejo-wind" id="tejo-wind-el">
+      <span>🚩 ${escapeHtml(g.wind.label)}</span>
+      <span>${isEasy ? '✨ Clásico (Arrastrar atrás)' : (g.phase === 'bochin' ? '🟡 Tiro de Bochín' : (g.throwStyle === 'lob' ? '🎈 Globito (se clava)' : '💥 Rasante (patina)'))}</span>
+    </div>
+    <div class="pool-banner" id="tejo-banner-el">${escapeHtml(g.banner)}</div>
+
+    <div class="tejo-stage-wrap">
+      <canvas id="tejo-canvas" class="tejo-canvas" width="${TEJO_CW}" height="${TEJO_CH}"></canvas>
+    </div>
+
+    ${!isEasy ? `
+      <div class="tejo-style-row" id="tejo-style-el">
+        <button type="button" class="n-btn" style="padding:5px 4px;font-size:10.5px;background:${g.throwStyle==='lob'?'var(--sage)':'var(--soft)'};" data-act="tejoSetStyle" data-tstyle="lob">🎈 Arrimar (Alto)</button>
+        <button type="button" class="n-btn" style="padding:5px 4px;font-size:10.5px;background:${g.throwStyle==='drive'?'var(--butter)':'var(--soft)'};" data-act="tejoSetStyle" data-tstyle="drive">💥 Tejazo (Rasante)</button>
+      </div>` : ''}
+
+    <div class="aim-pos-bar">
+      <span style="font-size:10px;font-weight:900;white-space:nowrap;">◀ Posición</span>
+      <input type="range" id="tejo-pos-slider" min="${Math.round(TEJO_L + TEJO_R_DISC + 4)}" max="${Math.round(TEJO_R - TEJO_R_DISC - 4)}" step="2" value="${Math.round(g.launchX)}" ${!isHumanTurn ? 'disabled' : ''}/>
+      <span style="font-size:10px;font-weight:900;white-space:nowrap;">▶</span>
+    </div>
+
+    <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;">
+      <div style="font-size:10.5px;color:var(--muted);font-weight:800;flex:1;min-width:0;" id="tejo-bot-el">${escapeHtml(g.botLine)}</div>
+      <button type="button" class="n-btn" style="background:var(--lav);padding:5px 8px;font-size:10.5px;white-space:nowrap;" data-act="openTejoHub">⚙️ Menú</button>
+      <button type="button" class="n-btn" style="background:${g.over?'var(--sage)':'var(--soft)'};padding:5px 9px;font-size:10.5px;white-space:nowrap;" data-act="tejoRestart">${g.over ? '🔄 Revancha' : '🔄 Reiniciar'}</button>
+    </div>
+  `, null, 'game');
+
+  bindTejoInputs();
+  tejoDraw();
+}
+
+function tejoSyncDom() {
+  const g = tejoGame;
+  if (!g) return;
+  const isEasy = g.gameplay === 'easy';
+  const hEl = document.getElementById('tejo-hud-el');
+  if (hEl) hEl.innerHTML = renderTejoHudHtml();
+  const wEl = document.getElementById('tejo-wind-el');
+  if (wEl) wEl.innerHTML = `<span>🚩 ${escapeHtml(g.wind.label)}</span><span>${isEasy ? '✨ Clásico (Arrastrar atrás)' : (g.phase === 'bochin' ? '🟡 Tiro de Bochín' : (g.throwStyle === 'lob' ? '🎈 Globito (se clava)' : '💥 Rasante (patina)'))}</span>`;
+  const bEl = document.getElementById('tejo-banner-el');
+  if (bEl) bEl.textContent = g.banner;
+  const botEl = document.getElementById('tejo-bot-el');
+  if (botEl) botEl.textContent = g.botLine;
+  const sl = document.getElementById('tejo-pos-slider');
+  const isHumanTurn = !g.over && !g.moving && (g.phase === 'bochin' || (g.phase === 'throw' && g.left[g.turn] > 0)) && !(g.isBot && g.turn === 1);
+  if (sl) { sl.value = String(Math.round(g.launchX)); sl.disabled = !isHumanTurn; }
+  const stEl = document.getElementById('tejo-style-el');
+  if (stEl) {
+    stEl.innerHTML = `
+      <button type="button" class="n-btn" style="padding:5px 4px;font-size:10.5px;background:${g.throwStyle==='lob'?'var(--sage)':'var(--soft)'};" data-act="tejoSetStyle" data-tstyle="lob">🎈 Arrimar (Alto)</button>
+      <button type="button" class="n-btn" style="padding:5px 4px;font-size:10.5px;background:${g.throwStyle==='drive'?'var(--butter)':'var(--soft)'};" data-act="tejoSetStyle" data-tstyle="drive">💥 Tejazo (Rasante)</button>`;
+  }
+}
+
+function tejoAnalyzeSwipe(pts) {
+  if (!pts || pts.length < 2) return null;
+  const p0 = pts[0], pEnd = pts[pts.length - 1];
+  const dyUp = p0.y - pEnd.y;
+  if (dyUp < -16) return { wrongDir: true };
+  if (dyUp < 16) return null;
+
+  const dx = pEnd.x - p0.x;
+  const ang = clamp(Math.atan2(-dyUp, dx), -Math.PI + 0.30, -0.30);
+
+  const tNow = pEnd.t;
+  let ref = p0;
+  for (let i = pts.length - 2; i >= 0; i--) {
+    ref = pts[i];
+    if (tNow - ref.t >= 120) break;
+  }
+  const dtMs = Math.max(18, tNow - ref.t);
+  const distTail = Math.hypot(pEnd.x - ref.x, pEnd.y - ref.y);
+  const velPxMs = distTail / dtMs;
+  const totalDist = Math.hypot(dx, dyUp);
+
+  const lenNorm = clamp((totalDist - 16) / 145, 0, 1);
+  const velNorm = clamp((velPxMs - 0.14) / 1.35, 0, 1);
+  const power01 = clamp(0.10 + lenNorm * 0.56 + velNorm * 0.34, 0.12, 1.0);
+  return { angle: ang, power01, wrongDir: false };
+}
+
+function bindTejoInputs() {
+  const sl = document.getElementById('tejo-pos-slider');
+  if (sl) {
+    sl.oninput = () => {
+      if (!tejoGame || tejoGame.over || tejoGame.moving) return;
+      if (tejoGame.phase !== 'bochin' && tejoGame.phase !== 'throw') return;
+      if (tejoGame.isBot && tejoGame.turn === 1) return;
+      tejoGame.launchX = clamp(Number(sl.value), TEJO_L + TEJO_R_DISC + 4, TEJO_R - TEJO_R_DISC - 4);
+      tejoDraw();
+    };
+  }
+  const cv = document.getElementById('tejo-canvas');
+  if (!cv || !tejoGame) return;
+
+  const getPt = (e) => {
+    const r = cv.getBoundingClientRect();
+    return {
+      x: ((e.clientX - r.left) / r.width) * TEJO_CW,
+      y: ((e.clientY - r.top) / r.height) * TEJO_CH,
+      t: performance.now()
+    };
+  };
+
+  let activePtr = null;
+  let downPt = null;
+
+  const onDown = (e) => {
+    const g = tejoGame;
+    if (!g || g.over || g.moving) return;
+    if (g.phase !== 'bochin' && g.phase !== 'throw') return;
+    if (g.isBot && g.turn === 1) return;
+    if (g.phase === 'throw' && g.left[g.turn] <= 0) return;
+    e.preventDefault();
+    const pt = getPt(e);
+    if (pt.y < 140) return;
+    activePtr = e.pointerId;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    downPt = pt;
+    if (g.gameplay === 'easy') {
+      g.dragging = true;
+      g.aimPower = 0;
+      g.aimAngle = -Math.PI / 2;
+    } else {
+      g.swiping = true;
+      g.swipePts = [pt];
+    }
+  };
+
+  const onMove = (e) => {
+    const g = tejoGame;
+    if (!g || (activePtr !== null && e.pointerId !== activePtr)) return;
+    if (g.gameplay === 'easy') {
+      if (!g.dragging || !downPt) return;
+      e.preventDefault();
+      const pt = getPt(e);
+      const dx = downPt.x - pt.x;
+      const dy = downPt.y - pt.y;
+      const pull = Math.hypot(dx, dy);
+      if (dy >= -8 || pull < 12) {
+        g.aimPower = 0;
+      } else {
+        g.aimAngle = clamp(Math.atan2(dy, dx), -Math.PI + 0.25, -0.25);
+        g.aimPower = clamp((pull - 10) / 76, 0.08, 1);
+      }
+    } else {
+      if (!g.swiping) return;
+      e.preventDefault();
+      const pt = getPt(e);
+      g.swipePts.push(pt);
+      if (g.swipePts.length > 24) g.swipePts.shift();
+    }
+  };
+
+  const onUp = (e) => {
+    const g = tejoGame;
+    if (!g || (activePtr !== null && e.pointerId !== activePtr)) return;
+    if (g.gameplay === 'easy' && !g.dragging) return;
+    if (g.gameplay !== 'easy' && !g.swiping) return;
+
+    if (activePtr !== null) {
+      try { cv.releasePointerCapture(activePtr); } catch (_) {}
+      activePtr = null;
+    }
+    const pt = getPt(e);
+
+    if (g.gameplay === 'easy') {
+      const pwr = g.aimPower, ang = g.aimAngle, lx = g.launchX;
+      g.dragging = false; g.aimPower = 0;
+      const wasTap = downPt && Math.hypot(pt.x - downPt.x, pt.y - downPt.y) < 12 && pt.y >= TEJO_B - 10;
+      downPt = null;
+      if (pwr >= 0.08 && !g.over && !g.moving) {
+        tejoLaunchEasySlide(lx, ang, pwr);
+      } else if (wasTap) {
+        g.launchX = clamp(pt.x, TEJO_L + TEJO_R_DISC + 4, TEJO_R - TEJO_R_DISC - 4);
+        tejoSyncDom(); tejoDraw();
+      }
+      return;
+    }
+
+    g.swipePts.push(pt);
+    const pts = g.swipePts;
+    g.swiping = false; g.swipePts = []; downPt = null;
+
+    const first = pts[0];
+    if (Math.hypot(pt.x - first.x, pt.y - first.y) < 14 && pt.y >= TEJO_B - 10) {
+      g.launchX = clamp(pt.x, TEJO_L + TEJO_R_DISC + 4, TEJO_R - TEJO_R_DISC - 4);
+      tejoSyncDom(); tejoDraw(); return;
+    }
+
+    const res = tejoAnalyzeSwipe(pts);
+    if (res && res.wrongDir) {
+      g.hintText = '⬆️ ¡Deslizá HACIA ARRIBA para lanzar!';
+      g.hintUntil = performance.now() + 1400;
+      sfx.nope();
+    } else if (res && !g.over && !g.moving) {
+      if (g.phase === 'bochin') tejoLaunchBochin(g.launchX, res.angle, res.power01);
+      else tejoLaunchPiece(g.launchX, res.angle, res.power01, g.throwStyle);
+    }
+  };
+
+  cv.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+
+  tejoListenersCleanup = () => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+  };
+}
+
+function tejoSpawnPuff(x, y, count = 7) {
+  const g = tejoGame;
+  if (!g) return;
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = 0.6 + Math.random() * 1.7;
+    g.puffs.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2.5 + Math.random() * 3.0, life: 1 });
+  }
+}
+
+function tejoLaunchEasySlide(launchX, angle, power01) {
+  const g = tejoGame;
+  if (!g || g.over || g.moving || g.phase !== 'throw') return;
+  if (g.left[g.turn] <= 0) return;
+  const spd = 2.8 + clamp(power01, 0.08, 1) * 9.4;
+  g.left[g.turn]--;
+  g.discs.push({
+    team: g.turn,
+    style: 'easy',
+    x: clamp(launchX, TEJO_L + TEJO_R_DISC + 2, TEJO_R - TEJO_R_DISC - 2),
+    y: TEJO_B - TEJO_R_DISC - 1,
+    vx: Math.cos(angle) * spd,
+    vy: Math.sin(angle) * spd,
+    z: 0, vz: 0,
+    landDamp: 1,
+    sandFric: 0.964,
+    windSens: 0,
+    r: TEJO_R_DISC,
+    isBochin: false,
+    airborne: false
+  });
+  g.moving = true;
+  tejoSpawnPuff(launchX, TEJO_B - 6, 5);
+  playTone(250 + power01 * 170, 0.07, 'triangle', 0.055, 160);
+  tejoSyncDom();
+}
+
+function tejoLaunchBochin(launchX, angle, power01) {
+  const g = tejoGame;
+  if (!g || g.over || g.moving || g.phase !== 'bochin') return;
+  const pwr = clamp(power01, 0.14, 1.0);
+  const spd = 1.9 + pwr * 3.2;
+  g.bochin = {
+    x: clamp(launchX, TEJO_L + TEJO_R_BOCHIN + 4, TEJO_R - TEJO_R_BOCHIN - 4),
+    y: 338,
+    vx: Math.cos(angle) * spd,
+    vy: Math.sin(angle) * spd,
+    z: 2.0,
+    vz: 3.8 + pwr * 2.8,
+    landDamp: 0.36,
+    sandFric: 0.89,
+    windSens: 0.014,
+    r: TEJO_R_BOCHIN,
+    isBochin: true,
+    airborne: true
+  };
+  g.moving = true;
+  playTone(420 + pwr * 140, 0.08, 'sine', 0.055, 580);
+  tejoSyncDom();
+}
+
+function tejoLaunchPiece(launchX, angle, power01, style = 'lob') {
+  const g = tejoGame;
+  if (!g || g.over || g.moving || g.phase !== 'throw') return;
+  if (g.left[g.turn] <= 0) return;
+  const pwr = clamp(power01, 0.12, 1.0);
+  const isDrive = style === 'drive';
+  const spd = isDrive ? (2.6 + pwr * 4.8) : (1.65 + pwr * 3.15);
+  const vz  = isDrive ? (2.0 + pwr * 1.4) : (4.2 + pwr * 3.2);
+
+  g.left[g.turn]--;
+  g.discs.push({
+    team: g.turn,
+    style: isDrive ? 'drive' : 'lob',
+    x: clamp(launchX, TEJO_L + TEJO_R_DISC + 2, TEJO_R - TEJO_R_DISC - 2),
+    y: 338,
+    vx: Math.cos(angle) * spd,
+    vy: Math.sin(angle) * spd,
+    z: 2.0,
+    vz,
+    landDamp: isDrive ? 0.80 : 0.26,
+    sandFric: isDrive ? 0.935 : 0.86,
+    windSens: isDrive ? 0.006 : 0.018,
+    r: TEJO_R_DISC,
+    isBochin: false,
+    airborne: true
+  });
+  g.moving = true;
+  g.banner = `${isDrive ? '💥 Tejazo rasante' : '🎈 Arrimando en globito'} de ${g.names[g.turn]}…`;
+  playTone(isDrive ? 240 : 340, 0.08, 'triangle', 0.055, isDrive ? 150 : 480);
+  tejoSyncDom();
+}
+
+function tejoStartLoop() {
+  if (tejoRaf) { cancelAnimationFrame(tejoRaf); tejoRaf = null; }
+  const step = () => {
+    if (!tejoGame || !document.getElementById('tejo-canvas')) { tejoRaf = null; return; }
+    tejoStepPhysics();
+    tejoDraw();
+    tejoRaf = requestAnimationFrame(step);
+  };
+  tejoRaf = requestAnimationFrame(step);
+}
+
+function tejoStepPhysics() {
+  const g = tejoGame;
+  if (!g) return;
+
+  if (g.puffs.length) {
+    for (const p of g.puffs) { p.x += p.vx; p.y += p.vy; p.life -= 0.036; }
+    g.puffs = g.puffs.filter(p => p.life > 0);
+  }
+  if (g.trails.length) {
+    for (const tr of g.trails) tr.life -= 0.014;
+    g.trails = g.trails.filter(tr => tr.life > 0);
+  }
+
+  if (!g.moving) return;
+
+  const all = g.bochin ? [g.bochin, ...g.discs] : [...g.discs];
+  const SUBS = 6;
+  const dt = 1 / SUBS;
+  const GRAV = 0.25;
+
+  for (let s = 0; s < SUBS; s++) {
+    for (const obj of all) {
+      if (obj.airborne) {
+        obj.vx += g.wind.x * (obj.windSens || 0.014) * dt;
+        obj.vy += g.wind.y * (obj.windSens || 0.014) * dt;
+        obj.x += obj.vx * dt;
+        obj.y += obj.vy * dt;
+        obj.z += obj.vz * dt;
+        obj.vz -= GRAV * dt;
+
+        if (obj.x < TEJO_L + obj.r) { obj.x = TEJO_L + obj.r; obj.vx = Math.abs(obj.vx) * 0.45; }
+        else if (obj.x > TEJO_R - obj.r) { obj.x = TEJO_R - obj.r; obj.vx = -Math.abs(obj.vx) * 0.45; }
+        if (obj.y < TEJO_T + obj.r) { obj.y = TEJO_T + obj.r; obj.vy = Math.abs(obj.vy) * 0.45; }
+
+        if (obj.z <= 0) {
+          obj.z = 0; obj.vz = 0; obj.airborne = false;
+          if (obj.y > TEJO_B - obj.r) obj.y = TEJO_B - obj.r;
+          obj.vx *= (obj.landDamp ?? 0.35);
+          obj.vy *= (obj.landDamp ?? 0.35);
+          tejoSpawnPuff(obj.x, obj.y, obj.style === 'drive' ? 11 : 8);
+          playTone(obj.isBochin ? 480 : (obj.style === 'drive' ? 175 : 230), 0.065, 'triangle', 0.06, 120);
+        }
+      } else {
+        obj.x += obj.vx * dt;
+        obj.y += obj.vy * dt;
+        if (obj.x < TEJO_L + obj.r) { obj.x = TEJO_L + obj.r; obj.vx = Math.abs(obj.vx) * 0.54; }
+        else if (obj.x > TEJO_R - obj.r) { obj.x = TEJO_R - obj.r; obj.vx = -Math.abs(obj.vx) * 0.54; }
+        if (obj.y < TEJO_T + obj.r) { obj.y = TEJO_T + obj.r; obj.vy = Math.abs(obj.vy) * 0.54; }
+        else if (obj.y > TEJO_B - obj.r) { obj.y = TEJO_B - obj.r; obj.vy = -Math.abs(obj.vy) * 0.54; }
+      }
+    }
+
+    for (let i = 0; i < all.length; i++) {
+      const a = all[i];
+      if (a.airborne && a.z > 4) continue;
+      const mA = a.isBochin ? 0.50 : 1.0;
+      for (let j = i + 1; j < all.length; j++) {
+        const b = all[j];
+        if (b.airborne && b.z > 4) continue;
+        const mB = b.isBochin ? 0.50 : 1.0;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const minD = a.r + b.r;
+        const dist2 = dx * dx + dy * dy;
+        if (dist2 < minD * minD) {
+          const dist = dist2 > 0.0001 ? Math.sqrt(dist2) : 0.01;
+          const nx = dist2 > 0.0001 ? dx / dist : 1;
+          const ny = dist2 > 0.0001 ? dy / dist : 0;
+          const overlap = (minD - dist) + 0.05;
+          const totM = mA + mB;
+          a.x -= nx * overlap * (mB / totM); a.y -= ny * overlap * (mB / totM);
+          b.x += nx * overlap * (mA / totM); b.y += ny * overlap * (mA / totM);
+
+          const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            const rest = 0.80;
+            const imp = -(1 + rest) * vn / ((1 / mA) + (1 / mB));
+            a.vx -= (imp / mA) * nx; a.vy -= (imp / mA) * ny;
+            b.vx += (imp / mB) * nx; b.vy += (imp / mB) * ny;
+            tejoSpawnPuff((a.x + b.x) / 2, (a.y + b.y) / 2, 6);
+            playTone(a.isBochin || b.isBochin ? 560 : 350, 0.055, 'triangle', 0.055, 220);
+          }
+        }
+      }
+    }
+
+    for (const obj of all) {
+      if (!obj.airborne) {
+        obj.x = clamp(obj.x, TEJO_L + obj.r, TEJO_R - obj.r);
+        obj.y = clamp(obj.y, TEJO_T + obj.r, TEJO_B - obj.r);
+      }
+    }
+  }
+
+  let stillMoving = false;
+  for (const obj of all) {
+    if (obj.airborne) { stillMoving = true; continue; }
+    const spd = Math.hypot(obj.vx, obj.vy);
+    if (spd > 1.0 && Math.random() < 0.45) {
+      g.trails.push({ x: obj.x, y: obj.y, r: obj.r * 0.72, life: 0.7 });
+    }
+    const fric = obj.sandFric || (g.gameplay === 'easy' ? 0.963 : (obj.isBochin ? 0.90 : 0.91));
+    obj.vx *= fric; obj.vy *= fric;
+    if (Math.hypot(obj.vx, obj.vy) < 0.08) { obj.vx = 0; obj.vy = 0; }
+    else stillMoving = true;
+  }
+
+  if (!stillMoving) {
+    g.moving = false;
+    tejoAfterThrow();
+  }
+}
+
+function tejoComputeClosest() {
+  const g = tejoGame;
+  if (!g || !g.bochin) return { best0: Infinity, best1: Infinity, leader: null, pts: 0, winners: [], tied: false };
+  const bj = g.bochin;
+  const d0 = g.discs.filter(d => d.team === 0).map(d => ({ d, dist: Math.hypot(d.x - bj.x, d.y - bj.y) })).sort((a, b) => a.dist - b.dist);
+  const d1 = g.discs.filter(d => d.team === 1).map(d => ({ d, dist: Math.hypot(d.x - bj.x, d.y - bj.y) })).sort((a, b) => a.dist - b.dist);
+  const best0 = d0.length ? d0[0].dist : Infinity;
+  const best1 = d1.length ? d1[0].dist : Infinity;
+  if (best0 === Infinity && best1 === Infinity) return { best0, best1, leader: null, pts: 0, winners: [], tied: false };
+  if (Math.abs(best0 - best1) < 1.0) return { best0, best1, leader: null, pts: 0, winners: [], tied: true };
+  if (best0 < best1) {
+    const winners = d0.filter(x => x.dist < best1 - 0.5).map(x => x.d);
+    return { best0, best1, leader: 0, pts: winners.length, winners, tied: false };
+  }
+  const winners = d1.filter(x => x.dist < best0 - 0.5).map(x => x.d);
+  return { best0, best1, leader: 1, pts: winners.length, winners, tied: false };
+}
+
+function tejoAfterThrow() {
+  const g = tejoGame;
+  if (!g || g.over) return;
+
+  if (g.phase === 'bochin') {
+    g.phase = 'throw';
+    g.launchX = TEJO_CW / 2;
+    g.banner = g.isBot && g.turn === 1
+      ? `🟡 ¡Bochín en cancha! Arranca ${g.names[1]}…`
+      : `🟡 ¡Bochín ubicado! ${g.names[g.turn]}, elegí 🎈 Arrimar o 💥 Tejazo y deslizá hacia arriba.`;
+    tejoSyncDom();
+    if (g.isBot && g.turn === 1) tejoScheduleBotThrow();
+    return;
+  }
+
+  if (g.left[0] === 0 && g.left[1] === 0) {
+    tejoScoreRound();
+    return;
+  }
+
+  const nextTurn = 1 - g.turn;
+  g.turn = g.left[nextTurn] > 0 ? nextTurn : g.turn;
+  g.launchX = TEJO_CW / 2;
+
+  const st = tejoComputeClosest();
+  const leadTxt = st.leader === null ? 'Empatados' : `Cerca: ${g.names[st.leader]} (+${st.pts})`;
+  g.banner = g.isBot && g.turn === 1
+    ? `${leadTxt} · Turno de ${g.names[1]} (${g.left[1]} restantes)…`
+    : `${leadTxt} · Turno de ${g.names[g.turn]} (${g.left[g.turn]} tejos restantes).`;
+  tejoSyncDom();
+
+  if (g.isBot && g.turn === 1) tejoScheduleBotThrow();
+}
+
+function tejoScoreRound() {
+  const g = tejoGame;
+  if (!g) return;
+  const st = tejoComputeClosest();
+  g.phase = 'scoring';
+  g.scoringMeta = st;
+
+  if (st.leader !== null && st.pts > 0) {
+    g.scores[st.leader] += st.pts;
+    g.roundStarter = st.leader;
+    g.roundSummaryText = `+${st.pts} ${st.pts === 1 ? 'PUNTO' : 'PUNTOS'} · ${g.names[st.leader]}`;
+    g.banner = `🎉 ¡Ronda ${g.roundNum} para ${g.names[st.leader]}! Suma +${st.pts} (${g.scores[0]} - ${g.scores[1]}).`;
+    sfx.happy();
+  } else {
+    g.roundStarter = 1 - g.roundStarter;
+    g.roundSummaryText = '🤝 EMPATE · 0 PUNTOS';
+    g.banner = `🤝 ¡Ronda ${g.roundNum} empatada! Nadie suma puntos.`;
+    sfx.click();
+  }
+  tejoSyncDom();
+
+  tejoBotTimer = setTimeout(() => {
+    if (!tejoGame) return;
+    if (g.scores[0] >= g.targetPts || g.scores[1] >= g.targetPts) {
+      tejoFinishMatch(g.scores[0] >= g.targetPts ? 0 : 1);
+      return;
+    }
+    g.roundNum++;
+    g.turn = g.roundStarter;
+    const isEasy = g.gameplay === 'easy';
+    g.phase = isEasy ? 'throw' : 'bochin';
+    g.wind = isEasy ? { x: 0, y: 0, label: '🍃 Sin viento (Fácil)' } : tejoRollWind();
+    if (isEasy) {
+      const bx = TEJO_BOCHIN_INIT_X + (Math.random() - 0.5) * 64;
+      const by = TEJO_BOCHIN_INIT_Y + (Math.random() - 0.5) * 44;
+      g.bochin = { x: bx, y: by, vx: 0, vy: 0, z: 0, vz: 0, r: TEJO_R_BOCHIN, isBochin: true, airborne: false, sandFric: 0.962 };
+    } else {
+      g.bochin = null;
+    }
+    g.discs = [];
+    g.trails = [];
+    g.scoringMeta = null;
+    g.roundSummaryText = '';
+    g.left = [TEJO_DISCS_PER_ROUND, TEJO_DISCS_PER_ROUND];
+    g.launchX = TEJO_CW / 2;
+    g.banner = isEasy
+      ? (g.isBot && g.turn === 1 ? `⏳ Ronda ${g.roundNum} · Empieza ${g.names[1]}…` : `✨ Ronda ${g.roundNum} · Turno de ${g.names[g.turn]} · Arrastrá hacia atrás.`)
+      : (g.isBot && g.turn === 1 ? `🟡 Ronda ${g.roundNum} · ${g.names[1]} lanza el bochín…` : `🟡 Ronda ${g.roundNum} · ${g.names[g.turn]}, deslizá hacia arriba para tirar el bochín.`);
+    tejoSyncDom();
+    if (g.isBot && g.turn === 1) tejoScheduleBotThrow();
+  }, 1950);
+}
+
+function tejoEstimatePowerForDist(distPx, style) {
+  let lo = 0.12, hi = 1.0;
+  for (let it = 0; it < 10; it++) {
+    const mid = (lo + hi) / 2;
+    const isDrive = style === 'drive';
+    const spd = isDrive ? (2.6 + mid * 4.8) : (1.65 + mid * 3.15);
+    const vz0 = isDrive ? (2.0 + mid * 1.4) : (4.2 + mid * 3.2);
+    const landDamp = isDrive ? 0.80 : 0.26;
+    const sandFric = isDrive ? 0.935 : 0.86;
+    const airFrames = (2 * vz0) / 0.25;
+    const airDist = spd * airFrames;
+    const slideDist = (spd * landDamp) / (1 - sandFric);
+    if (airDist + slideDist < distPx) lo = mid;
+    else hi = mid;
+  }
+  return clamp((lo + hi) / 2, 0.14, 0.98);
+}
+
+function tejoScheduleBotThrow() {
+  const g = tejoGame;
+  if (!g || g.over || !g.isBot || g.turn !== 1) return;
+  const diff = g.diff || 'normal';
+
+  if (g.phase === 'bochin') {
+    g.botLine = `${g.names[1]} prepara el lanzamiento del bochín… 🟡`;
+    tejoSyncDom();
+    tejoBotTimer = setTimeout(() => {
+      if (!tejoGame || tejoGame.over || tejoGame.turn !== 1 || tejoGame.phase !== 'bochin') return;
+      const lx = TEJO_CW / 2 + (Math.random() - 0.5) * 60;
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * 0.42;
+      const pwr = 0.28 + Math.random() * 0.56;
+      tejoLaunchBochin(lx, ang, pwr);
+    }, 620);
+    return;
+  }
+
+  g.botLine = `${g.names[1]} apunta hacia el bochín… 🥏`;
+  tejoSyncDom();
+
+  tejoBotTimer = setTimeout(() => {
+    if (!tejoGame || tejoGame.over || tejoGame.turn !== 1 || !g.bochin) return;
+    const bj = g.bochin;
+    const st = tejoComputeClosest();
+    const lx = clamp(bj.x + (Math.random() - 0.5) * 54, TEJO_L + 22, TEJO_R - 22);
+    let targetX = bj.x, targetY = bj.y + 4;
+    let isTejazo = false;
+
+    if (st.leader === 0 && st.best0 < 26 && diff !== 'easy' && Math.random() < (diff === 'hard' ? 0.58 : 0.34)) {
+      const oppDisc = st.winners[0];
+      if (oppDisc) { targetX = oppDisc.x; targetY = oppDisc.y; isTejazo = true; }
+    }
+
+    const spread = diff === 'easy' ? 42 : (diff === 'hard' ? 9 : 22);
+    if (g.gameplay === 'easy') {
+      const startY = TEJO_B - TEJO_R_DISC - 1;
+      const tx = targetX + (Math.random() - 0.5) * spread * 2;
+      const ty = targetY + (Math.random() - 0.5) * spread * 2;
+      const dx = tx - lx, dy = ty - startY;
+      const dist = Math.hypot(dx, dy);
+      const needSpd = (dist / 27.5) * (isTejazo ? 1.2 : 1.0);
+      const pwr = clamp((needSpd - 2.8) / 9.4, 0.10, 0.96);
+      tejoLaunchEasySlide(lx, clamp(Math.atan2(dy, dx), -Math.PI + 0.25, -0.25), pwr);
+      return;
+    }
+
+    const style = isTejazo ? 'drive' : 'lob';
+    const windComp = diff === 'hard' ? 0.92 : (diff === 'normal' ? 0.58 : 0.15);
+    const windShiftX = g.wind.x * (style === 'lob' ? 28 : 5) * windComp;
+    const windShiftY = g.wind.y * (style === 'lob' ? 24 : 5) * windComp;
+    const tx = targetX - windShiftX + (Math.random() - 0.5) * spread * 2;
+    const ty = targetY - windShiftY + (Math.random() - 0.5) * spread * 2;
+    const dx = tx - lx, dy = ty - 338;
+    const dist = Math.hypot(dx, dy) * (style === 'drive' ? 1.12 : 1.0);
+    const pwr = tejoEstimatePowerForDist(dist, style);
+    tejoLaunchPiece(lx, clamp(Math.atan2(dy, dx), -Math.PI + 0.30, -0.30), pwr, style);
+  }, 660);
+}
+
+function tejoFinishMatch(winnerIdx) {
+  const g = tejoGame;
+  if (!g) return;
+  g.over = true;
+  g.phase = 'over';
+  g.winner = winnerIdx;
+  if (tejoBotTimer) { clearTimeout(tejoBotTimer); tejoBotTimer = null; }
+  const won = winnerIdx === 0;
+  let rewardTxt = '';
+  if (g.isBot) {
+    if (won) {
+      state.statsGames.tejoW = (state.statsGames.tejoW || 0) + 1;
+      const rw = addGameCoins(115);
+      if (g.mode === 'neighbor' && NEIGHBORS[g.rivalId]) {
+        changeRel(g.rivalId, 8);
+        markNeighborActivity(g.rivalId, 'play');
+      }
+      rewardTxt = ` (+${rw} 🪙${g.mode==='neighbor'?' · +8 amistad':''})`;
+      g.botLine = g.mode === 'alberto'
+        ? `Don Alberto: "¡Qué pulso para el tejo! Me ganaste ${g.scores[0]} a ${g.scores[1]} 🇦🇷🥏👏"`
+        : `${g.names[1]}: "¡Tremendos arrimes! Victoria tuya ${g.scores[0]} a ${g.scores[1]} 🥏👏"`;
+      sfx.happy();
+    } else {
+      state.statsGames.tejoL = (state.statsGames.tejoL || 0) + 1;
+      addCoins(25);
+      if (g.mode === 'neighbor' && NEIGHBORS[g.rivalId]) {
+        changeRel(g.rivalId, 4);
+        markNeighborActivity(g.rivalId, 'play');
+      }
+      rewardTxt = ' (+25 🪙 por jugar)';
+      g.botLine = g.mode === 'alberto'
+        ? `Don Alberto: "¡Años de práctica en La Plaza! Revancha cuando quieras 🥏😎"`
+        : `${g.names[1]}: "¡Esta cancha de arena es mía (${g.scores[1]} a ${g.scores[0]})! 🥏😎"`;
+      sfx.nope();
+    }
+    state.stats.fun = clamp(state.stats.fun + 24, 0, 100);
+    state.stats.social = clamp(state.stats.social + 16, 0, 100);
+    advanceClockMinutes(35);
+    markProgress('game', 'tejo');
+    if (typeof renderGamesView === 'function') renderGamesView();
+    saveState(true);
+  } else {
+    sfx.happy();
+    state.stats.fun = clamp(state.stats.fun + 22, 0, 100);
+    g.botLine = `🏆 ¡Ganó ${g.names[winnerIdx]} (${g.scores[0]} - ${g.scores[1]})!`;
+  }
+  g.banner = `${(g.isBot && won) ? '🏆 ¡GANASTE EL TEJO!' : `🏆 ¡Ganó ${g.names[winnerIdx]}!`} (${g.scores[0]} - ${g.scores[1]})${rewardTxt}`;
+  renderTejoModal();
+}
+
+function tejoDrawFlag(ctx, fx, fy, wind, now) {
+  ctx.save();
+  ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(fx, fy + 8); ctx.lineTo(fx, fy - 11); ctx.stroke();
+
+  const wMag = Math.hypot(wind.x, wind.y);
+  const dir = Math.abs(wind.x) > 0.08 ? Math.sign(wind.x) : (fx < TEJO_CW / 2 ? 1 : -1);
+  const wave = Math.sin(now / (wMag > 0.3 ? 110 : 320)) * (1.2 + wMag * 4.5);
+  const len = 10 + wMag * 8;
+  const dy = wind.y * 6;
+
+  const drawStripe = (yOff, h, col) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(fx, fy - 11 + yOff);
+    ctx.quadraticCurveTo(fx + dir * len * 0.5, fy - 11 + yOff + wave + dy * 0.5, fx + dir * len, fy - 11 + yOff + dy);
+    ctx.lineTo(fx + dir * len, fy - 11 + yOff + h + dy);
+    ctx.quadraticCurveTo(fx + dir * len * 0.5, fy - 11 + yOff + h + wave + dy * 0.5, fx, fy - 11 + yOff + h);
+    ctx.closePath();
+    ctx.fill();
+  };
+  drawStripe(0, 3.1, '#74bce8');
+  drawStripe(3.1, 2.8, '#fffdf9');
+  drawStripe(5.9, 3.1, '#74bce8');
+  ctx.restore();
+}
+
+function tejoDrawDisc(ctx, x, y, z, r, fillA, fillB, rimCol, glow = false) {
+  const h = Math.max(0, z || 0);
+  const scale = 1 + Math.min(0.45, h * 0.0055);
+  const dyLift = h * 0.52;
+  const drawR = r * scale;
+
+  ctx.save();
+  const shAlpha = clamp(0.32 - h * 0.0022, 0.10, 0.32);
+  const shScale = clamp(1 - h * 0.004, 0.55, 1.0);
+  ctx.fillStyle = `rgba(58, 36, 18, ${shAlpha})`;
+  ctx.beginPath();
+  ctx.ellipse(x + 2 + h * 0.14, y + 3, r * shScale, r * 0.84 * shScale, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const cy = y - dyLift;
+  if (glow && h < 2) {
+    ctx.beginPath(); ctx.arc(x, cy, drawR + 4.0, 0, Math.PI * 2);
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2.4; ctx.stroke();
+  }
+
+  const gd = ctx.createRadialGradient(x - drawR * 0.3, cy - drawR * 0.3, drawR * 0.1, x, cy, drawR);
+  gd.addColorStop(0, fillA); gd.addColorStop(1, fillB);
+  ctx.fillStyle = gd;
+  ctx.beginPath(); ctx.arc(x, cy, drawR, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = rimCol; ctx.lineWidth = 1.8; ctx.stroke();
+
+  ctx.beginPath(); ctx.arc(x, cy, drawR * 0.56, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,0.58)'; ctx.lineWidth = 1.3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, cy, drawR * 0.18, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
+  ctx.restore();
+}
+
+function tejoDraw() {
+  const cv = document.getElementById('tejo-canvas');
+  if (!cv || !tejoGame) return;
+  const ctx = cv.getContext('2d');
+  const g = tejoGame;
+  const now = performance.now();
+  const isEasy = g.gameplay === 'easy';
+
+  ctx.drawImage(tejoEnsureSandBg(), 0, 0);
+
+  // Texto guía inferior según modo
+  ctx.save();
+  ctx.fillStyle = 'rgba(92, 50, 66, 0.62)';
+  ctx.font = '900 8.2px Nunito, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(isEasy ? 'ARRASTRÁ HACIA ATRÁS PARA APUNTAR (IZQ / CENTRO / DER)' : 'DESLIZÁ HACIA ARRIBA PARA LANZAR POR EL AIRE', TEJO_CW / 2, TEJO_CH - 16);
+  ctx.restore();
+
+  tejoDrawFlag(ctx, 13, TEJO_T + 14, g.wind, now);
+  tejoDrawFlag(ctx, TEJO_CW - 13, TEJO_T + 14, g.wind, now);
+
+  for (const tr of g.trails) {
+    ctx.fillStyle = `rgba(148, 102, 48, ${tr.life * 0.25})`;
+    ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  const st = tejoComputeClosest();
+  if (g.bochin && !g.bochin.airborne && st.leader !== null) {
+    const winDist = st.leader === 0 ? st.best0 : st.best1;
+    if (Number.isFinite(winDist) && winDist < 190) {
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = st.leader === 0 ? 'rgba(56, 165, 224, 0.72)' : 'rgba(228, 76, 94, 0.72)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(g.bochin.x, g.bochin.y, winDist, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  if (g.phase === 'scoring' && g.bochin && g.scoringMeta && g.scoringMeta.winners.length) {
+    ctx.save();
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 3]);
+    for (const wd of g.scoringMeta.winners) {
+      ctx.beginPath(); ctx.moveTo(g.bochin.x, g.bochin.y); ctx.lineTo(wd.x, wd.y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  const allObjs = [];
+  for (const d of g.discs) allObjs.push(d);
+  if (g.bochin) allObjs.push(g.bochin);
+  allObjs.sort((a, b) => (a.z || 0) - (b.z || 0));
+
+  for (const o of allObjs) {
+    if (o.isBochin) {
+      tejoDrawDisc(ctx, o.x, o.y, o.z, o.r, '#ffffff', '#f3d27a', '#8c6216', false);
+    } else {
+      const isWin = !o.airborne && st.winners.includes(o);
+      if (o.team === 0) tejoDrawDisc(ctx, o.x, o.y, o.z, o.r, '#89d4f5', '#2a8bc4', '#1d4e6e', isWin);
+      else tejoDrawDisc(ctx, o.x, o.y, o.z, o.r, '#ff9aa4', '#d93d4e', '#6e1923', isWin);
+    }
+  }
+
+  const isHumanTurn = !g.over && !g.moving && (g.phase === 'bochin' || (g.phase === 'throw' && g.left[g.turn] > 0)) && !(g.isBot && g.turn === 1);
+  if (isHumanTurn) {
+    const ly = TEJO_LAUNCH_Y;
+    if (isEasy) {
+      if (g.dragging && g.aimPower >= 0.08) {
+        const spd = 2.8 + g.aimPower * 9.4;
+        const estDist = Math.min(255, spd * 25.5);
+        const len = 34 + g.aimPower * 88;
+        const ex = g.launchX + Math.cos(g.aimAngle) * len;
+        const ey = ly + Math.sin(g.aimAngle) * len;
+        const pCol = g.aimPower > 0.72 ? '#e85a71' : (g.aimPower > 0.42 ? '#f5c518' : '#52c972');
+
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(92, 50, 66, 0.56)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(g.launchX, ly);
+        ctx.lineTo(g.launchX + Math.cos(g.aimAngle) * Math.min(estDist, 230), ly + Math.sin(g.aimAngle) * Math.min(estDist, 230));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = pCol; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(g.launchX, ly); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.save(); ctx.translate(ex, ey); ctx.rotate(g.aimAngle + Math.PI / 2);
+        ctx.fillStyle = pCol;
+        ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(-7, 4); ctx.lineTo(7, 4); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        const pct = Math.round(g.aimPower * 100);
+        ctx.fillStyle = '#5c3242';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(g.launchX - 22, ly + 14, 44, 15, 7) : ctx.rect(g.launchX - 22, ly + 14, 44, 15);
+        ctx.fill();
+        ctx.fillStyle = '#ffe066'; ctx.font = '900 9px Fredoka, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`${pct}%`, g.launchX, ly + 21.5);
+        ctx.restore();
+      }
+    } else if (g.swiping && g.swipePts.length >= 2) {
+      const pts = g.swipePts;
+      const p0 = pts[0], pEnd = pts[pts.length - 1];
+      const dyUp = p0.y - pEnd.y;
+      ctx.save();
+      ctx.strokeStyle = dyUp >= 16 ? 'rgba(92, 50, 66, 0.55)' : 'rgba(220, 70, 90, 0.55)';
+      ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+
+      const res = tejoAnalyzeSwipe(pts);
+      if (res && !res.wrongDir) {
+        const shortLen = 28 + res.power01 * 42;
+        const ex = g.launchX + Math.cos(res.angle) * shortLen;
+        const ey = ly + Math.sin(res.angle) * shortLen;
+        const pCol = res.power01 > 0.72 ? '#e85a71' : (res.power01 > 0.42 ? '#f5c518' : '#52c972');
+        ctx.strokeStyle = pCol; ctx.lineWidth = 4.2;
+        ctx.beginPath(); ctx.moveTo(g.launchX, ly); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.save(); ctx.translate(ex, ey); ctx.rotate(res.angle + Math.PI / 2);
+        ctx.fillStyle = pCol;
+        ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(-6.5, 4); ctx.lineTo(6.5, 4); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        const pct = Math.round(res.power01 * 100);
+        ctx.fillStyle = '#5c3242';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(g.launchX - 24, ly + 15, 48, 16, 7) : ctx.rect(g.launchX - 24, ly + 15, 48, 16);
+        ctx.fill();
+        ctx.fillStyle = '#ffe066'; ctx.font = '900 9.5px Fredoka, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`${pct}%`, g.launchX, ly + 23);
+      }
+      ctx.restore();
+    } else {
+      const bob = Math.sin(now / 260) * 3.5;
+      ctx.save(); ctx.globalAlpha = 0.72; ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(g.launchX, ly - 18); ctx.lineTo(g.launchX, ly - 34 + bob); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(g.launchX - 5, ly - 28 + bob); ctx.lineTo(g.launchX, ly - 35 + bob); ctx.lineTo(g.launchX + 5, ly - 28 + bob); ctx.stroke();
+      ctx.restore();
+    }
+
+    if (g.phase === 'bochin') {
+      tejoDrawDisc(ctx, g.launchX, ly, 0, TEJO_R_BOCHIN + 1.2, '#ffffff', '#f3d27a', '#8c6216', true);
+    } else if (g.turn === 0) {
+      tejoDrawDisc(ctx, g.launchX, ly, 0, TEJO_R_DISC, '#89d4f5', '#2a8bc4', '#1d4e6e', true);
+    } else {
+      tejoDrawDisc(ctx, g.launchX, ly, 0, TEJO_R_DISC, '#ff9aa4', '#d93d4e', '#6e1923', true);
+    }
+  }
+
+  for (const p of g.puffs) {
+    ctx.fillStyle = `rgba(247, 224, 173, ${p.life * 0.88})`;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  if (g.phase === 'scoring' && g.roundSummaryText) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(59, 35, 44, 0.90)';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(24, 162, TEJO_CW - 48, 44, 14) : ctx.rect(24, 162, TEJO_CW - 48, 44);
+    ctx.fill();
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.fillStyle = '#ffe066'; ctx.font = '900 15px Fredoka, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(g.roundSummaryText, TEJO_CW / 2, 184);
+    ctx.restore();
+  }
+
+  if (g.hintText && now < g.hintUntil) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(59, 35, 44, 0.92)';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(24, 214, TEJO_CW - 48, 32, 12) : ctx.rect(24, 214, TEJO_CW - 48, 32);
+    ctx.fill();
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#ffe066'; ctx.font = '900 11px Nunito, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(g.hintText, TEJO_CW / 2, 230);
+    ctx.restore();
+  }
+}
+
 
 renderHUD();
 renderEntities();
