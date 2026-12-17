@@ -17888,11 +17888,11 @@ let wordleOpen = false;
    ========================================================= */
 const GAME_HELP_DB = {
   soccer: {
-    title: '⚽ Cómo jugar Fútbol (Chapas)',
+    title: '⚽ Cómo jugar Fútbol (Con Pases por Turnos)',
     steps: [
-      '<b>1. Elegí tu equipo y rival:</b> seleccioná tu club y el club oponente en el encabezado superior, y elegí si jugás a <b>3 o 5 goles</b> contra un vecino o en <b>2 Jugadores</b>.',
-      '<b>2. 1 tiro por turno:</b> en tu turno brillan tus 5 fichas con un halo luminoso. Tocá una ficha, <b>arrastrá hacia atrás</b> para apuntar con la guía y regular la potencia, y soltá para lanzarla.',
-      '<b>3. Gol y victoria:</b> impulsá la pelota hacia el arco rival con tiros directos, rebotes en bandas o carambolas entre fichas. El primero en llegar a los goles acordados gana el partido.'
+      '<b>1. Elegí tu equipo y dificultad:</b> seleccioná tu club, el rival, si jugás a <b>3 o 5 goles</b> y la dificultad (😊 Fácil / ⚽ Normal / 🔥 Difícil).',
+      '<b>2. Pases para mantener el turno:</b> arrastrá una de tus 5 fichas hacia atrás y soltá para lanzar. Si tu ficha o la pelota <b>choca con un compañero de tu mismo equipo</b> sin tocar a un rival, es un <b>⚡ ¡Pase exitoso!</b> y <b>recuperás el turno</b> (hasta 4 pases seguidos).',
+      '<b>3. Pase fallido y Gol:</b> si no llegás a un compañero o chocás con una ficha rival, pasa el turno. ¡Armá pases en cadena para acomodar la pelota y meter gol!'
     ]
   },
   pool: {
@@ -26774,9 +26774,10 @@ document.addEventListener('click', async (e) => {
         soccerGame?.mode || 'bot',
         soccerGame?.rivalId || null,
         soccerGame?.targetGoals || 3,
-        soccerGame?.passesPerTurn || 1,
+        soccerGame?.diff || 'normal',
         soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null
+        soccerGame?.oppClubId || null,
+        soccerGame ? soccerGame.passMode : true
       );
       break;
     case 'soccerSetMode':
@@ -26784,9 +26785,10 @@ document.addEventListener('click', async (e) => {
         target.dataset.pmode || 'bot',
         soccerGame?.rivalId || null,
         soccerGame?.targetGoals || 3,
-        soccerGame?.passesPerTurn || 1,
+        soccerGame?.diff || 'normal',
         soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null
+        soccerGame?.oppClubId || null,
+        soccerGame ? soccerGame.passMode : true
       );
       break;
     case 'soccerSetGoals':
@@ -26794,29 +26796,33 @@ document.addEventListener('click', async (e) => {
         soccerGame?.mode || 'bot',
         soccerGame?.rivalId || null,
         Number(target.dataset.goals || 3),
-        soccerGame?.passesPerTurn || 1,
+        soccerGame?.diff || 'normal',
         soccerGame?.myClubId || null,
-        soccerGame?.oppClubId || null
+        soccerGame?.oppClubId || null,
+        soccerGame ? soccerGame.passMode : true
       );
       break;
-    case 'soccerSetPasses':
+    case 'soccerSetDiff':
       startPlazaSoccerGame(
         soccerGame?.mode || 'bot',
         soccerGame?.rivalId || null,
         soccerGame?.targetGoals || 3,
-        soccerGame?.passTarget || 1,
+        target.dataset.diff || 'normal',
         soccerGame?.myClubId || null,
         soccerGame?.oppClubId || null,
-        Number(target.dataset.passes || 2)
+        soccerGame ? soccerGame.passMode : true
       );
       break;
-    case 'soccerSetPassTarget':
-      if (soccerGame) {
-        soccerGame.passTarget = Math.max(1, Math.min(8, Number(target.dataset.ptgt || 2)));
-        soccerGame.banner = `🎯 Meta de pases entre chapas: ${soccerGame.passTarget} toque(s) · ¡Hacé chocar una chapa contra otra para armar el pase!`;
-        renderSoccerModal();
-        soccerDraw();
-      }
+    case 'soccerTogglePassMode':
+      startPlazaSoccerGame(
+        soccerGame?.mode || 'bot',
+        soccerGame?.rivalId || null,
+        soccerGame?.targetGoals || 3,
+        soccerGame?.diff || 'normal',
+        soccerGame?.myClubId || null,
+        soccerGame?.oppClubId || null,
+        !(soccerGame ? soccerGame.passMode : true)
+      );
       break;
     case 'enterCafeF2':
       enterCafeF2();
@@ -26825,10 +26831,13 @@ document.addEventListener('click', async (e) => {
       startPoolGame();
       break;
     case 'poolRestart':
-      startPoolGame(poolGame?.mode || 'bot', poolGame?.rivalId || null);
+      startPoolGame(poolGame?.mode || 'bot', poolGame?.rivalId || null, poolGame?.diff || 'normal');
       break;
     case 'poolMode':
-      startPoolGame(target.dataset.pmode || 'bot', poolGame?.rivalId || null);
+      startPoolGame(target.dataset.pmode || 'bot', poolGame?.rivalId || null, poolGame?.diff || 'normal');
+      break;
+    case 'poolSetDiff':
+      startPoolGame(poolGame?.mode || 'bot', poolGame?.rivalId || null, target.dataset.diff || 'normal');
       break;
     case 'poolFineAim':
       poolNudgeAim(Number(target.dataset.deg || 0));
@@ -26840,16 +26849,19 @@ document.addEventListener('click', async (e) => {
       startDartsGame();
       break;
     case 'dartsRestart':
-      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut);
+      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, dartsGame?.diff || 'normal');
       break;
     case 'dartsSetRule':
-      startDartsGame(target.dataset.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut);
+      startDartsGame(target.dataset.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, dartsGame?.diff || 'normal');
       break;
     case 'dartsSetMode':
-      startDartsGame(dartsGame?.rule || '301', target.dataset.pmode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut);
+      startDartsGame(dartsGame?.rule || '301', target.dataset.pmode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, dartsGame?.diff || 'normal');
       break;
     case 'dartsToggleDouble':
-      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !dartsGame?.doubleOut);
+      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !dartsGame?.doubleOut, dartsGame?.diff || 'normal');
+      break;
+    case 'dartsSetDiff':
+      startDartsGame(dartsGame?.rule || '301', dartsGame?.mode || 'bot', dartsGame?.rivalId || null, !!dartsGame?.doubleOut, target.dataset.diff || 'normal');
       break;
     case 'openQuintaDeco':
       if (!isQuintaVisit()) enterQuinta(true);
@@ -37727,7 +37739,7 @@ function finishPigeonGame() {
 }
 
 /* --- ♟️ AJEDREZ DE LA PLAZA (PARCHE V.22.2: REGLAS COMPLETAS, SVG CRISP, ENROQUE, AL PASO, CORONACIÓN Y PAUSA) --- */
-let chessSetup = { size: 6, mode: 'alberto', rivalId: 'mateo' };
+let chessSetup = { size: 6, mode: 'alberto', rivalId: 'mateo', diff: 'normal' };
 let chessGame = null;
 let chessBotTimer = null;
 
@@ -37824,6 +37836,13 @@ function openChessHubModal(forcedMode = null, skipResume = false) {
       <button type="button" class="btn-full ${chessSetup.mode==='local2p'?'sage':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="chessSetOpt" data-ckey="mode" data-cval="local2p">👥 2P Local</button>
     </div>
     ${chessSetup.mode === 'neighbor' ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px;">${nbOpts}</div>` : ''}
+    ${chessSetup.mode !== 'local2p' ? `
+      <div style="font-size:11.5px;font-weight:900;margin-bottom:4px;">3) Dificultad del rival:</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px;">
+        <button type="button" class="btn-full ${(chessSetup.diff||'normal')==='easy'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="chessSetOpt" data-ckey="diff" data-cval="easy">😊 Fácil</button>
+        <button type="button" class="btn-full ${(chessSetup.diff||'normal')==='normal'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="chessSetOpt" data-ckey="diff" data-cval="normal">♟️ Normal</button>
+        <button type="button" class="btn-full ${(chessSetup.diff||'normal')==='hard'?'butter':'soft'}" style="padding:7px 4px;font-size:10.5px;" data-act="chessSetOpt" data-ckey="diff" data-cval="hard">🔥 Difícil</button>
+      </div>` : ''}
     <button class="btn-full peach" style="padding:11px;font-size:13.5px;" data-act="startChessGame">♟️ ¡Empezar Partida!</button>
   `);
 }
@@ -37833,6 +37852,7 @@ function setChessHubOpt(key, val) {
   if (key === 'size') chessSetup.size = Number(val) === 8 ? 8 : 6;
   else if (key === 'mode') chessSetup.mode = val;
   else if (key === 'rivalId') chessSetup.rivalId = val;
+  else if (key === 'diff') chessSetup.diff = ['easy','normal','hard'].includes(val) ? val : 'normal';
   openChessHubModal(null, true);
 }
 
@@ -38078,6 +38098,7 @@ function startChessMatch() {
   chessGame = {
     size: sz,
     mode: chessSetup.mode,
+    diff: chessSetup.diff || 'normal',
     rivalId: chessSetup.rivalId,
     rivalName,
     board,
@@ -38169,9 +38190,9 @@ function renderChessModal() {
       <div class="rival-chat-ava" style="background:var(--soft);">${rivalAva}</div>
       <div class="rival-chat-bub"><b>${escapeHtml(g.rivalName)}:</b> ${escapeHtml(g.quip)}</div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;margin-bottom:3px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;margin-bottom:3px;gap:4px;">
       <span>${turnTxt}</span>
-      <span>${inCheckW ? '⚠️ ¡JAQUE!' : (inCheckB ? '🔥 ¡JAQUE!' : '')}</span>
+      <span>${inCheckW ? '⚠️ ¡JAQUE!' : (inCheckB ? '🔥 ¡JAQUE!' : (g.mode !== 'local2p' ? (g.diff==='easy'?'😊 Fácil':(g.diff==='hard'?'🔥 Difícil':'♟️ Normal')) : ''))}</span>
     </div>
     <div style="font-size:11px;min-height:16px;text-align:center;color:var(--muted);">
       Capturadas: ${g.capB.length ? g.capB.map(t => CHESS_GLYPHS['b'+t]).join('') : '—'}${g.capW.length ? ' · ' + g.capW.map(t => CHESS_GLYPHS['w'+t]).join('') : ''}
@@ -38371,49 +38392,63 @@ function runChessBotTurn() {
     finishChessMatch(isKingInCheck(g.board, 'b') ? 'w' : 'draw', isKingInCheck(g.board, 'b') ? 'checkmate' : 'stalemate');
     return;
   }
+  const diff = g.diff || 'normal';
   const sz = g.size;
   const mid = (sz - 1) / 2;
-  let bestScore = -99999;
-  let bestMoves = [];
+  const scored = [];
 
   for (const mv of moves) {
     const piece = g.board[mv.fr][mv.fc];
     const cap = mv.ep ? g.board[mv.fr][mv.tc] : g.board[mv.tr][mv.tc];
-    let sc = (cap ? CHESS_VALS[cap.t] * 1.4 : 0)
+    let sc = (cap ? CHESS_VALS[cap.t] * (diff === 'easy' ? 0.95 : 1.4) : 0)
       + (2.4 - Math.abs(mv.tr - mid) * 0.45 - Math.abs(mv.tc - mid) * 0.45);
-    if (mv.castle) sc += 12;
+    if (mv.castle) sc += (diff === 'easy' ? 4 : 12);
     if (piece && piece.t === 'P') {
       sc += mv.tr * 0.8;
-      if (mv.tr === sz - 1) sc += 82;
+      if (mv.tr === sz - 1) sc += (diff === 'easy' ? 45 : 82);
     }
     const nb = applyChessMoveSim(g.board, mv.fr, mv.fc, mv.tr, mv.tc, mv, 'Q');
     const nextEp = (sz === 8 && piece && piece.t === 'P' && Math.abs(mv.tr - mv.fr) === 2) ? { r: (mv.fr + mv.tr) / 2, c: mv.fc } : null;
     const wReplies = getAllLegalChessMoves(nb, 'w', g.castling, nextEp);
     if (isKingInCheck(nb, 'w')) {
-      sc += 14;
-      if (!wReplies.length) sc += 5000;
+      sc += (diff === 'easy' ? 6 : 14);
+      if (!wReplies.length) sc += (diff === 'easy' ? 65 : 5000);
     } else if (!wReplies.length) {
-      sc -= 40; // Evitar ahogar si el bot tiene ventaja
+      sc -= 40;
     }
     let maxWCap = 0;
     for (const wm of wReplies) {
       const wc = wm.ep ? nb[wm.fr][wm.tc] : nb[wm.tr][wm.tc];
       if (wc && CHESS_VALS[wc.t] > maxWCap) maxWCap = CHESS_VALS[wc.t];
     }
-    sc -= maxWCap * 0.9;
-    sc += Math.random() * 1.8;
-    if (sc > bestScore) { bestScore = sc; bestMoves = [mv]; }
-    else if (Math.abs(sc - bestScore) < 0.7) bestMoves.push(mv);
+    const dangerFactor = diff === 'easy' ? 0.18 : (diff === 'normal' ? 0.56 : 0.95);
+    const noiseAmp = diff === 'easy' ? 24 : (diff === 'normal' ? 9.5 : 1.8);
+    sc -= maxWCap * dangerFactor;
+    sc += Math.random() * noiseAmp;
+    scored.push({ mv, sc });
   }
 
-  const chosen = pick(bestMoves);
+  scored.sort((a, b) => b.sc - a.sc);
+  let chosen = scored[0].mv;
+  if (diff === 'easy') {
+    const poolSize = Math.min(scored.length, Math.random() < 0.48 ? 6 : 3);
+    chosen = scored[Math.floor(Math.random() * poolSize)].mv;
+  } else if (diff === 'normal') {
+    const topSc = scored[0].sc;
+    const band = scored.filter(x => (topSc - x.sc) <= 6.5).slice(0, 3);
+    chosen = pick(band).mv;
+  } else {
+    const topSc = scored[0].sc;
+    const band = scored.filter(x => (topSc - x.sc) <= 0.75);
+    chosen = pick(band).mv;
+  }
+
   g.thinking = false;
   const didCap = chosen.ep || !!g.board[chosen.tr][chosen.tc];
   g.quip = chosen.castle ? '“¡Me enroco para proteger al Rey! 🏰♟️”'
     : (didCap ? '“¡Aha! ¡Te capturé esa pieza! 😎♟️”' : pick(['“Tu turno, mové tranquilo ♟️”', '“¡Qué linda tarde de ajedrez!”', '“Defendiendo mi rey…”']));
   executeChessMove(chosen.fr, chosen.fc, chosen.tr, chosen.tc, chosen, 'Q');
 }
-
 function finishChessMatch(winner, reason = 'checkmate') {
   stopChessBotTimer();
   const g = chessGame;
@@ -41868,7 +41903,7 @@ function maybeShowV246UpdateNotif() {
     icon: '🎱',
     actorId: 'tomi',
     title: '¡Se inauguró el 2° Piso de Central Perk!',
-    text: 'Subí por la escalera del Café de la Plaza para jugar al Pool 8-Ball y a los Dardos (301/501, Doble Out, lupa y tiro al soltar idéntico a Plato) contra vecinos o en 2P local. ¡También podés visitar y decorar la Casa Quinta!',
+    text: 'Subí por la escalera del Café de la Plaza para jugar al Pool 8-Ball y a los Dardos (301/501, Doble Out, lupa y tiro táctil al soltar) contra vecinos o en 2P local. ¡También podés visitar y decorar la Casa Quinta!',
     consequence: 'Novedad V.24.6 · 2° Piso',
     choices: [
       { label: '🎱 ¡Ir al 2° Piso ahora!', run: () => { enterCafeF2(); } },
@@ -41980,15 +42015,17 @@ function poolGetActiveRivalDefault() {
   return (selectedRivalId && NEIGHBORS[selectedRivalId]) ? selectedRivalId : 'tomi';
 }
 
-function startPoolGame(mode = 'bot', rivalIdOverride = null) {
+function startPoolGame(mode = 'bot', rivalIdOverride = null, diffOverride = null) {
   stopPoolLoop();
   wordleOpen = false;
   const rid = (rivalIdOverride && NEIGHBORS[rivalIdOverride]) ? rivalIdOverride : poolGetActiveRivalDefault();
   const rival = NEIGHBORS[rid] || NEIGHBORS.tomi;
   const p2Input = document.getElementById('game-p2-name');
   const p2Name = mode === 'local' ? ((p2Input && p2Input.value.trim()) || 'Jugador 2') : rival.name;
+  const validDiff = ['easy','normal','hard'].includes(diffOverride) ? diffOverride : (['easy','normal','hard'].includes(poolGame?.diff) ? poolGame.diff : 'normal');
   poolGame = {
     mode,
+    diff: validDiff,
     rivalId: rival.id,
     rival,
     names: [state.para?.name || 'Vos', p2Name],
@@ -42117,13 +42154,19 @@ function renderPoolModal() {
   const callout = poolGetGroupCalloutMeta();
 
   openModal(`
-    <h2>🎱 Pool 8-Ball <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="pool" title="Reglas oficiales Plato">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <h2>🎱 Pool 8-Ball <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="pool" title="Cómo jugar Pool 8-Ball">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
     <div id="game-help-slot"></div>
-    <div style="display:flex;gap:5px;align-items:center;margin-bottom:5px;flex-wrap:wrap;">
+    <div style="display:flex;gap:5px;align-items:center;margin-bottom:4px;flex-wrap:wrap;">
       <button type="button" class="n-btn" style="flex:1;padding:4px 6px;font-size:10.5px;background:${g.mode==='bot'?'var(--butter)':'var(--soft)'};" data-act="poolMode" data-pmode="bot">🤖 Vs. Vecino</button>
       <button type="button" class="n-btn" style="flex:1;padding:4px 6px;font-size:10.5px;background:${g.mode==='local'?'var(--butter)':'var(--soft)'};" data-act="poolMode" data-pmode="local">👥 2 Jugadores</button>
       ${g.mode === 'bot' ? `<select id="pool-rival-sel" style="padding:4px 6px;border:1.8px solid var(--ink);border-radius:10px;font-size:10.5px;font-weight:800;background:var(--card);color:var(--ink);">${rivalOpts}</select>` : ''}
     </div>
+    ${g.mode === 'bot' ? `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:5px;">
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='easy'?'var(--sage)':'var(--soft)'};" data-act="poolSetDiff" data-diff="easy">😊 Fácil</button>
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='normal'?'var(--sage)':'var(--soft)'};" data-act="poolSetDiff" data-diff="normal">🎱 Normal</button>
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='hard'?'var(--sage)':'var(--soft)'};" data-act="poolSetDiff" data-diff="hard">🔥 Difícil</button>
+    </div>` : ''}
 
     <div class="pool-hud-players">
       <div class="pool-pcard ${g.turn === 0 && !g.over ? 'active-turn' : ''}">
@@ -42172,7 +42215,7 @@ function renderPoolModal() {
 
 function bindPoolInputs() {
   const sel = document.getElementById('pool-rival-sel');
-  if (sel) sel.onchange = () => startPoolGame('bot', sel.value);
+  if (sel) sel.onchange = () => startPoolGame('bot', sel.value, poolGame?.diff || 'normal');
   const cv = document.getElementById('pool-canvas');
   const rail = document.getElementById('pool-power-rail');
   if (!cv || !rail || !poolGame) return;
@@ -42744,14 +42787,17 @@ function poolScheduleBotShot() {
       if (bEl) bEl.textContent = g.banner;
     }
 
-    const sharp = (g.rivalId === 'bruno' || g.rivalId === 'tomi') ? 0.022 : 0.044;
+    const diff = g.diff || 'normal';
+    const sharp = diff === 'easy' ? 0.145 : (diff === 'hard' ? 0.018 : 0.068);
+    const pwrJitter = diff === 'easy' ? 0.15 : (diff === 'hard' ? 0.02 : 0.06);
     const jitter = (Math.random() - 0.5) * sharp * 2;
+    const shotPwr = clamp(best.power + (Math.random() - 0.5) * pwrJitter * 2, 0.25, 0.92);
     g.aimAngle = best.angle + jitter;
     poolDraw();
 
     poolBotTimer = setTimeout(() => {
       if (!poolGame || poolGame.over || poolGame.turn !== 1) return;
-      poolShoot(g.aimAngle, best.power);
+      poolShoot(g.aimAngle, shotPwr);
     }, 460);
   }, 580);
 }
@@ -43150,7 +43196,7 @@ function dartsGetCheckoutRoute(rem, doubleOut, dartsLeft = 3) {
   }
 }
 
-function startDartsGame(rule = '301', mode = 'bot', rivalIdOverride = null, doubleOut = false) {
+function startDartsGame(rule = '301', mode = 'bot', rivalIdOverride = null, doubleOut = false, diffOverride = null) {
   stopDartsLoop();
   wordleOpen = false;
   const rid = (rivalIdOverride && NEIGHBORS[rivalIdOverride]) ? rivalIdOverride : poolGetActiveRivalDefault();
@@ -43159,10 +43205,12 @@ function startDartsGame(rule = '301', mode = 'bot', rivalIdOverride = null, doub
   const p2Name = mode === 'local' ? ((p2Input && p2Input.value.trim()) || 'Jugador 2') : rival.name;
   const initScore = rule === '501' ? 501 : 301;
 
+  const validDiff = ['easy','normal','hard'].includes(diffOverride) ? diffOverride : (['easy','normal','hard'].includes(dartsGame?.diff) ? dartsGame.diff : 'normal');
   dartsGame = {
     rule: rule === '501' ? '501' : '301',
     doubleOut: !!doubleOut,
     mode,
+    diff: validDiff,
     rivalId: rival.id,
     rival,
     names: [state.para?.name || 'Vos', p2Name],
@@ -43302,6 +43350,12 @@ function renderDartsModal() {
       <button type="button" class="n-btn" style="padding:4px 6px;font-size:10px;background:${g.mode==='local'?'var(--butter)':'var(--soft)'};" data-act="dartsSetMode" data-pmode="local">👥 2P</button>
       ${g.mode === 'bot' ? `<select id="darts-rival-sel" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);flex:1;min-width:74px;">${rivalOpts}</select>` : ''}
     </div>
+    ${g.mode === 'bot' ? `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:5px;">
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='easy'?'var(--sage)':'var(--soft)'};" data-act="dartsSetDiff" data-diff="easy">😊 Fácil</button>
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='normal'?'var(--sage)':'var(--soft)'};" data-act="dartsSetDiff" data-diff="normal">🎯 Normal</button>
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='hard'?'var(--sage)':'var(--soft)'};" data-act="dartsSetDiff" data-diff="hard">🔥 Difícil</button>
+    </div>` : ''}
 
     <div class="darts-score-grid">
       <div class="darts-pcard ${g.turn === 0 && !g.over ? 'active-turn' : ''}">
@@ -43366,7 +43420,7 @@ function dartsSyncHeaderDom() {
 
 function bindDartsInputs() {
   const sel = document.getElementById('darts-rival-sel');
-  if (sel) sel.onchange = () => startDartsGame(dartsGame.rule, 'bot', sel.value, dartsGame.doubleOut);
+  if (sel) sel.onchange = () => startDartsGame(dartsGame.rule, 'bot', sel.value, dartsGame.doubleOut, dartsGame.diff || 'normal');
   const cv = document.getElementById('darts-canvas');
   if (!cv || !dartsGame) return;
 
@@ -43549,30 +43603,49 @@ function dartsBotThrowOne() {
   const g = dartsGame;
   if (!g || g.over || g.turn !== 1 || g.dartsLeft <= 0 || g.flying) return;
   const rem = g.scores[1];
+  const diff = g.diff || 'normal';
   const co = dartsGetCheckoutRoute(rem, g.doubleOut, g.dartsLeft);
 
-  // En fase de bajada apunta al 20 simple/alto (no siempre Triple 20) y recién busca cierre al bajar de 85
   let targetPt = dartsGetSectorPoint(20, 'single');
-  if (co && co.target && rem <= 85) {
-    targetPt = dartsGetSectorPoint(co.target.num, co.target.ring);
-  } else if (g.doubleOut && rem <= 40 && rem >= 2 && rem % 2 === 0) {
-    targetPt = dartsGetSectorPoint(rem / 2, 'double');
-  } else if (!g.doubleOut && rem <= 20 && rem >= 1) {
-    targetPt = dartsGetSectorPoint(rem, 'single');
+  if (diff === 'hard') {
+    if (co && co.target && rem <= 130) {
+      targetPt = dartsGetSectorPoint(co.target.num, co.target.ring);
+    } else if (g.doubleOut && rem <= 40 && rem >= 2 && rem % 2 === 0) {
+      targetPt = dartsGetSectorPoint(rem / 2, 'double');
+    } else if (!g.doubleOut && rem <= 20 && rem >= 1) {
+      targetPt = dartsGetSectorPoint(rem, 'single');
+    } else {
+      targetPt = dartsGetSectorPoint(Math.random() < 0.78 ? 20 : 19, 'triple');
+    }
+  } else if (diff === 'easy') {
+    if (co && co.target && rem <= 45) {
+      targetPt = dartsGetSectorPoint(co.target.num, co.target.ring);
+    } else if (!g.doubleOut && rem <= 20 && rem >= 1) {
+      targetPt = dartsGetSectorPoint(rem, 'single');
+    } else {
+      const easySectors = [20, 18, 16, 14, 12, 19, 15];
+      targetPt = dartsGetSectorPoint(easySectors[Math.floor(Math.random() * easySectors.length)], 'single');
+    }
   } else {
-    const highSectors = [20, 20, 19, 18, 20];
-    const sec = highSectors[Math.floor(Math.random() * highSectors.length)];
-    targetPt = dartsGetSectorPoint(sec, 'single');
+    if (co && co.target && rem <= 85) {
+      targetPt = dartsGetSectorPoint(co.target.num, co.target.ring);
+    } else if (g.doubleOut && rem <= 40 && rem >= 2 && rem % 2 === 0) {
+      targetPt = dartsGetSectorPoint(rem / 2, 'double');
+    } else if (!g.doubleOut && rem <= 20 && rem >= 1) {
+      targetPt = dartsGetSectorPoint(rem, 'single');
+    } else {
+      const highSectors = [20, 20, 19, 18, 20];
+      targetPt = dartsGetSectorPoint(highSectors[Math.floor(Math.random() * highSectors.length)], 'single');
+    }
   }
 
-  const spread = (g.rivalId === 'bruno') ? 19 : ((g.rivalId === 'tomi') ? 21 : 25);
+  const spread = diff === 'easy' ? 42 : (diff === 'hard' ? 11.5 : 24);
   const ang = Math.random() * Math.PI * 2;
   const rad = Math.random() * spread;
   const tx = clamp(targetPt.x + Math.cos(ang) * rad, 22, DARTS_CW - 22);
   const ty = clamp(targetPt.y + Math.sin(ang) * rad, 38, DARTS_CY + DARTS_R_RIM - 4);
   dartsLaunchFlight(tx, ty, 1);
 }
-
 function dartsRunBotTurn() {
   const g = dartsGame;
   if (!g || g.over || g.turn !== 1) return;
@@ -44001,8 +44074,10 @@ function dartsDraw() {
 
 /* ---------------------------------------------------------
    FÚTBOL DE CHAPAS (TABLE SOCCER EN LA PLAZA)
-   1 tiro por turno, sin pases, gradas laterales, banderines,
-   fichas con aro metálico + emblema + halo activo y cartel GOAL.
+   Mecánica de pases por turnos:
+   - Si tu pelota/ficha choca con un compañero sin tocar rival -> ¡Pase exitoso! Recuperás el turno.
+   - Si no llegás a un compañero o chocás con un rival -> Pase fallido, cambia el turno.
+   - 3 niveles de dificultad (Fácil / Normal / Difícil).
    --------------------------------------------------------- */
 const SOC_CW = 272, SOC_CH = 416;
 const SOC_L = 22, SOC_R = 250, SOC_T = 30, SOC_B = 386;
@@ -44012,6 +44087,7 @@ const SOC_GL = (SOC_CW - SOC_GOAL_W) / 2;
 const SOC_GR = (SOC_CW + SOC_GOAL_W) / 2;
 const SOC_DISC_R = 14.5;
 const SOC_BALL_R = 8.8;
+const SOC_MAX_PASS_CHAIN = 4;
 
 let soccerGame = null;
 let soccerRaf = null;
@@ -44088,7 +44164,7 @@ function soccerCreateFormation(kickoffTeam = 0) {
   return { discs, ball };
 }
 
-function startPlazaSoccerGame(mode = 'bot', rivalIdOverride = null, targetGoals = 3, _unused1 = null, myClubOverride = null, oppClubOverride = null) {
+function startPlazaSoccerGame(mode = 'bot', rivalIdOverride = null, targetGoals = 3, diffOverride = null, myClubOverride = null, oppClubOverride = null, passModeOverride = null) {
   stopSoccerLoop();
   wordleOpen = false;
   const fNids = ['bruno', 'milo', 'tomi', 'ricky', 'mateo'].filter(id => NEIGHBORS[id]);
@@ -44100,6 +44176,8 @@ function startPlazaSoccerGame(mode = 'bot', rivalIdOverride = null, targetGoals 
   const p2Name = mode === 'local' ? ((p2Input && p2Input.value.trim()) || 'Jugador 2') : rival.name;
 
   const validGoals = Number(targetGoals) === 5 ? 5 : 3;
+  const validDiff = ['easy','normal','hard'].includes(diffOverride) ? diffOverride : (['easy','normal','hard'].includes(soccerGame?.diff) ? soccerGame.diff : 'normal');
+  const passMode = typeof passModeOverride === 'boolean' ? passModeOverride : (soccerGame ? soccerGame.passMode : true);
   const list = (typeof ARG_CLUBS !== 'undefined' && Array.isArray(ARG_CLUBS)) ? ARG_CLUBS : [];
   const defaultMyClub = (state.para?.clubId && list.some(c => c.id === state.para.clubId)) ? state.para.clubId : 'boca';
   const myClubId = (myClubOverride && list.some(c => c.id === myClubOverride)) ? myClubOverride : defaultMyClub;
@@ -44113,6 +44191,8 @@ function startPlazaSoccerGame(mode = 'bot', rivalIdOverride = null, targetGoals 
 
   soccerGame = {
     mode,
+    diff: validDiff,
+    passMode,
     rivalId: rival.id,
     rival,
     targetGoals: validGoals,
@@ -44123,6 +44203,11 @@ function startPlazaSoccerGame(mode = 'bot', rivalIdOverride = null, targetGoals 
     colors: soccerGetClubPalette(myClubId, oppClubId),
     scores: [0, 0],
     turn: 0,
+    passChain: 0,
+    lastPassReceiverId: null,
+    passFlashText: '',
+    passFlashUntil: 0,
+    shotEvents: null,
     discs: setup.discs,
     ball: setup.ball,
     dragDisc: null,
@@ -44133,10 +44218,12 @@ function startPlazaSoccerGame(mode = 'bot', rivalIdOverride = null, targetGoals 
     goalBanner: '',
     over: false,
     winner: null,
-    banner: `Tu turno · Goles para ganar: ${validGoals} · Arrastrá una ficha y soltá.`,
+    banner: passMode
+      ? `Tu turno · ⚡ Con Pases: chocá con un compañero (sin tocar rival) para seguir tirando.`
+      : `Tu turno · Goles para ganar: ${validGoals} · Arrastrá una ficha y soltá.`,
     botLine: mode === 'bot'
-      ? `${rival.name} (${oppClub.badge} ${oppClub.short}): "¡A ${validGoals} goles! 1 tiro por turno ⚽"`
-      : `👥 2 Jugadores · A ${validGoals} goles`
+      ? `${rival.name} (${oppClub.badge} ${oppClub.short}): "¡A ${validGoals} goles! ${passMode ? 'Tocá pases con tus compañeros para avanzar ⚡⚽' : '1 tiro por turno ⚽'}"`
+      : `👥 2 Jugadores · A ${validGoals} goles · ${passMode ? '⚡ Con Pases' : '🎯 1 Tiro'}`
   };
   renderSoccerModal();
   soccerDraw();
@@ -44160,7 +44247,7 @@ function renderSoccerModal() {
     <h2>⚽ Fútbol <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-ghelp="soccer" title="Cómo jugar Fútbol">?</button><button class="close-x" data-act="closeModal">×</button></span></h2>
     <div id="game-help-slot"></div>
 
-    <div style="background:#263c2c;color:#fffdf9;border:2px solid var(--ink);border-radius:16px;padding:7px 9px;margin-bottom:6px;box-shadow:0 3px 0 rgba(59,35,44,0.22);">
+    <div style="background:#263c2c;color:#fffdf9;border:2px solid var(--ink);border-radius:16px;padding:7px 9px;margin-bottom:5px;box-shadow:0 3px 0 rgba(59,35,44,0.22);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
         <div style="display:flex;align-items:center;gap:5px;min-width:0;flex:1;">
           <span style="width:8px;height:8px;border-radius:50%;background:${isTurn0?'#52d67a':'#94a3b8'};display:inline-block;flex-shrink:0;"></span>
@@ -44175,18 +44262,26 @@ function renderSoccerModal() {
         </div>
       </div>
       <div style="text-align:center;font-size:10px;font-weight:800;color:#d6eadc;margin-top:2px;">
-        Goles para ganar: <b>${g.targetGoals}</b> · ${c0.badge} ${escapeHtml(c0.short)} vs ${c1.badge} ${escapeHtml(c1.short)}
+        A <b>${g.targetGoals}</b> goles · ${g.passMode ? `⚡ Pases: <b>${g.passChain}/${SOC_MAX_PASS_CHAIN}</b>` : '🎯 1 Tiro'} · ${c0.badge} ${escapeHtml(c0.short)} vs ${c1.badge} ${escapeHtml(c1.short)}
       </div>
     </div>
 
     <div style="display:flex;gap:4px;margin-bottom:4px;flex-wrap:wrap;align-items:center;">
-      <button type="button" class="n-btn" style="padding:3px 7px;font-size:10px;background:${g.targetGoals===3?'var(--sage)':'var(--soft)'};" data-act="soccerSetGoals" data-goals="3">3 Goles</button>
-      <button type="button" class="n-btn" style="padding:3px 7px;font-size:10px;background:${g.targetGoals===5?'var(--sage)':'var(--soft)'};" data-act="soccerSetGoals" data-goals="5">5 Goles</button>
-      <button type="button" class="n-btn" style="padding:3px 7px;font-size:10px;background:${g.mode==='bot'?'var(--lav)':'var(--soft)'};" data-act="soccerSetMode" data-pmode="bot">🤖 Vs. Vecino</button>
-      <button type="button" class="n-btn" style="padding:3px 7px;font-size:10px;background:${g.mode==='local'?'var(--lav)':'var(--soft)'};" data-act="soccerSetMode" data-pmode="local">👥 2P</button>
+      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.passMode?'var(--butter)':'var(--soft)'};" data-act="soccerTogglePassMode">${g.passMode ? '⚡ Con Pases' : '🎯 1 Tiro'}</button>
+      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.targetGoals===3?'var(--sage)':'var(--soft)'};" data-act="soccerSetGoals" data-goals="3">3 Goles</button>
+      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.targetGoals===5?'var(--sage)':'var(--soft)'};" data-act="soccerSetGoals" data-goals="5">5 Goles</button>
+      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.mode==='bot'?'var(--lav)':'var(--soft)'};" data-act="soccerSetMode" data-pmode="bot">🤖 Bot</button>
+      <button type="button" class="n-btn" style="padding:3px 6px;font-size:10px;background:${g.mode==='local'?'var(--lav)':'var(--soft)'};" data-act="soccerSetMode" data-pmode="local">👥 2P</button>
     </div>
 
-    <div style="display:grid;grid-template-columns:${g.mode === 'bot' ? '1fr 1fr 0.9fr' : '1fr 1fr'};gap:4px;margin-bottom:5px;align-items:center;">
+    ${g.mode === 'bot' ? `
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px;">
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='easy'?'var(--sage)':'var(--soft)'};" data-act="soccerSetDiff" data-diff="easy">😊 Fácil</button>
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='normal'?'var(--sage)':'var(--soft)'};" data-act="soccerSetDiff" data-diff="normal">⚽ Normal</button>
+      <button type="button" class="n-btn" style="padding:3px 4px;font-size:10px;background:${g.diff==='hard'?'var(--sage)':'var(--soft)'};" data-act="soccerSetDiff" data-diff="hard">🔥 Difícil</button>
+    </div>` : ''}
+
+    <div style="display:grid;grid-template-columns:${g.mode === 'bot' ? '1fr 1fr 0.9fr' : '1fr 1fr'};gap:4px;margin-bottom:4px;align-items:center;">
       <select id="soccer-myclub-sel" title="Tu equipo" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);">${myClubOpts}</select>
       <select id="soccer-oppclub-sel" title="Equipo rival" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);">${oppClubOpts}</select>
       ${g.mode === 'bot' ? `<select id="soccer-rival-sel" title="Vecino rival" style="padding:3px 5px;border:1.8px solid var(--ink);border-radius:9px;font-size:10px;font-weight:800;background:var(--card);color:var(--ink);">${rivalOpts}</select>` : ''}
@@ -44211,19 +44306,19 @@ function renderSoccerModal() {
 function bindSoccerInputs() {
   const selRival = document.getElementById('soccer-rival-sel');
   if (selRival) {
-    selRival.onchange = () => startPlazaSoccerGame('bot', selRival.value, soccerGame.targetGoals, null, soccerGame.myClubId, soccerGame.oppClubId);
+    selRival.onchange = () => startPlazaSoccerGame('bot', selRival.value, soccerGame.targetGoals, soccerGame.diff, soccerGame.myClubId, soccerGame.oppClubId, soccerGame.passMode);
   }
   const selMyClub = document.getElementById('soccer-myclub-sel');
   if (selMyClub) {
     selMyClub.onchange = () => {
       const nextMy = selMyClub.value;
       const nextOpp = soccerGame.oppClubId === nextMy ? soccerPickOpponentClub(nextMy, soccerGame.rivalId) : soccerGame.oppClubId;
-      startPlazaSoccerGame(soccerGame.mode, soccerGame.rivalId, soccerGame.targetGoals, null, nextMy, nextOpp);
+      startPlazaSoccerGame(soccerGame.mode, soccerGame.rivalId, soccerGame.targetGoals, soccerGame.diff, nextMy, nextOpp, soccerGame.passMode);
     };
   }
   const selOppClub = document.getElementById('soccer-oppclub-sel');
   if (selOppClub) {
-    selOppClub.onchange = () => startPlazaSoccerGame(soccerGame.mode, soccerGame.rivalId, soccerGame.targetGoals, null, soccerGame.myClubId, selOppClub.value);
+    selOppClub.onchange = () => startPlazaSoccerGame(soccerGame.mode, soccerGame.rivalId, soccerGame.targetGoals, soccerGame.diff, soccerGame.myClubId, selOppClub.value, soccerGame.passMode);
   }
 
   const cv = document.getElementById('soccer-canvas');
@@ -44318,6 +44413,13 @@ function soccerLaunchDisc(disc, angle, power01) {
   disc.vx = Math.cos(angle) * speed;
   disc.vy = Math.sin(angle) * speed;
   g.moving = true;
+  g.shotEvents = {
+    shooterId: disc.id,
+    team: disc.team,
+    hitTeammate: false,
+    hitOpponent: false,
+    receiverId: null
+  };
   playTone(250 + power01 * 170, 0.06, 'triangle', 0.065, 150);
 
   const tick = () => {
@@ -44346,6 +44448,7 @@ function soccerStepPhysics() {
   const discs = g.discs;
   const ball = g.ball;
   const all = [...discs, ball];
+  const ev = g.shotEvents;
   const SUBS = 8;
   const dt = 1 / SUBS;
   const posts = [
@@ -44431,6 +44534,29 @@ function soccerStepPhysics() {
             a.vy -= (imp / massA) * ny;
             b.vx += (imp / massB) * nx;
             b.vy += (imp / massB) * ny;
+
+            // Registro de pases y choques con rivales durante el turno
+            if (ev) {
+              if (a === ball || b === ball) {
+                const discHit = (a === ball) ? b : a;
+                if (discHit.team !== ev.team) {
+                  ev.hitOpponent = true;
+                } else if (discHit.id !== ev.shooterId) {
+                  ev.hitTeammate = true;
+                  ev.receiverId = discHit.id;
+                }
+              } else {
+                // Choque ficha con ficha
+                if (a.team !== b.team) {
+                  ev.hitOpponent = true;
+                } else if (a.team === ev.team && (a.id === ev.shooterId || b.id === ev.shooterId)) {
+                  const other = (a.id === ev.shooterId) ? b : a;
+                  ev.hitTeammate = true;
+                  ev.receiverId = other.id;
+                }
+              }
+            }
+
             if (a === ball || b === ball) playTone(360, 0.045, 'sine', 0.05, 240);
             else playTone(210, 0.035, 'triangle', 0.035, 150);
           }
@@ -44458,6 +44584,8 @@ function soccerHandleGoal(scoringTeam) {
   const g = soccerGame;
   if (!g) return;
   g.scores[scoringTeam]++;
+  g.passChain = 0;
+  g.lastPassReceiverId = null;
   g.goalPause = true;
   const clubWin = g.clubs[scoringTeam];
   g.goalBanner = `⚽ ¡GOAL DE ${clubWin.short.toUpperCase()}!`;
@@ -44484,12 +44612,14 @@ function soccerHandleGoal(scoringTeam) {
     g.discs = setup.discs;
     g.ball = setup.ball;
     g.turn = concededTeam;
+    g.passChain = 0;
+    g.lastPassReceiverId = null;
     g.goalPause = false;
     g.goalBanner = '';
     const cTurn = g.clubs[g.turn];
     g.banner = g.mode === 'bot' && g.turn === 1
       ? `⏳ Saca del medio ${cTurn.badge} ${g.names[1]}…`
-      : `Tu turno · Goles para ganar: ${g.targetGoals} · Arrastrá una ficha y soltá.`;
+      : `Tu turno · ${g.passMode ? '⚡ Armá pases con tus compañeros para seguir tirando.' : 'Arrastrá una ficha y soltá.'}`;
     renderSoccerModal();
     soccerDraw();
     if (g.mode === 'bot' && g.turn === 1) soccerScheduleBotShot();
@@ -44499,11 +44629,43 @@ function soccerHandleGoal(scoringTeam) {
 function soccerAfterShot() {
   const g = soccerGame;
   if (!g || g.over) return;
+  const ev = g.shotEvents;
+  g.shotEvents = null;
+
+  // Evaluar si hubo pase exitoso en modo Con Pases
+  if (g.passMode && ev && ev.hitTeammate && !ev.hitOpponent && g.passChain < SOC_MAX_PASS_CHAIN) {
+    g.passChain++;
+    g.lastPassReceiverId = ev.receiverId;
+    g.passFlashText = `⚡ ¡PASE EXITOSO! (${g.passChain}/${SOC_MAX_PASS_CHAIN})`;
+    g.passFlashUntil = performance.now() + 1150;
+    sfx.happy();
+    const cKeep = g.clubs[g.turn];
+    g.banner = g.mode === 'bot' && g.turn === 1
+      ? `⚡ ¡Pase de ${cKeep.badge} ${g.names[1]} (${g.passChain}/${SOC_MAX_PASS_CHAIN})! Vuelve a tirar…`
+      : `⚡ ¡Pase exitoso (${g.passChain}/${SOC_MAX_PASS_CHAIN})! Recuperaste el turno · Seguí buscando el gol.`;
+    renderSoccerModal();
+    soccerDraw();
+    if (g.mode === 'bot' && g.turn === 1) soccerScheduleBotShot();
+    return;
+  }
+
+  // Pase fallido, choque con rival o modo 1 tiro -> cambia el turno
+  const prevHitRival = !!(g.passMode && ev && ev.hitOpponent);
+  const reachedCap = !!(g.passMode && ev && ev.hitTeammate && !ev.hitOpponent && g.passChain >= SOC_MAX_PASS_CHAIN);
+  g.passChain = 0;
+  g.lastPassReceiverId = null;
   g.turn = 1 - g.turn;
   const cNext = g.clubs[g.turn];
-  g.banner = g.mode === 'bot' && g.turn === 1
-    ? `⏳ Turno rival · ${cNext.badge} ${g.names[1]}…`
-    : `Tu turno · Goles para ganar: ${g.targetGoals} · Arrastrá una ficha y soltá.`;
+
+  if (g.mode === 'bot' && g.turn === 1) {
+    g.banner = prevHitRival
+      ? `🛑 Choque con rival · Turno de ${cNext.badge} ${g.names[1]}…`
+      : (reachedCap ? `⚡ Límite de pases · Turno de ${cNext.badge} ${g.names[1]}…` : `⏳ Turno rival · ${cNext.badge} ${g.names[1]}…`);
+  } else {
+    g.banner = prevHitRival
+      ? `🛑 El rival chocó · ¡Tu turno! Armá pases para buscar el gol.`
+      : `Tu turno · ${g.passMode ? '⚡ Chocá con un compañero (sin rival) para encadenar pases.' : 'Arrastrá una ficha y soltá.'}`;
+  }
   renderSoccerModal();
   soccerDraw();
   if (g.mode === 'bot' && g.turn === 1) soccerScheduleBotShot();
@@ -44513,14 +44675,20 @@ function soccerScheduleBotShot() {
   const g = soccerGame;
   if (!g || g.over || g.turn !== 1) return;
   const cOpp = g.clubs[1];
-  g.botLine = `${g.rival.name} (${cOpp.badge}) apunta hacia el arco… ⚽`;
+  const diff = g.diff || 'normal';
+  g.botLine = g.passChain > 0
+    ? `${g.rival.name} (${cOpp.badge}) encadena pase ${g.passChain}/${SOC_MAX_PASS_CHAIN}… ⚡⚽`
+    : `${g.rival.name} (${cOpp.badge}) busca el mejor tiro… ⚽`;
 
   soccerBotTimer = setTimeout(() => {
     if (!soccerGame || soccerGame.over || soccerGame.turn !== 1) return;
     const myDiscs = g.discs.filter(d => d.team === 1);
     const ball = g.ball;
 
-    const goalX = SOC_CW / 2 + (Math.random() - 0.5) * 44;
+    // En Normal/Difícil con Pases, si ninguna ficha está detrás de la pelota, puede intentar pase entre compañeros para avanzar
+    let chosenDisc = null, rawAng = Math.PI / 2, pwr = 0.65;
+
+    const goalX = SOC_CW / 2 + (Math.random() - 0.5) * (diff === 'easy' ? 76 : (diff === 'hard' ? 28 : 48));
     const goalY = SOC_B + 10;
     const toGoalAng = Math.atan2(goalY - ball.y, goalX - ball.x);
     const contactDist = SOC_DISC_R + SOC_BALL_R;
@@ -44532,22 +44700,39 @@ function soccerScheduleBotShot() {
     for (const d of myDiscs) {
       const distToAim = Math.hypot(aimX - d.x, aimY - d.y);
       const shotAng = Math.atan2(aimY - d.y, aimX - d.x);
-      const behindBonus = d.y < ball.y ? 68 : -30;
-      const alignDot = Math.cos(shotAng - toGoalAng) * 55;
-      const sc = behindBonus + alignDot - distToAim * 0.35;
+      const behindBonus = d.y < ball.y ? 70 : -35;
+      const alignDot = Math.cos(shotAng - toGoalAng) * 58;
+      const sc = behindBonus + alignDot - distToAim * 0.35 + (diff === 'easy' ? Math.random() * 55 : 0);
       if (sc > bestScore) {
         bestScore = sc;
         bestDisc = d;
       }
     }
 
-    const rawAng = Math.atan2(aimY - bestDisc.y, aimX - bestDisc.x);
-    const sharp = (g.rivalId === 'bruno' || g.rivalId === 'milo') ? 0.055 : 0.095;
-    const finalAng = rawAng + (Math.random() - 0.5) * sharp * 2;
-    const dist = Math.hypot(aimX - bestDisc.x, aimY - bestDisc.y);
-    const pwr = clamp(0.46 + dist / 220, 0.42, 0.90);
+    // Intento táctico de pase en Difícil/Normal si está habilitado el modo pases y el tiro directo está complicado
+    const tryPassChance = diff === 'hard' ? 0.55 : (diff === 'normal' ? 0.25 : 0.08);
+    if (g.passMode && g.passChain < 2 && bestScore < 45 && Math.random() < tryPassChance) {
+      const forwardMate = myDiscs
+        .filter(d => d.id !== bestDisc.id && d.y > bestDisc.y + 15)
+        .sort((a, b) => b.y - a.y)[0];
+      if (forwardMate) {
+        chosenDisc = bestDisc;
+        rawAng = Math.atan2(forwardMate.y - bestDisc.y, forwardMate.x - bestDisc.x);
+        const pDist = Math.hypot(forwardMate.x - bestDisc.x, forwardMate.y - bestDisc.y);
+        pwr = clamp(0.32 + pDist / 230, 0.32, 0.72);
+      }
+    }
 
-    soccerLaunchDisc(bestDisc, finalAng, pwr);
+    if (!chosenDisc) {
+      chosenDisc = bestDisc;
+      rawAng = Math.atan2(aimY - bestDisc.y, aimX - bestDisc.x);
+      const dist = Math.hypot(aimX - bestDisc.x, aimY - bestDisc.y);
+      pwr = clamp((diff === 'easy' ? 0.34 : 0.46) + dist / 220, 0.35, diff === 'easy' ? 0.72 : 0.90);
+    }
+
+    const sharp = diff === 'easy' ? 0.22 : (diff === 'hard' ? 0.038 : 0.095);
+    const finalAng = rawAng + (Math.random() - 0.5) * sharp * 2;
+    soccerLaunchDisc(chosenDisc, finalAng, pwr);
   }, 620);
 }
 
@@ -44642,7 +44827,8 @@ function soccerDraw() {
   const g = soccerGame;
   const cx = SOC_CW / 2;
   const cy = (SOC_T + SOC_B) / 2;
-  const nowSec = performance.now() / 1000;
+  const nowMs = performance.now();
+  const nowSec = nowMs / 1000;
   const pulse = 0.5 + 0.5 * Math.sin(nowSec * 5.2);
 
   ctx.clearRect(0, 0, SOC_CW, SOC_CH);
@@ -44736,6 +44922,7 @@ function soccerDraw() {
     ctx.fill();
   });
 
+  // Aiming arrow & pass target highlights
   if (g.dragDisc && g.aimPower > 0.04) {
     const d = g.dragDisc;
     const len = 26 + g.aimPower * 64;
@@ -44744,12 +44931,12 @@ function soccerDraw() {
     const pCol = g.aimPower > 0.78 ? '#ff6b7a' : (g.aimPower > 0.42 ? '#ffe066' : '#7ef29d');
 
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 253, 249, 0.55)';
+    ctx.strokeStyle = 'rgba(255, 253, 249, 0.58)';
     ctx.lineWidth = 1.6;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     ctx.moveTo(d.x, d.y);
-    ctx.lineTo(d.x + Math.cos(g.aimAngle) * (len + 55), d.y + Math.sin(g.aimAngle) * (len + 55));
+    ctx.lineTo(d.x + Math.cos(g.aimAngle) * (len + 58), d.y + Math.sin(g.aimAngle) * (len + 58));
     ctx.stroke();
     ctx.setLineDash([]);
 
@@ -44775,13 +44962,20 @@ function soccerDraw() {
     const tc = g.colors[d.team];
     const club = g.clubs[d.team];
     const glowActive = isHumanTurn && d.team === g.turn;
+    const isPassReceiver = g.passMode && g.lastPassReceiverId === d.id && g.passChain > 0;
+    const isPassOption = g.passMode && g.dragDisc && g.dragDisc.id !== d.id && d.team === g.dragDisc.team;
 
     if (glowActive) {
       ctx.save();
-      const rGlow = d.r + 5.5 + pulse * 3;
+      const rGlow = d.r + (isPassReceiver ? 8 : 5.5) + pulse * 3;
       const hg = ctx.createRadialGradient(d.x, d.y, d.r * 0.65, d.x, d.y, rGlow);
-      hg.addColorStop(0, `rgba(185, 255, 214, ${0.55 + pulse * 0.25})`);
-      hg.addColorStop(1, 'rgba(185, 255, 214, 0)');
+      if (isPassReceiver) {
+        hg.addColorStop(0, `rgba(255, 224, 102, ${0.75 + pulse * 0.2})`);
+        hg.addColorStop(1, 'rgba(255, 224, 102, 0)');
+      } else {
+        hg.addColorStop(0, `rgba(185, 255, 214, ${0.55 + pulse * 0.25})`);
+        hg.addColorStop(1, 'rgba(185, 255, 214, 0)');
+      }
       ctx.fillStyle = hg;
       ctx.beginPath();
       ctx.arc(d.x, d.y, rGlow, 0, Math.PI * 2);
@@ -44789,8 +44983,19 @@ function soccerDraw() {
 
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r + 2.4 + pulse * 1.2, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 253, 249, ${0.72 + pulse * 0.25})`;
+      ctx.strokeStyle = isPassReceiver ? '#ffe066' : `rgba(255, 253, 249, ${0.72 + pulse * 0.25})`;
+      ctx.lineWidth = isPassReceiver ? 2.4 : 1.8;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (isPassOption) {
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#ffe066';
       ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r + 5, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
@@ -44866,6 +45071,21 @@ function soccerDraw() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(g.goalBanner, cx, cy);
+    ctx.restore();
+  } else if (g.passFlashText && nowMs < g.passFlashUntil) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(25, 42, 32, 0.88)';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(24, cy - 20, SOC_CW - 48, 40, 12) : ctx.rect(24, cy - 20, SOC_CW - 48, 40);
+    ctx.fill();
+    ctx.strokeStyle = '#ffe066';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#ffe066';
+    ctx.font = 'bold 13px Fredoka, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(g.passFlashText, cx, cy);
     ctx.restore();
   }
 }
