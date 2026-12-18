@@ -3920,7 +3920,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨🔓💞 Mini Para · V.36</div>
+    <div class="start-badge">✨😱😴 Mini Para · V.36.1</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -15646,7 +15646,7 @@ function renderEntities() {
   paraEl.id = 'room-para-actor';
   const isFirePanic = !visitingHouseId && typeof activeFire !== 'undefined' && activeFire && activeFire.active && activeFire.phase === 'burning';
   const isBurglarAlert = !visitingHouseId && typeof activeBurglar !== 'undefined' && activeBurglar && activeBurglar.active;
-  paraEl.className = 'entity character' + ((state.para.walkFrame || 0) > 0 ? ' walking' : '') + (isFirePanic ? ' panic-shake' : '');
+  paraEl.className = 'entity character' + ((state.para.walkFrame || 0) > 0 ? ' walking' : '') + ((isFirePanic || isBurglarAlert) ? ' panic-shake' : '');
   const px = (isCafe && activeDate) ? 2.0 : state.para.x;
   const py = (isCafe && activeDate) ? 1.1 : state.para.y;
   Object.assign(paraEl.style, posStyle(px, py));
@@ -15669,7 +15669,7 @@ function renderEntities() {
   paraEl.style.zIndex = String(8 + Math.round(py) * 3);
   const inPoolPartyNow = !visitingHouseId && !!(state.seasons && state.seasons.poolParty && state.seasons.poolParty.active);
   const paraRenderObj = inPoolPartyNow ? { ...state.para, swimwear: true } : state.para;
-  paraEl.innerHTML = `${lowNeedMsg ? `<div class="speech-bubble">${escapeHtml(lowNeedMsg)}</div>` : ''}<div class="room-svg-slot">${renderParaSVG(paraRenderObj, activeGridSize()>=8?40:(activeGridSize()===7?45:50), isFirePanic ? { shocked: true } : null)}</div>`;
+  paraEl.innerHTML = `${lowNeedMsg ? `<div class="speech-bubble">${escapeHtml(lowNeedMsg)}</div>` : ''}<div class="room-svg-slot">${renderParaSVG(paraRenderObj, activeGridSize()>=8?40:(activeGridSize()===7?45:50), (isFirePanic || isBurglarAlert) ? { shocked: true } : null)}</div>`;
   layer.appendChild(paraEl);
 
   // Ajustar globos de diálogo en bordes laterales para que ninguna frase se recorte
@@ -50872,10 +50872,19 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const isPlayer = (typeof state !== 'undefined' && state && state.para && (data === state.para || (!data.id && !data.nid && data.name === state.para.name)));
 
     let mood = data.emote || 'happy';
-    if (!data.emote && moodMode !== 'neutral' && isPlayer) {
-      if (state.health && state.health.sick) mood = 'sick';
-      else if (state.stats && (state.stats.energy < 25 || state.stats.hunger < 25)) mood = 'tired';
-      else if (state.stats && state.stats.fun > 85 && state.stats.social > 75) mood = 'radiant';
+    if (moodMode && typeof moodMode === 'object' && moodMode.shocked) {
+      mood = 'shocked';
+    } else if (!data.emote && moodMode !== 'neutral' && isPlayer) {
+      const _pm = typeof getPlayerMood === 'function' ? getPlayerMood() : null;
+      if (_pm && _pm.id && _pm.id !== 'good') {
+        mood = _pm.id === 'angry_cup' ? 'argue' : _pm.id;
+      } else if (state.health && state.health.sick) {
+        mood = 'sick';
+      } else if (state.stats && (state.stats.energy < 35)) {
+        mood = 'tired';
+      } else if (state.stats && state.stats.fun > 85 && state.stats.social > 75) {
+        mood = 'radiant';
+      }
     }
 
     const hairLayers = buildHairLayers(hairStyle, hair, hairDark, hairLight, skin, ink, sw, isMini, uid, isMasc);
@@ -50886,12 +50895,46 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       : `<path d="M44.6 37.0 Q49.2 34.8 53.8 36.6 M66.2 36.6 Q70.8 34.8 75.4 37.0" fill="none" stroke="${hairDark}" stroke-width="${browW}" stroke-linecap="round"/>`;
     if (mood === 'argue') {
       browsSvg = `<path d="M44.2 35.2 L54.6 39.2 M75.8 35.2 L65.4 39.2" fill="none" stroke="${hairDark}" stroke-width="2.6" stroke-linecap="round"/>`;
-    } else if (mood === 'awkward') {
-      browsSvg = `<path d="M44.2 38.0 Q49.5 35.6 54.2 35.2 M75.8 38.0 Q70.5 35.6 65.8 35.2" fill="none" stroke="${hairDark}" stroke-width="2.1" stroke-linecap="round"/>`;
+    } else if (mood === 'shocked') {
+      browsSvg = `<path d="M43.5 34.2 Q49.0 30.8 54.2 34.5 M65.8 34.5 Q71.0 30.8 76.5 34.2" fill="none" stroke="${hairDark}" stroke-width="2.3" stroke-linecap="round"/>`;
+    } else if (mood === 'awkward' || mood === 'bladder' || mood === 'hungry' || mood === 'sick') {
+      browsSvg = `<path d="M44.2 38.2 Q49.5 35.4 54.2 34.8 M75.8 38.2 Q70.5 35.4 65.8 34.8" fill="none" stroke="${hairDark}" stroke-width="2.1" stroke-linecap="round"/>`;
+    } else if (mood === 'bored' || mood === 'tired') {
+      browsSvg = `<path d="M44.5 37.8 L53.8 37.8 M66.2 37.8 L75.5 37.8" fill="none" stroke="${hairDark}" stroke-width="2.0" stroke-linecap="round"/>`;
+    } else if (mood === 'dirty') {
+      browsSvg = `<path d="M44.2 35.8 L54.0 38.2 M75.8 35.8 L66.0 38.2" fill="none" stroke="${hairDark}" stroke-width="2.2" stroke-linecap="round"/>`;
     }
 
     let eyesSvg = '';
-    if (mood === 'radiant' || mood === 'blush') {
+    if (mood === 'shocked') {
+      eyesSvg = `
+        <g class="mp-eyes">
+          <ellipse cx="49.0" cy="44.8" rx="4.4" ry="5.0" fill="#ffffff" stroke="${ink}" stroke-width="1.7"/>
+          <ellipse cx="71.0" cy="44.8" rx="4.4" ry="5.0" fill="#ffffff" stroke="${ink}" stroke-width="1.7"/>
+          <circle cx="49.0" cy="45.0" r="1.7" fill="#2c1d18"/>
+          <circle cx="71.0" cy="45.0" r="1.7" fill="#2c1d18"/>
+        </g>`;
+    } else if (mood === 'bladder') {
+      eyesSvg = `
+        <path d="M44.5 42.5 L53.2 45.2 L44.5 47.6" fill="none" stroke="#3d241c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M75.5 42.5 L66.8 45.2 L75.5 47.6" fill="none" stroke="#3d241c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    } else if (mood === 'dirty') {
+      eyesSvg = `
+        <path d="M44.5 44.0 Q49.0 47.5 53.5 44.0" fill="none" stroke="#3d241c" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M66.5 44.0 Q71.0 47.5 75.5 44.0" fill="none" stroke="#3d241c" stroke-width="2.3" stroke-linecap="round"/>`;
+    } else if (mood === 'bored') {
+      eyesSvg = `
+        <g class="mp-eyes">
+          <ellipse cx="50.5" cy="45.6" rx="2.9" ry="2.4" fill="#3d241c"/>
+          <ellipse cx="72.5" cy="45.6" rx="2.9" ry="2.4" fill="#3d241c"/>
+          <line x1="44.2" y1="43.2" x2="53.8" y2="43.2" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>
+          <line x1="66.2" y1="43.2" x2="75.8" y2="43.2" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>
+        </g>`;
+    } else if (mood === 'sick') {
+      eyesSvg = `
+        <path d="M44.8 43.2 L53.2 47.2 M53.2 43.2 L44.8 47.2" fill="none" stroke="#4e3932" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M66.8 43.2 L75.2 47.2 M75.2 43.2 L66.8 47.2" fill="none" stroke="#4e3932" stroke-width="2.1" stroke-linecap="round"/>`;
+    } else if (mood === 'radiant' || mood === 'blush') {
       eyesSvg = `
         <path d="M44.0 45.4 Q49.0 40.4 54.0 45.4" fill="none" stroke="#3d241c" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M66.0 45.4 Q71.0 40.4 76.0 45.4" fill="none" stroke="#3d241c" stroke-width="2.5" stroke-linecap="round"/>`;
@@ -50905,10 +50948,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     } else if (mood === 'tired') {
       eyesSvg = `
         <g class="mp-eyes">
-          <ellipse cx="49.0" cy="45.6" rx="3.2" ry="2.3" fill="#3d241c"/>
-          <ellipse cx="71.0" cy="45.6" rx="3.2" ry="2.3" fill="#3d241c"/>
-          <line x1="44.5" y1="43.4" x2="53.5" y2="43.4" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
-          <line x1="66.5" y1="43.4" x2="75.5" y2="43.4" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="49.0" cy="45.8" rx="3.2" ry="1.9" fill="#3d241c"/>
+          <ellipse cx="71.0" cy="45.8" rx="3.2" ry="1.9" fill="#3d241c"/>
+          <line x1="44.5" y1="43.6" x2="53.5" y2="43.6" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>
+          <line x1="66.5" y1="43.6" x2="75.5" y2="43.6" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>
         </g>`;
     } else if (mood === 'argue') {
       eyesSvg = `
@@ -50933,10 +50976,22 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
 
     let mouth = `<path d="M54.6 53.6 Q60 58.2 65.4 53.6" fill="none" stroke="${ink}" stroke-width="2.15" stroke-linecap="round"/>`;
-    if (mood === 'sick') {
-      mouth = `<path d="M55.5 55.6 Q60 52.8 64.5 55.6" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+    if (mood === 'shocked') {
+      mouth = `<ellipse cx="60" cy="55.6" rx="4.4" ry="5.2" fill="#c94b5a" stroke="${ink}" stroke-width="2"/>
+               <ellipse cx="60" cy="58.4" rx="2.4" ry="1.4" fill="#f295ab"/>`;
+    } else if (mood === 'bladder') {
+      mouth = `<path d="M54.5 55.2 Q57.2 53.2 60 55.2 Q62.8 57.2 65.5 54.8" fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>`;
+    } else if (mood === 'hungry') {
+      mouth = `<path d="M55.0 56.2 Q60 52.2 65.0 56.2" fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>
+               <circle cx="64.5" cy="57.6" r="1.6" fill="#8fd3f4" stroke="${ink}" stroke-width="0.9"/>`;
+    } else if (mood === 'bored') {
+      mouth = `<line x1="55.2" y1="55.2" x2="64.8" y2="54.4" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>`;
+    } else if (mood === 'dirty') {
+      mouth = `<path d="M54.8 56.2 Q57.4 54.0 60 55.6 Q62.6 54.0 65.2 56.2" fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>`;
+    } else if (mood === 'sick') {
+      mouth = `<path d="M55.5 55.8 Q60 52.6 64.5 55.8" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
     } else if (mood === 'tired') {
-      mouth = `<path d="M56 54.8 Q60 54.0 64 54.8" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+      mouth = `<ellipse cx="60" cy="55.2" rx="3.1" ry="2.6" fill="#d97592" stroke="${ink}" stroke-width="1.8"/>`;
     } else if (mood === 'radiant' || mood === 'chat' || mood === 'gossip') {
       mouth = `<path d="M53.8 52.8 Q60 60.4 66.2 52.8 Q60 54.2 53.8 52.8 Z" fill="#e57a8e" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
                <path d="M57 56.6 Q60 55.2 63 56.6" fill="none" stroke="#f8b6c2" stroke-width="1.5" stroke-linecap="round"/>`;
@@ -50948,8 +51003,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       mouth = `<path d="M55.2 54.8 Q57.6 53.2 60 54.8 Q62.4 56.2 64.8 54.4" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
     }
 
-    const blushOp = (mood === 'flirt' || mood === 'blush') ? 0.92 : (isMasc ? 0.36 : 0.66);
-    const extraFx = mood === 'argue'
+    const blushOp = (mood === 'flirt' || mood === 'blush') ? 0.92 : (mood === 'shocked' || mood === 'sick' ? 0.15 : (isMasc ? 0.36 : 0.66));
+    const extraFx = mood === 'shocked'
+      ? `<path d="M79 27 Q83 33 79 37 Q75 33 79 27 Z" fill="#8fd3f4" stroke="${ink}" stroke-width="1.3"/>
+         <path d="M35 28 L39 32 M33 35 L38 36 M85 28 L81 32" stroke="#e84b5c" stroke-width="2" stroke-linecap="round"/>`
+      : mood === 'bladder'
+      ? `<path d="M79 30 Q83 36 79 40 Q75 36 79 30 Z" fill="#7fc8f8" stroke="${ink}" stroke-width="1.3"/>
+         <path d="M38 33 Q40 37 38 40 Q36 37 38 33 Z" fill="#7fc8f8" stroke="${ink}" stroke-width="1.1"/>`
+      : mood === 'tired'
+      ? `<text x="77" y="32" font-size="11" font-weight="900" fill="#7a68a6" stroke="#fffdf9" stroke-width="0.6">Z</text>
+         <text x="84" y="25" font-size="8.5" font-weight="900" fill="#7a68a6">z</text>`
+      : mood === 'dirty'
+      ? `<path d="M35 38 Q33 33 36 29 M84 38 Q86 33 83 29" fill="none" stroke="#7cb368" stroke-width="2" stroke-linecap="round"/>`
+      : mood === 'sick'
+      ? `<rect x="44" y="31" width="32" height="5.5" rx="2.5" fill="#d8eefc" stroke="${ink}" stroke-width="1.2"/>`
+      : mood === 'argue'
       ? `<path d="M77 29 L81 31 L79 34 M83 28 L80 31 L84 33" fill="none" stroke="#d93840" stroke-width="1.9" stroke-linecap="round"/>`
       : mood === 'awkward'
       ? `<path d="M79 32 Q82 37 79 40 Q76 37 79 32 Z" fill="#8fd3f4" stroke="${ink}" stroke-width="1.2"/>`
