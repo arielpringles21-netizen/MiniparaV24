@@ -3920,7 +3920,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨😱😴 Mini Para · V.36.1</div>
+    <div class="start-badge">✨💡⭕ Mini Para · V.36.3</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -14908,11 +14908,13 @@ function renderHUD() {
   const ov = document.getElementById('lighting-overlay');
   const period = getTimePeriod();
   const blackout = isPowerCut() && !visitingHouseId;
+  const isOutdoorPlaza = visitingHouseId === 'la_plaza';
   ov.style.background = blackout ? 'rgba(18, 19, 32, 0.72)'
-    : period === 'dawn' ? 'rgba(255, 224, 185, 0.14)'
+    : period === 'dawn' ? 'rgba(255, 224, 185, 0.12)'
     : period === 'day' ? 'rgba(255,255,255,0)'
-    : period === 'sunset' ? 'rgba(239, 150, 95, 0.18)'
-    : 'rgba(42, 46, 82, 0.32)';
+    : period === 'sunset' ? 'rgba(239, 150, 95, 0.14)'
+    : isOutdoorPlaza ? 'radial-gradient(circle at 50% 46%, rgba(255, 234, 170, 0.10) 0%, rgba(42, 46, 82, 0.22) 100%)'
+    : 'radial-gradient(circle at 50% 42%, rgba(255, 242, 202, 0.18) 0%, rgba(255, 226, 168, 0.08) 52%, rgba(56, 48, 82, 0.14) 100%)';
   const rBox = document.getElementById('room-box');
   if (rBox) rBox.classList.toggle('night-mode', period === 'night' && !blackout);
   if (visitingHouseId === 'la_plaza' && typeof drawExplorablePlazaCanvas === 'function') {
@@ -50089,15 +50091,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .mp-radial-bar-fill.neg  { background: linear-gradient(90deg, #e48383, #f2a6b8); }
 
   .mp-radial-ring {
-    position: relative; width: 316px; height: 316px; max-width: 100%;
+    position: relative; width: 340px; height: 340px; max-width: 100%;
     display: flex; align-items: center; justify-content: center;
   }
   .mp-radial-ring::before {
-    content: ''; position: absolute; width: 224px; height: 224px; border-radius: 50%;
-    border: 2.5px dashed rgba(255,253,249,0.68);
-    background: radial-gradient(circle, rgba(255,253,249,0.28) 0%, rgba(255,253,249,0.06) 72%, transparent 100%);
+    content: ''; position: absolute; width: 248px; height: 248px; border-radius: 50%;
+    border: 2.5px dashed rgba(255,253,249,0.72);
+    background: radial-gradient(circle, rgba(255,253,249,0.30) 0%, rgba(255,253,249,0.08) 72%, transparent 100%);
     pointer-events: none;
   }
+  .mp-radial-btn.is-ring8 {
+    min-width: 82px; max-width: 104px;
+    padding: 6px 8px; font-size: 10.6px;
+  }
+  .mp-radial-btn.cat-home  { background: #fce3a1; }
+  .mp-radial-btn.cat-visit { background: #d9f3e0; }
   .mp-radial-center {
     position: relative; z-index: 4;
     width: 104px; height: 104px; border-radius: 50%;
@@ -50140,8 +50148,41 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   .mp-radial-btn.cat-gift     { background: #efe4f9; }
   .mp-radial-btn.cat-profile  { background: #e0f1fb; }
 
+  .mp-radial-check {
+    margin-top: 6px;
+    background: linear-gradient(90deg, #fff7e6 0%, #fef0f5 100%);
+    border: 1.6px solid #56392e; border-radius: 12px;
+    padding: 4px 8px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10.2px; font-weight: 800; color: #56392e;
+    line-height: 1.25;
+  }
+  .mp-radial-check-pill {
+    flex-shrink: 0;
+    background: #fce3a1; border: 1.4px solid #56392e; border-radius: 999px;
+    padding: 1px 6px; font-size: 9.4px; font-weight: 900; color: #56392e;
+  }
+  .mp-radial-quick-row {
+    margin-top: 10px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 316px; max-width: calc(100% - 20px);
+  }
+  .mp-radial-quick-btn {
+    flex: 1;
+    padding: 8px 10px; border-radius: 999px;
+    border: 2.2px solid #56392e; color: #56392e;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 11.4px; font-weight: 800; line-height: 1.1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer; box-shadow: 0 3.5px 0 #56392e;
+    white-space: nowrap;
+  }
+  .mp-radial-quick-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #56392e; }
+  .mp-radial-quick-btn.invite { background: #fce3a1; }
+  .mp-radial-quick-btn.visit  { background: #d9f3e0; }
+  .mp-radial-quick-btn.leave  { background: #fce0e3; }
   .mp-radial-hint {
-    margin-top: 12px; background: rgba(255,253,249,0.92); color: #56392e;
+    margin-top: 9px; background: rgba(255,253,249,0.92); color: #56392e;
     border: 1.8px solid #56392e; border-radius: 999px;
     padding: 4px 12px; font-size: 10.5px; font-weight: 800;
   }
@@ -51199,15 +51240,23 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     let centerLabel = '× Cerrar';
     let centerAct = 'close';
 
+    const isVisitingHome = !!(state.visitor && state.visitor.id === nid);
+    const isMovedInSpouse = !!(state.romance && state.romance.movedIn && state.romance.marriedTo === nid);
     if (sub === 'root') {
       items = [
         { label: '💬 Amistoso',  cls: 'cat-friendly', op: 'sub', val: 'friendly' },
         romEligible
           ? { label: '💘 Romántico', cls: 'cat-romantic', op: 'sub', val: 'romantic' }
           : { label: '🚶 Pasear',    cls: 'cat-friendly', op: 'walk' },
-        { label: '💢 Discutir',  cls: 'cat-argue',    op: 'sub', val: 'argue' },
-        { label: '🎁 Regalar',   cls: 'cat-gift',     op: 'gift' },
+        isVisitingHome
+          ? { label: '👋 Despedir',  cls: 'cat-argue',  op: 'dismiss_visitor' }
+          : isMovedInSpouse
+          ? { label: '🏡 Hogar',     cls: 'cat-home',   op: 'spouse_hub' }
+          : { label: '🏠 Invitar',   cls: 'cat-home',   op: 'invite_home' },
+        { label: '🚪 Visitar',   cls: 'cat-visit',    op: 'visit_house' },
         { label: '🎮 Jugar',     cls: 'cat-games',    op: 'sub', val: 'games' },
+        { label: '🎁 Regalar',   cls: 'cat-gift',     op: 'gift' },
+        { label: '💢 Discutir',  cls: 'cat-argue',    op: 'sub', val: 'argue' },
         { label: '📋 Perfil',    cls: 'cat-profile',  op: 'profile' }
       ];
     } else if (sub === 'friendly') {
@@ -51318,14 +51367,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
 
     const count = items.length;
-    const radius = count <= 4 ? 104 : 112;
-    const startAngle = -Math.PI / 2 - (count === 6 ? Math.PI / 6 : Math.PI / 4);
+    const radius = count >= 7 ? 124 : (count <= 4 ? 108 : 116);
+    const startAngle = count >= 7 ? (-Math.PI / 2) : (-Math.PI / 2 - (count === 6 ? Math.PI / 6 : Math.PI / 4));
+    const ring8Cls = count >= 7 ? ' is-ring8' : '';
     const btnsHtml = items.map((it, idx) => {
       const ang = startAngle + (idx * Math.PI * 2) / count;
-      const bx = Math.round(158 + Math.cos(ang) * radius);
-      const by = Math.round(158 + Math.sin(ang) * radius);
-      return `<button type="button" class="mp-radial-btn ${it.cls}"
-        style="left:${bx}px;top:${by}px;animation-delay:${(idx * 0.03).toFixed(2)}s;"
+      const bx = Math.round(170 + Math.cos(ang) * radius);
+      const by = Math.round(170 + Math.sin(ang) * radius);
+      return `<button type="button" class="mp-radial-btn ${it.cls}${ring8Cls}"
+        style="left:${bx}px;top:${by}px;animation-delay:${(idx * 0.025).toFixed(3)}s;"
         data-act="simsRadialAction" data-op="${it.op}" data-val="${it.val || ''}" data-nid="${nid}" data-ctx="${ctx}">
         ${it.label}
       </button>`;
@@ -51342,6 +51392,23 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       app.appendChild(ov);
     }
 
+    const gate = typeof getRelationGateStatus === 'function' ? getRelationGateStatus(nid) : null;
+    let checkHtml = '';
+    if (gate && Array.isArray(gate.reqs) && gate.reqs.length) {
+      const doneCnt = gate.reqs.filter(q => q.ok).length;
+      const totCnt = gate.reqs.length;
+      const nextReq = gate.reqs.find(q => !q.ok);
+      if (nextReq) {
+        checkHtml = `
+          <div class="mp-radial-check">
+            <span class="mp-radial-check-pill">🔓 ${doneCnt}/${totCnt}</span>
+            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⬜ ${escapeHtml(nextReq.text)}</span>
+          </div>`;
+      }
+    }
+
+
+
     ov.innerHTML = `
       <div class="mp-radial-header">
         <div style="flex:1;min-width:0;">
@@ -51350,6 +51417,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
             <span class="rel-tag" style="background:${rel.bg};font-size:9.8px;">${rel.label} (${score})</span>
           </div>
           <div class="mp-radial-bar"><div class="mp-radial-bar-fill ${barCls}" style="width:${barPct}%;"></div></div>
+          ${checkHtml}
         </div>
       </div>
       <div class="mp-radial-ring">
@@ -51947,6 +52015,38 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         toast(`⚽ ${nb.name} es hincha de ${cl.badge} ${cl.name} · ${react}`);
         markProgress('social'); renderHUD(); renderHood(); saveState();
       }
+      return;
+    }
+    if (op === 'visit_house') {
+      if (typeof enterNeighborHouse === 'function') enterNeighborHouse(nid);
+      return;
+    }
+    if (op === 'invite_home') {
+      const nb = NEIGHBORS[nid];
+      if (!nb) return;
+      if (state.romance && state.romance.movedIn && state.romance.marriedTo === nid) {
+        toast(`🏡 ${nb.name} ya vive con vos en casa.`);
+        return;
+      }
+      state.visitor = { id: nid, x: 2, y: 2, untilHour: (state.clock.hour + 3) % 24 };
+      markNeighborActivity(nid, 'visit');
+      changeRel(nid, 4);
+      visitingHouseId = null;
+      if (typeof switchTab === 'function') switchTab('home', false);
+      renderHUD(); renderEntities(); saveState();
+      sfx.happy();
+      toast(`🏠 ¡${nb.name} vino de visita a tu casa!`);
+      return;
+    }
+    if (op === 'dismiss_visitor') {
+      state.visitor = null;
+      renderEntities(); saveState();
+      sfx.click();
+      toast('👋 Despediste a tu visita.');
+      return;
+    }
+    if (op === 'spouse_hub') {
+      if (typeof openSpouseHub === 'function') openSpouseHub();
       return;
     }
     if (op === 'profile') { openNeighborProfile(nid); return; }
