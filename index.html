@@ -3920,7 +3920,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">🌳🎳🥏⚽ Mini Para · V.29</div>
+    <div class="start-badge">✨🔓💞 Mini Para · V.36</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -4312,6 +4312,7 @@ const HAIRSTYLES = [
   { id:'messy_part',    name:'Messy Middle Part', cat:'masc', isNew:true },
   { id:'modern_mullet', name:'Mullet Moderno',    cat:'masc', isNew:true },
   { id:'fluffy_crop',   name:'Rulos Fluffy',      cat:'masc', isNew:true },
+  { id:'textured_crop', name:'Crop Texturizado',  cat:'masc', isNew:true },
   { id:'butterfly',     name:'Butterfly Cut',     cat:'fem',  isNew:true },
   { id:'high_pony',     name:'Coleta Alta Sleek', cat:'fem',  isNew:true },
   { id:'half_up',       name:'Semi-recogido',     cat:'fem',  isNew:true },
@@ -4532,8 +4533,8 @@ const GIFTS = [
 
 const NEIGHBORS = {
   mateo: {
-    id:'mateo', name:'Mateo', role:'Cafetero y escritor de sobremesa', roof:'#96bfa4', bg:'#e3f2e8',
-    skin:'#f4c7a1', hair:'#6b4423', hairStyle:'short', outfit:'#8db88c', acc:'coffee',
+    id:'mateo', name:'Mateo', gender:'m', role:'Cafetero y escritor de sobremesa', roof:'#96bfa4', bg:'#e3f2e8',
+    skin:'#f4c7a1', hair:'#5c3822', hairStyle:'curtains', outfit:'#7ca68a', outfitId:'cardigan_cozy', acc:'coffee',
     tags:['Cafetero ☕', 'Escritor 📚', 'Poeta de sobremesa 🌿', 'Tranquilo ✨'],
     vibe:'Tranquilo, cafetero, lector empedernido y poeta de sobremesa.',
     favGift:'cafe', likesTag:'cozy', mapX: 60, mapY: 58,
@@ -4547,7 +4548,7 @@ const NEIGHBORS = {
     ]
   },
   mika: {
-    id:'mika', name:'Mika', role:'Técnica en mantenimiento industrial (Aluar)', roof:'#6d9ec7', bg:'#dfeef9',
+    id:'mika', name:'Mika', gender:'f', role:'Técnica en mantenimiento industrial (Aluar)', roof:'#6d9ec7', bg:'#dfeef9',
     skin:'#f4c7a1', hair:'#594336', hairStyle:'bun', outfit:'#2f6ea6', acc:'aluar',
     tags:['Técnica industrial 🔧', 'Uniforme Aluar 💙', 'PlayStation 🎮', 'Cocinera casera 🍳', 'Sid & Polo 🌭'],
     vibe:'Técnica en mantenimiento industrial en Aluar vestida con su mameluco azul de trabajo. Ama cocinar cosas ricas, jugar a la PlayStation y mimar a sus dos perros salchicha: Sid (ancianito) y Polo (chiquito).',
@@ -4562,7 +4563,7 @@ const NEIGHBORS = {
     ]
   },
   rocio: {
-    id:'rocio', name:'Rocío', role:'Melómana indie y fan de BTS', roof:'#b89ad9', bg:'#efe4f9',
+    id:'rocio', name:'Rocío', gender:'f', role:'Melómana indie y fan de BTS', roof:'#b89ad9', bg:'#efe4f9',
     skin:'#fde2cc', hair:'#4a3228', hairStyle:'long', outfit:'#9c7ec4', acc:'rocio',
     tags:['Fan de The Strokes 🎸', 'Beatles & Paul 🎶', 'ARMY (BTS) 💜', 'Medio malhumorada 😤'],
     vibe:'Fanática de The Strokes, The Beatles, Paul McCartney y BTS. Es medio malhumorada pero con onda; si le hablás demasiado seguido se molesta un poco y amenaza con irse a Córdoba.',
@@ -4577,8 +4578,8 @@ const NEIGHBORS = {
     ]
   },
   silvia: {
-    id:'silvia', name:'Silvia', role:'Dueña de showroom de ropa · Casada con Elio 💍', roof:'#f2a6b8', bg:'#fce6ee',
-    skin:'#fde2cc', hair:'#e8c468', hairStyle:'long', outfit:'#f2a6b8', acc:'silvia',
+    id:'silvia', name:'Silvia', gender:'f', role:'Dueña de showroom de ropa · Casada con Elio 💍', roof:'#f2a6b8', bg:'#fce6ee',
+    skin:'#fde2cc', hair:'#e8c468', hairStyle:'butterfly', outfit:'#f2a6b8', outfitId:'silvia_trench', acc:'silvia',
     roommate:'elio', marriedTo:'elio', houseLabel:'Silvia y Elio',
     tags:['Dueña de Showroom 👗', 'Casada con Elio 💍', 'Fan de Pablo Echarri 🎬', 'Súper mamá 💕', 'Maratón de series 📺'],
     vibe:'Rubia con estilo súper prolijo y canchero, dueña de su showroom de ropa y felizmente casada con Elio. Es fanática declarada de Pablo Echarri y de maratonear series; en el chat siempre se preocupa como mamá (te pregunta QUÉ PASO?? apenas le hablás, si comiste y si te abrigaste).',
@@ -4594,8 +4595,8 @@ const NEIGHBORS = {
     ]
   },
   elio: {
-    id:'elio', name:'Elio', role:'Operario industrial en Aluar · Casado con Silvia 💍', roof:'#f2a6b8', bg:'#dcebf7',
-    skin:'#e8b896', hair:'#4c382c', hairStyle:'short', outfit:'#2f6ea6', acc:'aluar',
+    id:'elio', name:'Elio', gender:'m', role:'Operario industrial en Aluar · Casado con Silvia 💍', roof:'#f2a6b8', bg:'#dcebf7',
+    skin:'#c48a62', hair:'#2c1d16', hairStyle:'short', outfit:'#2f6ea6', stubble:true, acc:'aluar',
     roommate:'silvia', marriedTo:'silvia', hideOnMap:true, houseLabel:'Silvia y Elio',
     tags:['Trabaja en Aluar 🏭', 'Casado con Silvia 💍', 'Mameluco azul 👷', 'Responde con emojis 👍😂', 'Compañero de Mika 🔧'],
     vibe:'Trabaja en Aluar como Mika con su mameluco azul de trabajo y está felizmente casado con Silvia en su casa con showroom. Súper buena onda, matero y famoso en el chat por responder siempre con emojis 👍🧉🏭.',
@@ -4611,8 +4612,8 @@ const NEIGHBORS = {
     ]
   },
   tomi: {
-    id:'tomi', name:'Tomi', role:'Gamer competitivo del pasaje', roof:'#99c2df', bg:'#e1eff9',
-    skin:'#d89c72', hair:'#594336', hairStyle:'short', outfit:'#a9d2eb', acc:'headphones',
+    id:'tomi', name:'Tomi', gender:'m', role:'Gamer competitivo del pasaje', roof:'#99c2df', bg:'#e1eff9',
+    skin:'#d89c72', hair:'#4a3225', hairStyle:'twoblock', outfit:'#7fb4dc', outfitId:'street_jacket', acc:'headphones',
     tags:['Gamer competitivo 🎮', 'Picado en UNO 🃏', 'Rey del Arcade 🕹️', 'Chicanero 😎'],
     vibe:'Gamer competitivo, chicanero, fan del arcade y picado en el UNO.',
     favGift:'vinilo', likesTag:'neon', mapX: 60, mapY: 282,
@@ -4625,8 +4626,8 @@ const NEIGHBORS = {
     ]
   },
   ricky: {
-    id:'ricky', name:'Ricky y Bruce', role:'Economista y vecino matero', roof:'#e69c73', bg:'#fce9dc',
-    skin:'#fff1e6', hair:'#c95b3c', hairStyle:'short', outfit:'#a9d2eb', freckles:true, acc:'mate',
+    id:'ricky', name:'Ricky y Bruce', gender:'m', role:'Economista y vecino matero', roof:'#e69c73', bg:'#fce9dc',
+    skin:'#f7dac5', hair:'#a8522d', hairStyle:'textured_crop', outfit:'#e8d5be', freckles:true, acc:'mate',
     tags:['Economista 📊', 'Matero 🧉', 'Dueño de Bruce 🐕', 'Paseos por la plaza 🌳'],
     vibe:'Economista buena onda, fanático del mate y de sacar a pasear a su bóxer blanco Bruce. En el día a día charla de mates, paseos con Bruce, clima, juegos y, si le preguntás por su trabajo, de economía en general de forma relajada.',
     favGift:'hueso', likesTag:'cozy', mapX: 180, mapY: 290,
@@ -4640,7 +4641,7 @@ const NEIGHBORS = {
     ]
   },
   dora: {
-    id:'dora', name:'Dora', role:'Vecina chismosa, cariñosa y gran cocinera', roof:'#ecc778', bg:'#fdf2d6',
+    id:'dora', name:'Dora', gender:'f', role:'Vecina chismosa, cariñosa y gran cocinera', roof:'#ecc778', bg:'#fdf2d6',
     skin:'#fde2cc', hair:'#dcd6d0', hairStyle:'bun', outfit:'#cbb8e8', acc:'apron',
     tags:['Chismosa 👀', 'Metiche graciosa 😂', 'Súper buena 💛', 'Excelente cocinera 🧁'],
     vibe:'Chismosa, metiche, graciosísima, muy buena y excelente cocinera. Se entera de todo desde su ventana, te hace reír y siempre te recibe con algo delicioso recién horneado.',
@@ -4655,17 +4656,17 @@ const NEIGHBORS = {
     ]
   },
   milo: {
-    id:'milo', name:'Milo', lastName:'Vega', age:24,
-    role:'Organizador de eventos y alma social del pasaje 🎉', roof:'#f0a37e', bg:'#fde9db',
-    skin:'#f4c7a1', hair:'#5c3b28', hairStyle:'wolf', outfit:'#efb08c', acc:'milo',
+    id:'milo', name:'Mila', lastName:'Vega', age:24, gender:'f',
+    role:'Organizadora de eventos y alma social del pasaje 🎉', roof:'#f2a6b8', bg:'#fde6f0',
+    skin:'#fde2cc', hair:'#6b3e2e', hairStyle:'pigtails', outfit:'#f5dfd0', outfitId:'cardigan_cozy', acc:'milo',
     romanticEligible: true, isNewOriginal: true,
     sociability: 92, temper: 48,
     likes:['Fiestas 🎉', 'Música bailable 🎶', 'Juegos competitivos 🃏', 'Café helado 🧋'],
     dislikes:['Aburrimiento 🥱', 'Esperar demasiado ⏳'],
     hobbies:['Organizar encuentros', 'Skate por la plaza', 'Cocina rápida'],
     aspiration:'Alma de la Fiesta',
-    tags:['Extrovertido 🎉', 'Espontáneo ⚡', 'Algo impulsivo 🔥', 'Competitivo 🏆', 'Sociable 💬'],
-    vibe:'Milo Vega (24): extrovertido, divertido, espontáneo y súper sociable. Siempre toma la iniciativa para conocer gente, armar planes, organizar juntadas y competir en buena onda.',
+    tags:['Extrovertida 🎉', 'Espontánea ⚡', 'Súper chic ✨', 'Competitiva 🏆', 'Sociable 💬'],
+    vibe:'Milo Vega (24): chica extrovertida, divertida, espontánea y súper sociable. Siempre toma la iniciativa para conocer gente, armar planes, organizar juntadas y competir en buena onda.',
     favGift:'parlante', likesTag:'neon', mapX: 75, mapY: 444,
             interiorWall:'#fde9db', interiorFloor:'#e6cfb6',
     interiorFurn:[
@@ -4677,7 +4678,7 @@ const NEIGHBORS = {
     ]
   },
   alma: {
-    id:'alma', name:'Alma', lastName:'Navarro', age:23,
+    id:'alma', name:'Alma', lastName:'Navarro', age:23, gender:'f',
     role:'Fotógrafa analógica y compositora indie 📷', roof:'#cbb8e8', bg:'#f1e8fc',
     skin:'#fde2cc', hair:'#6b4423', hairStyle:'wavy', outfit:'#cbb8e8', acc:'alma',
     romanticEligible: true, isNewOriginal: true,
@@ -4699,9 +4700,9 @@ const NEIGHBORS = {
     ]
   },
   bruno: {
-    id:'bruno', name:'Bruno', lastName:'Herrera', age:26,
+    id:'bruno', name:'Bruno', lastName:'Herrera', age:26, gender:'m',
     role:'Entrenador deportivo y estratega de desafíos 🏅', roof:'#88b8a0', bg:'#e2f3ea',
-    skin:'#d89c72', hair:'#3e2f28', hairStyle:'fade', outfit:'#6da885', acc:'bruno',
+    skin:'#f2c29b', hair:'#4d2e1e', hairStyle:'fluffy_crop', outfit:'#e08c67', outfitId:'neon', acc:'bruno',
     romanticEligible: true, isNewOriginal: true,
     sociability: 56, temper: 40,
     likes:['Deportes 🏃', 'Desafíos ⛳', 'Humor seco 😎', 'Truco y estrategia 🎴'],
@@ -8093,6 +8094,48 @@ const WORLD_TREES = [
   { x: 1448, y: 476, r: 18, fruit: '#f48fb1' }
 ];
 
+
+const WORLD_STREET_NODES = {
+  b_w1:{x:54,y:368}, b_w2:{x:204,y:368}, b_f_w:{x:334,y:368}, b_f_nw:{x:348,y:338},
+  b_f_n:{x:378,y:336}, b_f_ne:{x:408,y:338}, b_f_sw:{x:348,y:398}, b_f_s:{x:378,y:400},
+  b_f_se:{x:408,y:398}, b_f_e:{x:424,y:368}, b_pond_s:{x:595,y:368}, b_br_w:{x:714,y:368},
+  b_cafe:{x:378,y:294}, b_up_w:{x:204,y:144}, b_up_m:{x:378,y:144}, b_up_p:{x:595,y:144},
+  b_up_e:{x:680,y:144}, b_pond_m:{x:595,y:236}, b_lo_w:{x:64,y:563}, b_lo_m:{x:220,y:563},
+  b_lo_c:{x:378,y:563}, b_lo_e:{x:540,y:563}, b_lo_e2:{x:686,y:563}, b_bot:{x:378,y:696},
+  bridge:{x:770,y:368}, c_br_e:{x:834,y:368}, c_w_m:{x:978,y:368}, c_w_n:{x:978,y:198},
+  c_w_s:{x:978,y:520}, c_up_w:{x:848,y:198}, c_up_m:{x:1120,y:198}, c_e_n:{x:1262,y:198},
+  c_up_e:{x:1396,y:198}, c_e_m:{x:1262,y:368}, c_e_s:{x:1262,y:520}, c_spur:{x:1300,y:368},
+  c_lo_w:{x:856,y:520}, c_lo_ex:{x:1038,y:520}, c_lo_m:{x:1120,y:520}, c_lo_e:{x:1378,y:520},
+  c_south:{x:1038,y:676}, c_sq_nw:{x:978,y:314}, c_sq_n:{x:1120,y:314}, c_sq_ne:{x:1262,y:314},
+  c_sq_sw:{x:978,y:424}, c_sq_s:{x:1120,y:424}, c_sq_se:{x:1262,y:424}
+};
+const WORLD_STREET_EDGES = [
+  ['b_w1','b_w2'],['b_w2','b_f_w'],['b_f_w','b_f_nw'],['b_f_nw','b_f_n'],['b_f_n','b_f_ne'],['b_f_ne','b_f_e'],
+  ['b_f_w','b_f_sw'],['b_f_sw','b_f_s'],['b_f_s','b_f_se'],['b_f_se','b_f_e'],['b_f_n','b_cafe'],
+  ['b_f_e','b_pond_s'],['b_pond_s','b_br_w'],['b_w2','b_up_w'],['b_up_w','b_up_m'],['b_up_m','b_up_p'],
+  ['b_up_p','b_up_e'],['b_up_p','b_pond_m'],['b_pond_m','b_pond_s'],['b_f_s','b_lo_c'],['b_lo_c','b_bot'],
+  ['b_lo_w','b_lo_m'],['b_lo_m','b_lo_c'],['b_lo_c','b_lo_e'],['b_lo_e','b_lo_e2'],
+  ['b_br_w','bridge'],['bridge','c_br_e'],['c_br_e','c_w_m'],
+  ['c_w_n','c_sq_nw'],['c_sq_nw','c_w_m'],['c_w_m','c_sq_sw'],['c_sq_sw','c_w_s'],
+  ['c_up_w','c_w_n'],['c_w_n','c_up_m'],['c_up_m','c_e_n'],['c_e_n','c_up_e'],
+  ['c_e_n','c_sq_ne'],['c_sq_ne','c_e_m'],['c_e_m','c_sq_se'],['c_sq_se','c_e_s'],['c_e_m','c_spur'],
+  ['c_sq_nw','c_sq_n'],['c_sq_n','c_sq_ne'],['c_sq_sw','c_sq_s'],['c_sq_s','c_sq_se'],
+  ['c_lo_w','c_w_s'],['c_w_s','c_lo_ex'],['c_lo_ex','c_lo_m'],['c_lo_m','c_e_s'],['c_e_s','c_lo_e'],
+  ['c_lo_ex','c_south']
+];
+const WORLD_STREET_ADJ = {};
+Object.keys(WORLD_STREET_NODES).forEach(k => { WORLD_STREET_ADJ[k] = []; });
+WORLD_STREET_EDGES.forEach(([a, b]) => { WORLD_STREET_ADJ[a].push(b); WORLD_STREET_ADJ[b].push(a); });
+function findNearestStreetNode(x, y) {
+  let best = 'b_w2', bestD = 1e9;
+  for (const k in WORLD_STREET_NODES) {
+    const n = WORLD_STREET_NODES[k];
+    const d = Math.hypot(n.x - x, n.y - y);
+    if (d < bestD) { bestD = d; best = k; }
+  }
+  return best;
+}
+
 function ensureWorldState() {
   if (!state.worldPos || !Number.isFinite(state.worldPos.x) || !Number.isFinite(state.worldPos.y)) {
     state.worldPos = { x: 98, y: 286, dir: 'down' };
@@ -8123,26 +8166,35 @@ function ensureWorldState() {
       desiredWalkers.push(nid);
     }
   });
+  const streetKeys = Object.keys(WORLD_STREET_NODES);
+  const spawnOrder = ['b_w2','b_f_w','b_pond_s','b_up_m','b_lo_m','b_lo_e','c_w_m','c_up_m','c_sq_n','c_e_m','c_lo_m','c_w_s'];
   if (!worldNPCActors.length) {
     worldNPCActors = desiredWalkers.map((nid, idx) => {
-      const startX = idx < 6 ? (118 + idx * 96) : (855 + ((idx - 6) % 6) * 95);
-      const startY = idx % 2 === 0 ? 352 : 382;
+      const sk = spawnOrder[idx % spawnOrder.length] || streetKeys[idx % streetKeys.length];
+      const nd = WORLD_STREET_NODES[sk];
+      const nbs = WORLD_STREET_ADJ[sk] || [];
+      const nextId = nbs.length ? nbs[idx % nbs.length] : sk;
       return {
-        nid, x: startX, y: startY,
+        nid, x: nd.x, y: nd.y,
         dir: idx % 2 === 0 ? 'right' : 'left',
         walkFrame: 0,
-        vx: (idx % 2 === 0 ? 1 : -1) * 26,
-        vy: 0,
-        turnAt: 1.5 + idx * 0.65
+        nodeId: sk, targetNodeId: nextId, prevNodeId: null,
+        pauseAt: 0.4 + (idx % 4) * 0.55,
+        speed: 34 + (idx % 3) * 5
       };
     });
   } else {
     worldNPCActors = worldNPCActors.filter(a => !!NEIGHBORS[a.nid]);
     desiredWalkers.forEach((nid, idx) => {
       if (!worldNPCActors.some(a => a.nid === nid)) {
+        const sk = spawnOrder[idx % spawnOrder.length] || 'b_f_e';
+        const nd = WORLD_STREET_NODES[sk];
+        const nbs = WORLD_STREET_ADJ[sk] || [];
         worldNPCActors.push({
-          nid, x: 440 + (idx % 4) * 58, y: idx % 2 === 0 ? 352 : 382,
-          dir: 'right', walkFrame: 0, vx: 26, vy: 0, turnAt: 1.8
+          nid, x: nd.x, y: nd.y,
+          dir: 'right', walkFrame: 0,
+          nodeId: sk, targetNodeId: nbs[0] || sk, prevNodeId: null,
+          pauseAt: 0.8, speed: 36
         });
       }
     });
@@ -8285,7 +8337,7 @@ function triggerWorldInteract() {
   if (it.kind === 'plaza') { if (typeof enterLaPlaza === 'function') enterLaPlaza(); return; }
   if (it.kind === 'rent') { openRentHouseModal(it.nid); return; }
   if (it.kind === 'nbHouse') { enterNeighborHouse(it.nid); return; }
-  if (it.kind === 'npc') { openNeighborProfile(it.nid); return; }
+  if (it.kind === 'npc') { if (typeof openSimsRadialMenu === 'function') openSimsRadialMenu(it.nid, 'world'); else openNeighborProfile(it.nid); return; }
   if (it.kind === 'forage') { collectForage(it.fid); ensureWorldLoop(); return; }
   if (it.kind === 'prop') {
     if (it.owned) visitProperty(it.pid);
@@ -9596,7 +9648,7 @@ function updateOpenWorldDom() {
       if (!nb) return;
       if (state.romance && state.romance.movedIn && state.romance.marriedTo === npc.nid) return;
       if (typeof isHouseInRent === 'function' && isHouseInRent(npc.nid) && !nb.isCustom) return;
-      html += `<div class="world-actor" id="wnpc-${npc.nid}" data-act="openNeighborProfile" data-nid="${npc.nid}" style="left:${npc.x}px;top:${npc.y}px;z-index:${Math.round(npc.y)};cursor:pointer;">
+      html += `<div class="world-actor" id="wnpc-${npc.nid}" data-act="openSimsRadial" data-ctx="world" data-nid="${npc.nid}" style="left:${npc.x}px;top:${npc.y}px;z-index:${Math.round(npc.y)};cursor:pointer;">
         <div class="world-name-tag">${escapeHtml(nb.name)}</div>
         <div class="world-svg-slot">${renderParaSVG({ ...nb, dir: npc.dir, walkFrame: npc.walkFrame }, 38)}</div>
       </div>`;
@@ -9619,11 +9671,12 @@ function updateOpenWorldDom() {
       pEl.style.top = state.worldPos.y + 'px';
       pEl.style.zIndex = Math.round(state.worldPos.y) + 2;
       pEl.classList.toggle('walking', (state.para.walkFrame || 0) > 0);
-      const pKey = `${state.worldPos.dir}_${state.para.walkFrame||0}_${state.para.hairStyle}_${state.para.hairColor}_${state.para.outfitId||'casual'}_${state.para.outfitColor}_${state.para.glassesId||'none'}_${state.para.hatId||'none'}_${state.para.swimwear?1:0}_${state.para.costume||''}`;
+      const pEmote = (window._mpSocialLock && window._mpSocialLock.pEmote) || '';
+      const pKey = `${state.worldPos.dir}_${state.para.hairStyle}_${state.para.hairColor}_${state.para.outfitId||'casual'}_${state.para.outfitColor}_${state.para.glassesId||'none'}_${state.para.hatId||'none'}_${state.para.swimwear?1:0}_${state.para.costume||''}_${pEmote}`;
       if (pEl.dataset.svgKey !== pKey) {
         pEl.dataset.svgKey = pKey;
         const slot = pEl.querySelector('.world-svg-slot');
-        if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: state.worldPos.dir, walkFrame: state.para.walkFrame }, 40);
+        if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: state.worldPos.dir, walkFrame: state.para.walkFrame, emote: pEmote || undefined }, 40);
       }
     }
     if (state.pet) {
@@ -9653,11 +9706,13 @@ function updateOpenWorldDom() {
         nEl.style.left = npc.x + 'px';
         nEl.style.top = npc.y + 'px';
         nEl.style.zIndex = Math.round(npc.y);
-        const nKey = `${npc.dir}_${npc.walkFrame||0}`;
+        nEl.classList.toggle('walking', (npc.walkFrame || 0) > 0);
+        const nEmote = (window._mpSocialLock && window._mpSocialLock.nid === npc.nid && window._mpSocialLock.nEmote) || '';
+        const nKey = `${npc.dir}_${nEmote}`;
         if (nEl.dataset.svgKey !== nKey) {
           nEl.dataset.svgKey = nKey;
           const slot = nEl.querySelector('.world-svg-slot');
-          if (slot) slot.innerHTML = renderParaSVG({ ...nb, dir: npc.dir, walkFrame: npc.walkFrame }, 38);
+          if (slot) slot.innerHTML = renderParaSVG({ ...nb, dir: npc.dir, walkFrame: npc.walkFrame, emote: nEmote || undefined }, 38);
         }
       }
     });
@@ -9767,30 +9822,55 @@ function stepWorld(ts) {
   }
 
   worldNPCActors.forEach((npc, idx) => {
-    npc.turnAt -= dt;
-    if (npc.turnAt <= 0) {
-      npc.turnAt = 2.2 + Math.random() * 2.5;
-      const dirs = [
-        { vx: 26, vy: 0, dir: 'right' },
-        { vx: -26, vy: 0, dir: 'left' },
-        { vx: 0, vy: 22, dir: 'down' },
-        { vx: 0, vy: -22, dir: 'up' },
-        { vx: 0, vy: 0, dir: npc.dir }
-      ];
-      const pickD = dirs[Math.floor(Math.random() * dirs.length)];
-      npc.vx = pickD.vx; npc.vy = pickD.vy; npc.dir = pickD.dir;
-    }
-    if (npc.vx !== 0 || npc.vy !== 0) {
-      const tx = npc.x + npc.vx * dt, ty = npc.y + npc.vy * dt;
-      if (!isWorldBlocked(tx, ty)) {
-        npc.x = tx; npc.y = ty;
-        npc.walkFrame = (Math.floor((ts + idx * 120) / 180) % 2) + 1;
-      } else {
-        npc.vx = -npc.vx; npc.vy = -npc.vy;
-        npc.turnAt = 1;
-      }
-    } else {
+    if ((window._mpSocialLock && window._mpSocialLock.nid === npc.nid) || (window._mpRadialNid && window._mpRadialNid === npc.nid)) {
       npc.walkFrame = 0;
+      return;
+    }
+    if (!npc.nodeId || !WORLD_STREET_NODES[npc.nodeId]) {
+      const nearest = findNearestStreetNode(npc.x, npc.y);
+      npc.nodeId = nearest;
+      npc.x = WORLD_STREET_NODES[nearest].x;
+      npc.y = WORLD_STREET_NODES[nearest].y;
+      const nbs = WORLD_STREET_ADJ[nearest] || [];
+      npc.targetNodeId = nbs.length ? nbs[Math.floor(Math.random() * nbs.length)] : nearest;
+      npc.prevNodeId = null;
+      npc.pauseAt = 0.3;
+    }
+    if ((npc.pauseAt || 0) > 0) {
+      npc.pauseAt -= dt;
+      npc.walkFrame = 0;
+      return;
+    }
+    const tgt = WORLD_STREET_NODES[npc.targetNodeId];
+    if (!tgt) {
+      const nbs = WORLD_STREET_ADJ[npc.nodeId] || [];
+      npc.targetNodeId = nbs.length ? nbs[Math.floor(Math.random() * nbs.length)] : npc.nodeId;
+      npc.walkFrame = 0;
+      return;
+    }
+    const dx = tgt.x - npc.x;
+    const dy = tgt.y - npc.y;
+    const dist = Math.hypot(dx, dy);
+    const spd = npc.speed || 38;
+    if (dist <= spd * dt + 1.5) {
+      npc.x = tgt.x;
+      npc.y = tgt.y;
+      const arrived = npc.targetNodeId;
+      const nbs = WORLD_STREET_ADJ[arrived] || [];
+      const forward = nbs.filter(k => k !== npc.nodeId);
+      const pool = forward.length ? forward : nbs;
+      npc.prevNodeId = npc.nodeId;
+      npc.nodeId = arrived;
+      npc.targetNodeId = pool.length ? pool[Math.floor(Math.random() * pool.length)] : arrived;
+      // Pausa natural ocasional en esquinas para sentirse vivos
+      npc.pauseAt = Math.random() < 0.28 ? (1.0 + Math.random() * 1.4) : 0;
+      npc.walkFrame = npc.pauseAt > 0 ? 0 : 1;
+    } else {
+      npc.x += (dx / dist) * spd * dt;
+      npc.y += (dy / dist) * spd * dt;
+      if (Math.abs(dx) >= Math.abs(dy)) npc.dir = dx >= 0 ? 'right' : 'left';
+      else npc.dir = dy >= 0 ? 'down' : 'up';
+      npc.walkFrame = 1;
     }
   });
 
@@ -14704,7 +14784,9 @@ function renderHUD() {
   const avaEl = document.getElementById('hud-avatar-btn');
   if (avaEl) {
     const p = state.para || {};
-    const avaKey = `${p.skin}_${p.hairStyle}_${p.hairColor}_${p.outfitId||'casual'}_${p.outfitColor}_${p.glassesId}_${p.hatId}_${p.swimwear?1:0}_${p.costume||''}_${state.health?.sick?1:0}`;
+    const _oid = p.outfitId || 'casual';
+    const _custCol = (p.outfitCustomColors && p.outfitCustomColors[_oid]) || '';
+    const avaKey = `v32_${p.gender||'f'}_${p.skin}_${p.hairStyle}_${p.hairColor}_${_oid}_${p.outfitColor}_${_custCol}_${p.clubId||''}_${p.glassesId}_${p.hatId}_${p.swimwear?1:0}_${p.costume||''}_${state.health?.sick?1:0}`;
     if (avaEl.dataset.avaKey !== avaKey) {
       avaEl.dataset.avaKey = avaKey;
       avaEl.innerHTML = renderParaSVG(p, 48, 'neutral');
@@ -15340,9 +15422,10 @@ function renderEntities() {
       const el = document.createElement('div');
       el.className = 'entity visitor';
       Object.assign(el.style, posStyle(state.visitor.x, state.visitor.y));
-      el.dataset.act = 'openNeighborProfile';
+      el.dataset.act = 'openSimsRadial';
+      el.dataset.ctx = 'room';
       el.dataset.nid = nb.id;
-      el.innerHTML = `${state.visitor.moodText?`<div class="speech-bubble">${escapeHtml(state.visitor.moodText)}</div>`:''}${renderParaSVG(nb, 38)}`;
+      el.innerHTML = `${state.visitor.moodText?`<div class="speech-bubble">${escapeHtml(state.visitor.moodText)}</div>`:''}<div class="room-npc-svg">${renderParaSVG(nb, 38)}</div>`;
       layer.appendChild(el);
       if (state.visitor.id === 'ricky') {
         const bruceEl = document.createElement('div');
@@ -15434,9 +15517,10 @@ function renderEntities() {
       const hEl = document.createElement('div');
       hEl.className = 'entity visitor';
       Object.assign(hEl.style, posStyle(4.2, 2.1));
-      hEl.dataset.act = 'openNeighborProfile';
+      hEl.dataset.act = 'openSimsRadial';
+      hEl.dataset.ctx = 'room';
       hEl.dataset.nid = hostNb.id;
-      hEl.innerHTML = `<div class="speech-bubble">🎱 ¿Sale un Pool o unos Dardos? 🎯</div>${renderParaSVG(hostNb, 40)}`;
+      hEl.innerHTML = `<div class="speech-bubble">🎱 ¿Sale un Pool o unos Dardos? 🎯</div><div class="room-npc-svg">${renderParaSVG(hostNb, 40)}</div>`;
       layer.appendChild(hEl);
     }
   } else if (isQuinta) {
@@ -15484,17 +15568,19 @@ function renderEntities() {
       const silEl = document.createElement('div');
       silEl.className = 'entity visitor';
       Object.assign(silEl.style, posStyle(sPos.x, sPos.y));
-      silEl.dataset.act = 'openNeighborProfile';
+      silEl.dataset.act = 'openSimsRadial';
+      silEl.dataset.ctx = 'room';
       silEl.dataset.nid = 'silvia';
-      silEl.innerHTML = `<div class="speech-bubble">¡Pasá! Showroom y serie con Elio 👗📺</div>${renderParaSVG(NEIGHBORS.silvia, 40)}`;
+      silEl.innerHTML = `<div class="speech-bubble">¡Pasá! Showroom y serie con Elio 👗📺</div><div class="room-npc-svg">${renderParaSVG(NEIGHBORS.silvia, 40)}</div>`;
       layer.appendChild(silEl);
 
       const elioEl = document.createElement('div');
       elioEl.className = 'entity visitor';
       Object.assign(elioEl.style, posStyle(ePos.x, ePos.y));
-      elioEl.dataset.act = 'openNeighborProfile';
+      elioEl.dataset.act = 'openSimsRadial';
+      elioEl.dataset.ctx = 'room';
       elioEl.dataset.nid = 'elio';
-      elioEl.innerHTML = `<div class="speech-bubble">¡Buenas! Ya calenté el mate 🏭🧉</div>${renderParaSVG(NEIGHBORS.elio, 40)}`;
+      elioEl.innerHTML = `<div class="speech-bubble">¡Buenas! Ya calenté el mate 🏭🧉</div><div class="room-npc-svg">${renderParaSVG(NEIGHBORS.elio, 40)}</div>`;
       layer.appendChild(elioEl);
     } else if (!isSpouseMoved && NEIGHBORS[visitingHouseId]) {
       const nb = NEIGHBORS[visitingHouseId];
@@ -15502,7 +15588,8 @@ function renderEntities() {
       const hostEl = document.createElement('div');
       hostEl.className = 'entity visitor';
       Object.assign(hostEl.style, posStyle(hPos.x, hPos.y));
-      hostEl.dataset.act = 'openNeighborProfile';
+      hostEl.dataset.act = 'openSimsRadial';
+      hostEl.dataset.ctx = 'room';
       hostEl.dataset.nid = nb.id;
       const hostGreeting = visitingHouseId === 'rocio'
         ? 'Pasá, pero bajá la voz que suena BTS 💜'
@@ -15515,7 +15602,7 @@ function renderEntities() {
         : nb.isCustom
         ? '¡Qué lindo que viniste a mi nueva casa! 🌸'
         : '¡Bienvenido a mi casa!';
-      hostEl.innerHTML = `<div class="speech-bubble">${escapeHtml(hostGreeting)}</div>${renderParaSVG(nb, 40)}`;
+      hostEl.innerHTML = `<div class="speech-bubble">${escapeHtml(hostGreeting)}</div><div class="room-npc-svg">${renderParaSVG(nb, 40)}</div>`;
       layer.appendChild(hostEl);
       if (visitingHouseId === 'ricky') {
         const bPos = (nbLay.pets && nbLay.pets[0]) || { x: 3, y: 5 };
@@ -16049,7 +16136,7 @@ function updateRoomActorsDom() {
     pEl.style.height = getRoomSpanH(Math.min(rows - 1, Math.floor(state.para.y)), 1, rows) + '%';
     pEl.style.zIndex = '34';
     pEl.classList.toggle('walking', (state.para.walkFrame || 0) > 0);
-    const pKey = `${state.para.dir}_${state.para.walkFrame || 0}_${cols}`;
+    const pKey = `${state.para.dir}_${cols}_${state.para.hairStyle}_${state.para.hairColor}_${state.para.outfitId||'casual'}_${state.para.outfitColor}`;
     if (pEl.dataset.svgKey !== pKey) {
       pEl.dataset.svgKey = pKey;
       const slot = pEl.querySelector('.room-svg-slot');
@@ -22630,162 +22717,81 @@ function openNeighborProfile(nid, tab = null) {
   wordleOpen = false;
   stopDogLoop();
   stopDogMemLoop();
-  if (tab === 'convivir' || tab === 'historia') activeNpcProfileTab = tab;
+  if (tab === 'historia' || tab === 'recuerdos') activeNpcProfileTab = tab;
+  if (activeNpcProfileTab !== 'historia' && activeNpcProfileTab !== 'recuerdos') activeNpcProfileTab = 'historia';
   ensureNpcSocialGraph();
   const r = state.relations[nid] || { score: 0 };
   const rel = getRelInfo(nid);
   const score = r.score ?? 0;
   const gate = getRelationGateStatus(nid);
-  const isVisitingHome = state.visitor && state.visitor.id === nid;
   const isMarriedToOther = !!nb.marriedTo;
   const romEligible = typeof isRomanticEligible === 'function' ? isRomanticEligible(nid) : !isMarriedToOther;
   const isDatingPlayer = romEligible && !isMarriedToOther && state.romance && state.romance.datingId === nid && !state.romance.marriedTo;
   const isMarriedPlayer = romEligible && !isMarriedToOther && state.romance && state.romance.marriedTo === nid;
   const isMovedInSpouse = isMarriedPlayer && !!(state.romance && state.romance.movedIn);
-  const dLvl = state.statsGames.dogsLevel || 1;
-  const bDogsLvl = state.statsGames.ballDogsLevel || 1;
-  const isRentSlot = typeof isHouseInRent === 'function' && isHouseInRent(nid);
-  const replacedBy = state.customNeighbors && state.customNeighbors[nid];
   const isBdayToday = typeof isNeighborBirthday === 'function' && isNeighborBirthday(nid);
 
-  if (!state.npcThoughts[nid] || state.npcThoughts[nid].day !== state.day) {
-    generateThoughtForNpc(nid);
-  }
-  const th = state.npcThoughts[nid];
   const pers = getNpcPers(nid);
   const mems = (state.memories && Array.isArray(state.memories[nid])) ? state.memories[nid] : [];
 
-  let tabBody = '';
+  // Recuadro de progreso de vínculo (qué falta para Amigo / Mejor Amigo / Pareja / Casamiento)
+  const gateHtml = gate && gate.reqs && gate.reqs.length ? `
+    <div class="rel-gate-box" style="margin-top:0;">
+      <b>🔒 ${escapeHtml(gate.nextTitle)} (Tope: ${gate.cap})</b>
+      ${gate.reqs.map(q => `<div>${q.ok ? '✅' : '⬜'} ${escapeHtml(q.text)}</div>`).join('')}
+    </div>` : '';
 
-  if (activeNpcProfileTab === 'convivir') {
-    const thoughtHtml = th ? `
-      <div class="thought-cloud" style="margin-top:0;">
-        <div class="thought-cloud-head">
-          <span>💭 Pensamiento de ${escapeHtml(nb.name)}</span>
-          <span>${th.resolved ? '✅ Aconsejado' : '✨ Tomodachi'}</span>
-        </div>
-        <div>"${escapeHtml(th.text)}"</div>
-        ${th.interactive && !th.resolved && th.cta ? `<button class="n-btn" style="margin-top:6px;background:var(--butter);width:100%;padding:6px;" data-act="resolveNpcThought" data-nid="${nid}">${escapeHtml(th.cta)}</button>` : ''}
-      </div>` : '';
-
-    const gateHtml = gate && gate.reqs && gate.reqs.length ? `
-      <div class="rel-gate-box">
-        <b>🔒 ${escapeHtml(gate.nextTitle)} (Tope: ${gate.cap})</b>
-        ${gate.reqs.map(q => `<div>${q.ok ? '✅' : '⬜'} ${escapeHtml(q.text)}</div>`).join('')}
-      </div>` : '';
-
-    let romanceBlock = '';
-    if (isMarriedToOther) {
-      romanceBlock = `<div style="margin-top:7px;background:var(--soft);border:1.6px solid var(--ink);border-radius:12px;padding:6px 8px;font-size:11px;font-weight:800;text-align:center;">
-        💍 Casado/a con <b>${escapeHtml(NEIGHBORS[nb.marriedTo].name)}</b> · Solo amistad 💚
-      </div>`;
-    } else if (!romEligible) {
-      romanceBlock = `<div style="margin-top:7px;background:var(--soft);border:1.6px solid var(--ink);border-radius:12px;padding:6px 8px;font-size:11px;font-weight:800;text-align:center;">
-        💛 Círculo de amistad del pasaje (hasta Mejor Amigo 💚)
-      </div>`;
-    } else {
-      const btns = [];
-      if (!state.romance.marriedTo && !state.romance.datingId && score >= 55 && r.visited) {
-        btns.push(`<button class="btn-full" style="background:var(--rose);" data-act="proposeDating" data-nid="${nid}">💘 Proponer ser pareja</button>`);
-      }
-      if (isDatingPlayer || isMarriedPlayer) {
-        btns.push(`<button class="btn-full" style="background:var(--rose);" data-act="startDate" data-nid="${nid}">🥂 Salir de Cita (45 🪙 · Citas: ${r.dates || 0})</button>`);
-      }
-      if (isDatingPlayer) {
-        const readyWed = (r.dates || 0) >= 3 && !!(state.romance && state.romance.hasRing) && score >= 90;
-        btns.push(`<button class="btn-full ${readyWed ? 'butter' : 'soft'}" data-act="proposeMarriage" data-nid="${nid}">💍 Proponer Casamiento (${r.dates || 0}/3 citas · ${state.romance.hasRing ? 'Anillo OK' : 'Falta Anillo'})</button>`);
-      }
-      if (isMarriedPlayer && !isMovedInSpouse) {
-        const hasSpace = state.gridSize >= 8 || (state.properties || []).includes('prop_quinta');
-        btns.push(`<button class="btn-full ${hasSpace ? 'sage' : 'soft'}" data-act="moveInSpouse" data-nid="${nid}">🏡 Mudarse juntos ${hasSpace ? '(¡Listo!)' : '(Requiere 8×8 o Quinta)'}</button>`);
-      }
-      if (isMovedInSpouse) {
-        btns.push(`<button class="btn-full" style="background:var(--rose);" data-act="openSpouseHub">💍 Vida Matrimonial y Familia</button>`);
-      }
-      if (btns.length) {
-        romanceBlock = `<div class="profile-section-title">💕 Vida en Pareja</div><div style="display:flex;flex-direction:column;gap:6px;">${btns.join('')}</div>`;
-      }
-    }
-
-    const mikaPetsCard = nid === 'mika' ? `
-      <div id="mika-pets-card" style="background:var(--soft);border:1.6px solid var(--ink);border-radius:12px;padding:7px 8px;margin-top:8px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <button class="n-btn" style="display:flex;align-items:center;justify-content:center;gap:4px;background:var(--sage);padding:5px;" data-act="petSidModal">
-            ${renderDachshundSVG('sid', 32)}<span><b>Sid</b><br/><small>💚 Mimos</small></span>
-          </button>
-          <button class="n-btn" style="display:flex;align-items:center;justify-content:center;gap:4px;background:var(--butter);padding:5px;" data-act="petPoloModal">
-            ${renderDachshundSVG('polo', 30)}<span><b>Polo</b><br/><small>💛 Mimos</small></span>
-          </button>
-        </div>
-        <div id="mika-pet-feedback" style="font-size:10px;font-weight:800;color:var(--muted);text-align:center;margin-top:4px;">Tocá a Sid o a Polo para acariciarlos 💕</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;">
-          <button class="n-btn" style="background:var(--lav);padding:6px;font-size:10.5px;" data-act="startDogMemory">🧠 Memoria (Nv.${dLvl})</button>
-          <button class="n-btn" style="background:var(--peach);padding:6px;font-size:10.5px;" data-act="startDachshundGame">🎾 Pelota (Nv.${bDogsLvl})</button>
-        </div>
-      </div>` : '';
-
-    tabBody = `
-      ${thoughtHtml}
-      <div class="profile-section-title">🤝 Interacciones</div>
-      <div class="profile-grid">
-        <button class="n-btn" style="padding:8px;" data-act="profileSocial" data-nid="${nid}" data-stype="chat">💬 Charlar</button>
-        <button class="n-btn" style="padding:8px;background:var(--sage);" data-act="startWalk" data-nid="${nid}">🚶 Ir de paseo</button>
-        ${isMarriedToOther
-          ? `<button class="n-btn" style="padding:8px;background:var(--lav);" disabled>💍 Casado/a</button>`
-          : !romEligible
-          ? `<button class="n-btn" style="padding:8px;" disabled>💛 Amistad</button>`
-          : `<button class="n-btn" style="padding:8px;background:var(--rose);" data-act="profileSocial" data-nid="${nid}" data-stype="flirt">💘 Coquetear</button>`
-        }
-        <button class="n-btn" style="padding:8px;" data-act="openGift" data-nid="${nid}">🎁 Regalar${isBdayToday ? ' 🎂' : ''}</button>
-        <button class="n-btn" style="padding:8px;background:var(--sky);" data-act="openChatRoom" data-chat="${nid}">📱 ParaChat</button>
-        <button class="n-btn" style="padding:8px;background:#fbd9dc;" data-act="argueNeighbor" data-nid="${nid}">💢 Discutir</button>
-        ${score <= -20 ? `<button class="n-btn" style="padding:8px;background:#f49dab;font-weight:900;" data-act="fightNeighbor" data-nid="${nid}">🥊 Pelear</button>` : ''}
-        ${isVisitingHome
-          ? `<button class="n-btn" style="padding:8px;background:var(--peach);" data-act="visitorFeed" data-nid="${nid}">🍽️ Convidar (${state.pantry.length})</button>
-             <button class="n-btn" style="padding:8px;background:var(--danger);" data-act="dismissVisitor">👋 Despedir</button>`
-          : isMovedInSpouse
-          ? `<button class="n-btn" style="padding:8px;background:var(--peach);" data-act="visitorFeed" data-nid="${nid}">🍽️ Convidar (${state.pantry.length})</button>
-             ${isRentSlot
-               ? `<button class="n-btn" style="padding:8px;background:var(--butter);" data-act="openCreateNeighbor" data-slot="${nid}">🏷️ Crear Vecino</button>`
-               : (replacedBy
-                  ? `<button class="n-btn" style="padding:8px;" data-act="openNeighborProfile" data-nid="${replacedBy.id}">🏘️ ${escapeHtml(replacedBy.name)}</button>`
-                  : `<button class="n-btn" style="padding:8px;" disabled>🏡 Vive con vos</button>`)
-             }`
-          : `<button class="n-btn" style="padding:8px;background:var(--butter);" data-act="inviteVisitor" data-nid="${nid}">🏠 Invitar</button>
-             <button class="n-btn" style="padding:8px;" data-act="enterHouse" data-nid="${nid}">🚪 Visitar casa</button>`
-        }
-      </div>
-      ${romanceBlock}
-      ${gateHtml}
-      ${mikaPetsCard}
-      ${nid === 'rocio' ? `<button class="btn-full lav" style="margin-top:7px;padding:8px;font-size:12px;" data-act="openRocioMusic">💿 Escuchar Compact de BTS y bandas</button>` : ''}
-      ${nid === 'silvia' ? `<button class="btn-full lav" style="margin-top:7px;padding:8px;font-size:12px;" data-act="openShowroomLooks">👗 Chusmear looks del Showroom</button>` : ''}
-      ${state.mayor && state.mayor.campaignActive && !state.mayor.elected
-        ? (getMayorSupporters().includes(nid)
-            ? `<div style="margin-top:7px;background:var(--sage);border:1.6px solid var(--ink);border-radius:11px;padding:6px 8px;font-size:11px;font-weight:900;text-align:center;">✅ ${escapeHtml(nb.name)} apoya tu candidatura a Alcaldesa</div>`
-            : `<button class="btn-full butter" style="margin-top:7px;padding:8px;font-size:12px;" data-act="askNeighborVote" data-nid="${nid}" data-from="profile">🗳️ Pedir voto para Alcaldesa</button>`)
-        : ''
-      }
-      <div class="profile-section-title">🎮 Desafiar a un juego</div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
-        <button class="btn-full peach" style="padding:7px 4px;font-size:11px;" data-act="challengeUNO" data-nid="${nid}">🃏 UNO</button>
-        <button class="btn-full sky" style="padding:7px 4px;font-size:11px;" data-act="challengeSeaBattle" data-nid="${nid}">⚓ Naval</button>
-        <button class="btn-full sage" style="padding:7px 4px;font-size:11px;" data-act="challengeMiniGolf" data-nid="${nid}">⛳ Golf</button>
-        <button class="btn-full butter" style="padding:7px 4px;font-size:11px;" data-act="challengeKart" data-nid="${nid}">🏎️ Brisa Kart</button>
-      </div>
-    `;
+  let romanceBlock = '';
+  if (isMarriedToOther) {
+    romanceBlock = `<div style="margin-bottom:8px;background:var(--soft);border:1.6px solid var(--ink);border-radius:12px;padding:6px 8px;font-size:11px;font-weight:800;text-align:center;">
+      💍 Casado/a con <b>${escapeHtml(NEIGHBORS[nb.marriedTo].name)}</b> · Solo amistad 💚
+    </div>`;
+  } else if (!romEligible) {
+    romanceBlock = `<div style="margin-bottom:8px;background:var(--soft);border:1.6px solid var(--ink);border-radius:12px;padding:6px 8px;font-size:11px;font-weight:800;text-align:center;">
+      💛 Círculo de amistad del pasaje (hasta Mejor Amigo 💚)
+    </div>`;
   } else {
-    const petCompanion = nid === 'ricky'
-      ? `<div style="display:flex;align-items:center;gap:6px;background:var(--card);border:1.6px solid var(--ink);border-radius:12px;padding:5px 8px;margin-bottom:7px;font-size:11px;font-weight:800;">
-           ${renderBruceSVG(32)} <span><b>Bruce</b> · Bóxer blanco compañero de mates y paseos</span>
-         </div>`
-      : nb.roommate && NEIGHBORS[nb.roommate]
-      ? `<button class="n-btn" style="width:100%;display:flex;align-items:center;gap:8px;background:var(--card);border:1.6px solid var(--ink);border-radius:12px;padding:5px 8px;margin-bottom:7px;text-align:left;" data-act="openNeighborProfile" data-nid="${nb.roommate}">
-           <span style="display:flex;background:${NEIGHBORS[nb.roommate].bg};border-radius:10px;padding:2px;border:1.4px solid var(--ink);">${renderParaSVG(NEIGHBORS[nb.roommate], 30, 'neutral')}</span>
-           <span style="font-size:11px;font-weight:800;">${isMarriedToOther ? '💍 Casado/a y vive con' : '🏡 Vive junto a'} <b>${escapeHtml(NEIGHBORS[nb.roommate].name)}</b></span>
-         </button>`
-      : '';
+    const btns = [];
+    if (!state.romance.datingId && !state.romance.marriedTo && score >= 55) {
+      btns.push(`<button class="btn-full" style="background:var(--rose);" data-act="proposeDating" data-nid="${nid}">💘 Proponer ser pareja</button>`);
+    }
+    if (isDatingPlayer) {
+      const readyWed = (r.dates || 0) >= 3 && state.romance.hasRing && score >= 85;
+      btns.push(`<button class="btn-full ${readyWed ? 'butter' : 'soft'}" data-act="proposeMarriage" data-nid="${nid}">💍 Proponer Casamiento (${r.dates || 0}/3 citas${state.romance.hasRing ? ' · 💍✓' : ' · falta 💍'})</button>`);
+    }
+    if (isMarriedPlayer && !isMovedInSpouse) {
+      const hasSpace = state.gridSize >= 8 || (state.properties || []).includes('prop_quinta');
+      btns.push(`<button class="btn-full ${hasSpace ? 'sage' : 'soft'}" data-act="moveInSpouse" data-nid="${nid}">🏡 Mudarse juntos ${hasSpace ? '(¡Listo!)' : '(Req. Casa 8×8 o Quinta)'}</button>`);
+    }
+    if (isMovedInSpouse) {
+      btns.push(`<button class="btn-full" style="background:var(--rose);" data-act="openSpouseHub">💍 Vida Matrimonial y Familia</button>`);
+    }
+    if (btns.length) {
+      romanceBlock = `<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">${btns.join('')}</div>`;
+    }
+  }
 
+  const petCompanion = nid === 'ricky'
+    ? `<div style="display:flex;align-items:center;gap:6px;background:var(--card);border:1.6px solid var(--ink);border-radius:12px;padding:5px 8px;margin-bottom:8px;font-size:11px;font-weight:800;">
+         ${renderBruceSVG(32)} <span><b>Bruce</b> · Bóxer blanco compañero de mates y paseos</span>
+       </div>`
+    : nb.roommate && NEIGHBORS[nb.roommate]
+    ? `<button class="n-btn" style="width:100%;display:flex;align-items:center;gap:8px;background:var(--card);border:1.6px solid var(--ink);border-radius:12px;padding:5px 8px;margin-bottom:8px;text-align:left;" data-act="openNeighborProfile" data-nid="${nb.roommate}">
+         <span style="display:flex;background:${NEIGHBORS[nb.roommate].bg};border-radius:10px;padding:2px;border:1.4px solid var(--ink);">${renderParaSVG(NEIGHBORS[nb.roommate], 30, 'neutral')}</span>
+         <span style="font-size:11px;font-weight:800;">${isMarriedToOther ? '💍 Casado/a y vive con' : '🏡 Vive junto a'} <b>${escapeHtml(NEIGHBORS[nb.roommate].name)}</b></span>
+       </button>`
+    : '';
+
+  const nbZ = typeof getNeighborZodiacInfo === 'function' ? getNeighborZodiacInfo(nid) : null;
+  const zChem = typeof getZodiacChemistry === 'function' ? getZodiacChemistry(state.para?.zodiac, nbZ?.id) : null;
+  const nbClub = typeof getNeighborClubInfo === 'function' ? getNeighborClubInfo(nid) : null;
+  const knownZ = !!(r && r.knownZodiac);
+  const knownC = !!(r && r.knownClub);
+  const mergedLikes = [...new Set([...(nb.likes || pers.likes || []), ...(knownZ && nbZ?.likes ? nbZ.likes : [])])].slice(0, 5);
+  const mergedDislikes = [...new Set([...(nb.dislikes || pers.dislikes || []), ...(knownZ && nbZ?.dislikes ? nbZ.dislikes : [])])].slice(0, 4);
+
+  let tabBody = '';
+  if (activeNpcProfileTab === 'recuerdos') {
     const links = Object.keys(NEIGHBORS)
       .filter(other => other !== nid)
       .map(other => ({ id: other, rel: getNpcPairRel(nid, other) }))
@@ -22794,7 +22800,7 @@ function openNeighborProfile(nid, tab = null) {
       .slice(0, 5);
 
     const linksHtml = links.length ? `
-      <div class="profile-section-title">💞 Vínculos en el barrio</div>
+      <div class="profile-section-title" style="margin-top:0;">💞 Vínculos en el barrio</div>
       <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;">
         ${links.map(l => {
           const stIco = l.rel.status === 'married' ? '💍' : (l.rel.status === 'dating' ? '💑' : (l.rel.status === 'bestie' ? '💚' : (l.rel.status === 'rival' ? '💢' : '💛')));
@@ -22802,61 +22808,102 @@ function openNeighborProfile(nid, tab = null) {
         }).join('')}
       </div>` : '';
 
-    const nbZ = typeof getNeighborZodiacInfo === 'function' ? getNeighborZodiacInfo(nid) : null;
-    const zChem = typeof getZodiacChemistry === 'function' ? getZodiacChemistry(state.para?.zodiac, nbZ?.id) : null;
-    const zImp = typeof getCharacterImpression === 'function' ? getCharacterImpression(nid) : null;
-    const mergedLikes = [...new Set([...(nb.likes || pers.likes || []), ...(nbZ?.likes || [])])].slice(0, 5);
-    const mergedDislikes = [...new Set([...(nb.dislikes || pers.dislikes || []), ...(nbZ?.dislikes || [])])].slice(0, 4);
-    const bioDetails = `
-      <div style="background:var(--soft);border:1.6px solid var(--ink);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:11.2px;line-height:1.45;">
-        ${nb.lastName || nb.age ? `<div style="margin-bottom:3px;"><b>${escapeHtml(nb.name)} ${escapeHtml(nb.lastName || '')}</b>${nb.age ? ` · 🎂 ${nb.age} años` : ''} · Sociabilidad ${pers.sociability}%</div>` : `<div style="margin-bottom:3px;"><b>Sociabilidad:</b> ${pers.sociability}%</div>`}
-        ${nbZ ? `<div style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;"><span><b>Signo:</b> ${nbZ.icon} ${nbZ.name} (${nbZ.elementLabel}) · <i>${escapeHtml(nbZ.vibe)}</i></span><button type="button" class="n-btn" style="padding:2px 7px;font-size:10px;background:var(--lav);" data-act="openNpcZodiacPicker" data-nid="${nid}">✨ Cambiar signo</button></div>` : ''}
-        ${typeof getNeighborClubInfo === 'function' && getNeighborClubInfo(nid) ? (() => { const cl = getNeighborClubInfo(nid); return `<div style="margin-bottom:4px;"><b>Hincha de:</b> <span class="club-pill">${cl.badge} ${escapeHtml(cl.name)}</span></div>`; })() : ''}
-        ${zChem && zImp ? `<div style="margin-bottom:4px;"><b>Química astral:</b> ${zChem.label} · <b>Impresión:</b> ${zImp.label}</div>` : ''}
-        <div style="color:var(--muted);margin-bottom:5px;">${escapeHtml(nb.vibe)}</div>
-        ${mergedLikes.length ? `<div><b>💚 Le gusta:</b> ${mergedLikes.join(', ')}</div>` : ''}
-        ${mergedDislikes.length ? `<div><b>💢 No le gusta:</b> ${mergedDislikes.join(', ')}</div>` : ''}
-        ${(nb.hobbies || pers.hobbies)?.length ? `<div><b>Pasatiempos:</b> ${(nb.hobbies || pers.hobbies).join(', ')}</div>` : ''}
-        ${nb.aspiration ? `<div><b>Aspiración:</b> 🌟 ${escapeHtml(nb.aspiration)}</div>` : ''}
-        <div class="profile-tags" style="margin:6px 0 0;">
-          ${(nb.tags || []).map(tag => `<span class="profile-tag">${escapeHtml(tag)}</span>`).join('')}
-        </div>
-      </div>`;
-
     const embeddedMems = typeof renderEmbeddedMemoriesHtml === 'function'
       ? renderEmbeddedMemoriesHtml(nid, true)
       : '';
-
     const editBtn = nb.isNewOriginal
       ? `<button class="btn-full sky" style="margin-top:8px;padding:8px;font-size:12px;" data-act="openNpcEditor" data-nid="${nid}">✏️ Editar nombre, apariencia y bio</button>`
       : '';
-
     tabBody = `
-      ${petCompanion}
-      ${bioDetails}
       ${linksHtml}
-      <div class="profile-section-title">📸 Mis recuerdos (${mems.length})</div>
+      <div class="profile-section-title" style="margin-top:0;">📸 Recuerdos con ${escapeHtml(nb.name)} (${mems.length})</div>
       ${embeddedMems}
       ${editBtn}
     `;
+  } else {
+    const zodiacCard = knownZ && nbZ
+      ? `<div style="background:#f5ecfc;border:1.8px solid var(--ink);border-radius:13px;padding:7px 9px;display:flex;flex-direction:column;gap:3px;">
+           <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+             <b style="font-size:11.5px;">${nbZ.icon} ${nbZ.name}</b>
+             <button type="button" class="n-btn" style="padding:1px 6px;font-size:9.5px;background:var(--card);" data-act="openNpcZodiacPicker" data-nid="${nid}">✏️</button>
+           </div>
+           <div style="font-size:10px;color:var(--muted);font-weight:800;">${nbZ.elementLabel} · ${zChem ? zChem.label : ''}</div>
+           ${r.zodiacReaction ? `<div style="font-size:10px;font-weight:900;color:var(--ink);background:#fffdf9;border-radius:8px;padding:3px 6px;border:1.2px solid var(--ink);margin-top:2px;">${escapeHtml(r.zodiacReaction)}</div>` : ''}
+         </div>`
+      : `<div style="background:#f5ecfc;border:1.8px dashed var(--ink);border-radius:13px;padding:8px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;">
+           <span style="font-size:17px;">🔮</span>
+           <b style="font-size:10.6px;">Signo: ???</b>
+           <span style="font-size:9.2px;color:var(--muted);">Preguntale en 💬 Amistoso</span>
+         </div>`;
+
+    const clubCard = knownC && nbClub
+      ? `<div style="background:#e9f5ec;border:1.8px solid var(--ink);border-radius:13px;padding:7px 9px;display:flex;flex-direction:column;gap:3px;">
+           <b style="font-size:11.5px;">${nbClub.badge} ${escapeHtml(nbClub.short)}</b>
+           <div style="font-size:10px;color:var(--muted);font-weight:800;">Hincha de ${escapeHtml(nbClub.name)}</div>
+           ${r.clubReaction ? `<div style="font-size:10px;font-weight:900;color:var(--ink);background:#fffdf9;border-radius:8px;padding:3px 6px;border:1.2px solid var(--ink);margin-top:2px;">${escapeHtml(r.clubReaction)}</div>` : ''}
+         </div>`
+      : `<div style="background:#e9f5ec;border:1.8px dashed var(--ink);border-radius:13px;padding:8px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;">
+           <span style="font-size:17px;">⚽</span>
+           <b style="font-size:10.6px;">Cuadro: ???</b>
+           <span style="font-size:9.2px;color:var(--muted);">Preguntale en 💬 Amistoso</span>
+         </div>`;
+
+    tabBody = `
+      ${gateHtml}
+      ${romanceBlock}
+      ${petCompanion}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
+        ${zodiacCard}
+        ${clubCard}
+      </div>
+      <div style="background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:8px 10px;margin-bottom:8px;font-size:11px;line-height:1.42;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-weight:900;">
+          <span>✨ Sobre ${escapeHtml(nb.name)}${nb.age ? ` (${nb.age})` : ''}</span>
+          <span style="font-size:10px;color:var(--muted);">Sociabilidad ${pers.sociability}%</span>
+        </div>
+        <div style="color:var(--muted);margin-bottom:6px;">${escapeHtml(nb.vibe)}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+          <div style="background:#fffdf9;border:1.4px solid var(--ink);border-radius:10px;padding:5px 7px;">
+            <b style="font-size:10px;color:#24683b;">💚 Le gusta</b>
+            <div style="font-size:10px;margin-top:2px;">${mergedLikes.join(' · ') || '—'}</div>
+          </div>
+          <div style="background:#fffdf9;border:1.4px solid var(--ink);border-radius:10px;padding:5px 7px;">
+            <b style="font-size:10px;color:#9c202e;">💢 No le gusta</b>
+            <div style="font-size:10px;margin-top:2px;">${mergedDislikes.join(' · ') || '—'}</div>
+          </div>
+        </div>
+        <div class="profile-tags" style="margin:0;">
+          ${(nb.tags || []).map(tag => `<span class="profile-tag">${escapeHtml(tag)}</span>`).join('')}
+        </div>
+      </div>
+    `;
   }
 
+  const headZ = knownZ && nbZ ? nbZ : null;
+  const headC = knownC && nbClub ? nbClub : null;
+  const relBarPct = clamp(Math.round(((score + 100) / 200) * 100), 4, 100);
+  const relBarCol = score < 0 ? '#e48383' : (rel.tier === 'lover' || rel.tier === 'married' ? '#f48fb1' : '#87c79a');
+
   openModal(`
-    <h2>👤 ${escapeHtml(nb.name)} <button class="close-x" data-act="closeModal">×</button></h2>
-    <div class="profile-head" style="margin-bottom:8px;">
-      <div class="profile-avatar" style="background:${nb.bg};width:58px;height:58px;">${renderParaSVG(nb, 50, 'neutral')}</div>
+    <h2 style="margin-bottom:8px;">👤 ${escapeHtml(nb.name)} <button class="close-x" data-act="closeModal">×</button></h2>
+    <div style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,${nb.bg} 0%,#fffdf9 100%);border:2.2px solid var(--ink);border-radius:18px;padding:9px 10px;margin-bottom:9px;box-shadow:0 3px 0 rgba(89,67,54,0.14);">
+      <div style="width:66px;height:68px;flex-shrink:0;background:#fffdf9;border:2px solid var(--ink);border-radius:15px;display:flex;align-items:center;justify-content:center;overflow:hidden;">${renderParaSVG(nb, 62, 'neutral')}</div>
       <div style="flex:1;min-width:0;">
-        <div style="font-size:14.5px;font-weight:900;">${escapeHtml(nb.name)} ${isBdayToday ? '<span class="pill" style="background:var(--butter);font-size:9.5px;">🎂 ¡Cumple!</span>' : ''}</div>
-        <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">${escapeHtml(nb.role)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
-          <span class="rel-tag" style="background:${rel.bg};">${rel.label} (${score}/100)</span>
-          ${typeof renderNeighborZodiacBadgesHtml === 'function' ? renderNeighborZodiacBadgesHtml(nid) : ''}
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;">
+          <b style="font-size:14.5px;font-family:'Fredoka',sans-serif;">${escapeHtml(nb.name)} ${isBdayToday ? '🎂' : ''}</b>
+          <span class="rel-tag" style="background:${rel.bg};font-size:9.6px;">${rel.label} (${score})</span>
+        </div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin:2px 0 4px;">${escapeHtml(nb.role)}</div>
+        <div class="need-track" style="height:6px;margin-bottom:5px;"><div style="width:${relBarPct}%;height:100%;background:${relBarCol};border-radius:99px;"></div></div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+          <span class="zodiac-pill" style="font-size:9.4px;padding:1.5px 6px;">${headZ ? `${headZ.icon} ${headZ.name}` : '🔮 Signo: ???'}</span>
+          <span class="club-pill" style="font-size:9.4px;padding:1.5px 6px;">${headC ? `${headC.badge} ${escapeHtml(headC.short)}` : '⚽ Cuadro: ???'}</span>
         </div>
       </div>
     </div>
-    <div class="sub-tabs-2">
-      <button class="sub-tab-btn ${activeNpcProfileTab === 'convivir' ? 'active' : ''}" data-act="switchNpcProfileTab" data-nid="${nid}" data-ntab="convivir">💬 Convivir</button>
-      <button class="sub-tab-btn ${activeNpcProfileTab === 'historia' ? 'active' : ''}" data-act="switchNpcProfileTab" data-nid="${nid}" data-ntab="historia">📖 Historia &amp; Perfil</button>
+    <div class="sub-tabs-2" style="margin-bottom:9px;">
+      <button class="sub-tab-btn ${activeNpcProfileTab === 'historia' ? 'active' : ''}" data-act="switchNpcProfileTab" data-nid="${nid}" data-ntab="historia">📋 Conocer</button>
+      <button class="sub-tab-btn ${activeNpcProfileTab === 'recuerdos' ? 'active' : ''}" data-act="switchNpcProfileTab" data-nid="${nid}" data-ntab="recuerdos">📸 Recuerdos (${mems.length})</button>
     </div>
     ${tabBody}
   `);
@@ -23543,7 +23590,14 @@ function openCreatorModal() {
       <div class="hair-filter-row">
         ${hairFilters.map(f => `<button type="button" class="hair-filter-btn ${currentHairFilter===f.id?'active':''}" data-act="setHairFilter" data-ctx="creator" data-hfilt="${f.id}">${f.name}</button>`).join('')}
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;">${filteredHairs.map(h=>`<button class="n-btn" style="${p.hairStyle===h.id?'background:var(--butter);':''}" data-act="crHair" data-val="${h.id}">${h.name}${h.isNew?' ✨':''}</button>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:178px;overflow-y:auto;padding:2px;margin-bottom:7px;">${filteredHairs.map(h=>{
+        const sel = p.hairStyle === h.id;
+        const th = (typeof renderHairPreviewSVG === 'function') ? renderHairPreviewSVG(p, h.id, 44) : '💇';
+        return `<button type="button" class="n-btn" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 3px;border-radius:12px;${sel?'background:var(--butter);outline:2px solid #56392e;':'background:#fffdf9;'}" data-act="crHair" data-val="${h.id}">
+          <span style="width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,#fff9f2,#fdebf1);border:1.3px solid #56392e;display:flex;align-items:center;justify-content:center;overflow:hidden;">${th}</span>
+          <span style="font-size:9.3px;line-height:1.1;text-align:center;">${h.name}${h.isNew?' ✨':''}</span>
+        </button>`;
+      }).join('')}</div>
       <div class="color-wheel-card">
         <label class="color-wheel-ring" title="Rueda de color de pelo">
           <input type="color" value="${p.hairColor || '#594336'}" data-colwheel="hair" data-ctx="creator"/>
@@ -23681,8 +23735,11 @@ function openWardrobeModal(tab = currentWardrobeTab) {
       <div class="shop-grid" style="margin-bottom:6px;">
         ${filteredHairs.map(h => {
           const eq = (state.para.hairStyle || 'bob') === h.id;
-          return `<div class="shop-card" style="${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectHairStyle" data-id="${h.id}">
-            <div style="font-size:18px;">${h.cat==='masc'?'🧑':'💇'}</div>
+          const hairThumb = (typeof renderHairPreviewSVG === 'function')
+            ? renderHairPreviewSVG(state.para, h.id, 50)
+            : `<div style="font-size:18px;">${h.cat==='masc'?'🧑':'💇'}</div>`;
+          return `<div class="shop-card" style="padding:5px 4px;${eq?'background:#e6f5ea;outline:2.2px solid #56392e;':''}" data-act="selectHairStyle" data-id="${h.id}">
+            <div style="width:52px;height:52px;border-radius:13px;background:linear-gradient(180deg,#fff9f2,#fdebf1);border:1.6px solid #56392e;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:2px;">${hairThumb}</div>
             <div class="shop-name">${h.name}${h.isNew?' ✨':''}</div>
             <div class="shop-price">${eq ? '✅ Puesto' : '👆 Usar'}</div>
           </div>`;
@@ -27676,12 +27733,85 @@ document.addEventListener('click', async (e) => {
       switchTab('home', false);
       toast('🏠 Entraste a tu casa');
       break;
+    case 'openSimsRadial':
+      if (typeof openSimsRadialMenu === 'function') openSimsRadialMenu(target.dataset.nid, target.dataset.ctx || 'auto');
+      else openNeighborProfile(target.dataset.nid);
+      break;
+    case 'simsRadialAction':
+      if (typeof handleSimsRadialAction === 'function') handleSimsRadialAction(target.dataset);
+      break;
+    case 'askNeighborZodiac': {
+      const nid = target.dataset.nid;
+      const nb = NEIGHBORS[nid];
+      const r = state.relations && state.relations[nid];
+      if (!nb || !r) break;
+      const nbZ = typeof getNeighborZodiacInfo === 'function' ? getNeighborZodiacInfo(nid) : null;
+      if (!nbZ) break;
+      r.knownZodiac = true;
+      const chem = typeof getZodiacChemistry === 'function' ? getZodiacChemistry(state.para?.zodiac, nbZ.id) : { tier: 'mid', label: '✨ Neutral' };
+      let delta = 3;
+      let react = `😊 ¡Qué copado! ${state.para.name} se lleva bien con ${nbZ.name}`;
+      if (chem.tier === 'great') {
+        delta = 6;
+        react = `😍 ¡Le encantó! Gran química astral con ${nbZ.icon} ${nbZ.name} (+6)`;
+        sfx.happy();
+      } else if (chem.tier === 'clash') {
+        delta = -3;
+        react = `😅 Uy… a ${state.para.name} le chocó un poco ${nbZ.icon} ${nbZ.name} (-3)`;
+        sfx.nope();
+      } else {
+        sfx.happy();
+      }
+      r.zodiacReaction = react;
+      changeRel(nid, delta, false, delta < 0);
+      advanceClockMinutes(5);
+      toast(`🔮 ${nb.name} es ${nbZ.icon} ${nbZ.name} · ${react}`);
+      markProgress('social'); renderHUD(); renderHood(); saveState();
+      openNeighborProfile(nid, 'historia');
+      break;
+    }
+    case 'askNeighborClub': {
+      const nid = target.dataset.nid;
+      const nb = NEIGHBORS[nid];
+      const r = state.relations && state.relations[nid];
+      if (!nb || !r) break;
+      const cl = typeof getNeighborClubInfo === 'function' ? getNeighborClubInfo(nid) : null;
+      if (!cl) break;
+      r.knownClub = true;
+      const myCid = state.para?.clubId;
+      const myClub = (typeof ARG_CLUBS !== 'undefined' && myCid) ? ARG_CLUBS.find(c => c.id === myCid) : null;
+      let delta = 3;
+      let react = `⚽ ¡Buena onda! Hincha de ${cl.badge} ${cl.short} (+3)`;
+      if (myClub && myClub.id === cl.id) {
+        delta = 8;
+        react = `😍 ¡SOMOS DEL MISMO CUADRO! ${cl.badge} ${cl.short} (+8)`;
+        sfx.happy();
+      } else if (myClub && (myClub.rivalId === cl.id || cl.rivalId === myClub.id)) {
+        delta = -4;
+        react = `😤 ¡NOOO, clásico rival! ${cl.badge} ${cl.short} vs ${myClub.badge} (-4)`;
+        sfx.nope();
+      } else {
+        sfx.happy();
+      }
+      r.clubReaction = react;
+      changeRel(nid, delta, false, delta < 0);
+      advanceClockMinutes(5);
+      toast(`⚽ ${nb.name} es hincha de ${cl.badge} ${cl.name} · ${react}`);
+      markProgress('social'); renderHUD(); renderHood(); saveState();
+      openNeighborProfile(nid, 'historia');
+      break;
+    }
     case 'openNeighborProfile':
       openNeighborProfile(target.dataset.nid);
       break;
     case 'profileSocial':
     case 'socialAct': {
       const nid = target.dataset.nid, st = target.dataset.stype;
+      if (typeof runLiveSocialScene === 'function' && (st === 'chat' || st === 'flirt')) {
+        closeModal();
+        runLiveSocialScene(nid, st, 'diorama');
+        break;
+      }
       const nb = NEIGHBORS[nid];
       const r = state.relations[nid];
       if (!nb || !r) break;
@@ -28618,7 +28748,7 @@ document.addEventListener('click', async (e) => {
     case 'pickZodiacBtn': if (typeof pickZodiacDraft === 'function') pickZodiacDraft(target.dataset.zid); break;
     case 'confirmZodiacPick': if (typeof confirmZodiacPick === 'function') confirmZodiacPick(); break;
     case 'dismissZodiacOnce': if (typeof dismissZodiacOnce === 'function') dismissZodiacOnce(); break;
-    case 'argueNeighbor': if (typeof argueWithNeighbor === 'function') argueWithNeighbor(target.dataset.nid); break;
+    case 'argueNeighbor': if (typeof runLiveSocialScene === 'function') { closeModal(); runLiveSocialScene(target.dataset.nid, 'argue', 'diorama'); } else if (typeof argueWithNeighbor === 'function') argueWithNeighbor(target.dataset.nid); break;
     case 'fightNeighbor': if (typeof startDustCloudFight === 'function') startDustCloudFight(target.dataset.nid, false); break;
     case 'attendSeasonFestival': if (typeof attendSeasonFestival === 'function') attendSeasonFestival(); break;
     case 'openPoolParty': if (typeof openPoolPartyModal === 'function') openPoolPartyModal(); break;
@@ -31054,13 +31184,14 @@ function openPlayerHubModal(tab = null) {
       </div>` : '';
     bodyHtml = `
       ${sickBox}
-      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:9px;">
-        ${list.map(x => {
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;">
+        ${list.map((x, idx) => {
           const val = Math.round(x[1]);
           const barCol = val >= 60 ? '#87c79a' : (val >= 25 ? '#f3c864' : '#df6571');
-          return `<div style="background:var(--soft);border:1.5px solid var(--ink);border-radius:11px;padding:6px 9px;">
-            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:900;margin-bottom:3px;">
-              <span>${x[0]}</span><span>${val}%${val<20?' ⚠️':''}</span>
+          const spanFull = idx === list.length - 1 ? 'grid-column:span 2;' : '';
+          return `<div style="${spanFull}background:var(--soft);border:1.6px solid var(--ink);border-radius:12px;padding:6px 8px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900;margin-bottom:3px;">
+              <span>${x[0]}</span><span style="color:${val<25?'#a82434':'var(--ink)'};">${val}%${val<20?' ⚠️':''}</span>
             </div>
             <div class="need-track" style="height:7px;"><div style="width:${val}%;height:100%;background:${barCol};border-radius:99px;"></div></div>
           </div>`;
@@ -31126,26 +31257,32 @@ function openPlayerHubModal(tab = null) {
     `;
   }
 
+  const _pzHdr = typeof getZodiacInfo === 'function' ? getZodiacInfo(state.para?.zodiac) : null;
+  const _jobObj = state.job && state.job.id ? JOBS.find(j => j.id === state.job.id) : null;
   openModal(`
-    <h2>👤 ${isMayor ? gTxt('Alcaldesa ','Alcalde ','Alcalde ') : ''}${escapeHtml(state.para.name)} <button class="close-x" data-act="closeModal">×</button></h2>
-    <div style="display:flex;align-items:center;gap:10px;background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:7px 9px;margin-bottom:8px;">
-      <div style="background:var(--card);border:1.8px solid var(--ink);border-radius:12px;padding:2px;">${renderParaSVG(state.para, 46)}</div>
+    <h2 style="margin-bottom:8px;">✨ Mi Perfil <button class="close-x" data-act="closeModal">×</button></h2>
+    <div style="display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,var(--wish-a) 0%,var(--soft) 100%);border:2.2px solid var(--ink);border-radius:18px;padding:9px 10px;margin-bottom:9px;box-shadow:0 3px 0 rgba(89,67,54,0.14);">
+      <div style="width:70px;height:74px;flex-shrink:0;background:#fffdf9;border:2px solid var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(89,67,54,0.16);overflow:hidden;">${renderParaSVG(state.para, 66)}</div>
       <div style="flex:1;min-width:0;">
-        <div style="display:flex;gap:4px;flex-wrap:wrap;">
-          <span class="mood-pill" style="background:${mood.bg};font-size:10px;">${mood.label}</span>
-          <span class="pill" style="background:${ec.bg};font-size:10px;">${ec.icon} ${ec.label}</span>
-          ${typeof getZodiacInfo === 'function' ? (() => { const pz = getZodiacInfo(state.para?.zodiac); return `<span class="zodiac-pill">${pz.icon} ${pz.name} · ${pz.elementLabel}</span>`; })() : ''}
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;">
+          <b style="font-size:15px;font-family:'Fredoka',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isMayor ? gTxt('🏛️ Alcaldesa ','🏛️ Alcalde ','🏛️ Alcalde ') : ''}${escapeHtml(state.para.name)}</b>
+          <button type="button" class="n-btn" style="background:var(--lav);padding:3px 7px;font-size:10px;flex-shrink:0;" data-act="openWardrobe">🪞 Vestidor</button>
         </div>
-        <div style="font-size:10.5px;color:var(--muted);font-weight:800;margin-top:3px;">
-          Día ${state.day} · 🪙 ${state.coins} · 📸 ${(state.memories?.player || []).length} recuerdos
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+          <span class="mood-pill" style="background:${mood.bg};font-size:9.8px;padding:2px 7px;">${mood.label}</span>
+          <span class="pill" style="background:${ec.bg};font-size:9.8px;padding:2px 7px;">${ec.icon} ${ec.label}</span>
+          ${_pzHdr ? `<span class="zodiac-pill" style="font-size:9.6px;padding:2px 6px;">${_pzHdr.icon} ${_pzHdr.name}</span>` : ''}
+        </div>
+        <div style="font-size:10.4px;color:var(--muted);font-weight:800;margin-top:4px;line-height:1.3;">
+          📅 Día ${state.day} · 🪙 ${state.coins} · ${_jobObj ? `${_jobObj.title} Nv.${state.job.level||1}` : 'Sin trabajo'} · 📸 ${(state.memories?.player || []).length}
         </div>
       </div>
     </div>
-    <div class="sub-tabs-4">
-      <button class="sub-tab-btn ${activePlayerHubTab==='state'?'active':''}" data-act="openPlayerHub" data-ptab="state">💓 Estado</button>
-      <button class="sub-tab-btn ${activePlayerHubTab==='memories'?'active':''}" data-act="openPlayerHub" data-ptab="memories">📸 Recuer.</button>
-      <button class="sub-tab-btn ${activePlayerHubTab==='progress'?'active':''}" data-act="openPlayerHub" data-ptab="progress">📊 Progr.</button>
-      <button class="sub-tab-btn ${activePlayerHubTab==='style'?'active':''}" data-act="openPlayerHub" data-ptab="style">🪞 Estilo</button>
+    <div class="sub-tabs-4" style="gap:4px;margin-bottom:9px;">
+      <button class="sub-tab-btn ${activePlayerHubTab==='state'?'active':''}" style="font-size:10.2px;padding:6px 2px;" data-act="openPlayerHub" data-ptab="state">💓 Estado</button>
+      <button class="sub-tab-btn ${activePlayerHubTab==='memories'?'active':''}" style="font-size:10.2px;padding:6px 2px;" data-act="openPlayerHub" data-ptab="memories">📸 Recuerdos</button>
+      <button class="sub-tab-btn ${activePlayerHubTab==='progress'?'active':''}" style="font-size:10.2px;padding:6px 2px;" data-act="openPlayerHub" data-ptab="progress">📊 Progreso</button>
+      <button class="sub-tab-btn ${activePlayerHubTab==='style'?'active':''}" style="font-size:10.2px;padding:6px 2px;" data-act="openPlayerHub" data-ptab="style">🪞 Estilo</button>
     </div>
     ${bodyHtml}
   `);
@@ -38734,11 +38871,12 @@ function updatePlazaDom() {
     pEl.style.top = plazaPos.y + 'px';
     pEl.style.zIndex = String(Math.round(plazaPos.y) + 2);
     pEl.classList.toggle('walking', (state.para.walkFrame || 0) > 0);
-    const pKey = `${plazaPos.dir}_${state.para.walkFrame||0}_${state.para.hairStyle}_${state.para.hairColor}_${state.para.outfitId||'casual'}_${state.para.outfitColor}_${state.para.glassesId||'none'}_${state.para.hatId||'none'}`;
+    const pEmote = (window._mpSocialLock && window._mpSocialLock.pEmote) || '';
+    const pKey = `${plazaPos.dir}_${state.para.hairStyle}_${state.para.hairColor}_${state.para.outfitId||'casual'}_${state.para.outfitColor}_${state.para.glassesId||'none'}_${state.para.hatId||'none'}_${pEmote}`;
     if (pEl.dataset.svgKey !== pKey) {
       pEl.dataset.svgKey = pKey;
       const slot = pEl.querySelector('.plaza-svg-slot');
-      if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: plazaPos.dir, walkFrame: state.para.walkFrame }, 46);
+      if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: plazaPos.dir, walkFrame: state.para.walkFrame, emote: pEmote || undefined }, 46);
     }
   }
 
@@ -39023,7 +39161,7 @@ function mountExplorableLaPlaza(layer, period) {
       : nb;
     const alreadyGiven = item.costume && pz.trickedNids.includes(item.nid);
     const bub = alreadyGiven ? '🍬 ¡Gracias!' : item.line;
-    el.innerHTML = `<div class="speech-bubble">${escapeHtml(bub)}</div><div class="world-name-tag">${escapeHtml(nb.name)}</div>${renderParaSVG(renderNb, 45)}`;
+    el.innerHTML = `<div class="speech-bubble">${escapeHtml(bub)}</div><div class="world-name-tag">${escapeHtml(nb.name)}</div><div class="plaza-svg-slot">${renderParaSVG(renderNb, 45)}</div>`;
     el.addEventListener('pointerdown', e => {
       e.stopPropagation();
       sfx.click();
@@ -40476,6 +40614,10 @@ function handlePlazaNpcTap(nid) {
     return;
   }
 
+  if (typeof openSimsRadialMenu === 'function') {
+    openSimsRadialMenu(nid, 'plaza');
+    return;
+  }
   if (s.id === 'summer') {
     state.stats.social = clamp(state.stats.social + 10, 0, 100);
     state.stats.fun = clamp(state.stats.fun + 10, 0, 100);
@@ -49773,6 +49915,2057 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   };
 
   startPlayback(false);
+})();
+</script>
+
+<!-- =========================================================
+     MINI PARA — MOTOR SVG 2D 100% INTRO V3 + MENÚ RADIAL SIMS + ANIMACIONES SOCIALES
+     ========================================================= -->
+<style id="mp-intro-svg-css">
+  /* Encuadre perfecto del retrato en el botón circular del HUD */
+  .topbar .v13-avatar-btn svg {
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    transform: translateY(15px) scale(1.64) !important;
+    transform-origin: center center !important;
+  }
+
+  /* Parpadeo natural estilo animación intro */
+  @keyframes mpIntroBlink {
+    0%, 91%, 100% { transform: scaleY(1); }
+    94.5%, 96.5%  { transform: scaleY(0.08); }
+  }
+  .mp-intro-svg .mp-eyes {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: mpIntroBlink 4.8s ease-in-out infinite;
+  }
+
+  /* Respiración viva y suave cuando están quietos */
+  @keyframes mpIdleAlive {
+    0%, 100% { transform: translateY(0px) scaleY(1); }
+    50%      { transform: translateY(-1.4px) scaleY(1.015); }
+  }
+  .mp-intro-svg .mp-head {
+    transform-origin: 60px 62px;
+    animation: mpIdleAlive 3.1s ease-in-out infinite;
+  }
+
+  /* Caminata articulada orgánica (brazos, piernas, rebote y cabeza con ritmo real) */
+  @keyframes mpLegSwingA { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+  @keyframes mpLegSwingB { 0%, 100% { transform: rotate(18deg); }  50% { transform: rotate(-18deg); } }
+  @keyframes mpArmSwingA { 0%, 100% { transform: rotate(26deg); }  50% { transform: rotate(-24deg); } }
+  @keyframes mpArmSwingB { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(24deg); } }
+  @keyframes mpWalkBounce {
+    0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+    25%      { transform: translateY(-3.4px) rotate(0deg); }
+    50%      { transform: translateY(0px) rotate(1.5deg); }
+    75%      { transform: translateY(-3.4px) rotate(0deg); }
+  }
+  @keyframes mpWalkHead {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50%      { transform: translateY(-2.4px) rotate(2deg); }
+  }
+  .walking .mp-intro-svg { animation: mpWalkBounce .44s ease-in-out infinite !important; transform-origin: center bottom; }
+  .walking .mp-intro-svg .mp-leg-l { transform-origin: 51px 96px; animation: mpLegSwingA .44s ease-in-out infinite !important; }
+  .walking .mp-intro-svg .mp-leg-r { transform-origin: 69px 96px; animation: mpLegSwingB .44s ease-in-out infinite !important; }
+  .walking .mp-intro-svg .mp-arm-l { transform-origin: 41px 71px; animation: mpArmSwingA .44s ease-in-out infinite !important; }
+  .walking .mp-intro-svg .mp-arm-r { transform-origin: 79px 71px; animation: mpArmSwingB .44s ease-in-out infinite !important; }
+  .walking .mp-intro-svg .mp-head  { transform-origin: 60px 62px; animation: mpWalkHead .44s ease-in-out infinite !important; }
+
+  /* ANIMACIONES SOCIALES FLUIDAS EN VIVO (BRAZOS + CABEZA + CUERPO ARTICULADOS) */
+  @keyframes mpTalkArmL   { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(34deg); } 70% { transform: rotate(-10deg); } }
+  @keyframes mpTalkArmR   { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-38deg); } 80% { transform: rotate(8deg); } }
+  @keyframes mpTalkHead   { 0%, 100% { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-5deg) translateY(-1.5px); } 65% { transform: rotate(4deg) translateY(-1px); } }
+  @keyframes mpTalkBody   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.2px); } }
+
+  @keyframes mpFlirtArmR  { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-42deg); } 75% { transform: rotate(-28deg); } }
+  @keyframes mpFlirtArmL  { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(18deg); } }
+  @keyframes mpFlirtHead  { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(7deg) translateY(-1px); } 80% { transform: rotate(-3deg); } }
+  @keyframes mpFlirtBody  { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.035) translateY(-2.5px); } }
+
+  @keyframes mpArgueArmL  { 0%, 100% { transform: rotate(12deg); } 50% { transform: rotate(52deg); } }
+  @keyframes mpArgueArmR  { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(-54deg); } }
+  @keyframes mpArgueHead  { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg) translateY(-1.5px); } }
+  @keyframes mpArgueBody  { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2.5px) translateY(-1.5px); } }
+
+  @keyframes mpJoyJump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40%      { transform: translateY(-9px) scale(1.05); }
+    70%      { transform: translateY(-2px) scale(0.98); }
+  }
+  @keyframes mpJoyArms { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(48deg); } }
+  @keyframes mpJoyArmsR { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-48deg); } }
+
+  .mp-anim-talk .mp-intro-svg          { animation: mpTalkBody .55s ease-in-out infinite !important; }
+  .mp-anim-talk .mp-intro-svg .mp-arm-l { transform-origin: 41px 71px; animation: mpTalkArmL .68s ease-in-out infinite !important; }
+  .mp-anim-talk .mp-intro-svg .mp-arm-r { transform-origin: 79px 71px; animation: mpTalkArmR .68s ease-in-out infinite !important; }
+  .mp-anim-talk .mp-intro-svg .mp-head  { transform-origin: 60px 62px; animation: mpTalkHead .72s ease-in-out infinite !important; }
+
+  .mp-anim-flirt .mp-intro-svg          { animation: mpFlirtBody .85s ease-in-out infinite !important; }
+  .mp-anim-flirt .mp-intro-svg .mp-arm-l { transform-origin: 41px 71px; animation: mpFlirtArmL .95s ease-in-out infinite !important; }
+  .mp-anim-flirt .mp-intro-svg .mp-arm-r { transform-origin: 79px 71px; animation: mpFlirtArmR .95s ease-in-out infinite !important; }
+  .mp-anim-flirt .mp-intro-svg .mp-head  { transform-origin: 60px 62px; animation: mpFlirtHead .95s ease-in-out infinite !important; }
+
+  .mp-anim-argue .mp-intro-svg          { animation: mpArgueBody .26s ease-in-out infinite !important; }
+  .mp-anim-argue .mp-intro-svg .mp-arm-l { transform-origin: 41px 71px; animation: mpArgueArmL .30s ease-in-out infinite !important; }
+  .mp-anim-argue .mp-intro-svg .mp-arm-r { transform-origin: 79px 71px; animation: mpArgueArmR .30s ease-in-out infinite !important; }
+  .mp-anim-argue .mp-intro-svg .mp-head  { transform-origin: 60px 62px; animation: mpArgueHead .30s ease-in-out infinite !important; }
+
+  .mp-anim-joy .mp-intro-svg          { animation: mpJoyJump .48s ease-in-out 2 !important; }
+  .mp-anim-joy .mp-intro-svg .mp-arm-l { transform-origin: 41px 71px; animation: mpJoyArms .48s ease-in-out 2 !important; }
+  .mp-anim-joy .mp-intro-svg .mp-arm-r { transform-origin: 79px 71px; animation: mpJoyArmsR .48s ease-in-out 2 !important; }
+
+  /* INDICADORES FLOTANTES SIMS (++💚 / --💢) Y PARTÍCULAS SOCIALES */
+  @keyframes mpSimsBadgeRise {
+    0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+    18%  { opacity: 1; transform: translate(-50%, -8px) scale(1.12); }
+    78%  { opacity: 1; transform: translate(-50%, -34px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50px) scale(0.92); }
+  }
+  .mp-sims-rel-pop {
+    position: absolute; z-index: 980; pointer-events: none;
+    padding: 3px 9px; border-radius: 999px;
+    border: 2px solid #56392e; background: #fffdf9;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 12px; font-weight: 900; white-space: nowrap;
+    box-shadow: 0 3px 0 rgba(86,57,46,0.24);
+    animation: mpSimsBadgeRise 1.75s cubic-bezier(.2,.85,.3,1) forwards;
+  }
+  .mp-sims-rel-pop.pos  { background: #dff5e4; color: #24683b; }
+  .mp-sims-rel-pop.love { background: #ffe0ec; color: #a82b5c; }
+  .mp-sims-rel-pop.neg  { background: #fadadd; color: #9c202e; }
+
+  @keyframes mpSocialParticle {
+    0%   { opacity: 0; transform: translate(-50%, 0) scale(0.6) rotate(-10deg); }
+    22%  { opacity: 1; transform: translate(-50%, -14px) scale(1.15) rotate(8deg); }
+    100% { opacity: 0; transform: translate(-50%, -46px) scale(0.9) rotate(-8deg); }
+  }
+  .mp-social-fx {
+    position: absolute; z-index: 975; pointer-events: none;
+    font-size: 17px; filter: drop-shadow(0 2px 1px rgba(86,57,46,0.22));
+    animation: mpSocialParticle 1.25s ease-out forwards;
+  }
+  .mp-live-bubble {
+    position: absolute; z-index: 978; pointer-events: none;
+    transform: translate(-50%, -100%);
+    background: #fffdf9; color: #56392e;
+    border: 2px solid #56392e; border-radius: 14px;
+    padding: 4px 9px; font-size: 10.2px; font-weight: 900;
+    max-width: 170px; width: max-content; text-align: center; line-height: 1.22;
+    box-shadow: 0 3px 0 rgba(86,57,46,0.2);
+    animation: modalPopIn .18s cubic-bezier(.2,.9,.3,1);
+  }
+
+  /* MENÚ RADIAL INTERACTIVO ESTILO LOS SIMS */
+  #mp-sims-radial-overlay {
+    position: absolute; inset: 0; z-index: 96;
+    background: radial-gradient(circle at 50% 52%, rgba(59,35,44,0.18) 0%, rgba(59,35,44,0.48) 100%);
+    backdrop-filter: blur(1.8px); -webkit-backdrop-filter: blur(1.8px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 14px; animation: mpFadeIn .16s ease-out;
+  }
+  @keyframes mpFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .mp-radial-header {
+    background: rgba(255,253,249,0.97); border: 2.3px solid #56392e; border-radius: 18px;
+    padding: 6px 13px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 9px;
+    box-shadow: 0 4px 0 rgba(86,57,46,0.22);
+    max-width: 310px; width: 90%;
+  }
+  .mp-radial-bar {
+    height: 7px; background: #eee2d8; border: 1.4px solid #56392e;
+    border-radius: 99px; overflow: hidden; margin-top: 3px;
+  }
+  .mp-radial-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, #87c79a, #f6d887);
+    transition: width .25s ease;
+  }
+  .mp-radial-bar-fill.love { background: linear-gradient(90deg, #f48fb1, #fce3a1); }
+  .mp-radial-bar-fill.neg  { background: linear-gradient(90deg, #e48383, #f2a6b8); }
+
+  .mp-radial-ring {
+    position: relative; width: 316px; height: 316px; max-width: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mp-radial-ring::before {
+    content: ''; position: absolute; width: 224px; height: 224px; border-radius: 50%;
+    border: 2.5px dashed rgba(255,253,249,0.68);
+    background: radial-gradient(circle, rgba(255,253,249,0.28) 0%, rgba(255,253,249,0.06) 72%, transparent 100%);
+    pointer-events: none;
+  }
+  .mp-radial-center {
+    position: relative; z-index: 4;
+    width: 104px; height: 104px; border-radius: 50%;
+    background: linear-gradient(180deg, #fffdf9 0%, var(--soft) 100%);
+    border: 3px solid #56392e;
+    box-shadow: 0 5px 0 rgba(86,57,46,0.28), 0 0 0 4px rgba(255,253,249,0.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+
+  .mp-radial-center-badge {
+    position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+    background: #fffdf9; color: #56392e; border: 1.8px solid #56392e;
+    border-radius: 999px; padding: 1px 9px; font-size: 9.8px; font-weight: 900;
+    white-space: nowrap; box-shadow: 0 2px 0 rgba(86,57,46,0.2);
+  }
+  @keyframes mpRadialPop {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+    to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  .mp-radial-btn {
+    position: absolute; z-index: 6;
+    transform: translate(-50%, -50%);
+    min-width: 96px; max-width: 114px;
+    padding: 7px 9px; border-radius: 999px;
+    border: 2.2px solid #56392e; background: #fffdf9; color: #56392e;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 11.4px; font-weight: 800; line-height: 1.1;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; box-shadow: 0 4px 0 #56392e;
+    animation: mpRadialPop .20s cubic-bezier(.2,.95,.3,1) both;
+    white-space: nowrap;
+  }
+  .mp-radial-btn:active { transform: translate(-50%, -50%) scale(0.93) !important; box-shadow: 0 1px 0 #56392e; }
+  .mp-radial-btn.is-locked { opacity: 0.68; filter: grayscale(0.35); border-style: dashed !important; }
+  .mp-radial-btn.cat-friendly { background: #e6f6ec; }
+  .mp-radial-btn.cat-romantic { background: #ffe2ec; }
+  .mp-radial-btn.cat-argue    { background: #fce0e3; }
+  .mp-radial-btn.cat-games    { background: #fff3cc; }
+  .mp-radial-btn.cat-gift     { background: #efe4f9; }
+  .mp-radial-btn.cat-profile  { background: #e0f1fb; }
+
+  .mp-radial-hint {
+    margin-top: 12px; background: rgba(255,253,249,0.92); color: #56392e;
+    border: 1.8px solid #56392e; border-radius: 999px;
+    padding: 4px 12px; font-size: 10.5px; font-weight: 800;
+  }
+
+  /* MINI ESCENA ANIMADA DIORAMA (cuando se interactúa desde el Perfil/Lista) */
+  #mp-social-diorama {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 108; width: 304px; max-width: calc(100% - 22px);
+    background: linear-gradient(180deg, #fffdf9 0%, #f8ece4 58%, #cde6bc 58%, #b9dc9f 100%);
+    border: 3px solid #56392e; border-radius: 24px;
+    padding: 12px 12px 10px; text-align: center;
+    box-shadow: 0 10px 0 rgba(59,35,44,0.32);
+    animation: modalPopIn .2s cubic-bezier(.2,.9,.3,1);
+    cursor: pointer;
+  }
+  .mp-diorama-stage {
+    position: relative; height: 128px;
+    display: flex; align-items: flex-end; justify-content: center; gap: 22px;
+    padding-bottom: 6px;
+  }
+  .mp-diorama-actor {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+  }
+</style>
+
+<script id="mp-intro-svg-engine">
+(function () {
+  let _mpSeq = 0;
+  const MALE_IDS = new Set(['mateo', 'elio', 'tomi', 'ricky', 'bruno', 'barista_nico']);
+
+  function mpShade(hex, amt) {
+    let c = String(hex || '#efb08c').trim();
+    if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c)) c = '#efb08c';
+    if (c.length === 4) c = '#' + c[1]+c[1] + c[2]+c[2] + c[3]+c[3];
+    const n = parseInt(c.slice(1), 16);
+    const r = Math.max(0, Math.min(255, ((n >> 16) & 255) + amt));
+    const g = Math.max(0, Math.min(255, ((n >> 8) & 255) + amt));
+    const b = Math.max(0, Math.min(255, (n & 255) + amt));
+    return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+  }
+
+  function mpMix(hexA, hexB, t) {
+    const parse = (h) => {
+      let c = String(h || '#efb08c').trim();
+      if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c)) c = '#efb08c';
+      if (c.length === 4) c = '#' + c[1]+c[1] + c[2]+c[2] + c[3]+c[3];
+      const n = parseInt(c.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    };
+    const a = parse(hexA), b = parse(hexB);
+    const r = Math.round(a[0] + (b[0] - a[0]) * t);
+    const g = Math.round(a[1] + (b[1] - a[1]) * t);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+    return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);
+  }
+
+  function isCharacterMasc(data) {
+    if (!data) return false;
+    if (data.gender === 'm') return true;
+    if (data.gender === 'f') return false;
+    if (data.id && MALE_IDS.has(data.id)) return true;
+    return false;
+  }
+
+  function resolveOutfitId(p) {
+    if (p.outfitId) return p.outfitId;
+    if (p.clubId && !p.outfitId) return 'jersey_' + p.clubId;
+    return 'casual';
+  }
+
+  function resolveOutfitColor(p) {
+    const oid = resolveOutfitId(p);
+    if (oid.startsWith('jersey_') && typeof WARDROBE_ITEMS !== 'undefined') {
+      if (p.outfitCustomColors && p.outfitCustomColors[oid]) return p.outfitCustomColors[oid];
+      const jit = WARDROBE_ITEMS.find(w => w.id === oid);
+      if (jit && jit.color) return jit.color;
+    }
+    if (p.outfitCustomColors && p.outfitCustomColors[oid]) return p.outfitCustomColors[oid];
+    if (p.outfitColor) return p.outfitColor;
+    if (p.outfit && String(p.outfit).startsWith('#')) return p.outfit;
+    if (typeof WARDROBE_ITEMS !== 'undefined') {
+      const it = WARDROBE_ITEMS.find(w => w.id === oid);
+      if (it && it.color) return it.color;
+    }
+    return '#f2b1ba';
+  }
+
+  /* =====================================================================
+     20 PEINADOS 100% ÚNICOS, CALIBRADOS PARA MUJER Y HOMBRE (ESTILO INTRO)
+     ===================================================================== */
+  function buildHairLayers(style, hair, dark, light, skin, ink, sw, isMini, uid, isMasc) {
+    const hairFill = hair;
+    const st = `stroke="${ink}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`;
+    const stThin = `stroke="${ink}" stroke-width="${(sw * 0.72).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"`;
+    const strand = `fill="none" stroke="${dark}" stroke-width="${(sw * 0.62).toFixed(2)}" stroke-linecap="round" opacity="0.48"`;
+    const sheen = (d) => isMini ? '' : `<path d="${d}" fill="none" stroke="${light}" stroke-width="2.4" stroke-linecap="round" opacity="0.58"/>`;
+    const tieCol  = isMasc ? '#6c5a50' : '#f7a6bc';
+    const tieCol2 = isMasc ? '#d6c3a8' : '#fce29f';
+
+    switch (style) {
+      case 'bob':
+        return {
+          back: `<path d="M30 40 C27 54 30 68 39 74 Q60 78 81 74 C90 68 93 54 90 40 C88 16 32 16 30 40 Z" fill="${hairFill}" ${st}/>
+                 <path d="M34 62 Q60 76 86 62 L82 73 Q60 77 38 73 Z" fill="${dark}" opacity="0.28"/>`,
+          front: `<path d="M58 17 Q62 11 68 14 Q63 15.5 61.5 19 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M30 41 C30 15 90 15 90 41 C86 32 79 27 72 29 C67 31 63 29 61 24 C57 32 48 34 40 31 C36 33 33 36 30 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M33 39 C29 51 32 62 39 67 C37 59 37 49 39 42 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M87 39 C91 51 88 62 81 67 C83 59 83 49 81 42 Z" fill="${hairFill}" ${stThin}/>
+                  ${sheen('M43 24 Q53 19 63 22')}${sheen('M70 22.5 Q76 24 80 28')}`,
+          up: `<path d="M30 40 C27 54 30 68 39 74 Q60 78 81 74 C90 68 93 54 90 40 C88 16 32 16 30 40 Z" fill="${hairFill}" ${st}/>
+               <path d="M40 66 Q60 73 80 66" ${strand}/>
+               ${sheen('M42 27 Q60 22 78 27')}`
+        };
+
+      case 'long':
+        return {
+          back: `<path d="M31 37 C26 59 27 85 34 103 Q60 111 86 103 C93 85 94 59 89 37 C87 15 33 15 31 37 Z" fill="${hairFill}" ${st}/>
+                 <path d="M34 78 Q60 99 86 78 L86 102 Q60 110 34 102 Z" fill="${dark}" opacity="0.26"/>
+                 <path d="M42 74 C41 85 42 95 44 102 M78 74 C79 85 78 95 76 102" ${strand}/>`,
+          front: `<path d="M31 41 C31 15 89 15 89 41 C85 30 75 26 62 29 L60 21 L58 29 C45 26 35 30 31 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M33 38 C30 55 31 73 36 84 C38 71 38 55 39 41 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M87 38 C90 55 89 73 84 84 C82 71 82 55 81 41 Z" fill="${hairFill}" ${stThin}/>
+                  ${sheen('M42 24 Q52 20 57 22')}${sheen('M63 22 Q70 20 78 24')}`,
+          up: `<path d="M31 37 C26 59 27 85 34 103 Q60 111 86 103 C93 85 94 59 89 37 C87 15 33 15 31 37 Z" fill="${hairFill}" ${st}/>
+               <path d="M44 48 C43 68 44 86 46 99 M60 44 L60 103 M76 48 C77 68 76 86 74 99" ${strand}/>
+               ${sheen('M41 28 Q60 23 79 28')}`
+        };
+
+      case 'short':
+        return {
+          back: `<path d="M34 40 C33 16 87 16 86 40 L84 52 Q60 56 36 52 Z" fill="${hairFill}" ${st}/>`,
+          front: `<path d="M33 42 C32 16 58 13 73 16 C84 19 88 29 87 42 C84 34 80 30 74 30 L76 34 C69 29 60 28 51 31 L54 35 C46 31 38 34 33 42 Z" fill="${hairFill}" ${st}/>
+                  <path d="M35 39 L37 49 L40 44 M85 39 L83 49 L80 44" fill="${hairFill}" ${stThin}/>
+                  <path d="M49 23 Q62 19 74 24 M54 27 Q64 24 72 27" ${strand}/>
+                  ${sheen('M43 22 Q56 17 70 20')}`,
+          up: `<path d="M34 40 C33 16 87 16 86 40 C86 52 78 59 60 59 C42 59 34 52 34 40 Z" fill="${hairFill}" ${st}/>
+               <path d="M43 53 Q60 56 77 53" ${strand}/>
+               ${sheen('M44 26 Q60 21 76 26')}`
+        };
+
+      case 'bun':
+        return {
+          back: `<circle cx="60" cy="11.5" r="13" fill="${hairFill}" ${st}/>
+                 <path d="M51 10 Q60 5.5 69 11 M53 15 Q60 12 67 15" ${strand}/>
+                 <path d="M46 20 Q60 24.5 74 20 Q75 16.5 70 17 Q60 20 50 17 Q45 16.5 46 20 Z" fill="${tieCol}" ${stThin}/>
+                 <path d="M34 40 C33 18 87 18 86 40 L84 55 Q60 59 36 55 Z" fill="${hairFill}" ${st}/>`,
+          front: `<path d="M34 41 C34 17 86 17 86 41 C80 30 71 27 60 28 C49 27 40 30 34 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M47 25 L54 20 M73 25 L66 20" ${strand}/>
+                  <path d="M35 40 C32 49 34 57 38 61" fill="none" stroke="${hairFill}" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M35 40 C32 49 34 57 38 61" fill="none" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M85 40 C88 49 86 57 82 61" fill="none" stroke="${hairFill}" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M85 40 C88 49 86 57 82 61" fill="none" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/>
+                  ${sheen('M52 7 Q60 4.5 68 7.5')}${sheen('M44 25 Q60 21 76 25')}`,
+          up: `<circle cx="60" cy="11.5" r="13" fill="${hairFill}" ${st}/>
+               <path d="M46 20 Q60 24.5 74 20" fill="none" stroke="${tieCol}" stroke-width="4.5" stroke-linecap="round"/>
+               <path d="M34 40 C33 18 87 18 86 40 C85 55 76 63 60 63 C44 63 35 55 34 40 Z" fill="${hairFill}" ${st}/>
+               <path d="M46 55 L56 26 M60 57 L60 24 M74 55 L64 26" ${strand}/>`
+        };
+
+      case 'wavy':
+        return {
+          back: `<path d="M31 37 C23 47 31 57 24 69 C20 79 28 89 26 97 C32 103 44 101 50 97 L70 97 C76 101 88 103 94 97 C92 89 100 79 96 69 C89 57 97 47 89 37 C87 15 33 15 31 37 Z" fill="${hairFill}" ${st}/>
+                 <path d="M33 59 Q28 67 33 76 Q37 84 32 93 M87 59 Q92 67 87 76 Q83 84 88 93" ${strand}/>`,
+          front: `<path d="M31 42 C30 15 90 15 89 42 C83 32 74 28 66 26 C57 34 43 36 31 42 Z" fill="${hairFill}" ${st}/>
+                  <path d="M68 24 C78 31 86 42 85 56 C90 48 91 36 87 28 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M33 39 C27 49 32 60 29 70 C36 65 37 52 38 42 Z" fill="${hairFill}" ${stThin}/>
+                  ${sheen('M40 25 Q54 19 67 22')}${sheen('M72 25 Q80 28 85 35')}`,
+          up: `<path d="M31 37 C23 47 31 57 24 69 C20 79 28 89 26 97 C36 104 84 104 94 97 C92 89 100 79 96 69 C89 57 97 47 89 37 C87 15 33 15 31 37 Z" fill="${hairFill}" ${st}/>
+               <path d="M44 48 Q39 62 46 74 Q51 86 44 96 M76 48 Q81 62 74 74 Q69 86 76 96" ${strand}/>
+               ${sheen('M41 27 Q60 22 79 27')}`
+        };
+
+      case 'wolf':
+        return {
+          back: `<path d="M29 38 C25 50 21 59 27 67 L35 64 C30 74 26 82 34 88 L43 81 L48 90 Q60 93 72 90 L77 81 L86 88 C94 82 90 74 85 64 L93 67 C99 59 95 50 91 38 C89 14 31 14 29 38 Z" fill="${hairFill}" ${st}/>
+                 <path d="M35 69 L43 81 M85 69 L77 81" ${strand}/>`,
+          front: `<path d="M29 41 C29 14 91 14 91 41 L86 35 L83 40 C79 32 73 29 67 34 L63 25 L58 34 L53 26 L47 34 C41 29 35 33 29 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M31 39 C27 50 31 60 40 65 C36 56 36 47 38 41 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M89 39 C93 50 89 60 80 65 C84 56 84 47 82 41 Z" fill="${hairFill}" ${stThin}/>
+                  ${sheen('M42 22 Q55 18 68 21')}`,
+          up: `<path d="M29 38 C25 50 21 59 27 67 L35 64 C30 74 26 82 34 88 L44 82 L50 91 Q60 94 70 91 L76 82 L86 88 C94 82 90 74 85 64 L93 67 C99 59 95 50 91 38 C89 14 31 14 29 38 Z" fill="${hairFill}" ${st}/>
+               <path d="M40 52 L34 65 M60 54 L60 86 M80 52 L86 65" ${strand}/>
+               ${sheen('M41 26 Q60 21 79 26')}`
+        };
+
+      case 'curly':
+        return {
+          back: `<path d="M29 33 C20 37 20 49 26 55 C19 61 21 74 30 78 C28 86 38 91 47 86 C52 92 68 92 73 86 C82 91 92 86 90 78 C99 74 101 61 94 55 C100 49 100 37 91 33 C94 21 82 14 73 18 C68 11 52 11 47 18 C38 14 26 21 29 33 Z" fill="${hairFill}" ${st}/>
+                 <path d="M29 59 Q34 56 33 63 M91 59 Q86 56 87 63 M35 75 Q41 72 39 79 M85 75 Q79 72 81 79" ${strand}/>`,
+          front: `<path d="M30 39 C27 29 35 17 45 20 C51 13 69 13 75 20 C85 17 93 29 90 39 C85 34 79 35 75 30 C70 35 64 34 60 29 C56 34 50 35 45 30 C41 35 35 34 30 39 Z" fill="${hairFill}" ${st}/>
+                  <path d="M43 25 Q48 22 50 27 M63 22 Q68 20 70 26 M76 26 Q81 24 82 30" ${strand}/>
+                  ${sheen('M46 18 Q58 14 71 18')}`,
+          up: `<path d="M29 33 C20 37 20 49 26 55 C19 61 21 74 30 78 C28 86 38 91 47 86 C52 92 68 92 73 86 C82 91 92 86 90 78 C99 74 101 61 94 55 C100 49 100 37 91 33 C94 21 82 14 73 18 C68 11 52 11 47 18 C38 14 26 21 29 33 Z" fill="${hairFill}" ${st}/>
+               <path d="M42 42 Q48 38 47 46 M60 36 Q66 33 65 41 M74 46 Q80 42 79 50 M50 64 Q56 60 55 68 M70 66 Q76 62 74 70" ${strand}/>`
+        };
+
+      case 'pigtails':
+        return {
+          back: `<path d="M31 39 C15 40 9 60 15 78 C19 84 28 82 32 71 C35 62 34 50 33 41 Z" fill="${hairFill}" ${st}/>
+                 <path d="M89 39 C105 40 111 60 105 78 C101 84 92 82 88 71 C85 62 86 50 87 41 Z" fill="${hairFill}" ${st}/>
+                 <path d="M20 55 C17 64 19 72 23 77 M100 55 C103 64 101 72 97 77" ${strand}/>
+                 <path d="M33 39 C32 16 88 16 87 39 L85 57 Q60 61 35 57 Z" fill="${hairFill}" ${st}/>
+                 <g fill="${tieCol}" ${stThin}>
+                   <ellipse cx="28" cy="42" rx="4.5" ry="3.2" transform="rotate(-22 28 42)"/>
+                   <ellipse cx="34" cy="44" rx="3.8" ry="2.8" transform="rotate(20 34 44)"/>
+                   <circle cx="31" cy="43" r="2.2" fill="${tieCol2}"/>
+                   <ellipse cx="92" cy="42" rx="4.5" ry="3.2" transform="rotate(22 92 42)"/>
+                   <ellipse cx="86" cy="44" rx="3.8" ry="2.8" transform="rotate(-20 86 44)"/>
+                   <circle cx="89" cy="43" r="2.2" fill="${tieCol2}"/>
+                 </g>`,
+          front: `<path d="M33 41 C33 15 87 15 87 41 L83 34 C75 33 67 33 61.5 34.5 L60 27 L58.5 34.5 C53 33 45 33 37 34 Z" fill="${hairFill}" ${st}/>
+                  <path d="M34 39 C33 48 34 55 37 58 M86 39 C87 48 86 55 83 58" fill="none" stroke="${ink}" stroke-width="${(sw*0.7).toFixed(2)}" stroke-linecap="round"/>
+                  ${sheen('M43 24 Q53 20 58 22')}${sheen('M63 22 Q70 20 78 24')}`,
+          up: `<path d="M31 39 C15 40 9 60 15 78 C19 84 28 82 32 71 Z M89 39 C105 40 111 60 105 78 C101 84 92 82 88 71 Z" fill="${hairFill}" ${st}/>
+               <path d="M33 39 C32 16 88 16 87 39 C86 55 76 62 60 62 C44 62 34 55 33 39 Z" fill="${hairFill}" ${st}/>
+               <line x1="60" y1="22" x2="60" y2="61" ${strand}/>
+               <circle cx="31" cy="43" r="4" fill="${tieCol}" ${stThin}/>
+               <circle cx="89" cy="43" r="4" fill="${tieCol}" ${stThin}/>`
+        };
+
+      case 'braid':
+        return {
+          back: `<path d="M32 39 C31 16 89 16 88 39 L86 61 Q60 65 34 61 Z" fill="${hairFill}" ${st}/>`,
+          front: `<path d="M32 41 C32 15 88 15 88 41 C81 31 70 28 58 29 C48 33 38 35 32 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M33 40 C31 49 32 57 36 61" fill="none" stroke="${ink}" stroke-width="${(sw*0.72).toFixed(2)}" stroke-linecap="round"/>
+                  <g fill="${hairFill}" ${stThin}>
+                    <path d="M80 55 C88 55 92 62 85 67 C79 66 76 60 80 55 Z"/>
+                    <path d="M86 64 C93 66 93 74 85 77 C79 74 80 67 86 64 Z"/>
+                    <path d="M83 74 C90 76 91 84 84 87 C78 84 78 77 83 74 Z"/>
+                    <path d="M84 84 C90 86 89 93 83 96 C78 93 79 87 84 84 Z"/>
+                    <path d="M80 95 C81 102 87 105 89 99 C88 96 85 94 80 95 Z"/>
+                  </g>
+                  <path d="M78.5 93.5 L89 93.5 L87.5 97 L80 97 Z" fill="${tieCol}" ${stThin}/>
+                  <circle cx="84" cy="95.5" r="2.2" fill="${tieCol2}" stroke="${ink}" stroke-width="1"/>
+                  ${sheen('M42 24 Q56 19 73 23')}`,
+          up: `<path d="M32 39 C31 16 89 16 88 39 C87 56 76 64 60 64 C44 64 33 56 32 39 Z" fill="${hairFill}" ${st}/>
+               <g fill="${hairFill}" ${stThin}>
+                 <ellipse cx="79" cy="61" rx="6" ry="5.5"/><ellipse cx="82" cy="71" rx="5.8" ry="5.5"/>
+                 <ellipse cx="80" cy="81" rx="5.4" ry="5.2"/><ellipse cx="82" cy="90" rx="4.8" ry="4.8"/>
+                 <path d="M79 95 Q83 104 88 97 Z"/>
+               </g>
+               <rect x="77.5" y="93" width="9" height="3.6" rx="1.8" fill="${tieCol}" ${stThin}/>`
+        };
+
+      case 'fade': {
+        const fadeTone = mpMix(hair, skin, 0.52);
+        return {
+          back: `<path d="M36 39 C36 20 84 20 84 39 L83 50 Q60 53 37 50 Z" fill="${fadeTone}" ${st}/>`,
+          front: `<path d="M35 41 L35 31 C36 24 41 22 44 23 L41 40 Z" fill="${fadeTone}" ${stThin}/>
+                  <path d="M85 41 L85 31 C84 24 79 22 76 23 L79 40 Z" fill="${fadeTone}" ${stThin}/>
+                  <path d="M38 30 C37 13 52 9 67 11 C79 13 84 20 82 30 C76 26 71 27 66 25 C61 28 54 27 49 25 C45 27 41 28 38 30 Z" fill="${hairFill}" ${st}/>
+                  <path d="M46 19 Q55 15 64 19 M60 22 Q70 18 77 22 M44 24 Q52 21 58 24" ${strand}/>
+                  ${sheen('M46 16 Q59 13 72 16')}`,
+          up: `<path d="M36 37 C36 15 84 15 84 37 L82 55 Q60 59 38 55 Z" fill="${fadeTone}" ${st}/>
+               <path d="M37 35 C37 13 83 13 83 35 Q60 39 37 35 Z" fill="${hairFill}" ${st}/>
+               ${sheen('M47 20 Q60 16 73 20')}`
+        };
+      }
+
+      case 'textured_crop': {
+        // Corte corto prolijo con flequillo suave texturizado hacia adelante y lados rebajados (foto Ricky)
+        const sideTone = mpMix(hair, skin, 0.35);
+        return {
+          back: `<path d="M35.5 40 C35.5 19 84.5 19 84.5 40 L83 51 Q60 54 37 51 Z" fill="${sideTone}" ${st}/>`,
+          front: `<path d="M35 41 L35.5 30 C36.5 23 41 21 44 22.5 L41 40 Z" fill="${sideTone}" ${stThin}/>
+                  <path d="M85 41 L84.5 30 C83.5 23 79 21 76 22.5 L79 40 Z" fill="${sideTone}" ${stThin}/>
+                  <path d="M36 33 C35.5 16 49 12 60 12.5 C71 12 84.5 16 84 33 C79 38 74 34 69.5 37.5 C65.5 33.5 62 38 58 34 C54 38.5 49.5 33.5 45.5 37.5 C41.5 34 38 37.5 36 33 Z" fill="${hairFill}" ${st}/>
+                  <path d="M49 27 L47.5 34.5 M57.5 26.5 L56.5 34 M66.5 27 L67.5 34.5" ${strand}/>
+                  ${sheen('M45 19 Q60 15.5 75 19')}`,
+          up: `<path d="M35.5 39 C35.5 16 84.5 16 84.5 39 L82.5 55 Q60 59 37.5 55 Z" fill="${sideTone}" ${st}/>
+               <path d="M36 36 C36 14 84 14 84 36 Q60 40 36 36 Z" fill="${hairFill}" ${st}/>
+               ${sheen('M46 21 Q60 17 74 21')}`
+        };
+      }
+      case 'curtains':
+        return {
+          back: `<path d="M32 40 C31 16 89 16 88 40 L86 56 Q60 60 34 56 Z" fill="${hairFill}" ${st}/>`,
+          front: `<path d="M32 43 C30 15 60 14 60 22 C60 14 90 15 88 43 C85 37 83 31 80 29 C80 39 76 47 70 50 C71 42 69 32 60 26 C51 32 49 42 50 50 C44 47 40 39 40 29 C37 31 35 37 32 43 Z" fill="${hairFill}" ${st}/>
+                  <path d="M48 25 C43 33 43 41 47 46 M72 25 C77 33 77 41 73 46" ${strand}/>
+                  ${sheen('M41 22 Q50 18 56 20')}${sheen('M64 20 Q70 18 79 22')}`,
+          up: `<path d="M32 40 C31 16 89 16 88 40 C87 53 79 61 60 61 C41 61 33 53 32 40 Z" fill="${hairFill}" ${st}/>
+               <line x1="60" y1="19" x2="60" y2="35" ${strand}/>
+               ${sheen('M43 26 Q60 21 77 26')}`
+        };
+
+      case 'twoblock': {
+        const underCol = mpShade(hair, -20);
+        return {
+          back: `<path d="M35 40 C35 19 85 19 85 40 L83 53 Q60 56 37 53 Z" fill="${underCol}" ${st}/>`,
+          front: `<path d="M35 42 L37 49 L41 43 Z M85 42 L83 49 L79 43 Z" fill="${underCol}" ${stThin}/>
+                  <path d="M31 41 C29 14 91 14 89 41 C84 36 79 34 74 36 L71 30 L67 36 C64 32 60 32 57 36 L53 30 L49 36 C44 33 37 35 31 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M45 24 Q60 20 75 24" ${strand}/>
+                  ${sheen('M41 21 Q60 16 79 21')}`,
+          up: `<path d="M35 40 C35 19 85 19 85 40 L82 56 Q60 60 38 56 Z" fill="${underCol}" ${st}/>
+               <path d="M31 42 C29 14 91 14 89 42 Q60 47 31 42 Z" fill="${hairFill}" ${st}/>
+               ${sheen('M42 23 Q60 18 78 23')}`
+        };
+      }
+
+      case 'messy_part':
+        return {
+          back: `<path d="M30 40 C27 49 29 59 36 63 L42 59 Q60 63 78 59 L84 63 C91 59 93 49 90 40 C89 15 31 15 30 40 Z" fill="${hairFill}" ${st}/>`,
+          front: `<path d="M55 16 Q50 9 44 13 Q50 14 53 18 Z M64 16 Q69 9 76 13 Q69 14 66 18 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M29 44 C28 21 44 13 60 20 C76 13 92 21 91 44 L85 38 L82 45 C78 36 72 32 66 37 L63 27 L57 38 C51 32 44 35 39 45 L35 38 Z" fill="${hairFill}" ${st}/>
+                  <path d="M45 25 Q41 31 43 36 M75 25 Q79 31 77 36" ${strand}/>
+                  ${sheen('M41 22 Q51 18 57 21')}${sheen('M64 21 Q71 18 79 22')}`,
+          up: `<path d="M30 40 C27 49 29 59 36 63 L43 60 L50 65 Q60 63 70 65 L77 60 L84 63 C91 59 93 49 90 40 C89 15 31 15 30 40 Z" fill="${hairFill}" ${st}/>
+               <path d="M43 49 L39 59 M60 44 L60 61 M77 49 L81 59" ${strand}/>`
+        };
+
+      case 'modern_mullet':
+        return {
+          back: `<path d="M34 42 C32 55 27 69 34 80 L43 75 L48 85 Q60 88 72 85 L77 75 L86 80 C93 69 88 55 86 42 C86 17 34 17 34 42 Z" fill="${hairFill}" ${st}/>
+                 <path d="M41 67 L46 82 M79 67 L74 82" ${strand}/>`,
+          front: `<path d="M34 39 C33 15 87 15 86 39 C82 31 76 28 71 32 L68 25 L62 32 L56 25 L50 32 C44 28 38 31 34 39 Z" fill="${hairFill}" ${st}/>
+                  <path d="M34 36 L36 44 M86 36 L84 44" fill="none" stroke="${ink}" stroke-width="${(sw*0.75).toFixed(2)}" stroke-linecap="round"/>
+                  ${sheen('M44 21 Q58 17 73 21')}`,
+          up: `<path d="M34 39 C34 15 86 15 86 39 C88 54 93 69 86 80 L77 75 L72 85 Q60 88 48 85 L43 75 L34 80 C27 69 32 54 34 39 Z" fill="${hairFill}" ${st}/>
+               <path d="M46 50 L43 75 M60 46 L60 83 M74 50 L77 75" ${strand}/>
+               ${sheen('M44 25 Q60 20 76 25')}`
+        };
+
+      case 'fluffy_crop': {
+        const sideCol = mpShade(hair, -16);
+        return {
+          back: `<path d="M34 40 C34 18 86 18 86 40 L84 52 Q60 55 36 52 Z" fill="${sideCol}" ${st}/>`,
+          front: `<path d="M31 40 C26 31 31 19 40 19 C45 10 58 9 64 13 C73 9 84 15 86 23 C93 26 92 37 87 41 C83 34 77 37 73 31 C68 37 61 37 56 32 C51 37 44 37 40 32 C36 37 33 38 31 40 Z" fill="${hairFill}" ${st}/>
+                  <path d="M42 24 Q47 20 51 25 M58 18 Q64 15 68 21 M73 24 Q79 21 81 28 M47 29 Q52 27 55 31" ${strand}/>
+                  ${sheen('M46 15 Q59 11 74 15')}`,
+          up: `<path d="M34 40 C34 22 86 22 86 40 L83 56 Q60 59 37 56 Z" fill="${sideCol}" ${st}/>
+               <path d="M31 39 C27 29 32 18 42 18 C47 10 60 9 66 13 C75 10 86 17 88 27 C92 35 88 43 79 43 C71 46 49 46 41 43 C35 43 32 41 31 39 Z" fill="${hairFill}" ${st}/>
+               <path d="M46 28 Q52 24 54 30 M64 26 Q70 23 72 29" ${strand}/>`
+        };
+      }
+
+      case 'butterfly':
+        return {
+          back: `<path d="M29 38 C22 55 25 73 22 89 C28 99 41 102 50 97 L70 97 C79 102 92 99 98 89 C95 73 98 55 91 38 C89 14 31 14 29 38 Z" fill="${hairFill}" ${st}/>
+                 <path d="M31 69 Q26 80 32 92 M89 69 Q94 80 88 92" ${strand}/>`,
+          front: `<path d="M30 41 C29 14 60 14 60 22 C60 14 91 14 90 41 C85 32 76 28 66 30 L60 24 L54 30 C44 28 35 32 30 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M34 36 C26 45 20 57 26 68 C33 66 38 58 39 46 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M86 36 C94 45 100 57 94 68 C87 66 82 58 81 46 Z" fill="${hairFill}" ${stThin}/>
+                  ${sheen('M40 22 Q50 17 57 20')}${sheen('M63 20 Q70 17 80 22')}`,
+          up: `<path d="M29 38 C22 55 25 73 22 89 C31 100 89 100 98 89 C95 73 98 55 91 38 C89 14 31 14 29 38 Z" fill="${hairFill}" ${st}/>
+               <path d="M34 59 Q46 67 60 63 Q74 67 86 59 M32 79 Q47 87 60 83 Q73 87 88 79" ${strand}/>
+               ${sheen('M40 27 Q60 22 80 27')}`
+        };
+
+      case 'high_pony':
+        return {
+          back: `<path d="M62 14 C83 8 104 24 101 57 C99 74 92 85 84 87 C87 71 89 49 80 34 C75 26 67 22 61 21 Z" fill="${hairFill}" ${st}/>
+                 <path d="M85 31 C93 44 93 63 89 77" ${strand}/>
+                 <ellipse cx="64" cy="17.5" rx="6.5" ry="4" transform="rotate(-18 64 17.5)" fill="${tieCol}" ${stThin}/>
+                 <path d="M34 40 C33 18 87 18 86 40 L84 55 Q60 59 36 55 Z" fill="${hairFill}" ${st}/>`,
+          front: `<path d="M34 41 C34 17 86 17 86 41 C80 31 71 28 60 29 C49 28 40 31 34 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M43 27 L55 21 M77 27 L65 21" ${strand}/>
+                  <path d="M35 40 C34 47 35 52 37 54 M85 40 C86 47 85 52 83 54" fill="none" stroke="${ink}" stroke-width="${(sw*0.65).toFixed(2)}" stroke-linecap="round"/>
+                  ${sheen('M44 24 Q60 19 76 24')}${sheen('M76 18 Q89 22 93 34')}`,
+          up: `<path d="M34 40 C33 18 87 18 86 40 C85 55 76 63 60 63 C44 63 35 55 34 40 Z" fill="${hairFill}" ${st}/>
+               <path d="M55 22 C75 16 93 36 87 79 C78 87 62 87 52 79 C54 59 52 36 55 22 Z" fill="${hairFill}" ${st}/>
+               <ellipse cx="60" cy="22" rx="8" ry="4.5" fill="${tieCol}" ${stThin}/>`
+        };
+
+      case 'half_up':
+        return {
+          back: `<ellipse cx="60" cy="15" rx="10" ry="7.5" fill="${hairFill}" ${st}/>
+                 <g fill="${tieCol}" ${stThin}>
+                   <ellipse cx="52.5" cy="18.5" rx="5.5" ry="3.2" transform="rotate(-14 52.5 18.5)"/>
+                   <ellipse cx="67.5" cy="18.5" rx="5.5" ry="3.2" transform="rotate(14 67.5 18.5)"/>
+                   <circle cx="60" cy="18.5" r="2.6" fill="${tieCol2}"/>
+                 </g>
+                 <path d="M30 37 C25 57 28 79 34 95 Q60 102 86 95 C92 79 95 57 90 37 C87 16 33 16 30 37 Z" fill="${hairFill}" ${st}/>
+                 <path d="M34 69 Q60 89 86 69 L85 94 Q60 101 35 94 Z" fill="${dark}" opacity="0.26"/>`,
+          front: `<path d="M31 41 C31 16 89 16 89 41 C84 31 75 28 65 30 L60 23 L55 30 C45 28 36 31 31 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M33 39 C30 51 32 62 37 67 M87 39 C90 51 88 62 83 67" fill="none" stroke="${ink}" stroke-width="${(sw*0.72).toFixed(2)}" stroke-linecap="round"/>
+                  ${sheen('M43 24 Q55 20 67 22')}`,
+          up: `<path d="M30 37 C25 57 28 79 34 95 Q60 102 86 95 C92 79 95 57 90 37 C87 16 33 16 30 37 Z" fill="${hairFill}" ${st}/>
+               <path d="M35 38 Q60 44 85 38" ${strand}/>
+               <g fill="${tieCol}" ${stThin}>
+                 <ellipse cx="52" cy="36" rx="7" ry="4.5" transform="rotate(-10 52 36)"/>
+                 <ellipse cx="68" cy="36" rx="7" ry="4.5" transform="rotate(10 68 36)"/>
+                 <circle cx="60" cy="36" r="3" fill="${tieCol2}"/>
+               </g>`
+        };
+
+      case 'space_buns':
+        return {
+          back: `<circle cx="34.5" cy="17" r="10.5" fill="${hairFill}" ${st}/>
+                 <circle cx="85.5" cy="17" r="10.5" fill="${hairFill}" ${st}/>
+                 <path d="M28 24 Q36 26 43 21 M77 21 Q84 26 92 24" fill="none" stroke="${tieCol}" stroke-width="3.6" stroke-linecap="round"/>
+                 <path d="M33 40 C32 18 88 18 87 40 L85 57 Q60 61 35 57 Z" fill="${hairFill}" ${st}/>`,
+          front: `<path d="M33 41 C33 17 87 17 87 41 C81 32 74 29 66 33 L60 25 L54 33 C46 29 39 32 33 41 Z" fill="${hairFill}" ${st}/>
+                  <path d="M34 39 C29 50 33 61 30 71 C36 68 38 57 38 42 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M86 39 C91 50 87 61 90 71 C84 68 82 57 82 42 Z" fill="${hairFill}" ${stThin}/>
+                  ${sheen('M30 13 Q35 10 39 13')}${sheen('M81 13 Q85 10 90 13')}${sheen('M46 24 Q60 20 74 24')}`,
+          up: `<circle cx="34.5" cy="17" r="10.5" fill="${hairFill}" ${st}/>
+               <circle cx="85.5" cy="17" r="10.5" fill="${hairFill}" ${st}/>
+               <path d="M33 40 C32 18 88 18 87 40 C86 55 76 63 60 63 C44 63 34 55 33 40 Z" fill="${hairFill}" ${st}/>
+               <line x1="60" y1="22" x2="60" y2="61" ${strand}/>`
+        };
+
+      case 'hime_sleek':
+        return {
+          back: `<path d="M30 37 L27 103 Q60 107 93 103 L90 37 C88 14 32 14 30 37 Z" fill="${hairFill}" ${st}/>
+                 <path d="M28 85 L92 85 L93 103 Q60 107 27 103 Z" fill="${dark}" opacity="0.25"/>`,
+          front: `<path d="M30 40 C30 14 90 14 90 40 L85 34 L77 35 L74 30 L68 35 L62 30 L57 35 L51 30 L45 35 L35 34 Z" fill="${hairFill}" ${st}/>
+                  <path d="M30 34 L29 65 L39 65 L39 35 Z" fill="${hairFill}" ${stThin}/>
+                  <path d="M90 34 L91 65 L81 65 L81 35 Z" fill="${hairFill}" ${stThin}/>
+                  ${sheen('M40 23 Q60 19 80 23')}${sheen('M31 51 L37 51')}${sheen('M83 51 L89 51')}`,
+          up: `<path d="M30 37 L27 103 Q60 107 93 103 L90 37 C88 14 32 14 30 37 Z" fill="${hairFill}" ${st}/>
+               <path d="M44 42 L43 102 M60 40 L60 104 M76 42 L77 102" ${strand}/>
+               ${sheen('M37 28 Q60 24 83 28')}`
+        };
+
+      default:
+        return buildHairLayers('bob', hair, dark, light, skin, ink, sw, isMini, uid, isMasc);
+    }
+  }
+
+  /* =====================================================================
+     OUTFITS 100% INTRO (ESTILO EDITORIAL MATE + SILUETA MASC AESTHETIC + ALUAR)
+     ===================================================================== */
+  function renderOutfitLayer(p, color, ink, sw, uid, isPlayer, isMasc) {
+    const oid = resolveOutfitId(p);
+    const acc = p.acc || '';
+    const dark = mpShade(color, -24);
+    const light = mpShade(color, 22);
+    const isJersey = oid.startsWith('jersey_');
+    const isSwim = !!p.swimwear && !isJersey;
+    const isDress = !isSwim && ['gala', 'designer_silk', 'velvet_couture', 'gala_gold'].includes(oid);
+    const isSkirt = !isSwim && oid === 'y2k';
+    const isAluar = !isSwim && !isJersey && acc === 'aluar';
+    const isSanta = !isSwim && oid === 'santa_suit';
+    const isOveralls = !isSwim && oid === 'botanic';
+    const isApron = !isSwim && !isJersey && p.id !== 'dora' && (oid === 'cafe' || acc === 'apron');
+    const isJacket = !isSwim && !isAluar && p.id !== 'silvia' && p.id !== 'milo' && ['cardigan_cozy', 'street_jacket', 'silvia_trench', 'designer_tux', 'winter_puffer', 'rain_coat'].includes(oid);
+    const isPoncho = !isSwim && oid === 'autumn_knit';
+    const isShorts = isSwim || oid === 'summer_fresh';
+
+    let pantColor = isMasc ? '#5d6b7a' : '#6b707d';
+    let shoeColor = '#fffdf9';
+    let shoeTrim = isMasc ? '#8d7b6f' : '#e29889';
+    if (isSwim) { pantColor = color; shoeColor = '#fce3a1'; shoeTrim = '#d99c5b'; }
+    else if (isAluar) { pantColor = '#255c8c'; shoeColor = '#523b31'; shoeTrim = '#34241e'; }
+    else if (isSanta) { pantColor = '#c43b4a'; shoeColor = '#3f2e2b'; shoeTrim = '#fffdf9'; }
+    else if (oid === 'designer_tux' || oid === 'gala') { pantColor = '#3c3a45'; shoeColor = '#352a2b'; shoeTrim = '#5a4d50'; }
+    else if (oid === 'rain_coat') { pantColor = '#5e7a99'; shoeColor = '#f6d887'; shoeTrim = '#c99b2e'; }
+    else if (oid === 'summer_fresh') { pantColor = '#8cb7d9'; shoeColor = '#fffdf9'; shoeTrim = '#f4a8be'; }
+    else if (oid === 'botanic') { pantColor = color; shoeColor = '#d6a47c'; shoeTrim = '#9e6d47'; }
+    else if (isJersey) { pantColor = '#2d3748'; shoeColor = '#fffdf9'; shoeTrim = color; }
+    else if (p.id === 'mateo')  { pantColor = '#665b53'; shoeColor = '#6f4e37'; shoeTrim = '#e8d8c3'; }
+    else if (p.id === 'bruno')  { pantColor = '#6d8aa6'; shoeColor = '#fffdf9'; shoeTrim = '#e08c67'; }
+    else if (p.id === 'milo')   { pantColor = '#c78c9e'; shoeColor = '#7d5646'; shoeTrim = '#fff7ee'; }
+    else if (p.id === 'rocio')  { pantColor = '#3c3447'; shoeColor = '#352a3b'; shoeTrim = '#b89ad9'; }
+    else if (p.id === 'silvia') { pantColor = '#7d5a63'; shoeColor = '#d98a9c'; shoeTrim = '#fce3a1'; }
+    else if (p.id === 'alma')   { pantColor = '#6b5e7a'; shoeColor = '#9b6b4a'; shoeTrim = '#e8d8c3'; }
+    else if (p.id === 'dora')   { pantColor = '#7b6b85'; shoeColor = '#8c6b58'; shoeTrim = '#fce3a1'; }
+    else if (p.id === 'ricky')  { pantColor = '#546b5c'; shoeColor = '#7d4f32'; shoeTrim = '#f2e0c9'; }
+
+    const skin = p.skin || '#f4c7a1';
+    const bareLegs = isDress || isSwim || isSkirt;
+    const st = `stroke="${ink}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`;
+    const legW = isMasc ? 12.6 : 11.4;
+
+    const drawLeg = (cls, xBase, shoeX) => `
+      <g class="${cls}">
+        <rect x="${xBase}" y="95" width="${legW}" height="21" rx="5.2" fill="${bareLegs ? skin : pantColor}" ${st}/>
+        ${isShorts && !isSwim ? `<rect x="${xBase - 0.5}" y="95" width="${legW + 1}" height="9.5" rx="3.5" fill="${pantColor}" ${st}/>` : ''}
+        ${!bareLegs && !isShorts ? `<path d="M${xBase + 1.2} 111.5 H${xBase + legW - 1.2}" stroke="${mpShade(pantColor, 26)}" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>` : ''}
+        <path d="M${shoeX} 115 Q${shoeX} 111.2 ${shoeX + 8.8} 111.2 Q${shoeX + 17} 111.2 ${shoeX + 17} 116 L${shoeX + 17} 120.2 Q${shoeX + 17} 123 ${shoeX + 8.2} 123 Q${shoeX - 0.5} 123 ${shoeX - 0.5} 118.8 Z" fill="${shoeColor}" ${st}/>
+        <path d="M${shoeX + 1.2} 120.4 H${shoeX + 15.6}" stroke="${shoeTrim}" stroke-width="2.2" stroke-linecap="round"/>
+      </g>`;
+
+    const legs = drawLeg('mp-leg-l', isMasc ? 45.2 : 46.2, 42.6) + drawLeg('mp-leg-r', isMasc ? 62.2 : 62.4, 60.4);
+
+    const isShortSleeve = isSwim || oid === 'summer_fresh' || oid === 'y2k' || oid === 'cafe' || isJersey;
+    const sleeveColor = isSwim ? skin : (isOveralls ? '#fff7ee' : (isAluar ? '#2f6ea6' : color));
+    const cuffColor = mpShade(sleeveColor, -16);
+    const shOff = isMasc ? 2.2 : 0;
+    const arms = `
+      <g class="mp-arm-l">
+        <path d="M${42 - shOff} 70 C${33 - shOff} 73 ${31 - shOff} 84 ${34 - shOff} 93 C${36 - shOff} 97 ${41 - shOff} 96 ${43 - shOff} 91 L${45 - shOff} 77 Z" fill="${isShortSleeve ? skin : sleeveColor}" ${st}/>
+        ${isShortSleeve && !isSwim ? `<path d="M${42 - shOff} 70 C${35 - shOff} 72 ${33 - shOff} 79 ${34 - shOff} 83 L${43 - shOff} 82 L${45 - shOff} 76 Z" fill="${sleeveColor}" ${st}/>` : ''}
+        ${isAluar ? `<path d="M${34.2 - shOff} 85 H${43.2 - shOff}" stroke="#dceaf7" stroke-width="3.2" stroke-linecap="round"/>` : (!isShortSleeve ? `<path d="M${35 - shOff} 89.5 Q${39 - shOff} 92 ${42.8 - shOff} 89.2" fill="none" stroke="${cuffColor}" stroke-width="3" stroke-linecap="round"/>` : '')}
+        <circle cx="${38.2 - shOff}" cy="94.2" r="4.5" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+      </g>
+      <g class="mp-arm-r">
+        <path d="M${78 + shOff} 70 C${87 + shOff} 73 ${89 + shOff} 84 ${86 + shOff} 93 C${84 + shOff} 97 ${79 + shOff} 96 ${77 + shOff} 91 L${75 + shOff} 77 Z" fill="${isShortSleeve ? skin : sleeveColor}" ${st}/>
+        ${isShortSleeve && !isSwim ? `<path d="M${78 + shOff} 70 C${85 + shOff} 72 ${87 + shOff} 79 ${86 + shOff} 83 L${77 + shOff} 82 L${75 + shOff} 76 Z" fill="${sleeveColor}" ${st}/>` : ''}
+        ${isAluar ? `<path d="M${76.8 + shOff} 85 H${85.8 + shOff}" stroke="#dceaf7" stroke-width="3.2" stroke-linecap="round"/>` : (!isShortSleeve ? `<path d="M${77.2 + shOff} 89.2 Q${81 + shOff} 92 ${85 + shOff} 89.5" fill="none" stroke="${cuffColor}" stroke-width="3" stroke-linecap="round"/>` : '')}
+        <circle cx="${81.8 + shOff}" cy="94.2" r="4.5" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+      </g>`;
+
+    let torsoPath = isMasc
+      ? 'M39.5 70 Q60 65.5 80.5 70 L82.5 99 Q60 103 37.5 99 Z'
+      : 'M42 70 Q60 65.5 78 70 L81 98.5 Q60 103 39 98.5 Z';
+    if (isDress) torsoPath = 'M43 70 Q60 66 77 70 L88 106 Q60 112 32 106 Z';
+    else if (isPoncho) torsoPath = 'M40 69 Q60 65 80 69 L88 94 Q60 104 32 94 Z';
+
+    const vampireCape = p.costume === 'vampire'
+      ? `<path d="M38 68 L27 104 L93 104 L82 68 Z" fill="#3a2234" ${st}/>
+         <path d="M41 69 L35 57 L52 67 Z M79 69 L85 57 L68 67 Z" fill="#b8293d" stroke="${ink}" stroke-width="1.5"/>`
+      : '';
+
+    const baseFill = isAluar ? '#2f6ea6' : color;
+    let detail = '';
+
+    if (isSwim) {
+      detail = `<path d="M45 75 Q60 79 75 75" fill="none" stroke="#fffdf9" stroke-width="2.4" opacity="0.88"/>`;
+    } else if (isAluar) {
+      detail = `<path d="M51.5 68 L60 77 L68.5 68 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M47 68 L53 76 L48 78 Z M73 68 L67 76 L72 78 Z" fill="#235787" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/>
+                <line x1="60" y1="77" x2="60" y2="99" stroke="#183f63" stroke-width="1.8"/>
+                <rect x="40" y="83" width="40" height="4.2" fill="#e6f2fc" opacity="0.92"/>
+                <rect x="40" y="84.5" width="40" height="1.4" fill="#f6d887" opacity="0.95"/>
+                <rect x="64.5" y="74.5" width="9.5" height="6" rx="1.6" fill="#1d4973" stroke="${ink}" stroke-width="1.2"/>
+                <line x1="66.5" y1="77.5" x2="72" y2="77.5" stroke="#fffdf9" stroke-width="1.5" stroke-linecap="round"/>`;
+    } else if (isSanta) {
+      detail = `<rect x="56.5" y="68" width="7" height="30" rx="2.5" fill="#fffdf9"/>
+                <rect x="40" y="87" width="40" height="5.2" fill="#3d2c28"/>
+                <rect x="55.5" y="85.8" width="9" height="7.6" rx="1.4" fill="#f6d887" stroke="${ink}" stroke-width="1.3"/>
+                <path d="M39 98 Q60 103 81 98" fill="none" stroke="#fffdf9" stroke-width="5" stroke-linecap="round"/>`;
+    } else if (isOveralls) {
+      detail = `<path d="M43 70 Q60 66 77 70 L78 78 L42 78 Z" fill="#fff7ee" stroke="${ink}" stroke-width="${(sw*0.8).toFixed(2)}"/>
+                <rect x="47" y="68" width="5.5" height="13" rx="1.6" fill="${color}" stroke="${ink}" stroke-width="1.5"/>
+                <rect x="67.5" y="68" width="5.5" height="13" rx="1.6" fill="${color}" stroke="${ink}" stroke-width="1.5"/>
+                <rect x="52.5" y="82" width="15" height="9" rx="2.5" fill="${dark}" opacity="0.25"/>
+                <circle cx="49.7" cy="79.5" r="1.9" fill="#f6d887" stroke="${ink}" stroke-width="1.1"/>
+                <circle cx="70.2" cy="79.5" r="1.9" fill="#f6d887" stroke="${ink}" stroke-width="1.1"/>`;
+    } else if (isApron) {
+      detail = `<path d="M47 73 L73 73 L76 99 Q60 103 44 99 Z" fill="#fff9f0" stroke="${ink}" stroke-width="${(sw*0.85).toFixed(2)}" stroke-linejoin="round"/>
+                <rect x="52.5" y="84" width="15" height="9" rx="2.5" fill="#f5e3cc" stroke="${ink}" stroke-width="1.2"/>`;
+    } else if (isJacket) {
+      detail = `<path d="M51.5 67.5 L68.5 67.5 L66.5 100.5 L53.5 100.5 Z" fill="#fffbf5" stroke="${ink}" stroke-width="1.45"/>
+                <path d="M51 68 L48 76 L53 77 Z M69 68 L72 76 L67 77 Z" fill="${dark}" opacity="0.35"/>
+                ${oid === 'designer_tux' ? `<path d="M55 71 L65 75 L65 69 L55 73 Z" fill="#c94a64" stroke="${ink}" stroke-width="1.1"/>` : `<path d="M53.5 72 Q60 76 66.5 72" fill="none" stroke="${ink}" stroke-width="1.3" opacity="0.5"/>`}
+                ${oid === 'winter_puffer' ? `<path d="M41 79 H52 M68 79 H79 M40 88 H52 M68 88 H80" stroke="${dark}" stroke-width="1.6" opacity="0.45"/>` : ''}`;
+    } else if (isJersey) {
+      if (oid === 'jersey_boca') detail = `<rect x="40" y="80" width="40" height="8.5" fill="#f6c93b"/>`;
+      else if (oid === 'jersey_river') detail = `<path d="M45 69 L54 69 L77 99 L68 99 Z" fill="#d92b3a"/>`;
+      else if (oid === 'jersey_racing') detail = `<rect x="47" y="69" width="6.5" height="30" fill="#fffdf9"/><rect x="66.5" y="69" width="6.5" height="30" fill="#fffdf9"/>`;
+      else if (oid === 'jersey_san_lorenzo') detail = `<rect x="47" y="69" width="6.5" height="30" fill="#c81d25"/><rect x="66.5" y="69" width="6.5" height="30" fill="#c81d25"/>`;
+      else if (oid === 'jersey_estudiantes') detail = `<rect x="47" y="69" width="6.5" height="30" fill="#fffdf9"/><rect x="66.5" y="69" width="6.5" height="30" fill="#fffdf9"/>`;
+      else if (oid === 'jersey_velez') detail = `<path d="M43 72 L60 86 L77 72 L77 78 L60 92 L43 78 Z" fill="#183a75"/>`;
+      else detail = `<path d="M51 69 Q60 75 69 69" fill="none" stroke="#fffdf9" stroke-width="2.5"/>`;
+      detail += `<circle cx="68.5" cy="76" r="2.6" fill="#f6d887" stroke="${ink}" stroke-width="1"/>`;
+    } else if (oid === 'neon' || (isMasc && oid === 'casual')) {
+      detail = `<path d="M46 68 Q60 76 74 68" fill="none" stroke="${dark}" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+                <path d="M55 71 L54.5 81 M65 71 L65.5 81" stroke="#fffdf9" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M49 87 L71 87 L69 95.5 L51 95.5 Z" fill="${dark}" opacity="0.24" stroke="${ink}" stroke-width="1.25" stroke-linejoin="round"/>`;
+    } else if (isDress) {
+      detail = `<path d="M43 84 Q60 89 77 84" fill="none" stroke="${light}" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M47 93 L44 106 M73 93 L76 106" stroke="${dark}" stroke-width="1.3" opacity="0.32"/>`;
+    } else if (p.id === 'milo' && !isSwim && !isJersey) {
+      // Look de Mila inspirado en la chica de las colitas tomando té de la intro: cárdigan crema cozy + cuellito blanco + moñito + pollera tableada pastel
+      detail = `<path d="M51 67.5 L60 75.5 L69 67.5 L66 72.5 L60 77 L54 72.5 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M57 74.5 Q60 77.5 63 74.5" fill="none" stroke="#e88fa8" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="60" cy="75.5" r="2" fill="#f48fb1" stroke="${ink}" stroke-width="1"/>
+                <line x1="60" y1="77.5" x2="60" y2="90" stroke="${ink}" stroke-width="1.2" opacity="0.45"/>
+                <circle cx="56.5" cy="82" r="1.2" fill="#d9a578"/><circle cx="56.5" cy="86.5" r="1.2" fill="#d9a578"/>
+                <path d="M41 88.5 L79 88.5 L85 103.5 Q60 107.5 35 103.5 Z" fill="#d99eb0" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+                <path d="M49 89.5 L47 103.5 M60 89.5 L60 104.5 M71 89.5 L73 103.5" stroke="#fffdf9" stroke-width="1.15" opacity="0.48"/>`;
+    } else if (p.id === 'ricky' && !isSwim && !isJersey) {
+      // Look aesthetic de Ricky: sweater tejido crema con camisa celeste asomando en cuello + textura de rombos suaves
+      detail = `<path d="M49 67.5 L60 77 L71 67.5 L67 74 L60 79.5 L53 74 Z" fill="#b8dcf2" stroke="${ink}" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M53.5 68 L60 74.5 L66.5 68" fill="none" stroke="#fffdf9" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M46 84 L53 79 L60 84 L67 79 L74 84" fill="none" stroke="#c8a882" stroke-width="1.8" stroke-linecap="round" opacity="0.68"/>
+                <path d="M42 94.5 Q60 99 78 94.5" fill="none" stroke="#b5926b" stroke-width="2.2" opacity="0.62"/>`;
+    } else if (p.id === 'rocio' && !isSwim && !isJersey) {
+      // Look indie rock de Rocío: remera gráfica + camperita abierta oscura + choker
+      detail = `<path d="M52 67.5 L68 67.5 L67 99.5 L53 99.5 Z" fill="#463859" stroke="${ink}" stroke-width="1.35"/>
+                <path d="M54 67.5 Q60 70.5 66 67.5" fill="none" stroke="#2c2236" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M58 77 L62 77 L59 83 L63 83 L57.5 91 L59.5 84.5 L56.5 84.5 Z" fill="#fce3a1" stroke="${ink}" stroke-width="0.9" stroke-linejoin="round"/>
+                <path d="M41 90 L79 90 L84 103 Q60 107 36 103 Z" fill="#3a3047" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+    } else if (p.id === 'silvia' && !isSwim && !isJersey) {
+      // Trench chic de Showroom de Silvia: pañuelo pastel al cuello + cinturón anudado + botones dorados
+      detail = `<path d="M52 68 L68 68 L66 100 L54 100 Z" fill="#fff9f4" stroke="${ink}" stroke-width="1.3"/>
+                <path d="M51 67 Q60 75 69 67 Q64 78 60 76 Q56 78 51 67 Z" fill="#fce3a1" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/>
+                <rect x="40" y="84" width="40" height="4.2" rx="2" fill="#d97592" stroke="${ink}" stroke-width="1.2"/>
+                <circle cx="57" cy="86" r="2.2" fill="#fce3a1" stroke="${ink}" stroke-width="1"/>
+                <circle cx="48" cy="78" r="1.4" fill="#fce3a1"/><circle cx="72" cy="78" r="1.4" fill="#fce3a1"/>`;
+    } else if (p.id === 'dora' && !isSwim && !isJersey) {
+      // Cárdigan lila cozy de Dora + delantal de cocina con puntilla
+      detail = `<path d="M48 72 L72 72 L76 100 Q60 104 44 100 Z" fill="#fffaf2" stroke="${ink}" stroke-width="${(sw*0.82).toFixed(2)}" stroke-linejoin="round"/>
+                <path d="M45 99 Q49 103 53 99 Q57 103 60 99 Q63 103 67 99 Q71 103 75 99" fill="none" stroke="#f2a6b8" stroke-width="2" stroke-linecap="round"/>
+                <rect x="52.5" y="83" width="15" height="9" rx="2.5" fill="#fde6ee" stroke="${ink}" stroke-width="1.2"/>
+                <circle cx="60" cy="70" r="1.8" fill="#fce3a1" stroke="${ink}" stroke-width="1"/>`;
+    } else if (p.id === 'alma' && !isSwim && !isJersey) {
+      // Chaleco tejido artístico de Alma sobre blusa crema con cuello vintage
+      detail = `<path d="M48 67.5 L60 77 L72 67.5 L69 72 L60 80 L51 72 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M44 92 Q60 96 76 92" fill="none" stroke="#9e84c4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+                <path d="M45 73 L53 84 M75 73 L67 84" stroke="${ink}" stroke-width="1.5" opacity="0.55"/>`;
+    } else if (isSkirt) {
+      // Look Y2K / Milo: top pastel con corazoncito + pollera tableada trendy
+      detail = `<path d="M53 71 Q60 76 67 71" fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round"/>
+                <path d="M60 81.5 C57.2 79.4 57.2 76.5 59 76.5 C59.8 76.5 60 77.2 60 77.2 C60 77.2 60.2 76.5 61 76.5 C62.8 76.5 62.8 79.4 60 81.5 Z" fill="#fffdf9"/>
+                <path d="M41 88 L79 88 L85 103 Q60 107 35 103 Z" fill="#5e4b66" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+                <path d="M50 89 L48 103 M60 89 L60 104 M70 89 L72 103" stroke="#fffdf9" stroke-width="1.15" opacity="0.4"/>`;
+    } else {
+      detail = `<path d="M50 68 Q55 75 60 71 Q65 75 70 68" fill="#fffdf9" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M42 94.5 Q60 99 78 94.5" fill="none" stroke="${dark}" stroke-width="2.2" opacity="0.45"/>`;
+    }
+
+    const isMayor = isPlayer && typeof state !== 'undefined' && state && state.mayor && state.mayor.elected;
+    const mayorSash = isMayor
+      ? `<path d="M46 69 L53 69 L76 99 L69 99 Z" fill="#9ad0f0" stroke="${ink}" stroke-width="1.3"/>
+         <circle cx="67.5" cy="91" r="3.4" fill="#f6d887" stroke="${ink}" stroke-width="1.2"/>`
+      : '';
+
+    return `
+      ${vampireCape}
+      ${legs}
+      ${arms}
+      <path d="${torsoPath}" fill="${baseFill}" ${st}/>
+      <path d="M71 70 L79 70 L81 98 Q73 101 69 99.5 Z" fill="${dark}" opacity="0.20"/>
+      ${detail}
+      ${mayorSash}
+    `;
+  }
+
+  function renderGlasses(gid, ink) {
+    if (!gid || gid === 'none') return '';
+    if (gid === 'round') {
+      return `<g fill="rgba(255,255,255,0.28)" stroke="${ink}" stroke-width="1.8">
+                <circle cx="49" cy="44.8" r="6.8"/><circle cx="71" cy="44.8" r="6.8"/>
+                <line x1="55.8" y1="44.8" x2="64.2" y2="44.8"/>
+              </g>`;
+    }
+    if (gid === 'thick') {
+      return `<g fill="rgba(255,255,255,0.22)" stroke="#3d241c" stroke-width="2.4">
+                <rect x="42.0" y="39.2" width="14.2" height="10.8" rx="3.4"/>
+                <rect x="63.8" y="39.2" width="14.2" height="10.8" rx="3.4"/>
+                <line x1="56.2" y1="44.0" x2="63.8" y2="44.0"/>
+              </g>`;
+    }
+    if (gid === 'sun_pastel') {
+      return `<g stroke="${ink}" stroke-width="1.8">
+                <rect x="41.6" y="39.2" width="14.6" height="11.0" rx="4.4" fill="#f48fb1"/>
+                <rect x="63.8" y="39.2" width="14.6" height="11.0" rx="4.4" fill="#f48fb1"/>
+                <line x1="56.2" y1="43.6" x2="63.8" y2="43.6"/>
+                <line x1="44.5" y1="41.5" x2="48.5" y2="47.5" stroke="#fffdf9" stroke-width="1.5" opacity="0.72"/>
+                <line x1="67" y1="41.5" x2="71" y2="47.5" stroke="#fffdf9" stroke-width="1.5" opacity="0.72"/>
+              </g>`;
+    }
+    if (gid === 'heart_gold') {
+      return `<g fill="rgba(247,168,190,0.44)" stroke="#c78b1c" stroke-width="1.85">
+                <path d="M49 50.6 C41.8 46.0 41.8 39.6 46 39.6 C48 39.6 49 41.2 49 41.2 C49 41.2 50 39.6 52 39.6 C56.2 39.6 56.2 46.0 49 50.6 Z"/>
+                <path d="M71 50.6 C63.8 46.0 63.8 39.6 68 39.6 C70 39.6 71 41.2 71 41.2 C71 41.2 72 39.6 74 39.6 C78.2 39.6 78.2 46.0 71 50.6 Z"/>
+                <line x1="55.8" y1="43.6" x2="64.2" y2="43.6"/>
+              </g>`;
+    }
+    return '';
+  }
+
+  function renderAccessory(hatId, acc, costume, ink, sw) {
+    let out = '';
+    if (costume === 'witch') {
+      out += `<path d="M28 26 Q60 20 92 26 Q60 30 28 26 Z" fill="#4e3866" stroke="${ink}" stroke-width="${sw}"/>
+              <path d="M43 24 L58 4 L77 24 Z" fill="#4e3866" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+              <path d="M45 22 Q60 25 75 22" fill="none" stroke="#f6c860" stroke-width="2.8"/>`;
+    } else if (hatId === 'bow') {
+      out += `<g transform="translate(78,20) rotate(18)" stroke="${ink}" stroke-width="1.65" fill="#f48fb1">
+                <ellipse cx="-6.5" cy="0" rx="6.5" ry="4.2"/><ellipse cx="6.5" cy="0" rx="6.5" ry="4.2"/>
+                <circle cx="0" cy="0" r="2.8" fill="#fce3a1"/>
+              </g>`;
+    } else if (hatId === 'beret') {
+      out += `<path d="M33 26 C35 12 79 10 87 23 C79 27 44 28 33 26 Z" fill="#e48383" stroke="${ink}" stroke-width="${sw}"/>
+              <path d="M60 12 L62 8" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>`;
+    } else if (hatId === 'headphones_pro' || acc === 'headphones') {
+      out += `<path d="M32 44 C32 13 88 13 88 44" fill="none" stroke="#9ad0f0" stroke-width="4.4" stroke-linecap="round"/>
+              <path d="M32 44 C32 13 88 13 88 44" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="27" y="39" width="7.8" height="14.5" rx="3.9" fill="#f7a8be" stroke="${ink}" stroke-width="1.8"/>
+              <rect x="85.2" y="39" width="7.8" height="14.5" rx="3.9" fill="#f7a8be" stroke="${ink}" stroke-width="1.8"/>`;
+    } else if (hatId === 'pearls') {
+      out += `<g fill="#fffdf9" stroke="${ink}" stroke-width="1.05">
+                <circle cx="51" cy="69" r="2.3"/><circle cx="55.5" cy="71" r="2.3"/>
+                <circle cx="60" cy="71.8" r="2.3"/><circle cx="64.5" cy="71" r="2.3"/><circle cx="69" cy="69" r="2.3"/>
+              </g>`;
+    } else if (hatId === 'santa_hat') {
+      out += `<path d="M35 25 C43 6 77 4 89 21 L93 25 Q77 19 60 21 Q45 21 35 25 Z" fill="#d94b5a" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+              <rect x="34" y="21" width="52" height="7" rx="3.5" fill="#fffdf9" stroke="${ink}" stroke-width="1.6"/>
+              <circle cx="92" cy="24" r="4.8" fill="#fffdf9" stroke="${ink}" stroke-width="1.6"/>`;
+    } else if (hatId === 'tiara_brisa') {
+      out += `<path d="M45 23 L49.5 13 L56 18.5 L60 10 L64 18.5 L70.5 13 L75 23 Z" fill="#f6d887" stroke="${ink}" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="60" cy="17.5" r="2" fill="#f48fb1"/>`;
+    }
+
+    if (acc === 'mate') {
+      out += `<g transform="translate(88,90)">
+                <ellipse cx="0" cy="4" rx="6" ry="6.4" fill="#c98c5b" stroke="${ink}" stroke-width="1.6"/>
+                <line x1="1" y1="-1" x2="5.5" y2="-8" stroke="#9fb0bf" stroke-width="1.9" stroke-linecap="round"/>
+              </g>`;
+    } else if (acc === 'coffee') {
+      out += `<g transform="translate(88,89)">
+                <rect x="-5" y="-1" width="10" height="10.5" rx="2.2" fill="#fffdf9" stroke="${ink}" stroke-width="1.6"/>
+                <rect x="-5" y="2.2" width="10" height="3.6" fill="#c9966b"/>
+                <rect x="-5.8" y="-3.2" width="11.6" height="2.6" rx="1.2" fill="#7d5c4c" stroke="${ink}" stroke-width="1.2"/>
+              </g>`;
+    } else if (acc === 'alma') {
+      out += `<g transform="translate(60,82)">
+                <rect x="-6.5" y="-4.5" width="13" height="9" rx="2.2" fill="#594336" stroke="${ink}" stroke-width="1.3"/>
+                <circle cx="0" cy="0.2" r="2.8" fill="#a9d2eb" stroke="#fffdf9" stroke-width="1"/>
+              </g>`;
+    }
+    return out;
+  }
+
+  function renderIntroParaSVG(p, size = 58, moodMode = null, customViewBox = null) {
+    const data = p || (typeof state !== 'undefined' && state.para) || {};
+    const s = Number(size) || 58;
+    const isMini = s <= 40;
+    const isFull = s >= 70;
+    const sw = isMini ? 2.45 : (isFull ? 2.05 : 2.2);
+    const ink = '#56392e';
+    const uid = 'mp' + (++_mpSeq);
+
+    const isMasc = isCharacterMasc(data);
+    const skin = data.skin || '#f4c7a1';
+    const skinDark = mpShade(skin, -19);
+    const hair = data.hairColor || data.hair || '#694736';
+    const hairDark = mpShade(hair, -26);
+    const hairLight = mpShade(hair, 36);
+    const hairStyle = data.hairStyle || 'bob';
+    const outColor = resolveOutfitColor(data);
+    const dir = data.dir || 'down';
+    const isUp = dir === 'up';
+
+    const isPlayer = (typeof state !== 'undefined' && state && state.para && (data === state.para || (!data.id && !data.nid && data.name === state.para.name)));
+
+    let mood = data.emote || 'happy';
+    if (!data.emote && moodMode !== 'neutral' && isPlayer) {
+      if (state.health && state.health.sick) mood = 'sick';
+      else if (state.stats && (state.stats.energy < 25 || state.stats.hunger < 25)) mood = 'tired';
+      else if (state.stats && state.stats.fun > 85 && state.stats.social > 75) mood = 'radiant';
+    }
+
+    const hairLayers = buildHairLayers(hairStyle, hair, hairDark, hairLight, skin, ink, sw, isMini, uid, isMasc);
+
+    const browW = isMasc ? 2.45 : 1.9;
+    let browsSvg = isMasc
+      ? `<path d="M44.2 36.8 Q49.2 35.8 54.0 36.6 M66.0 36.6 Q70.8 35.8 75.8 36.8" fill="none" stroke="${hairDark}" stroke-width="${browW}" stroke-linecap="round"/>`
+      : `<path d="M44.6 37.0 Q49.2 34.8 53.8 36.6 M66.2 36.6 Q70.8 34.8 75.4 37.0" fill="none" stroke="${hairDark}" stroke-width="${browW}" stroke-linecap="round"/>`;
+    if (mood === 'argue') {
+      browsSvg = `<path d="M44.2 35.2 L54.6 39.2 M75.8 35.2 L65.4 39.2" fill="none" stroke="${hairDark}" stroke-width="2.6" stroke-linecap="round"/>`;
+    } else if (mood === 'awkward') {
+      browsSvg = `<path d="M44.2 38.0 Q49.5 35.6 54.2 35.2 M75.8 38.0 Q70.5 35.6 65.8 35.2" fill="none" stroke="${hairDark}" stroke-width="2.1" stroke-linecap="round"/>`;
+    }
+
+    let eyesSvg = '';
+    if (mood === 'radiant' || mood === 'blush') {
+      eyesSvg = `
+        <path d="M44.0 45.4 Q49.0 40.4 54.0 45.4" fill="none" stroke="#3d241c" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M66.0 45.4 Q71.0 40.4 76.0 45.4" fill="none" stroke="#3d241c" stroke-width="2.5" stroke-linecap="round"/>`;
+    } else if (mood === 'flirt') {
+      eyesSvg = `
+        <g class="mp-eyes">
+          <ellipse cx="49.0" cy="44.8" rx="3.3" ry="4.1" fill="#3d241c"/>
+          <circle cx="50.3" cy="43.1" r="1.4" fill="#ffffff"/>
+        </g>
+        <path d="M66.0 45.2 Q71.0 41.2 76.0 45.2" fill="none" stroke="#3d241c" stroke-width="2.5" stroke-linecap="round"/>`;
+    } else if (mood === 'tired') {
+      eyesSvg = `
+        <g class="mp-eyes">
+          <ellipse cx="49.0" cy="45.6" rx="3.2" ry="2.3" fill="#3d241c"/>
+          <ellipse cx="71.0" cy="45.6" rx="3.2" ry="2.3" fill="#3d241c"/>
+          <line x1="44.5" y1="43.4" x2="53.5" y2="43.4" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+          <line x1="66.5" y1="43.4" x2="75.5" y2="43.4" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+        </g>`;
+    } else if (mood === 'argue') {
+      eyesSvg = `
+        <ellipse cx="49.2" cy="44.8" rx="3.1" ry="3.3" fill="#3d241c"/>
+        <ellipse cx="70.8" cy="44.8" rx="3.1" ry="3.3" fill="#3d241c"/>
+        <circle cx="50.2" cy="43.8" r="1.0" fill="#ffffff"/>
+        <circle cx="71.8" cy="43.8" r="1.0" fill="#ffffff"/>`;
+    } else {
+      const lash = isMasc ? '' : `
+        <path d="M44.6 42.0 Q49.0 39.6 53.0 41.5" fill="none" stroke="#3d241c" stroke-width="1.65" stroke-linecap="round"/>
+        <path d="M67.0 41.5 Q71.0 39.6 75.4 42.0" fill="none" stroke="#3d241c" stroke-width="1.65" stroke-linecap="round"/>`;
+      eyesSvg = `
+        <g class="mp-eyes">
+          <ellipse cx="49.0" cy="44.8" rx="${isMasc ? 3.2 : 3.4}" ry="${isMasc ? 3.9 : 4.2}" fill="#3d241c"/>
+          <ellipse cx="71.0" cy="44.8" rx="${isMasc ? 3.2 : 3.4}" ry="${isMasc ? 3.9 : 4.2}" fill="#3d241c"/>
+          ${lash}
+          <circle cx="50.3" cy="43.1" r="1.4" fill="#ffffff"/>
+          <circle cx="72.3" cy="43.1" r="1.4" fill="#ffffff"/>
+          ${!isMini ? `<circle cx="47.8" cy="46.4" r="0.7" fill="#ffffff" opacity="0.88"/>
+                       <circle cx="69.8" cy="46.4" r="0.7" fill="#ffffff" opacity="0.88"/>` : ''}
+        </g>`;
+    }
+
+    let mouth = `<path d="M54.6 53.6 Q60 58.2 65.4 53.6" fill="none" stroke="${ink}" stroke-width="2.15" stroke-linecap="round"/>`;
+    if (mood === 'sick') {
+      mouth = `<path d="M55.5 55.6 Q60 52.8 64.5 55.6" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+    } else if (mood === 'tired') {
+      mouth = `<path d="M56 54.8 Q60 54.0 64 54.8" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+    } else if (mood === 'radiant' || mood === 'chat' || mood === 'gossip') {
+      mouth = `<path d="M53.8 52.8 Q60 60.4 66.2 52.8 Q60 54.2 53.8 52.8 Z" fill="#e57a8e" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
+               <path d="M57 56.6 Q60 55.2 63 56.6" fill="none" stroke="#f8b6c2" stroke-width="1.5" stroke-linecap="round"/>`;
+    } else if (mood === 'flirt' || mood === 'blush') {
+      mouth = `<path d="M55.2 53.8 Q60 58.6 66.2 52.6" fill="none" stroke="${ink}" stroke-width="2.15" stroke-linecap="round"/>`;
+    } else if (mood === 'argue') {
+      mouth = `<path d="M54.2 56.8 Q60 51.2 65.8 56.8 Q60 59.2 54.2 56.8 Z" fill="#c94b5a" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    } else if (mood === 'awkward') {
+      mouth = `<path d="M55.2 54.8 Q57.6 53.2 60 54.8 Q62.4 56.2 64.8 54.4" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+    }
+
+    const blushOp = (mood === 'flirt' || mood === 'blush') ? 0.92 : (isMasc ? 0.36 : 0.66);
+    const extraFx = mood === 'argue'
+      ? `<path d="M77 29 L81 31 L79 34 M83 28 L80 31 L84 33" fill="none" stroke="#d93840" stroke-width="1.9" stroke-linecap="round"/>`
+      : mood === 'awkward'
+      ? `<path d="M79 32 Q82 37 79 40 Q76 37 79 32 Z" fill="#8fd3f4" stroke="${ink}" stroke-width="1.2"/>`
+      : '';
+
+    const stubbleSvg = data.stubble
+      ? `<path d="M44 55.5 Q60 63.5 76 55.5 Q73 62.5 60 63.2 Q47 62.5 44 55.5 Z" fill="#594336" opacity="0.18"/>`
+      : '';
+
+    const faceShift = (dir === 'right' || dir === 'left') ? 3.2 : 0;
+
+    const faceMarkup = isUp ? '' : `
+      <g transform="translate(${faceShift}, 0)">
+        ${stubbleSvg}
+        <ellipse cx="42.5" cy="50.4" rx="6.2" ry="3.3" fill="url(#${uid}_blush)" opacity="${blushOp}"/>
+        <ellipse cx="77.5" cy="50.4" rx="6.2" ry="3.3" fill="url(#${uid}_blush)" opacity="${blushOp}"/>
+        ${data.freckles ? `<g fill="#c97a54" opacity="0.78">
+          <circle cx="42" cy="49.8" r="0.95"/><circle cx="45" cy="50.8" r="0.95"/><circle cx="43.5" cy="51.8" r="0.8"/>
+          <circle cx="75" cy="50.8" r="0.95"/><circle cx="78" cy="49.8" r="0.95"/><circle cx="76.5" cy="51.8" r="0.8"/>
+        </g>` : ''}
+        ${browsSvg}
+        ${eyesSvg}
+        ${!isMini ? `<path d="M59.2 48.0 Q60.9 49.1 59.5 50.1" fill="none" stroke="${skinDark}" stroke-width="1.6" stroke-linecap="round"/>` : ''}
+        ${mouth}
+        ${renderGlasses(data.glassesId, ink)}
+        ${extraFx}
+      </g>
+    `;
+
+    const headShapePath = isMasc
+      ? 'M36.5 39 C36.5 20 83.5 20 83.5 39 C84 52 77 64 60 64.2 C43 64 36 52 36.5 39 Z'
+      : 'M36.0 39.5 C36.0 20 84.0 20 84.0 39.5 C85.2 52.5 78.2 64.2 60 64.2 C41.8 64.2 34.8 52.5 36.0 39.5 Z';
+
+    const headInner = isUp
+      ? `${hairLayers.up}`
+      : `<path d="${headShapePath}" fill="${skin}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+         <path d="M74 34 C81 42 79 58 64 63 C75 61 83 51 82 38 Z" fill="${skinDark}" opacity="0.22"/>
+         <path d="M40 35 Q60 29 80 35" fill="none" stroke="${skinDark}" stroke-width="3.2" opacity="0.15" stroke-linecap="round"/>
+         ${faceMarkup}
+         ${hairLayers.front}`;
+
+    const flipWrapOpen = dir === 'left' ? `<g transform="translate(120,0) scale(-1,1)">` : `<g>`;
+    const flipWrapClose = `</g>`;
+    const vb = customViewBox || '0 0 120 132';
+
+    return `<svg class="mp-intro-svg" width="${s}" height="${s}" viewBox="${vb}" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="${uid}_blush" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="${isMasc ? '#f0948a' : '#f48da2'}" stop-opacity="0.72"/>
+          <stop offset="70%" stop-color="${isMasc ? '#f0948a' : '#f48da2'}" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="${isMasc ? '#f0948a' : '#f48da2'}" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      ${flipWrapOpen}
+        <ellipse cx="60" cy="124.8" rx="23.5" ry="5.0" fill="rgba(86,57,46,0.17)"/>
+        ${isUp ? '' : hairLayers.back}
+        ${renderOutfitLayer(data, outColor, ink, sw, uid, isPlayer, isMasc)}
+        <rect x="${isMasc ? 54.0 : 54.8}" y="60.5" width="${isMasc ? 12.0 : 10.4}" height="10" rx="4.5" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.85).toFixed(2)}"/>
+        <ellipse cx="60" cy="64.5" rx="5.8" ry="2.4" fill="${skinDark}" opacity="0.52"/>
+        <g class="mp-head">
+          <ellipse cx="35.2" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+          <path d="M34.2 44.2 Q36 46 34.6 47.8" fill="none" stroke="${skinDark}" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="84.8" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+          <path d="M85.8 44.2 Q84 46 85.4 47.8" fill="none" stroke="${skinDark}" stroke-width="1.3" stroke-linecap="round"/>
+          ${headInner}
+          ${renderAccessory(data.hatId, data.acc, data.costume, ink, sw)}
+        </g>
+      ${flipWrapClose}
+    </svg>`;
+  }
+
+  function renderHairPreviewSVG(basePara, hairStyleId, size = 50) {
+    const p = { ...(basePara || {}), hairStyle: hairStyleId, dir: 'down', hatId: 'none', glassesId: 'none', emote: undefined };
+    return renderIntroParaSVG(p, size, 'neutral', '14 2 92 92');
+  }
+
+  function renderIntroDonAlbertoSVG(size = 46) {
+    const s = Number(size) || 46;
+    const ink = '#56392e';
+    const uid = 'mpa' + (++_mpSeq);
+    const st = `stroke="${ink}" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"`;
+    return `<svg class="mp-intro-svg" width="${s}" height="${s}" viewBox="0 0 120 132" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="${uid}_blush" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f28fa3" stop-opacity="0.50"/><stop offset="100%" stop-color="#f28fa3" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="60" cy="124.8" rx="23" ry="5" fill="rgba(86,57,46,0.18)"/>
+      <path d="M94 76 V121 M94 76 Q94 67 84 69" fill="none" stroke="#8c583a" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M94 76 V121 M94 76 Q94 67 84 69" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="46.2" y="95" width="11.8" height="21" rx="5" fill="#706259" ${st}/>
+      <rect x="62" y="95" width="11.8" height="21" rx="5" fill="#706259" ${st}/>
+      <path d="M43 115 Q43 111.5 52 111.5 Q59.5 111.5 59.5 116 L59.5 120 Q59.5 122.5 51 122.5 Q43 122.5 43 118.5 Z" fill="#4f3b31" ${st}/>
+      <path d="M60.5 116 Q60.5 111.5 68 111.5 Q77 111.5 77 115 L77 118.5 Q77 122.5 69 122.5 Q60.5 122.5 60.5 120 Z" fill="#4f3b31" ${st}/>
+      <path d="M41 70 C33 73 31 84 34 93 C36 96 41 96 43 91 L45 77 Z" fill="#fffdf9" ${st}/>
+      <circle cx="38" cy="94" r="4.4" fill="#f2c49e" stroke="${ink}" stroke-width="1.9"/>
+      <path d="M79 70 C87 73 89 84 86 93 C84 96 79 96 77 91 L75 77 Z" fill="#fffdf9" ${st}/>
+      <circle cx="82" cy="94" r="4.4" fill="#f2c49e" stroke="${ink}" stroke-width="1.9"/>
+      <path d="M23 85 H38 L39.5 103 H21.5 Z" fill="#e6c39c" ${st}/>
+      <circle cx="28" cy="83" r="2.4" fill="#fce38a"/><circle cx="33.5" cy="82" r="2.1" fill="#f5d59c"/>
+      <path d="M40 70 Q60 65.5 80 70 L82 99 Q60 103 38 99 Z" fill="#82a88c" ${st}/>
+      <path d="M51 69 L60 82 L69 69 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="60" cy="87" r="2.0" fill="#fce3a1" stroke="${ink}" stroke-width="1"/>
+      <circle cx="60" cy="94" r="2.0" fill="#fce3a1" stroke="${ink}" stroke-width="1"/>
+      <rect x="54.5" y="60.5" width="11" height="10" rx="4.5" fill="#f2c49e" stroke="${ink}" stroke-width="1.8"/>
+      <g class="mp-head">
+        <ellipse cx="35.5" cy="46" rx="4" ry="4.8" fill="#f2c49e" stroke="${ink}" stroke-width="1.9"/>
+        <ellipse cx="84.5" cy="46" rx="4" ry="4.8" fill="#f2c49e" stroke="${ink}" stroke-width="1.9"/>
+        <path d="M36.5 39 C36.5 20 83.5 20 83.5 39 C84 52 77 64 60 64.2 C43 64 36 52 36.5 39 Z" fill="#f2c49e" ${st}/>
+        <ellipse cx="43.5" cy="49.5" rx="5.4" ry="3" fill="url(#${uid}_blush)"/>
+        <ellipse cx="76.5" cy="49.5" rx="5.4" ry="3" fill="url(#${uid}_blush)"/>
+        <path d="M38 49 C38 64 47.5 70 60 70 C72.5 70 82 64 82 49 Q71 54 60 51.5 Q49 54 38 49 Z" fill="#f5f2ec" ${st}/>
+        <path d="M53.5 56.5 Q60 61 66.5 56.5" fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M43.5 36.2 Q49 34 54.5 36 M65.5 36 Q71 34 76.5 36.2" fill="none" stroke="#ece8e1" stroke-width="3" stroke-linecap="round"/>
+        <g class="mp-eyes">
+          <ellipse cx="49" cy="44" rx="2.8" ry="3.4" fill="#3d241c"/><circle cx="50" cy="42.8" r="1.1" fill="#fff"/>
+          <ellipse cx="71" cy="44" rx="2.8" ry="3.4" fill="#3d241c"/><circle cx="72" cy="42.8" r="1.1" fill="#fff"/>
+        </g>
+        <g fill="rgba(255,255,255,0.26)" stroke="${ink}" stroke-width="1.8">
+          <circle cx="49" cy="44" r="6.8"/><circle cx="71" cy="44" r="6.8"/>
+          <line x1="55.8" y1="44" x2="64.2" y2="44"/>
+        </g>
+        <path d="M33 28 C36 14 80 12 88 24 C79 29 44 30 33 28 Z" fill="#82685b" ${st}/>
+        <path d="M60 14 L62 10" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+  }
+
+  const _origChildSVG = typeof window.renderChildSVG === 'function' ? window.renderChildSVG : null;
+  function renderIntroChildSVG(ch, size = 38) {
+    if (!ch) return '';
+    if (ch.stage === 'baby' && _origChildSVG) return _origChildSVG(ch, size);
+    const isPrivate = ch.schoolType === 'private';
+    const fake = {
+      skin: ch.skin || '#fde2cc',
+      hairColor: ch.hairColor || ch.hair || '#594336',
+      hairStyle: ch.hairStyle || 'bob',
+      gender: ch.gender || 'f',
+      outfitId: isPrivate ? 'designer_tux' : 'casual',
+      outfitColor: isPrivate ? '#3c5678' : (ch.outfitColor || '#f2a6b8'),
+      glassesId: ch.glassesId || 'none',
+      hatId: ch.hatId || 'none',
+      dir: 'down'
+    };
+    return renderIntroParaSVG(fake, size, 'neutral');
+  }
+
+  /* =====================================================================
+     MENÚ RADIAL INTERACTIVO ESTILO LOS SIMS + ANIMACIONES SOCIALES EN VIVO
+     ===================================================================== */
+  let _radialState = null;
+  let _socialTimer = null;
+
+  function closeSimsRadialMenu() {
+    const ov = document.getElementById('mp-sims-radial-overlay');
+    if (ov) ov.remove();
+    _radialState = null;
+    window._mpRadialNid = null;
+  }
+
+
+
+  function renderSimsRadialMenu() {
+    if (!_radialState) return;
+    const app = document.getElementById('app');
+    if (!app) return;
+    const { nid, ctx, sub } = _radialState;
+    const nb = NEIGHBORS[nid];
+    if (!nb) { closeSimsRadialMenu(); return; }
+    const r = (state.relations && state.relations[nid]) || { score: 0 };
+    const rel = typeof getRelInfo === 'function' ? getRelInfo(nid) : { label: 'Conocido', bg: '#efe7dc', tier: 'neutral' };
+    const score = r.score || 0;
+    const barPct = clamp(Math.round(((score + 100) / 200) * 100), 4, 100);
+    const barCls = rel.tier === 'lover' || rel.tier === 'married' ? 'love' : (score < 0 ? 'neg' : '');
+
+
+    const romEligible = (typeof isRomanticEligible === 'function' ? isRomanticEligible(nid) : !nb.marriedTo) && !nb.marriedTo;
+    let items = [];
+    let centerLabel = '× Cerrar';
+    let centerAct = 'close';
+
+    if (sub === 'root') {
+      items = [
+        { label: '💬 Amistoso',  cls: 'cat-friendly', op: 'sub', val: 'friendly' },
+        romEligible
+          ? { label: '💘 Romántico', cls: 'cat-romantic', op: 'sub', val: 'romantic' }
+          : { label: '🚶 Pasear',    cls: 'cat-friendly', op: 'walk' },
+        { label: '💢 Discutir',  cls: 'cat-argue',    op: 'sub', val: 'argue' },
+        { label: '🎁 Regalar',   cls: 'cat-gift',     op: 'gift' },
+        { label: '🎮 Jugar',     cls: 'cat-games',    op: 'sub', val: 'games' },
+        { label: '📋 Perfil',    cls: 'cat-profile',  op: 'profile' }
+      ];
+    } else if (sub === 'friendly') {
+      centerLabel = '↩️ Volver'; centerAct = 'back';
+      const _rf = (state.relations && state.relations[nid]) || {};
+      items = [
+        { label: '💬 Charlar',    cls: 'cat-friendly', op: 'live', val: 'chat' },
+        { label: '✨ Halagar',    cls: 'cat-friendly', op: 'live', val: 'compliment' },
+        { label: _rf.knownZodiac ? '🔮 Su signo' : '🔮 Preg. signo', cls: 'cat-friendly', op: 'ask_zodiac' },
+        { label: _rf.knownClub ? '⚽ Su cuadro' : '⚽ Preg. cuadro', cls: 'cat-friendly', op: 'ask_club' },
+        { label: '🚶 Pasear',     cls: 'cat-friendly', op: 'walk' },
+        { label: '🔓 Más...',     cls: 'cat-profile',  op: 'sub',  val: 'friendly2' }
+      ];
+    } else if (sub === 'friendly2') {
+      centerLabel = '↩️ Atrás'; centerAct = 'back_friendly';
+      const isFriend = score >= 30;
+      const isBestie = score >= 70;
+      items = [
+        isFriend
+          ? { label: '👀 Chisme',       cls: 'cat-friendly', op: 'live', val: 'gossip' }
+          : { label: '🔒 Chisme (30+)', cls: 'cat-friendly is-locked', op: 'locked', val: '💛 Amigo (30+)' },
+        isFriend
+          ? { label: '🤗 Abrazar',      cls: 'cat-friendly', op: 'live', val: 'hug' }
+          : { label: '🔒 Abrazo (30+)', cls: 'cat-friendly is-locked', op: 'locked', val: '💛 Amigo (30+)' },
+        isFriend
+          ? { label: '😂 Chiste',       cls: 'cat-friendly', op: 'live', val: 'joke' }
+          : { label: '🔒 Chiste (30+)', cls: 'cat-friendly is-locked', op: 'locked', val: '💛 Amigo (30+)' },
+        isBestie
+          ? { label: '🤫 Secreto',      cls: 'cat-friendly', op: 'live', val: 'secret' }
+          : { label: '🔒 Secreto (70+)',cls: 'cat-friendly is-locked', op: 'locked', val: '💚 Mejor Amigo (70+)' },
+        isBestie
+          ? { label: '🤝 Saludo',       cls: 'cat-friendly', op: 'live', val: 'handshake' }
+          : { label: '🔒 Saludo (70+)', cls: 'cat-friendly is-locked', op: 'locked', val: '💚 Mejor Amigo (70+)' },
+        isBestie
+          ? { label: '📸 Selfie',       cls: 'cat-friendly', op: 'live', val: 'selfie' }
+          : { label: '🔒 Selfie (70+)', cls: 'cat-friendly is-locked', op: 'locked', val: '💚 Mejor Amigo (70+)' }
+      ];
+    } else if (sub === 'romantic') {
+      centerLabel = '↩️ Volver'; centerAct = 'back';
+      const isFriend = score >= 30;
+      const isClose = score >= 45;
+      const isCouple = rel.tier === 'lover' || rel.tier === 'married';
+      items = [
+        { label: '🌹 Elogiar', cls: 'cat-romantic', op: 'live', val: 'compliment' },
+        isFriend
+          ? { label: '💘 Coquetear',    cls: 'cat-romantic', op: 'live', val: 'flirt' }
+          : { label: '🔒 Coquet. (30+)',cls: 'cat-romantic is-locked', op: 'locked', val: '💛 Amigo (30+)' },
+        isClose
+          ? { label: '🤝 Dar la mano',  cls: 'cat-romantic', op: 'live', val: 'hold_hands' }
+          : { label: '🔒 Mano (45+)',   cls: 'cat-romantic is-locked', op: 'locked', val: '💛 Amigo cercano (45+)' },
+        isFriend
+          ? { label: '🥂 Cita (45🪙)',  cls: 'cat-romantic', op: 'date' }
+          : { label: '🔒 Cita (30+)',   cls: 'cat-romantic is-locked', op: 'locked', val: '💛 Amigo (30+)' },
+        isCouple
+          ? { label: '💋 Besar',        cls: 'cat-romantic', op: 'live', val: 'kiss' }
+          : { label: '🔒 Besar (Pareja)',cls: 'cat-romantic is-locked', op: 'locked', val: '❤️‍🔥 Pareja' },
+        { label: isCouple ? '💞 Más amor...' : '💍 Avanzar', cls: 'cat-romantic', op: isCouple ? 'sub' : 'profile', val: isCouple ? 'romantic2' : '' }
+      ];
+    } else if (sub === 'romantic2') {
+      centerLabel = '↩️ Atrás'; centerAct = 'back_romantic';
+      const isMarried = rel.tier === 'married';
+      items = [
+        { label: '💃 Bailar',       cls: 'cat-romantic', op: 'live', val: 'dance_rom' },
+        { label: '💌 Dedicar tema', cls: 'cat-romantic', op: 'live', val: 'serenade' },
+        isMarried
+          ? { label: '🏡 Plan hogar', cls: 'cat-romantic', op: 'live', val: 'future_talk' }
+          : { label: '🔒 Hogar (💍)', cls: 'cat-romantic is-locked', op: 'locked', val: '💍 Casados' },
+        { label: '💍 Avanzar',      cls: 'cat-romantic', op: 'profile' }
+      ];
+    } else if (sub === 'argue') {
+      centerLabel = '↩️ Volver'; centerAct = 'back';
+      items = [
+        { label: '💢 Discutir',   cls: 'cat-argue',    op: 'live', val: 'argue' },
+        { label: '😤 Reclamar',   cls: 'cat-argue',    op: 'live', val: 'argue' },
+        score <= -20
+          ? { label: '🥊 Pelear', cls: 'cat-argue',    op: 'fight' }
+          : { label: '💬 Amigar', cls: 'cat-friendly', op: 'live', val: 'chat' },
+        { label: '📋 Perfil',     cls: 'cat-profile',  op: 'profile' }
+      ];
+    } else if (sub === 'games') {
+      centerLabel = '↩️ Volver'; centerAct = 'back';
+      items = [
+        { label: '🃏 UNO',        cls: 'cat-games',    op: 'game', val: 'uno' },
+        { label: '⚓ Naval',      cls: 'cat-games',    op: 'game', val: 'naval' },
+        { label: '⛳ Golf',       cls: 'cat-games',    op: 'game', val: 'golf' },
+        { label: '🧹 Escoba',     cls: 'cat-games',    op: 'game', val: 'escoba' },
+        { label: '🎴 Truco',      cls: 'cat-games',    op: 'game', val: 'truco' },
+        { label: '➡️ Otros...',   cls: 'cat-profile',  op: 'sub',  val: 'games2' }
+      ];
+    } else if (sub === 'games2') {
+      centerLabel = '↩️ Atrás'; centerAct = 'back_games';
+      items = [
+        { label: '🏎️ Kart',       cls: 'cat-games',    op: 'game', val: 'kart' },
+        { label: '🃏 Desconfío',  cls: 'cat-games',    op: 'game', val: 'desconfio' },
+        { label: '♟️ Ajedrez',    cls: 'cat-games',    op: 'game', val: 'chess' },
+        { label: '🎱 Pool',       cls: 'cat-games',    op: 'game', val: 'pool' },
+        { label: '🎯 Dardos',     cls: 'cat-games',    op: 'game', val: 'darts' },
+        { label: '➡️ Otros...',   cls: 'cat-profile',  op: 'sub',  val: 'games3' }
+      ];
+    } else if (sub === 'games3') {
+      centerLabel = '↩️ Atrás'; centerAct = 'back_games2';
+      items = [
+        { label: '🎳 Bolos',      cls: 'cat-games',    op: 'game', val: 'bowling' },
+        { label: '⚽ Fútbol',     cls: 'cat-games',    op: 'game', val: 'soccer' },
+        { label: '🥏 Tejo',       cls: 'cat-games',    op: 'game', val: 'tejo' },
+        { label: '⬅️ Inicio',     cls: 'cat-profile',  op: 'sub',  val: 'games' }
+      ];
+    }
+
+    const count = items.length;
+    const radius = count <= 4 ? 104 : 112;
+    const startAngle = -Math.PI / 2 - (count === 6 ? Math.PI / 6 : Math.PI / 4);
+    const btnsHtml = items.map((it, idx) => {
+      const ang = startAngle + (idx * Math.PI * 2) / count;
+      const bx = Math.round(158 + Math.cos(ang) * radius);
+      const by = Math.round(158 + Math.sin(ang) * radius);
+      return `<button type="button" class="mp-radial-btn ${it.cls}"
+        style="left:${bx}px;top:${by}px;animation-delay:${(idx * 0.03).toFixed(2)}s;"
+        data-act="simsRadialAction" data-op="${it.op}" data-val="${it.val || ''}" data-nid="${nid}" data-ctx="${ctx}">
+        ${it.label}
+      </button>`;
+    }).join('');
+
+    let ov = document.getElementById('mp-sims-radial-overlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'mp-sims-radial-overlay';
+      ov.addEventListener('pointerdown', e => { e.stopPropagation(); });
+      ov.addEventListener('click', e => {
+        if (e.target === ov) { e.stopPropagation(); sfx.click(); closeSimsRadialMenu(); }
+      });
+      app.appendChild(ov);
+    }
+
+    ov.innerHTML = `
+      <div class="mp-radial-header">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <b style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(nb.name)}</b>
+            <span class="rel-tag" style="background:${rel.bg};font-size:9.8px;">${rel.label} (${score})</span>
+          </div>
+          <div class="mp-radial-bar"><div class="mp-radial-bar-fill ${barCls}" style="width:${barPct}%;"></div></div>
+        </div>
+      </div>
+      <div class="mp-radial-ring">
+        <button type="button" class="mp-radial-center" data-act="simsRadialAction" data-op="${centerAct}" data-nid="${nid}" data-ctx="${ctx}">
+          ${renderIntroParaSVG(nb, 72, 'neutral')}
+          <span class="mp-radial-center-badge">${centerLabel}</span>
+        </button>
+        ${btnsHtml}
+      </div>
+      <div class="mp-radial-hint">${sub === 'root' ? 'Elegí una categoría · Tocá afuera para cerrar' : 'Tocá una acción para verla suceder en vivo ✨'}</div>
+    `;
+  }
+
+  function openSimsRadialMenu(nid, ctx = 'auto') {
+    if (!nid || !NEIGHBORS[nid]) return;
+    if (typeof closeModal === 'function' && modalOpen) closeModal();
+    sfx.click();
+    let resolvedCtx = ctx;
+    if (resolvedCtx === 'auto') {
+      if (visitingHouseId === 'la_plaza') resolvedCtx = 'plaza';
+      else if (currentTab === 'hood' && !visitingHouseId) resolvedCtx = 'world';
+      else resolvedCtx = 'room';
+    }
+    _radialState = { nid, ctx: resolvedCtx, sub: 'root' };
+    window._mpRadialNid = nid;
+    renderSimsRadialMenu();
+  }
+
+  function getSocialReplyLine(nid, kind, ok, extra) {
+    const nb = NEIGHBORS[nid];
+    if (!nb) return '¡Qué buena charla! ✨';
+    if (kind === 'argue') {
+      return typeof getNeighborArgueLine === 'function' ? getNeighborArgueLine(nid) : '¡Che, bajá un cambio! 😤💢';
+    }
+    if (kind === 'hug') {
+      return pick([
+        '¡Ay qué abrazo tan lindo! Me recargaste toda la energía 🤗💛',
+        '¡Justo necesitaba un abrazo así! Sos lo más 🤗✨',
+        '¡Abrazo de amistad nivel 100! Qué lindo cruzarme con vos 💛'
+      ]);
+    }
+    if (kind === 'joke') {
+      return pick([
+        '¡JAJAJA no podés ser tan ocurrente! Casi escupo el mate 😂✨',
+        '¡Qué buen chiste! Me hiciste reír a carcajadas 😂💛',
+        'Jajaja ese te lo robo para contarlo en Central Perk 😂☕'
+      ]);
+    }
+    if (kind === 'secret') {
+      return pick([
+        '¡No te creo! Queda entre nosotros bajo siete llaves, mejor amigo/a 🤫💚',
+        'Gracias por confiarme eso… vos sabés que conmigo contás siempre 🤫✨',
+        '¡Datazo secreto! Ahora te cuento uno mío que nadie del pasaje sabe 🤫💚'
+      ]);
+    }
+    if (kind === 'handshake') {
+      return pick([
+        '¡Choque, giro y puño! Nuestro saludo secreto sale cada vez más pro 🤝🔥',
+        '¡Toma! Nadie en Brisa Pastel tiene un saludo tan épico como el nuestro 🤝💚',
+        '¡Ese saludo secreto ya es marca registrada del pasaje! 🤝✨'
+      ]);
+    }
+    if (kind === 'selfie') {
+      return pick([
+        '¡Ayy salimos re bien! Esta foto va directo al recuerdo 📸✨',
+        '¡Sonrisa! Qué fotón nos sacamos, mejores amigos por siempre 📸💚',
+        '¡Me encanta! Después me la pasás por ParaChat 📸💛'
+      ]);
+    }
+    if (kind === 'hold_hands') {
+      return pick([
+        '¡Ay me dio cosquillitas! Qué lindo caminar así de la mano 🤝💕',
+        'Qué calentita tenés la mano… me encanta estar cerca tuyo 💗✨',
+        'Me hacés sonreír sin darme cuenta cada vez que hacés eso 💕'
+      ]);
+    }
+    if (kind === 'kiss') {
+      return pick([
+        '¡Mmm! Me derretís cada vez que me besás así 💋💖',
+        '¡El mejor beso de todo Brisa Pastel! Te adoro 💋✨',
+        'Ay… me dejaste sin palabras, vení acá de nuevo 💋💕'
+      ]);
+    }
+    if (kind === 'dance_rom') {
+      return pick([
+        '¡Qué bien bailamos juntos! Parece escena de película 💃💖',
+        '¡Un giro más! Con vos cualquier esquina es pista de baile 💃✨',
+        'Jajaja me encanta bailar lento así con vos 💕🎶'
+      ]);
+    }
+    if (kind === 'serenade') {
+      return pick([
+        '¡Ayyy me dedicaste una canción! Me muero de amor 💌🎶💖',
+        'Esa letra me llegó directo al corazón… sos increíble 💌✨',
+        '¡La voy a escuchar en bucle todo el día pensando en vos! 🎶💕'
+      ]);
+    }
+    if (kind === 'future_talk') {
+      return pick([
+        '¡Me encanta soñar nuestro futuro juntos en nuestra casita! 🏡💍💕',
+        '¡Qué equipazo somos! Cada día con vos es mi favorito 🏡💖',
+        'Pensemos qué rincón nuevo podemos decorar juntos esta semana 🏡✨'
+      ]);
+    }
+    if (kind === 'flirt') {
+      if (!ok) return extra || 'Jaja pará, vamos despacio primero 😅';
+      const flirts = {
+        mateo: '¡Ay! Casi me atraganto con el espresso… me encantás 💕☕',
+        milo:  '¡Opaaa! Con esa onda me tenés ganado al toque 🔥💖',
+        alma:  'Ay me puse re colorada… qué cosa linda me dijiste 🌸💕',
+        bruno: 'Jaja mirá vos… no soy de sonrojarme fácil, pero lo lograste 😎💘',
+        tomi:  '¡Ey! Mejor que un +4 en el UNO… me encantás 💕🎮'
+      };
+      return flirts[nid] || '¡Ayyy me sonrojaste! Qué lindo detalle 💕✨';
+    }
+    if (kind === 'gossip') {
+      const gossips = {
+        dora:   '¡NO ME DIGAS! ¡Contame TODO con lujo de detalles corazón! 👀🧁',
+        silvia: '¡Ay por favor! Después le cuento a Elio mientras vemos a Pablo Echarri 👀🎬',
+        elio:   '😮👀😂🧉👍',
+        rocio:  'Mmm bueno, ese chisme zafa… igual no me atosigues eh 😏🎸',
+        mika:   '¡Jajaja no puede ser! Hasta Sid y Polo pararon las orejas 🌭😂',
+        ricky:  '¡Qué novedad del pasaje! Cebate otro mate y seguí contando 🧉😄',
+        mateo:  '¡Qué historia! Eso da para un cuento entero en el Café ☕📖',
+        tomi:   '¡Datazo nivel legendario del barrio jajaja! 😎💬',
+        milo:   '¡NOOO! Eso hay que comentarlo en la próxima juntada 🎉😂',
+        alma:   'Ay mientras sea chisme sano me río con vos 🌸🤭',
+        bruno:  'Jajaja qué personaje hay en este pasaje eh 😄🏅'
+      };
+      return gossips[nid] || '¡Jajaja qué buen chisme del pasaje! 👀✨';
+    }
+    if (kind === 'compliment') {
+      const comps = {
+        elio:   '😄🙌🏭🧉💙👍',
+        silvia: '¡Ay gracias amor! Vos también tenés un estilo divino hoy ✨👗',
+        dora:   '¡Sos un sol corazón! Me alegraste toda la tarde 💛🧁',
+        rocio:  'Gracias… tenés buen criterio, se nota 💜🎸',
+        ricky:  '¡Qué buena onda! Bruce te mueve la colita agradecido 🧉🐕',
+        mika:   '¡Mil gracias! Así da gusto volver del turno en Aluar 💙🔧',
+        mateo:  'Qué lindas palabras… siempre traés calma al barrio ☕🌿',
+        milo:   '¡Ey sos lo más! Me subiste la energía al 1000% ⚡🎉',
+        alma:   'Qué dulce sos… guardo este momento en mi corazón 📷💜',
+        bruno:  '¡Gracias crack! Se valora la buena onda real 😎🏅',
+        tomi:   '¡Crack total! Así da gusto cruzarte por el pasaje 🎮✨'
+      };
+      return comps[nid] || '¡Ay gracias! Qué buena onda tenés ✨💛';
+    }
+    const chats = {
+      elio:   '👋😄🏭🧉👍👍',
+      silvia: '¡Qué lindo verte! Contame, ¿ya comiste bien hoy? 💕👗',
+      dora:   '¡Qué alegría charlar un ratito! El barrio está hermoso hoy 💛🧁',
+      rocio:  'Todo tranqui, escuchando un poco de The Strokes y BTS 🎸💜',
+      ricky:  '¡Todo diez puntos! Con Bruce venimos de dar una vuelta 🧉🐕',
+      mika:   '¡Re bien! Saliendo de Aluar a mimar a Sid y Polo 🔧🌭',
+      mateo:  'Qué buena pausa para charlar y respirar aire fresco ☕🌿',
+      milo:   '¡Qué onda! Ya estoy pensando la próxima juntada del pasaje 🎉⚡',
+      alma:   'Qué linda luz hay hoy en el barrio para sacar fotos 📷🌸',
+      bruno:  'Todo en orden por acá, listo para un desafío cuando quieras 🏅😄',
+      tomi:   '¡Buenas! Cuando quieras sale revancha de UNO o Golf 🎮😎'
+    };
+    return chats[nid] || `¡Qué lindo charlar con vos, ${state.para?.name || 'Luna'}! ✨`;
+  }
+
+  function executeSocialMechanics(nid, actionKey) {
+    const nb = NEIGHBORS[nid];
+    const r = state.relations && state.relations[nid];
+    if (!nb || !r) return { ok: false, delta: 0, badge: '', cls: 'pos', line: '' };
+    const sty = typeof getPlayerStyleInfo === 'function' ? getPlayerStyleInfo() : { relMult: 1, isFashion: false };
+    if (r.lastSocialDay !== state.day) {
+      r.lastSocialDay = state.day;
+      r.dailyChats = 0;
+    }
+
+    if (actionKey === 'argue') {
+      if (typeof isAnyV16EmergencyBusy === 'function' && isAnyV16EmergencyBusy()) {
+        return { ok: false, blocked: true, delta: 0, badge: '🚨', cls: 'neg', line: '¡Resolvé primero la emergencia en casa!' };
+      }
+      if (r.lastArgueDay === state.day) {
+        return { ok: false, blocked: true, delta: 0, badge: '⏳', cls: 'neg', line: `Ya discutiste con ${nb.name} hoy.` };
+      }
+      if (state.stats.energy < 6) {
+        return { ok: false, blocked: true, delta: 0, badge: '😴', cls: 'neg', line: 'Necesitás al menos 6 ⚡ para discutir.' };
+      }
+      const chem = typeof getZodiacChemistry === 'function' ? getZodiacChemistry(state.para?.zodiac, getNeighborZodiacId(nid)) : { tier: 'mid' };
+      const drop = chem.tier === 'clash' ? -13 : (chem.tier === 'great' ? -9 : -11);
+      r.lastArgueDay = state.day;
+      state.stats.energy = clamp(state.stats.energy - 5, 0, 100);
+      state.stats.fun = clamp(state.stats.fun - 4, 0, 100);
+      state.stats.social = clamp(state.stats.social - 4, 0, 100);
+      advanceClockMinutes(15);
+      changeRel(nid, drop, false, true);
+      sfx.nope();
+      markProgress('social'); renderHUD(); renderHood(); saveState();
+      return { ok: true, delta: drop, badge: `--💢 ${drop}`, cls: 'neg', line: getSocialReplyLine(nid, 'argue', true) };
+    }
+
+    if (actionKey === 'flirt') {
+      if ((typeof isRomanticEligible === 'function' && !isRomanticEligible(nid)) || nb.marriedTo) {
+        sfx.nope();
+        return { ok: false, delta: 0, badge: '💛 Amistad', cls: 'pos', line: nb.marriedTo ? `Estoy felizmente casado/a con ${NEIGHBORS[nb.marriedTo]?.name || 'mi pareja'} 💍` : '¡Te quiero mucho como amigo/a! 💛' };
+      }
+      if (r.score < 30) {
+        sfx.nope();
+        return { ok: false, delta: 0, badge: '🔒 30+ Amigo', cls: 'neg', line: '¡Epa! Conozcámonos mejor como amigos primero (30+) 😅' };
+      }
+      if (r.lastFlirtDay === state.day) {
+        sfx.nope();
+        return { ok: false, delta: 0, badge: '⏳ Hoy ya', cls: 'love', line: '¡Jaja ya me hiciste sonrojar hoy! Mañana o en una cita seguimos 💕' };
+      }
+      r.lastFlirtDay = state.day;
+      const chemMod = typeof getChemistryDeltaMod === 'function' ? getChemistryDeltaMod(nid) : 0;
+      const gain = Math.max(4, Math.round((12 + chemMod) * sty.relMult));
+      changeRel(nid, gain, true);
+      state.stats.social = clamp(state.stats.social + 15, 0, 100);
+      state.stats.fun = clamp(state.stats.fun + 8, 0, 100);
+      advanceClockMinutes(10);
+      sfx.happy();
+      markProgress('social'); renderHUD(); renderHood(); saveState();
+      return { ok: true, delta: gain, badge: `++💕 +${gain}`, cls: 'love', line: getSocialReplyLine(nid, 'flirt', true) };
+    }
+
+    const chatsToday = r.dailyChats || 0;
+    r.dailyChats = chatsToday + 1;
+    const overCap = chatsToday >= 2;
+    const chemMod = (!overCap && typeof getChemistryDeltaMod === 'function') ? getChemistryDeltaMod(nid) : 0;
+    const isRomSpecial = ['hold_hands', 'kiss', 'dance_rom', 'serenade', 'future_talk'].includes(actionKey);
+    if (isRomSpecial) {
+      const chemModR = typeof getChemistryDeltaMod === 'function' ? getChemistryDeltaMod(nid) : 0;
+      const baseR = actionKey === 'kiss' ? 14 : (actionKey === 'future_talk' ? 15 : (actionKey === 'dance_rom' || actionKey === 'serenade' ? 13 : 10));
+      const gainR = overCap ? 2 : Math.max(4, Math.round((baseR + chemModR) * sty.relMult));
+      changeRel(nid, gainR, true);
+      state.stats.social = clamp(state.stats.social + 18, 0, 100);
+      state.stats.fun = clamp(state.stats.fun + 14, 0, 100);
+      advanceClockMinutes(10);
+      sfx.happy();
+      markProgress('social'); renderHUD(); renderHood(); saveState();
+      const bIcon = actionKey === 'kiss' ? '💋' : (actionKey === 'dance_rom' ? '💃' : (actionKey === 'serenade' ? '💌' : '💕'));
+      return { ok: true, delta: gainR, badge: `++${bIcon} +${gainR}`, cls: 'love', line: getSocialReplyLine(nid, actionKey, true) };
+    }
+
+    let base = actionKey === 'compliment' ? 9 : (actionKey === 'gossip' && nid === 'dora' ? 11 : 8);
+    if (actionKey === 'hug' || actionKey === 'joke') base = 10;
+    if (actionKey === 'secret' || actionKey === 'handshake' || actionKey === 'selfie') base = 12;
+    if (actionKey === 'gossip' && nid === 'alma') base = 4;
+    let gain = overCap ? 1 : Math.round(Math.max(2, base + chemMod) * sty.relMult);
+    let reply = getSocialReplyLine(nid, actionKey, true);
+
+    if (nid === 'rocio' && actionKey === 'chat') {
+      rocioChatStreak++;
+      if (rocioChatStreak >= 3) {
+        if (rocioChatStreak >= 5) rocioChatStreak = 1;
+        gain = overCap ? 1 : Math.round(4 * sty.relMult);
+        reply = '¡Me voy a ir a Córdoba si siguen atosigándome! 😤⛰️';
+      }
+    } else if (actionKey === 'chat') {
+      rocioChatStreak = 0;
+    }
+
+    changeRel(nid, gain);
+    state.stats.social = clamp(state.stats.social + 14, 0, 100);
+    if (actionKey === 'gossip' || actionKey === 'compliment') {
+      state.stats.fun = clamp(state.stats.fun + 9, 0, 100);
+    }
+    advanceClockMinutes(10);
+    sfx.happy();
+    markProgress('social'); renderHUD(); renderHood(); saveState();
+    return {
+      ok: true,
+      delta: gain,
+      badge: gain >= 8 ? `++💚 +${gain}` : `+💚 +${gain}`,
+      cls: 'pos',
+      line: reply
+    };
+  }
+
+  function spawnOverlayFX(parent, x, y, emojis, badgeText, badgeCls, replyText, npcX, npcY) {
+    if (!parent) return;
+    if (replyText) {
+      const bub = document.createElement('div');
+      bub.className = 'mp-live-bubble';
+      bub.style.left = npcX + 'px';
+      bub.style.top = (npcY - 54) + 'px';
+      bub.textContent = replyText;
+      parent.appendChild(bub);
+      setTimeout(() => bub.remove(), 2500);
+    }
+    emojis.forEach((em, idx) => {
+      setTimeout(() => {
+        if (!parent.isConnected) return;
+        const p = document.createElement('div');
+        p.className = 'mp-social-fx';
+        p.style.left = (x + (idx - 1) * 18) + 'px';
+        p.style.top = (y - 26 - (idx % 2) * 10) + 'px';
+        p.textContent = em;
+        parent.appendChild(p);
+        setTimeout(() => p.remove(), 1300);
+      }, idx * 240);
+    });
+    if (badgeText) {
+      setTimeout(() => {
+        if (!parent.isConnected) return;
+        const b = document.createElement('div');
+        b.className = 'mp-sims-rel-pop ' + (badgeCls || 'pos');
+        b.style.left = x + 'px';
+        b.style.top = (y - 36) + 'px';
+        b.textContent = badgeText;
+        parent.appendChild(b);
+        setTimeout(() => b.remove(), 1800);
+      }, 360);
+    }
+  }
+
+  function showLiveDioramaScene(nid, actionKey, res) {
+    const app = document.getElementById('app');
+    const nb = NEIGHBORS[nid];
+    if (!app || !nb) return;
+    const old = document.getElementById('mp-social-diorama');
+    if (old) old.remove();
+
+    const pEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? 'flirt' : (actionKey === 'compliment' ? 'happy' : 'chat'));
+    const nEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? (res.ok ? 'blush' : 'awkward') : (actionKey === 'compliment' ? 'blush' : 'happy'));
+    const animCls = actionKey === 'argue' ? 'mp-anim-argue' : (actionKey === 'flirt' || actionKey === 'compliment' ? 'mp-anim-flirt' : 'mp-anim-talk');
+    const fxIcons = actionKey === 'argue' ? ['💢', '⚡', '😤'] : (actionKey === 'flirt' ? (res.ok ? ['💕', '💖', '✨'] : ['😅', '💬']) : (actionKey === 'compliment' ? ['✨', '💛', '🌟'] : ['💬', '☕', '😄']));
+    const titleMap = { chat: '💬 Charlando', gossip: '👀 Contando chisme', compliment: '✨ Halagando', flirt: '💘 Coqueteando', argue: '💢 Discutiendo' };
+
+    const box = document.createElement('div');
+    box.id = 'mp-social-diorama';
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+        <span class="pill" style="font-size:10.5px;background:var(--butter);">${titleMap[actionKey] || '💬 Interacción'} con ${escapeHtml(nb.name)}</span>
+        <span class="pill" style="font-size:10.5px;background:${res.cls==='neg'?'#fadadd':(res.cls==='love'?'#ffe0ec':'#dff5e4')};">${escapeHtml(res.badge)}</span>
+      </div>
+      <div class="mp-diorama-stage" id="mp-diorama-stage">
+        <div class="mp-diorama-actor ${animCls}">
+          ${renderIntroParaSVG({ ...state.para, dir: 'right', emote: pEmote }, 74)}
+        </div>
+        <div class="mp-diorama-actor ${animCls}">
+          ${renderIntroParaSVG({ ...nb, dir: 'left', emote: nEmote }, 74)}
+        </div>
+      </div>
+      <div style="background:#fffdf9;border:2px solid #56392e;border-radius:14px;padding:6px 9px;font-size:11.2px;font-weight:800;margin-top:4px;line-height:1.3;">
+        <b>${escapeHtml(nb.name)}:</b> ${escapeHtml(res.line)}
+      </div>
+    `;
+    box.addEventListener('click', () => box.remove());
+    app.appendChild(box);
+    const stg = document.getElementById('mp-diorama-stage');
+    if (stg) {
+      fxIcons.forEach((em, idx) => {
+        setTimeout(() => {
+          if (!stg.isConnected) return;
+          const p = document.createElement('div');
+          p.className = 'mp-social-fx';
+          p.style.left = (122 + idx * 18) + 'px';
+          p.style.top = (44 - (idx % 2) * 12) + 'px';
+          p.textContent = em;
+          stg.appendChild(p);
+          setTimeout(() => p.remove(), 1200);
+        }, idx * 220);
+      });
+    }
+    setTimeout(() => { if (box.isConnected) box.remove(); }, 2850);
+  }
+
+  function runLiveSocialScene(nid, actionKey, ctx = 'auto') {
+    const nb = NEIGHBORS[nid];
+    if (!nb) return;
+    closeSimsRadialMenu();
+    const res = executeSocialMechanics(nid, actionKey);
+    if (res.blocked) {
+      sfx.nope();
+      toast(res.line);
+      return;
+    }
+
+    const pEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? 'flirt' : (actionKey === 'compliment' ? 'happy' : 'chat'));
+    const nEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? (res.ok ? 'blush' : 'awkward') : (actionKey === 'compliment' ? 'blush' : 'happy'));
+    const animCls = actionKey === 'argue' ? 'mp-anim-argue' : (actionKey === 'flirt' || actionKey === 'compliment' ? 'mp-anim-flirt' : 'mp-anim-talk');
+    const fxIcons = actionKey === 'argue' ? ['💢', '⚡', '😤'] : (actionKey === 'flirt' ? (res.ok ? ['💕', '💖', '✨'] : ['😅', '💬']) : (actionKey === 'compliment' ? ['✨', '💛', '🌟'] : ['💬', '☕', '😄']));
+
+    if (_socialTimer) { clearTimeout(_socialTimer); _socialTimer = null; }
+
+    // 1) ANIMACIÓN EN VIVO EN BARRIO / CENTRO (MUNDO ABIERTO)
+    const wNpc = (typeof worldNPCActors !== 'undefined') ? worldNPCActors.find(a => a.nid === nid) : null;
+    const wActors = document.getElementById('world-actors');
+    if (ctx === 'world' && wNpc && wActors && currentTab === 'hood' && !visitingHouseId) {
+      const side = (state.worldPos.x <= wNpc.x) ? -1 : 1;
+      const targetPx = clamp(wNpc.x + side * 34, 28, WORLD_W - 28);
+      const targetPy = wNpc.y;
+      if (typeof isWorldBlocked === 'function' && !isWorldBlocked(targetPx, targetPy)) {
+        state.worldPos.x = targetPx;
+        state.worldPos.y = targetPy;
+      }
+      state.worldPos.dir = side < 0 ? 'right' : 'left';
+      wNpc.dir = side < 0 ? 'left' : 'right';
+      wNpc.walkFrame = 0;
+      state.para.walkFrame = 0;
+
+      window._mpSocialLock = { nid, pEmote, nEmote };
+      if (typeof updateOpenWorldDom === 'function') updateOpenWorldDom();
+      const pEl = document.getElementById('wplayer-actor');
+      const nEl = document.getElementById('wnpc-' + nid);
+      if (pEl) pEl.classList.add(animCls);
+      if (nEl) nEl.classList.add(animCls);
+
+      const midX = (state.worldPos.x + wNpc.x) / 2;
+      const midY = (state.worldPos.y + wNpc.y) / 2;
+      spawnOverlayFX(wActors, midX, midY, fxIcons, res.badge, res.cls, res.line, wNpc.x, wNpc.y);
+
+      if (res.ok && actionKey !== 'argue') {
+        setTimeout(() => {
+          if (pEl) { pEl.classList.remove(animCls); pEl.classList.add('mp-anim-joy'); }
+          if (nEl) { nEl.classList.remove(animCls); nEl.classList.add('mp-anim-joy'); }
+        }, 1450);
+      }
+      _socialTimer = setTimeout(() => {
+        window._mpSocialLock = null;
+        if (pEl) { pEl.classList.remove(animCls); pEl.classList.remove('mp-anim-joy'); }
+        if (nEl) { nEl.classList.remove(animCls); nEl.classList.remove('mp-anim-joy'); }
+        if (typeof updateOpenWorldDom === 'function') updateOpenWorldDom();
+      }, 2550);
+      return;
+    }
+
+    // 2) ANIMACIÓN EN VIVO EN LA PLAZA EXPLORABLE
+    const pActors = document.getElementById('plaza-ow-actors');
+    const pNpcEl = document.getElementById('plaza-npc-' + nid);
+    const pPlEl = document.getElementById('plaza-player-actor');
+    if (ctx === 'plaza' && pActors && pNpcEl && pPlEl && visitingHouseId === 'la_plaza') {
+      const nx = parseFloat(pNpcEl.style.left) || 450;
+      const ny = parseFloat(pNpcEl.style.top) || 400;
+      const side = (plazaPos.x <= nx) ? -1 : 1;
+      const tpx = clamp(nx + side * 38, 42, PLAZA_W - 42);
+      if (typeof isPlazaBlocked === 'function' && !isPlazaBlocked(tpx, ny)) {
+        plazaPos.x = tpx; plazaPos.y = ny;
+      }
+      plazaPos.dir = side < 0 ? 'right' : 'left';
+      window._mpSocialLock = { nid, pEmote, nEmote };
+      if (typeof updatePlazaDom === 'function') updatePlazaDom();
+
+      const nSlot = pNpcEl.querySelector('.plaza-svg-slot');
+      const origHtml = nSlot ? nSlot.innerHTML : '';
+      if (nSlot) nSlot.innerHTML = renderIntroParaSVG({ ...nb, dir: side < 0 ? 'left' : 'right', emote: nEmote }, 45);
+      pPlEl.classList.add(animCls);
+      pNpcEl.classList.add(animCls);
+
+      spawnOverlayFX(pActors, (plazaPos.x + nx) / 2, (plazaPos.y + ny) / 2, fxIcons, res.badge, res.cls, res.line, nx, ny);
+
+      _socialTimer = setTimeout(() => {
+        window._mpSocialLock = null;
+        pPlEl.classList.remove(animCls);
+        pNpcEl.classList.remove(animCls);
+        if (nSlot && origHtml) nSlot.innerHTML = origHtml;
+        if (typeof updatePlazaDom === 'function') updatePlazaDom();
+      }, 2550);
+      return;
+    }
+
+    // 3) ANIMACIÓN EN VIVO DENTRO DE HABITACIÓN (CASA / VECINO / CENTRAL PERK)
+    const roomLayer = document.getElementById('entities-layer');
+    const roomNpcEl = roomLayer ? roomLayer.querySelector(`.entity.visitor[data-nid="${nid}"]`) : null;
+    const roomPlEl = roomLayer ? roomLayer.querySelector('.entity.character') : null;
+    if (ctx === 'room' && roomLayer && roomNpcEl && roomPlEl && currentTab === 'home') {
+      const rBox = document.getElementById('room-box');
+      const rectBox = rBox ? rBox.getBoundingClientRect() : null;
+      const rectN = roomNpcEl.getBoundingClientRect();
+      const rectP = roomPlEl.getBoundingClientRect();
+      const nx = rectBox ? (rectN.left - rectBox.left + rectN.width / 2) : 180;
+      const ny = rectBox ? (rectN.top - rectBox.top + rectN.height / 2) : 180;
+      const px = rectBox ? (rectP.left - rectBox.left + rectP.width / 2) : 140;
+      const py = rectBox ? (rectP.top - rectBox.top + rectP.height / 2) : 180;
+      const side = px <= nx ? -1 : 1;
+
+      const origPl = roomPlEl.innerHTML;
+      const nSlot = roomNpcEl.querySelector('.room-npc-svg');
+      const origNpc = nSlot ? nSlot.innerHTML : '';
+      roomPlEl.innerHTML = renderIntroParaSVG({ ...state.para, dir: side < 0 ? 'right' : 'left', emote: pEmote }, 42);
+      if (nSlot) nSlot.innerHTML = renderIntroParaSVG({ ...nb, dir: side < 0 ? 'left' : 'right', emote: nEmote }, 40);
+      roomPlEl.classList.add(animCls);
+      roomNpcEl.classList.add(animCls);
+
+      spawnOverlayFX(rBox || roomLayer, (px + nx) / 2, (py + ny) / 2, fxIcons, res.badge, res.cls, res.line, nx, ny);
+
+      _socialTimer = setTimeout(() => {
+        roomPlEl.classList.remove(animCls);
+        roomNpcEl.classList.remove(animCls);
+        roomPlEl.innerHTML = origPl;
+        if (nSlot && origNpc) nSlot.innerHTML = origNpc;
+      }, 2550);
+      return;
+    }
+
+    // 4) DIORAMA EN VIVO (desde lista de vecinos o perfil)
+    showLiveDioramaScene(nid, actionKey, res);
+  }
+
+  function handleSimsRadialAction(ds) {
+    if (!ds) return;
+    const { op, val, nid, ctx } = ds;
+    if (op === 'close') { sfx.click(); closeSimsRadialMenu(); return; }
+    if (op === 'back') {
+      sfx.click();
+      if (_radialState) { _radialState.sub = 'root'; renderSimsRadialMenu(); }
+      return;
+    }
+    if (op === 'back_games') {
+      sfx.click();
+      if (_radialState) { _radialState.sub = 'games'; renderSimsRadialMenu(); }
+      return;
+    }
+    if (op === 'back_games2') {
+      sfx.click();
+      if (_radialState) { _radialState.sub = 'games2'; renderSimsRadialMenu(); }
+      return;
+    }
+    if (op === 'back_friendly') {
+      sfx.click();
+      if (_radialState) { _radialState.sub = 'friendly'; renderSimsRadialMenu(); }
+      return;
+    }
+    if (op === 'back_romantic') {
+      sfx.click();
+      if (_radialState) { _radialState.sub = 'romantic'; renderSimsRadialMenu(); }
+      return;
+    }
+    if (op === 'locked') {
+      sfx.nope();
+      toast(`🔒 Desbloqueá esta interacción al llegar a ${val || 'un nivel mayor de vínculo'}.`);
+      return;
+    }
+    if (op === 'sub') {
+      sfx.click();
+      if (_radialState) { _radialState.sub = val || 'root'; renderSimsRadialMenu(); }
+      return;
+    }
+    if (op === 'live') {
+      runLiveSocialScene(nid, val || 'chat', ctx || 'auto');
+      return;
+    }
+    closeSimsRadialMenu();
+    if (op === 'ask_zodiac') {
+      const nb = NEIGHBORS[nid];
+      const r = state.relations && state.relations[nid];
+      const nbZ = typeof getNeighborZodiacInfo === 'function' ? getNeighborZodiacInfo(nid) : null;
+      if (nb && r && nbZ) {
+        const already = !!r.knownZodiac;
+        r.knownZodiac = true;
+        const chem = typeof getZodiacChemistry === 'function' ? getZodiacChemistry(state.para?.zodiac, nbZ.id) : { tier: 'mid' };
+        let delta = already ? 1 : 3;
+        let react = `😊 ¡Qué copado! ${state.para.name} se lleva bien con ${nbZ.name}`;
+        if (chem.tier === 'great') {
+          delta = already ? 2 : 6;
+          react = `😍 ¡Le encantó! Gran química astral con ${nbZ.icon} ${nbZ.name} (+${delta})`;
+          sfx.happy();
+        } else if (chem.tier === 'clash') {
+          delta = already ? -1 : -3;
+          react = `😅 Uy… a ${state.para.name} le chocó un poco ${nbZ.icon} ${nbZ.name} (${delta})`;
+          sfx.nope();
+        } else {
+          sfx.happy();
+        }
+        r.zodiacReaction = react;
+        changeRel(nid, delta, false, delta < 0);
+        advanceClockMinutes(5);
+        toast(`🔮 ${nb.name} es ${nbZ.icon} ${nbZ.name} · ${react}`);
+        markProgress('social'); renderHUD(); renderHood(); saveState();
+      }
+      return;
+    }
+    if (op === 'ask_club') {
+      const nb = NEIGHBORS[nid];
+      const r = state.relations && state.relations[nid];
+      const cl = typeof getNeighborClubInfo === 'function' ? getNeighborClubInfo(nid) : null;
+      if (nb && r && cl) {
+        const already = !!r.knownClub;
+        r.knownClub = true;
+        const myCid = state.para?.clubId;
+        const myClub = (typeof ARG_CLUBS !== 'undefined' && myCid) ? ARG_CLUBS.find(c => c.id === myCid) : null;
+        let delta = already ? 1 : 3;
+        let react = `⚽ ¡Buena onda! Hincha de ${cl.badge} ${cl.short} (+${delta})`;
+        if (myClub && myClub.id === cl.id) {
+          delta = already ? 2 : 8;
+          react = `😍 ¡SOMOS DEL MISMO CUADRO! ${cl.badge} ${cl.short} (+${delta})`;
+          sfx.happy();
+        } else if (myClub && (myClub.rivalId === cl.id || cl.rivalId === myClub.id)) {
+          delta = already ? -1 : -4;
+          react = `😤 ¡NOOO, clásico rival! ${cl.badge} ${cl.short} vs ${myClub.badge} (${delta})`;
+          sfx.nope();
+        } else {
+          sfx.happy();
+        }
+        r.clubReaction = react;
+        changeRel(nid, delta, false, delta < 0);
+        advanceClockMinutes(5);
+        toast(`⚽ ${nb.name} es hincha de ${cl.badge} ${cl.name} · ${react}`);
+        markProgress('social'); renderHUD(); renderHood(); saveState();
+      }
+      return;
+    }
+    if (op === 'profile') { openNeighborProfile(nid); return; }
+    if (op === 'gift') {
+      const btn = document.createElement('button');
+      btn.style.display = 'none';
+      btn.dataset.act = 'openGift'; btn.dataset.nid = nid;
+      document.body.appendChild(btn); btn.click(); btn.remove();
+      return;
+    }
+    if (op === 'walk') {
+      if (typeof startWalkModal === 'function') startWalkModal(nid);
+      else openNeighborProfile(nid);
+      return;
+    }
+    if (op === 'date') {
+      if (typeof startDateModal === 'function') startDateModal(nid);
+      else openNeighborProfile(nid);
+      return;
+    }
+    if (op === 'parachat') {
+      activePhoneApp = 'chat';
+      activeChatId = nid;
+      if (typeof switchTab === 'function') switchTab('phone', false);
+      if (typeof renderPhone === 'function') renderPhone();
+      return;
+    }
+    if (op === 'fight') {
+      if (typeof startDustCloudFight === 'function') startDustCloudFight(nid, false);
+      return;
+    }
+    if (op === 'game') {
+      selectedRivalId = nid;
+      if (val === 'uno' && typeof openOrResumeGame === 'function') openOrResumeGame('uno', () => startUNO(nid), nid);
+      else if (val === 'naval' && typeof openOrResumeGame === 'function') openOrResumeGame('seabattle', () => startSeaBattle(nid), nid);
+      else if (val === 'golf' && typeof openOrResumeGame === 'function') openOrResumeGame('golf', () => { golfState = null; startMiniGolf(nid); }, nid);
+      else if (val === 'escoba' && typeof openOrResumeGame === 'function') openOrResumeGame('escoba', () => startEscoba(nid), nid);
+      else if (val === 'truco' && typeof openOrResumeGame === 'function') openOrResumeGame('truco', () => openTrucoHub(), nid);
+      else if (val === 'kart' && typeof openOrResumeGame === 'function') openOrResumeGame('kart', () => openKartHub(nid), nid);
+      else if (val === 'desconfio' && typeof startDesconfioGame === 'function') startDesconfioGame('1v1', false);
+      else if (val === 'chess' && typeof openChessHubModal === 'function') openChessHubModal(nid, false);
+      else if (val === 'pool' && typeof openPoolHubModal === 'function') {
+        if (typeof poolSetup !== 'undefined') { poolSetup.mode = 'bot'; poolSetup.rivalId = nid; }
+        openPoolHubModal();
+      } else if (val === 'darts' && typeof openDartsHubModal === 'function') {
+        if (typeof dartsSetup !== 'undefined') { dartsSetup.mode = 'bot'; dartsSetup.rivalId = nid; }
+        openDartsHubModal();
+      } else if (val === 'bowling' && typeof openBowlingHubModal === 'function') {
+        if (typeof bowlingSetup !== 'undefined') { bowlingSetup.mode = 'bot'; bowlingSetup.rivalId = nid; }
+        openBowlingHubModal();
+      } else if (val === 'soccer' && typeof openSoccerHubModal === 'function') {
+        if (typeof soccerSetup !== 'undefined') { soccerSetup.mode = 'bot'; soccerSetup.rivalId = nid; }
+        openSoccerHubModal();
+      } else if (val === 'tejo' && typeof openTejoHubModal === 'function') {
+        if (typeof tejoSetup !== 'undefined') { tejoSetup.mode = 'neighbor'; tejoSetup.rivalId = nid; }
+        openTejoHubModal();
+      }
+      return;
+    }
+  }
+
+  window.renderParaSVG = renderIntroParaSVG;
+  window.renderHairPreviewSVG = renderHairPreviewSVG;
+  window.renderDonAlbertoSVG = renderIntroDonAlbertoSVG;
+  window.renderChildSVG = renderIntroChildSVG;
+  window.openSimsRadialMenu = openSimsRadialMenu;
+  window.closeSimsRadialMenu = closeSimsRadialMenu;
+  window.handleSimsRadialAction = handleSimsRadialAction;
+  window.runLiveSocialScene = runLiveSocialScene;
+
+  function refreshIntroAvatars() {
+    try {
+      document.querySelectorAll('[data-svg-key]').forEach(el => { delete el.dataset.svgKey; });
+      const hudAva = document.getElementById('hud-avatar-btn');
+      if (hudAva) delete hudAva.dataset.avaKey;
+      if (typeof renderHUD === 'function') renderHUD();
+      if (typeof renderEntities === 'function') renderEntities();
+      if (typeof renderHood === 'function') renderHood();
+      if (typeof updateOpenWorldDom === 'function') updateOpenWorldDom();
+      if (typeof updatePlazaDom === 'function') updatePlazaDom();
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', refreshIntroAvatars);
+  } else {
+    setTimeout(refreshIntroAvatars, 0);
+  }
 })();
 </script>
 </body>
