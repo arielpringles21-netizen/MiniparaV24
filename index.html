@@ -564,11 +564,11 @@
     background: #bce29e;
   }
   .plaza-ow-cam {
-    position: absolute; left: 0; top: 0; width: 1140px; height: 1060px;
+    position: absolute; left: 0; top: 0; width: 900px; height: 840px;
     transform-origin: 0 0; will-change: transform;
   }
   #plaza-ow-cv {
-    display: block; width: 1140px; height: 1060px;
+    display: block; width: 900px; height: 840px;
   }
   .room-actions.plaza-actions-bar {
     flex-wrap: nowrap !important;
@@ -37573,11 +37573,11 @@ function ensurePlazaState() {
   return pz;
 }
 
-const PLAZA_W = 1140;
-const PLAZA_H = 1060;
+const PLAZA_W = 900;
+const PLAZA_H = 840;
 
-let plazaPos = { x: 570, y: 960, dir: 'up' };
-let plazaPetPos = { x: 534, y: 974, dir: 'up', walkFrame: 0 };
+let plazaPos = { x: 450, y: 760, dir: 'up' };
+let plazaPetPos = { x: 420, y: 772, dir: 'up', walkFrame: 0 };
 let plazaCamX = null;
 let plazaCamY = null;
 let plazaRaf = null;
@@ -37590,27 +37590,27 @@ let plazaNearInteract = null;
 let plazaStuckTime = 0;
 let plazaStaticKey = '';
 
-// Árboles botánicos variados enmarcando el parque (copa orgánica en capas, nunca círculos iguales)
+// Árboles botánicos variados enmarcando el parque (900×840 proporcionado al Barrio)
 const PLAZA_TREES = [
   // Horizonte norte
-  [74, 58, 38, 'oak', 1], [192, 48, 36, 'pine', 2], [338, 54, 38, 'blossom', 3],
-  [456, 46, 34, 'pine', 4], [684, 46, 34, 'pine', 5], [802, 54, 38, 'blossom', 6],
-  [948, 48, 36, 'pine', 7], [1066, 58, 38, 'oak', 8],
+  [58, 46, 32, 'oak', 1], [156, 40, 30, 'pine', 2], [274, 44, 32, 'blossom', 3],
+  [368, 38, 28, 'pine', 4], [532, 38, 28, 'pine', 5], [626, 44, 32, 'blossom', 6],
+  [744, 40, 30, 'pine', 7], [842, 46, 32, 'oak', 8],
   // Laterales
-  [60, 318, 38, 'blossom', 9], [1080, 304, 38, 'oak', 10],
-  [58, 650, 38, 'oak', 11], [1082, 654, 38, 'blossom', 12],
+  [48, 254, 32, 'blossom', 9], [852, 244, 32, 'oak', 10],
+  [46, 514, 32, 'oak', 11], [854, 516, 32, 'blossom', 12],
   // Bosque entrada sur
-  [74, 924, 38, 'pine', 13], [186, 988, 36, 'oak', 14], [332, 1004, 34, 'blossom', 15],
-  [808, 1004, 34, 'blossom', 16], [954, 988, 36, 'oak', 17], [1066, 924, 38, 'pine', 18]
+  [58, 732, 32, 'pine', 13], [148, 782, 30, 'oak', 14], [262, 794, 28, 'blossom', 15],
+  [638, 794, 28, 'blossom', 16], [752, 782, 30, 'oak', 17], [842, 732, 32, 'pine', 18]
 ];
 
-// Laguna de patitos & Puente de madera de orilla a orilla (transitable x: 816..1034, y: 468..532)
-const PLAZA_POND = { cx: 925, cy: 500, rx: 94, ry: 76, bridgeX1: 816, bridgeX2: 1034, bridgeY1: 468, bridgeY2: 532 };
+// Laguna de patitos & Puente de madera de orilla a orilla (transitable x: 644..824, y: 372..424)
+const PLAZA_POND = { cx: 734, cy: 398, rx: 76, ry: 60, bridgeX1: 644, bridgeX2: 824, bridgeY1: 372, bridgeY2: 424 };
 
-// 8 faroles vintage altos de hierro forjado (50px — ligeramente más altos que una persona!)
+// 8 faroles vintage altos de hierro forjado
 const PLAZA_LAMPS = [
-  [392, 214], [748, 214], [314, 424], [712, 410],
-  [424, 626], [716, 626], [434, 932], [706, 932]
+  [310, 170], [590, 170], [250, 336], [566, 328],
+  [334, 496], [566, 496], [342, 738], [558, 738]
 ];
 
 function stopPlazaLoop() {
@@ -37658,8 +37658,8 @@ function enterLaPlaza() {
   const pzVisit = ensurePlazaState();
   pzVisit.visitedSeasonKey = `${s.year}_${s.id}`;
   visitingHouseId = 'la_plaza';
-  plazaPos = { x: 570, y: 960, dir: 'up' };
-  plazaPetPos = { x: 534, y: 974, dir: 'up', walkFrame: 0 };
+  plazaPos = { x: 450, y: 760, dir: 'up' };
+  plazaPetPos = { x: 420, y: 772, dir: 'up', walkFrame: 0 };
   plazaCamX = null;
   plazaCamY = null;
   plazaStaticKey = '';
@@ -37678,73 +37678,73 @@ function enterLaPlaza() {
   toast(intro[s.id] || '🌳 ¡Bienvenido a La Plaza!');
 }
 
-// PROPORCIONES REALISTAS RESPECTO A UN PERSONAJE DE 46px (~1.70 m)
+// PROPORCIONES ARMONIOSAS EN LA PLAZA 900×840 (RESPECTO A PERSONAJE DE 46px)
 function getPlazaSeasonConfig() {
   const s = getCurrentSeason();
   if (s.id === 'summer') {
     return {
       props: [
-        { id:'ferris',     x:210, y:194, sz:116, doorX:278, doorY:288, colR:44, label:'🎡 Rueda' },
-        { id:'fair_booth', x:570, y:188, sz:92,  doorX:570, doorY:270, colW:84, colH:54, label:'🎯 Feria' },
-        { id:'ice_cart',   x:930, y:198, sz:78,  doorX:866, doorY:282, colR:32, label:'🍦 Helados' }
+        { id:'ferris',     x:166, y:154, sz:102, doorX:218, doorY:232, colR:38, label:'🎡 Rueda' },
+        { id:'fair_booth', x:450, y:150, sz:84,  doorX:450, doorY:218, colW:76, colH:48, label:'🎯 Feria' },
+        { id:'ice_cart',   x:734, y:156, sz:72,  doorX:682, doorY:230, colR:28, label:'🍦 Helados' }
       ],
       npcs: [
-        { nid:'milo', x:758, y:376, mode:'swim', line:'☀️ ¡Qué linda la laguna!' },
-        { nid:'alma', x:792, y:656, mode:'swim', line:'🎡 ¡Vamos a la Rueda!' }
+        { nid:'milo', x:602, y:298, mode:'swim', line:'☀️ ¡Qué linda la laguna!' },
+        { nid:'alma', x:624, y:520, mode:'swim', line:'🎡 ¡Vamos a la Rueda!' }
       ]
     };
   }
   if (s.id === 'autumn') {
     return {
       props: [
-        { id:'pumpkin_patch', x:210, y:200, sz:70, doorX:276, doorY:286, colR:30, label:'🎃 Calabazas' },
-        { id:'bonfire',       x:570, y:194, sz:72, doorX:570, doorY:272, colR:30, label:'🔥 Fogata' },
-        { id:'candy_stand',   x:930, y:194, sz:82, doorX:866, doorY:282, colR:34, label:'🍬 Golosinas' }
+        { id:'pumpkin_patch', x:166, y:158, sz:64, doorX:218, doorY:230, colR:26, label:'🎃 Calabazas' },
+        { id:'bonfire',       x:450, y:154, sz:66, doorX:450, doorY:218, colR:26, label:'🔥 Fogata' },
+        { id:'candy_stand',   x:734, y:154, sz:74, doorX:682, doorY:230, colR:30, label:'🍬 Golosinas' }
       ],
       npcs: [
-        { nid:'tomi',  x:758, y:376, costume:'vampire', line:'🧛‍♂️ ¡Dulce o truco!' },
-        { nid:'rocio', x:792, y:656, costume:'witch',   line:'🧙‍♀️ ¡Caramelos!' }
+        { nid:'tomi',  x:602, y:298, costume:'vampire', line:'🧛‍♂️ ¡Dulce o truco!' },
+        { nid:'rocio', x:624, y:520, costume:'witch',   line:'🧙‍♀️ ¡Caramelos!' }
       ]
     };
   }
   if (s.id === 'winter') {
     return {
       props: [
-        { id:'plaza_xmas_tree', x:210, y:196, sz:104, doorX:278, doorY:288, colR:38, label:'🎄 Arbolito' },
-        { id:'cocoa_stand',     x:570, y:188, sz:86,  doorX:570, doorY:270, colW:80, colH:52, label:'☕ Chocolate' },
-        { id:'snowman_spot',    x:930, y:200, sz:64,  doorX:866, doorY:282, colR:26, label:'⛄ Nieve' }
+        { id:'plaza_xmas_tree', x:166, y:156, sz:92, doorX:218, doorY:232, colR:34, label:'🎄 Arbolito' },
+        { id:'cocoa_stand',     x:450, y:150, sz:78, doorX:450, doorY:218, colW:72, colH:46, label:'☕ Chocolate' },
+        { id:'snowman_spot',    x:734, y:158, sz:58, doorX:682, doorY:230, colR:24, label:'⛄ Nieve' }
       ],
       npcs: [
-        { nid:'ricky',  x:758, y:376, winter:true, line:'☕ ¡Chocolate caliente!' },
-        { nid:'silvia', x:792, y:656, winter:true, line:'🧣 ¡Abrigate bien!' }
+        { nid:'ricky',  x:602, y:298, winter:true, line:'☕ ¡Chocolate caliente!' },
+        { nid:'silvia', x:624, y:520, winter:true, line:'🧣 ¡Abrigate bien!' }
       ]
     };
   }
   return {
     props: [
-      { id:'cherry_arch',    x:210, y:196, sz:96, doorX:278, doorY:288, colR:36, label:'🌸 Cerezos' },
-      { id:'picnic_blanket', x:570, y:196, sz:84, doorX:570, doorY:274, colW:74, colH:46, label:'🧺 Picnic' },
-      { id:'flower_stand',   x:930, y:194, sz:82, doorX:866, doorY:282, colR:34, label:'🪴 Flores' }
+      { id:'cherry_arch',    x:166, y:156, sz:86, doorX:218, doorY:232, colR:32, label:'🌸 Cerezos' },
+      { id:'picnic_blanket', x:450, y:156, sz:76, doorX:450, doorY:220, colW:68, colH:42, label:'🧺 Picnic' },
+      { id:'flower_stand',   x:734, y:154, sz:74, doorX:682, doorY:230, colR:30, label:'🪴 Flores' }
     ],
     npcs: [
-      { nid:'alma',  x:758, y:376, line:'🌸 ¡Qué lindos cerezos!' },
-      { nid:'bruno', x:792, y:656, line:'🧺 ¡Ideal para picnic!' }
+      { nid:'alma',  x:602, y:298, line:'🌸 ¡Qué lindos cerezos!' },
+      { nid:'bruno', x:624, y:520, line:'🧺 ¡Ideal para picnic!' }
     ]
   };
 }
 
 function getPlazaFixedProps() {
   return [
-    { id:'fountain',     x:570, y:500, sz:88,  doorX:570, doorY:588, colR:40, label:'⛲ Fuente Deseos', act:'openFountainGame' },
-    { id:'chess_table',  x:196, y:500, sz:72,  doorX:274, doorY:500, colW:64, colH:48, label:'♟️ Ajedrez',       act:'openChessHub' },
-    { id:'tejo_court',   x:198, y:796, sz:100, doorX:294, doorY:796, colW:104, colH:72, label:'🥏 Tejo',          act:'openTejoHub' },
-    { id:'soccer_pitch', x:570, y:800, sz:148, doorX:570, doorY:688, colW:196, colH:122, label:'⚽ Canchita',     act:'openSoccerHub' },
-    { id:'plaza_bench',  x:940, y:790, sz:68,  doorX:862, doorY:790, colW:58, colH:42, label:'🪑 Escenario & 🎸', act:'openBenchMenu' }
+    { id:'fountain',     x:450, y:398, sz:82,  doorX:450, doorY:468, colR:36, label:'⛲ Fuente Deseos', act:'openFountainGame' },
+    { id:'chess_table',  x:150, y:398, sz:66,  doorX:214, doorY:398, colW:58, colH:44, label:'♟️ Ajedrez',       act:'openChessHub' },
+    { id:'tejo_court',   x:154, y:632, sz:92,  doorX:234, doorY:632, colW:94, colH:64, label:'🥏 Tejo',          act:'openTejoHub' },
+    { id:'soccer_pitch', x:450, y:636, sz:130, doorX:450, doorY:544, colW:174, colH:108, label:'⚽ Canchita',    act:'openSoccerHub' },
+    { id:'plaza_bench',  x:746, y:626, sz:62,  doorX:678, doorY:626, colW:54, colH:38, label:'🪑 Escenario & 🎸', act:'openBenchMenu' }
   ];
 }
 
 function isPlazaBlocked(px, py) {
-  if (px < 42 || px > PLAZA_W - 42 || py < 92 || py > PLAZA_H - 22) return true;
+  if (px < 36 || px > PLAZA_W - 36 || py < 74 || py > PLAZA_H - 18) return true;
   const inBridge = (px >= PLAZA_POND.bridgeX1 && px <= PLAZA_POND.bridgeX2 && py >= PLAZA_POND.bridgeY1 && py <= PLAZA_POND.bridgeY2);
   if (!inBridge) {
     const nx = (px - PLAZA_POND.cx) / PLAZA_POND.rx;
@@ -37761,27 +37761,27 @@ function isPlazaBlocked(px, py) {
     }
   }
   for (const [tx, ty] of PLAZA_TREES) {
-    if (Math.hypot(px - tx, py - (ty + 20)) < 17) return true;
+    if (Math.hypot(px - tx, py - (ty + 17)) < 15) return true;
   }
   // Pilares del arco de bienvenida sur
-  if (Math.hypot(px - 494, py - 980) < 15 || Math.hypot(px - 646, py - 980) < 15) return true;
+  if (Math.hypot(px - 388, py - 774) < 13 || Math.hypot(px - 512, py - 774) < 13) return true;
   return false;
 }
 
 function getPlazaSectorLabel(px, py) {
-  if (py < 325) {
-    if (px < 395) return '📍 Glorieta Noroeste';
-    if (px > 745) return '📍 Rincón Noreste';
+  if (py < 262) {
+    if (px < 312) return '📍 Glorieta Noroeste';
+    if (px > 588) return '📍 Rincón Noreste';
     return '📍 Paseo de la Feria';
   }
-  if (py < 655) {
-    if (px < 345) return '📍 Pérgola & Ajedrez';
-    if (px > 775) return '📍 Laguna & Puente';
+  if (py < 522) {
+    if (px < 276) return '📍 Pérgola & Ajedrez';
+    if (px > 612) return '📍 Laguna & Puente';
     return '📍 Plazoleta de la Fuente';
   }
-  if (px < 370) return '📍 Cancha de Tejo';
-  if (px > 770) return '📍 Escenario Acústico';
-  return py > 910 ? '📍 Arco de Bienvenida' : '📍 Canchita del Pasaje';
+  if (px < 292) return '📍 Cancha de Tejo';
+  if (px > 612) return '📍 Escenario Acústico';
+  return py > 720 ? '📍 Arco de Bienvenida' : '📍 Canchita del Pasaje';
 }
 
 function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
@@ -37854,10 +37854,10 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
 
   ctx.save();
   ctx.fillStyle = pal.sunlight;
-  for (let i = -280; i < PLAZA_W + 380; i += 210) {
+  for (let i = -220; i < PLAZA_W + 300; i += 172) {
     ctx.beginPath();
-    ctx.moveTo(i, 0); ctx.lineTo(i + 82, 0);
-    ctx.lineTo(i - 210, PLAZA_H); ctx.lineTo(i - 292, PLAZA_H);
+    ctx.moveTo(i, 0); ctx.lineTo(i + 66, 0);
+    ctx.lineTo(i - 170, PLAZA_H); ctx.lineTo(i - 236, PLAZA_H);
     ctx.closePath(); ctx.fill();
   }
   ctx.restore();
@@ -37871,22 +37871,22 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     // Acceso sur -> arcos cómodos alrededor de la Canchita -> plazoleta central
-    ctx.beginPath(); ctx.moveTo(570, 1068); ctx.lineTo(570, 922); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(570, 922); ctx.bezierCurveTo(392, 922, 394, 672, 570, 672); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(570, 922); ctx.bezierCurveTo(748, 922, 746, 672, 570, 672); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(450, 848); ctx.lineTo(450, 734); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(450, 734); ctx.bezierCurveTo(304, 734, 306, 532, 450, 532); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(450, 734); ctx.bezierCurveTo(596, 734, 594, 532, 450, 532); ctx.stroke();
     // Eje norte
-    ctx.beginPath(); ctx.moveTo(570, 366); ctx.lineTo(570, 256); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(450, 290); ctx.lineTo(450, 206); ctx.stroke();
     // Paseo panorámico norte conectando las 3 zonas estacionales
-    ctx.beginPath(); ctx.moveTo(276, 294); ctx.quadraticCurveTo(420, 304, 570, 298); ctx.quadraticCurveTo(720, 304, 864, 294); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(216, 236); ctx.quadraticCurveTo(332, 244, 450, 238); ctx.quadraticCurveTo(568, 244, 684, 236); ctx.stroke();
     // Ramal oeste hacia Pérgola de Ajedrez
-    ctx.beginPath(); ctx.moveTo(440, 500); ctx.lineTo(298, 500); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(348, 398); ctx.lineTo(234, 398); ctx.stroke();
     // Ramal suroeste hacia Tejo + vuelta sur
-    ctx.beginPath(); ctx.moveTo(452, 596); ctx.quadraticCurveTo(324, 650, 320, 792); ctx.quadraticCurveTo(318, 898, 464, 912); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(356, 474); ctx.quadraticCurveTo(256, 518, 254, 628); ctx.quadraticCurveTo(252, 714, 366, 726); ctx.stroke();
     // Ramal este hacia Puente & Laguna + enlace noreste
-    ctx.beginPath(); ctx.moveTo(700, 500); ctx.lineTo(828, 500); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(1024, 500); ctx.quadraticCurveTo(1056, 384, 886, 294); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(552, 398); ctx.lineTo(656, 398); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(814, 398); ctx.quadraticCurveTo(840, 306, 704, 236); ctx.stroke();
     // Ramal sureste hacia Escenario Acústico + vuelta sur
-    ctx.beginPath(); ctx.moveTo(688, 596); ctx.quadraticCurveTo(816, 656, 834, 788); ctx.quadraticCurveTo(830, 898, 676, 912); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(544, 474); ctx.quadraticCurveTo(646, 522, 658, 624); ctx.quadraticCurveTo(654, 714, 534, 726); ctx.stroke();
   };
 
   const drawOctagon = (cx, cy, r) => {
@@ -37900,60 +37900,60 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
     ctx.closePath();
   };
 
-  drawMainPaths(82, pal.stoneRim);
+  drawMainPaths(66, pal.stoneRim);
   ctx.fillStyle = pal.stoneRim;
-  drawOctagon(570, 500, 158); ctx.fill();
-  worldRoundRect(ctx, 134, 150, 166, 140, 24); ctx.fill();
-  worldRoundRect(ctx, 474, 146, 192, 138, 24); ctx.fill();
-  worldRoundRect(ctx, 840, 150, 166, 140, 24); ctx.fill();
+  drawOctagon(450, 398, 124); ctx.fill();
+  worldRoundRect(ctx, 102, 118, 134, 112, 20); ctx.fill();
+  worldRoundRect(ctx, 372, 114, 156, 112, 20); ctx.fill();
+  worldRoundRect(ctx, 664, 118, 134, 112, 20); ctx.fill();
 
-  drawMainPaths(72, pal.stoneBase);
+  drawMainPaths(58, pal.stoneBase);
   ctx.fillStyle = pal.stoneBase;
-  drawOctagon(570, 500, 150); ctx.fill();
-  worldRoundRect(ctx, 140, 156, 154, 128, 20); ctx.fill();
-  worldRoundRect(ctx, 480, 152, 180, 126, 20); ctx.fill();
-  worldRoundRect(ctx, 846, 156, 154, 128, 20); ctx.fill();
+  drawOctagon(450, 398, 117); ctx.fill();
+  worldRoundRect(ctx, 107, 123, 124, 102, 17); ctx.fill();
+  worldRoundRect(ctx, 377, 119, 146, 102, 17); ctx.fill();
+  worldRoundRect(ctx, 669, 123, 124, 102, 17); ctx.fill();
 
   // Mosaico artesanal con Estrella de los Vientos en la Plazoleta Central
   ctx.save();
   ctx.fillStyle = pal.stoneTile;
-  drawOctagon(570, 500, 126); ctx.fill();
-  ctx.strokeStyle = pal.stoneRim; ctx.lineWidth = 2; ctx.stroke();
+  drawOctagon(450, 398, 98); ctx.fill();
+  ctx.strokeStyle = pal.stoneRim; ctx.lineWidth = 1.9; ctx.stroke();
   ctx.fillStyle = pal.mosaicAccent;
   ctx.beginPath();
   for (let i = 0; i < 16; i++) {
     const ang = (i * Math.PI) / 8;
-    const rad = i % 2 === 0 ? 114 : 74;
-    const vx = 570 + Math.cos(ang) * rad;
-    const vy = 500 + Math.sin(ang) * rad;
+    const rad = i % 2 === 0 ? 88 : 57;
+    const vx = 450 + Math.cos(ang) * rad;
+    const vy = 398 + Math.sin(ang) * rad;
     if (i === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
   }
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(148,112,92,0.28)'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.strokeStyle = 'rgba(148,112,92,0.28)'; ctx.lineWidth = 1.3; ctx.stroke();
   ctx.fillStyle = pal.stoneAlt;
-  drawOctagon(570, 500, 74); ctx.fill();
-  ctx.strokeStyle = pal.stoneRim; ctx.lineWidth = 1.8; ctx.stroke();
+  drawOctagon(450, 398, 57); ctx.fill();
+  ctx.strokeStyle = pal.stoneRim; ctx.lineWidth = 1.7; ctx.stroke();
   ctx.restore();
 
   // Piedras de laja artesanal + piedritas de paso hacia bancos
   ctx.save();
   [
-    [548, 932, 20, 15], [574, 936, 22, 14], [552, 956, 22, 14], [578, 960, 18, 15],
-    [548, 986, 20, 15], [574, 990, 22, 14], [552, 1014, 20, 15], [578, 1018, 20, 14],
-    [336, 286, 20, 14], [374, 294, 22, 15], [418, 288, 18, 15], [464, 296, 20, 14],
-    [654, 288, 20, 15], [698, 296, 22, 14], [744, 288, 18, 15], [788, 294, 20, 14],
-    [342, 490, 20, 15], [378, 498, 22, 14], [412, 490, 18, 15],
-    [726, 490, 20, 15], [762, 498, 22, 14], [794, 490, 18, 15],
-    [372, 640, 20, 14], [338, 690, 18, 15], [326, 742, 20, 14],
-    [766, 640, 20, 14], [804, 690, 18, 15], [824, 742, 20, 14]
+    [432, 742, 17, 12], [454, 746, 18, 12], [435, 762, 18, 12], [456, 766, 15, 12],
+    [432, 786, 17, 12], [454, 790, 18, 12],
+    [264, 228, 17, 12], [296, 234, 18, 12], [332, 230, 15, 12], [366, 236, 17, 12],
+    [518, 230, 17, 12], [552, 236, 18, 12], [588, 230, 15, 12], [622, 234, 17, 12],
+    [270, 390, 17, 12], [298, 396, 18, 12], [326, 390, 15, 12],
+    [572, 390, 17, 12], [602, 396, 18, 12], [628, 390, 15, 12],
+    [292, 510, 17, 12], [268, 550, 15, 12], [258, 590, 17, 12],
+    [604, 510, 17, 12], [634, 550, 15, 12], [650, 590, 17, 12]
   ].forEach(([fx, fy, fw, fh], i) => {
     ctx.fillStyle = i % 2 === 0 ? pal.stoneTile : pal.stoneAlt;
-    worldRoundRect(ctx, fx, fy, fw, fh, 5); ctx.fill();
+    worldRoundRect(ctx, fx, fy, fw, fh, 4.5); ctx.fill();
     ctx.strokeStyle = 'rgba(148,112,92,0.18)'; ctx.lineWidth = 1; ctx.stroke();
   });
   // Piedritas de paso hacia el banco del estanque
-  [[888, 404, 10, 7], [908, 396, 11, 7], [928, 392, 10, 7]].forEach(([sx, sy, rx, ry]) => {
-    ctx.fillStyle = pal.stoneTile; ctx.strokeStyle = pal.stoneRim; ctx.lineWidth = 1.4;
+  [[704, 322, 9, 6], [720, 316, 10, 6], [736, 312, 9, 6]].forEach(([sx, sy, rx, ry]) => {
+    ctx.fillStyle = pal.stoneTile; ctx.strokeStyle = pal.stoneRim; ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.ellipse(sx, sy, rx, ry, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   });
   ctx.restore();
@@ -37963,37 +37963,34 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
   // ===================================================
   ctx.save();
   ctx.fillStyle = 'rgba(59,35,44,0.16)';
-  worldRoundRect(ctx, 112, 424, 188, 160, 16); ctx.fill();
-  ctx.fillStyle = pal.deck; ctx.strokeStyle = ink; ctx.lineWidth = 2.4;
-  worldRoundRect(ctx, 108, 418, 188, 160, 16); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = pal.deckLine; ctx.lineWidth = 1.3;
-  for (let dy = 434; dy < 572; dy += 16) {
-    ctx.beginPath(); ctx.moveTo(112, dy); ctx.lineTo(292, dy); ctx.stroke();
+  worldRoundRect(ctx, 78, 336, 152, 132, 14); ctx.fill();
+  ctx.fillStyle = pal.deck; ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+  worldRoundRect(ctx, 74, 332, 152, 132, 14); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = pal.deckLine; ctx.lineWidth = 1.2;
+  for (let dy = 346; dy < 458; dy += 14) {
+    ctx.beginPath(); ctx.moveTo(78, dy); ctx.lineTo(222, dy); ctx.stroke();
   }
-  // Sombras suaves proyectadas por las vigas de la pérgola
   ctx.fillStyle = 'rgba(82,52,64,0.08)';
-  for (let px = 128; px < 284; px += 28) {
-    ctx.fillRect(px, 422, 10, 152);
+  for (let px = 92; px < 216; px += 24) {
+    ctx.fillRect(px, 336, 8, 124);
   }
-  // 4 postes de pérgola con macetas de terracota
-  [[116, 426], [288, 426], [116, 570], [288, 570]].forEach(([px, py]) => {
-    ctx.fillStyle = '#8b5a3c'; ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
-    worldRoundRect(ctx, px - 6, py - 6, 12, 12, 3); ctx.fill(); ctx.stroke();
+  [[82, 340], [218, 340], [82, 456], [218, 456]].forEach(([px, py]) => {
+    ctx.fillStyle = '#8b5a3c'; ctx.strokeStyle = ink; ctx.lineWidth = 1.7;
+    worldRoundRect(ctx, px - 5.5, py - 5.5, 11, 11, 2.8); ctx.fill(); ctx.stroke();
   });
   // Casita de "Libros Libres"
-  ctx.fillStyle = '#f7c5d3'; ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
-  worldRoundRect(ctx, 126, 434, 28, 22, 5); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#fffdf9'; ctx.fillRect(130, 440, 20, 12);
-  ctx.fillStyle = '#7ec288'; ctx.fillRect(132, 442, 4, 9);
-  ctx.fillStyle = '#f282a4'; ctx.fillRect(137, 442, 4, 9);
-  ctx.fillStyle = '#7cb8e8'; ctx.fillRect(142, 442, 5, 9);
+  ctx.fillStyle = '#f7c5d3'; ctx.strokeStyle = ink; ctx.lineWidth = 1.7;
+  worldRoundRect(ctx, 90, 346, 25, 20, 4.5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fffdf9'; ctx.fillRect(93, 351, 19, 11);
+  ctx.fillStyle = '#7ec288'; ctx.fillRect(95, 353, 3.5, 8);
+  ctx.fillStyle = '#f282a4'; ctx.fillRect(100, 353, 3.5, 8);
+  ctx.fillStyle = '#7cb8e8'; ctx.fillRect(105, 353, 4.5, 8);
   ctx.fillStyle = '#c47b5a';
-  ctx.beginPath(); ctx.moveTo(122, 436); ctx.lineTo(140, 424); ctx.lineTo(158, 436); ctx.closePath(); ctx.fill(); ctx.stroke();
-  // Macetita con flor junto al deck
-  ctx.fillStyle = '#d4825c'; ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.arc(274, 438, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#6db372'; ctx.beginPath(); ctx.arc(274, 436, 5.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = pal.fl1; ctx.beginPath(); ctx.arc(274, 435, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(86, 348); ctx.lineTo(102.5, 337); ctx.lineTo(119, 348); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#d4825c'; ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(206, 350, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#6db372'; ctx.beginPath(); ctx.arc(206, 348, 4.8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = pal.fl1; ctx.beginPath(); ctx.arc(206, 347, 2.2, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 
   // ===================================================
@@ -38002,67 +37999,63 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
   ctx.save();
   const { cx: pcx, cy: pcy, rx: prx, ry: pry } = PLAZA_POND;
   ctx.fillStyle = pal.stoneRim;
-  ctx.beginPath(); ctx.ellipse(pcx, pcy, prx + 8, pry + 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = ink; ctx.lineWidth = 2.4; ctx.stroke();
-  const wGrad = ctx.createRadialGradient(pcx - 18, pcy - 16, 10, pcx, pcy, prx);
+  ctx.beginPath(); ctx.ellipse(pcx, pcy, prx + 7, pry + 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = ink; ctx.lineWidth = 2.2; ctx.stroke();
+  const wGrad = ctx.createRadialGradient(pcx - 14, pcy - 12, 8, pcx, pcy, prx);
   wGrad.addColorStop(0, pal.waterB);
   wGrad.addColorStop(1, pal.waterA);
   ctx.fillStyle = wGrad;
   ctx.beginPath(); ctx.ellipse(pcx, pcy, prx, pry, 0, 0, Math.PI * 2); ctx.fill();
-  // Reflejos y onditas suaves
-  ctx.strokeStyle = 'rgba(255,255,255,0.70)'; ctx.lineWidth = 1.9; ctx.lineCap = 'round';
-  [[pcx - 36, pcy - 42, 22], [pcx + 34, pcy - 38, 18], [pcx - 34, pcy + 44, 22], [pcx + 38, pcy + 42, 18]].forEach(([wx, wy, wl]) => {
-    ctx.beginPath(); ctx.moveTo(wx - wl / 2, wy); ctx.quadraticCurveTo(wx, wy - 4, wx + wl / 2, wy); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.70)'; ctx.lineWidth = 1.7; ctx.lineCap = 'round';
+  [[pcx - 28, pcy - 34, 18], [pcx + 26, pcy - 30, 15], [pcx - 26, pcy + 36, 18], [pcx + 30, pcy + 34, 15]].forEach(([wx, wy, wl]) => {
+    ctx.beginPath(); ctx.moveTo(wx - wl / 2, wy); ctx.quadraticCurveTo(wx, wy - 3.5, wx + wl / 2, wy); ctx.stroke();
   });
-  // Piedritas decorativas de orilla + juncos
-  [[pcx - 86, pcy - 44, 7], [pcx + 76, pcy - 52, 8], [pcx - 72, pcy + 58, 7], [pcx + 82, pcy + 48, 8]].forEach(([rx, ry, rr]) => {
-    ctx.fillStyle = pal.stoneTile; ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+  [[pcx - 68, pcy - 36, 6], [pcx + 62, pcy - 42, 7], [pcx - 58, pcy + 46, 6], [pcx + 66, pcy + 38, 7]].forEach(([rx, ry, rr]) => {
+    ctx.fillStyle = pal.stoneTile; ctx.strokeStyle = ink; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.ellipse(rx, ry, rr, rr * 0.72, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   });
   if (seasonId !== 'winter') {
-    [[pcx - 74, pcy - 52], [pcx + 74, pcy + 56]].forEach(([rx, ry]) => {
-      ctx.strokeStyle = '#4e8a54'; ctx.lineWidth = 2;
+    [[pcx - 60, pcy - 42], [pcx + 60, pcy + 44]].forEach(([rx, ry]) => {
+      ctx.strokeStyle = '#4e8a54'; ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.moveTo(rx, ry + 6); ctx.lineTo(rx - 4, ry - 12);
-      ctx.moveTo(rx + 4, ry + 6); ctx.lineTo(rx + 7, ry - 10);
+      ctx.moveTo(rx, ry + 5); ctx.lineTo(rx - 3.5, ry - 10);
+      ctx.moveTo(rx + 3.5, ry + 5); ctx.lineTo(rx + 6, ry - 8);
       ctx.stroke();
       ctx.fillStyle = '#8f5d3e';
-      worldRoundRect(ctx, rx - 6, ry - 15, 4, 8, 2); ctx.fill();
+      worldRoundRect(ctx, rx - 5.5, ry - 13, 3.5, 7, 1.8); ctx.fill();
     });
   }
-  // Nenúfares + flor de loto rosa
-  [[pcx - 46, pcy - 46, 10, true], [pcx + 42, pcy - 42, 9.5, true], [pcx + 46, pcy + 48, 10, false]].forEach(([lx, ly, lr, hasFl]) => {
+  [[pcx - 36, pcy - 36, 8.5, true], [pcx + 34, pcy - 34, 8, true], [pcx + 36, pcy + 38, 8.5, false]].forEach(([lx, ly, lr, hasFl]) => {
     ctx.fillStyle = seasonId === 'winter' ? '#cbe7f7' : '#73ba7b';
     ctx.beginPath(); ctx.arc(lx, ly, lr, 0.3, Math.PI * 1.9); ctx.lineTo(lx, ly); ctx.fill();
-    ctx.strokeStyle = ink; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.3; ctx.stroke();
     if (hasFl && seasonId !== 'winter') {
-      ctx.fillStyle = '#f9b2c8'; ctx.beginPath(); ctx.arc(lx + 2, ly - 2, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ffe074'; ctx.beginPath(); ctx.arc(lx + 2, ly - 2, 1.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f9b2c8'; ctx.beginPath(); ctx.arc(lx + 1.8, ly - 1.8, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffe074'; ctx.beginPath(); ctx.arc(lx + 1.8, ly - 1.8, 1.4, 0, Math.PI * 2); ctx.fill();
     }
   });
-  // Dos patitos adorables flotando
-  [[pcx - 14, pcy - 50], [pcx - 18, pcy + 52]].forEach(([dx, dy]) => {
-    ctx.fillStyle = '#ffe074'; ctx.strokeStyle = ink; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.ellipse(dx, dy, 7.5, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(dx + 5.5, dy - 3.8, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  [[pcx - 10, pcy - 40], [pcx - 14, pcy + 41]].forEach(([dx, dy]) => {
+    ctx.fillStyle = '#ffe074'; ctx.strokeStyle = ink; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.ellipse(dx, dy, 6.8, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(dx + 5, dy - 3.4, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#f08c42';
-    ctx.beginPath(); ctx.moveTo(dx + 9.5, dy - 3.8); ctx.lineTo(dx + 13.5, dy - 2.3); ctx.lineTo(dx + 9.5, dy - 1.3); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(dx + 8.5, dy - 3.4); ctx.lineTo(dx + 12, dy - 2); ctx.lineTo(dx + 8.5, dy - 1.1); ctx.closePath(); ctx.fill();
   });
-  // Puente completo de madera de orilla a orilla (x: 822..1028)
+  // Puente completo de madera de orilla a orilla (x: 648..820)
   ctx.fillStyle = 'rgba(43,34,30,0.22)';
-  worldRoundRect(ctx, 824, 472, 202, 62, 10); ctx.fill();
-  ctx.fillStyle = pal.deck; ctx.strokeStyle = ink; ctx.lineWidth = 2.4;
-  worldRoundRect(ctx, 822, 468, 206, 62, 10); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = pal.deckLine; ctx.lineWidth = 1.7;
-  for (let bx = 836; bx <= 1018; bx += 15) {
-    ctx.beginPath(); ctx.moveTo(bx, 470); ctx.lineTo(bx, 528); ctx.stroke();
+  worldRoundRect(ctx, 650, 376, 168, 50, 9); ctx.fill();
+  ctx.fillStyle = pal.deck; ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+  worldRoundRect(ctx, 648, 372, 172, 50, 9); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = pal.deckLine; ctx.lineWidth = 1.5;
+  for (let bx = 660; bx <= 810; bx += 13) {
+    ctx.beginPath(); ctx.moveTo(bx, 374); ctx.lineTo(bx, 420); ctx.stroke();
   }
-  ctx.fillStyle = '#a87046'; ctx.strokeStyle = ink; ctx.lineWidth = 2;
-  worldRoundRect(ctx, 818, 462, 214, 8.5, 4); ctx.fill(); ctx.stroke();
-  worldRoundRect(ctx, 818, 528, 214, 8.5, 4); ctx.fill(); ctx.stroke();
-  [[824, 466], [892, 466], [960, 466], [1026, 466], [824, 532], [892, 532], [960, 532], [1026, 532]].forEach(([px, py]) => {
+  ctx.fillStyle = '#a87046'; ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
+  worldRoundRect(ctx, 645, 367, 178, 7.5, 3.5); ctx.fill(); ctx.stroke();
+  worldRoundRect(ctx, 645, 420, 178, 7.5, 3.5); ctx.fill(); ctx.stroke();
+  [[650, 371], [706, 371], [762, 371], [818, 371], [650, 424], [706, 424], [762, 424], [818, 424]].forEach(([px, py]) => {
     ctx.fillStyle = '#fce38a';
-    ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   });
   ctx.restore();
 
@@ -38071,37 +38064,34 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
   // ===================================================
   ctx.save();
   ctx.fillStyle = 'rgba(59,35,44,0.16)';
-  worldRoundRect(ctx, 874, 734, 148, 118, 20); ctx.fill();
-  ctx.fillStyle = pal.deck; ctx.strokeStyle = ink; ctx.lineWidth = 2.4;
-  worldRoundRect(ctx, 870, 728, 148, 118, 20); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = pal.deckLine; ctx.lineWidth = 1.3;
-  for (let dy = 744; dy < 842; dy += 15) {
-    ctx.beginPath(); ctx.moveTo(876, dy); ctx.lineTo(1012, dy); ctx.stroke();
+  worldRoundRect(ctx, 688, 580, 124, 100, 17); ctx.fill();
+  ctx.fillStyle = pal.deck; ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+  worldRoundRect(ctx, 684, 576, 124, 100, 17); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = pal.deckLine; ctx.lineWidth = 1.2;
+  for (let dy = 590; dy < 672; dy += 13) {
+    ctx.beginPath(); ctx.moveTo(690, dy); ctx.lineTo(802, dy); ctx.stroke();
   }
-  // Alfombra bohemia tejida con flequitos
-  ctx.fillStyle = '#fbe0ea'; ctx.strokeStyle = '#d97592'; ctx.lineWidth = 1.8;
-  worldRoundRect(ctx, 898, 750, 94, 70, 11); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = '#f6c860'; ctx.lineWidth = 1.2;
-  worldRoundRect(ctx, 904, 756, 82, 58, 8); ctx.stroke();
-  // Guirnalda cálida de foquitos Edison
-  ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.moveTo(880, 736); ctx.quadraticCurveTo(944, 750, 1008, 736); ctx.stroke();
+  ctx.fillStyle = '#fbe0ea'; ctx.strokeStyle = '#d97592'; ctx.lineWidth = 1.6;
+  worldRoundRect(ctx, 708, 594, 78, 58, 9); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#f6c860'; ctx.lineWidth = 1.1;
+  worldRoundRect(ctx, 713, 599, 68, 48, 7); ctx.stroke();
+  ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(692, 583); ctx.quadraticCurveTo(746, 595, 800, 583); ctx.stroke();
   for (let i = 0; i < 6; i++) {
     const t = (i + 0.5) / 6;
-    const lx = 880 + t * 128;
-    const ly = 736 + Math.sin(t * Math.PI) * 7;
+    const lx = 692 + t * 108;
+    const ly = 583 + Math.sin(t * Math.PI) * 6;
     if (isNight || isSunset) {
-      const gg = ctx.createRadialGradient(lx, ly, 1, lx, ly, 14);
+      const gg = ctx.createRadialGradient(lx, ly, 1, lx, ly, 12);
       gg.addColorStop(0, 'rgba(255,232,145,0.7)'); gg.addColorStop(1, 'rgba(255,232,145,0)');
-      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(lx, ly, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(lx, ly, 12, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.fillStyle = '#fff2a6'; ctx.beginPath(); ctx.arc(lx, ly, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff2a6'; ctx.beginPath(); ctx.arc(lx, ly, 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
-  // Pizarrita "🎵 EN VIVO" al costado
-  ctx.fillStyle = '#4c3e45'; ctx.strokeStyle = '#c48b5c'; ctx.lineWidth = 2.4;
-  worldRoundRect(ctx, 880, 808, 24, 28, 4); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#fffdf9'; ctx.font = '900 10px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('🎵', 892, 826);
+  ctx.fillStyle = '#4c3e45'; ctx.strokeStyle = '#c48b5c'; ctx.lineWidth = 2.2;
+  worldRoundRect(ctx, 692, 642, 22, 25, 3.5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fffdf9'; ctx.font = '900 9.5px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🎵', 703, 658);
   ctx.restore();
 
   // ===================================================
@@ -38109,23 +38099,23 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
   // ===================================================
   ctx.save();
   ctx.fillStyle = 'rgba(59,35,44,0.15)';
-  worldRoundRect(ctx, 461, 730, 222, 148, 15); ctx.fill();
-  ctx.fillStyle = '#eef6ea'; ctx.strokeStyle = ink; ctx.lineWidth = 2.3;
-  worldRoundRect(ctx, 458, 726, 224, 148, 15); ctx.fill(); ctx.stroke();
+  worldRoundRect(ctx, 355, 576, 194, 128, 14); ctx.fill();
+  ctx.fillStyle = '#eef6ea'; ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+  worldRoundRect(ctx, 352, 572, 196, 128, 14); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#c48b5c';
-  [[465, 732], [675, 732], [465, 868], [675, 868], [570, 728], [570, 872]].forEach(([fx, fy]) => {
-    ctx.beginPath(); ctx.arc(fx, fy, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  [[358, 578], [542, 578], [358, 694], [542, 694], [450, 574], [450, 698]].forEach(([fx, fy]) => {
+    ctx.beginPath(); ctx.arc(fx, fy, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   });
   // Mini tribuna de madera arriba de la cancha
-  ctx.fillStyle = '#c48b5c'; ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
-  worldRoundRect(ctx, 506, 702, 128, 16, 4.5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#c48b5c'; ctx.strokeStyle = ink; ctx.lineWidth = 1.7;
+  worldRoundRect(ctx, 396, 552, 108, 14, 4); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#e0ac7c';
-  worldRoundRect(ctx, 510, 707, 120, 7, 3); ctx.fill();
-  [[469, 730], [671, 730], [469, 870], [671, 870]].forEach(([cx, cy]) => {
-    ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 15); ctx.stroke();
+  worldRoundRect(ctx, 400, 556, 100, 6, 2.5); ctx.fill();
+  [[362, 576], [538, 576], [362, 696], [538, 696]].forEach(([cx, cy]) => {
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 13); ctx.stroke();
     ctx.fillStyle = '#f27999';
-    ctx.beginPath(); ctx.moveTo(cx, cy - 15); ctx.lineTo(cx + 9, cy - 11); ctx.lineTo(cx, cy - 7); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx, cy - 13); ctx.lineTo(cx + 8, cy - 9.5); ctx.lineTo(cx, cy - 6); ctx.closePath(); ctx.fill();
   });
   ctx.restore();
 
@@ -38135,79 +38125,79 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
   const drawFlowerBed = (x, y, w, h) => {
     ctx.save();
     ctx.fillStyle = 'rgba(59,35,44,0.14)';
-    worldRoundRect(ctx, x + 2, y + 3.5, w, h, 9); ctx.fill();
-    ctx.fillStyle = '#d49a74'; ctx.strokeStyle = ink; ctx.lineWidth = 1.9;
-    worldRoundRect(ctx, x, y, w, h, 9); ctx.fill(); ctx.stroke();
+    worldRoundRect(ctx, x + 2, y + 3, w, h, 8); ctx.fill();
+    ctx.fillStyle = '#d49a74'; ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
+    worldRoundRect(ctx, x, y, w, h, 8); ctx.fill(); ctx.stroke();
     ctx.fillStyle = seasonId === 'winter' ? '#dfeef8' : '#65a86b';
-    worldRoundRect(ctx, x + 4.5, y + 4.5, w - 9, h - 9, 5.5); ctx.fill();
-    const count = Math.max(3, Math.floor((w - 14) / 16));
+    worldRoundRect(ctx, x + 4, y + 4, w - 8, h - 8, 5); ctx.fill();
+    const count = Math.max(3, Math.floor((w - 12) / 14));
     for (let i = 0; i < count; i++) {
-      const fx = x + 12 + (i * (w - 24)) / Math.max(1, count - 1);
-      const fy = y + h / 2 + (i % 2 === 0 ? -2.5 : 2.5);
+      const fx = x + 10 + (i * (w - 20)) / Math.max(1, count - 1);
+      const fy = y + h / 2 + (i % 2 === 0 ? -2 : 2);
       if (seasonId === 'winter') {
         ctx.fillStyle = '#5c9477';
-        ctx.beginPath(); ctx.ellipse(fx, fy + 2, 5.5, 3, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(fx, fy + 1.8, 4.8, 2.6, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(fx, fy - 1, 3.2, 0, Math.PI * 2); ctx.fill();
-        if (i % 2 === 0) { ctx.fillStyle = '#e85a6b'; ctx.beginPath(); ctx.arc(fx + 2.8, fy, 1.7, 0, Math.PI * 2); ctx.fill(); }
+        ctx.beginPath(); ctx.arc(fx, fy - 0.8, 2.8, 0, Math.PI * 2); ctx.fill();
+        if (i % 2 === 0) { ctx.fillStyle = '#e85a6b'; ctx.beginPath(); ctx.arc(fx + 2.4, fy, 1.5, 0, Math.PI * 2); ctx.fill(); }
       } else {
         ctx.fillStyle = '#4c8c54';
-        ctx.beginPath(); ctx.ellipse(fx - 3.8, fy + 2.5, 4.5, 2.2, -0.5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(fx + 3.8, fy + 2.5, 4.5, 2.2, 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(fx - 3.4, fy + 2.2, 4, 2, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(fx + 3.4, fy + 2.2, 4, 2, 0.5, 0, Math.PI * 2); ctx.fill();
         const fcol = i % 3 === 0 ? pal.fl1 : (i % 3 === 1 ? pal.fl2 : pal.fl3);
         ctx.fillStyle = fcol;
         for (let p = 0; p < 4; p++) {
           const a = (p * Math.PI) / 2;
-          ctx.beginPath(); ctx.arc(fx + Math.cos(a) * 2.5, fy - 1 + Math.sin(a) * 2.5, 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(fx + Math.cos(a) * 2.2, fy - 0.8 + Math.sin(a) * 2.2, 2.1, 0, Math.PI * 2); ctx.fill();
         }
         ctx.fillStyle = '#fff9d6';
-        ctx.beginPath(); ctx.arc(fx, fy - 1, 1.7, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(fx, fy - 0.8, 1.5, 0, Math.PI * 2); ctx.fill();
       }
     }
     ctx.restore();
   };
 
-  drawFlowerBed(444, 376, 62, 24);
-  drawFlowerBed(634, 376, 62, 24);
-  drawFlowerBed(444, 600, 62, 24);
-  drawFlowerBed(634, 600, 62, 24);
-  drawFlowerBed(330, 188, 50, 24);
-  drawFlowerBed(760, 188, 50, 24);
-  drawFlowerBed(404, 974, 66, 25);
-  drawFlowerBed(670, 974, 66, 25);
-  drawFlowerBed(724, 616, 58, 24);
-  drawFlowerBed(120, 620, 68, 24);
+  drawFlowerBed(348, 298, 52, 21);
+  drawFlowerBed(500, 298, 52, 21);
+  drawFlowerBed(348, 476, 52, 21);
+  drawFlowerBed(500, 476, 52, 21);
+  drawFlowerBed(258, 150, 44, 21);
+  drawFlowerBed(598, 150, 44, 21);
+  drawFlowerBed(316, 772, 54, 22);
+  drawFlowerBed(530, 772, 54, 22);
+  drawFlowerBed(576, 488, 50, 21);
+  drawFlowerBed(92, 492, 56, 21);
 
   // Cartelito de madera junto a la Cancha de Tejo
   ctx.save();
-  ctx.strokeStyle = ink; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(290, 756); ctx.lineTo(290, 738); ctx.stroke();
-  ctx.fillStyle = '#c48956'; ctx.lineWidth = 1.8;
-  worldRoundRect(ctx, 276, 718, 28, 20, 4); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(228, 602); ctx.lineTo(228, 586); ctx.stroke();
+  ctx.fillStyle = '#c48956'; ctx.lineWidth = 1.7;
+  worldRoundRect(ctx, 215, 568, 26, 18, 3.8); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#fffdf9';
-  ctx.fillRect(281, 723, 18, 3.5); ctx.fillRect(281, 729, 13, 3);
+  ctx.fillRect(220, 572, 16, 3); ctx.fillRect(220, 578, 12, 2.8);
   ctx.restore();
 
-  // Bancos aesthetic proporcionales (50×20px) mirando la Fuente y el Estanque
+  // Bancos aesthetic proporcionales mirando la Fuente y el Estanque
   const drawAestheticBench = (bx, by, rot = 0) => {
     ctx.save();
     ctx.translate(bx, by); ctx.rotate(rot);
     ctx.fillStyle = 'rgba(59,35,44,0.16)';
-    worldRoundRect(ctx, -24, 3, 48, 11, 4); ctx.fill();
+    worldRoundRect(ctx, -21, 2.5, 42, 10, 3.5); ctx.fill();
     ctx.fillStyle = '#4e3c45';
-    ctx.fillRect(-20, -9, 3.5, 18); ctx.fillRect(16.5, -9, 3.5, 18);
-    ctx.fillStyle = '#be8556'; ctx.strokeStyle = ink; ctx.lineWidth = 1.7;
-    worldRoundRect(ctx, -23, -11, 46, 8, 2.8); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-18, -8, 3.2, 16); ctx.fillRect(14.8, -8, 3.2, 16);
+    ctx.fillStyle = '#be8556'; ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
+    worldRoundRect(ctx, -20, -10, 40, 7, 2.5); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#dfa878';
-    worldRoundRect(ctx, -24, -2, 48, 9, 2.8); ctx.fill(); ctx.stroke();
+    worldRoundRect(ctx, -21, -2, 42, 8, 2.5); ctx.fill(); ctx.stroke();
     ctx.restore();
   };
-  drawAestheticBench(468, 444, -0.78);
-  drawAestheticBench(672, 444, 0.78);
-  drawAestheticBench(468, 556, 0.78);
-  drawAestheticBench(672, 556, -0.78);
-  drawAestheticBench(926, 386, 0);
-  drawAestheticBench(820, 594, -0.35);
+  drawAestheticBench(370, 354, -0.78);
+  drawAestheticBench(530, 354, 0.78);
+  drawAestheticBench(370, 442, 0.78);
+  drawAestheticBench(530, 442, -0.78);
+  drawAestheticBench(734, 308, 0);
+  drawAestheticBench(650, 472, -0.35);
 
   // ===================================================
   // 8. ÁRBOLES BOTÁNICOS ORGÁNICOS EN CAPAS
@@ -38215,8 +38205,8 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
   const drawBotanicalTree = (x, y, r, style, seed) => {
     ctx.save();
     ctx.fillStyle = 'rgba(59,35,44,0.16)';
-    ctx.beginPath(); ctx.ellipse(x + 4, y + r * 0.94, r * 0.92, r * 0.32, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#8f5d3e'; ctx.strokeStyle = ink; ctx.lineWidth = 2.1;
+    ctx.beginPath(); ctx.ellipse(x + 3.5, y + r * 0.94, r * 0.92, r * 0.32, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#8f5d3e'; ctx.strokeStyle = ink; ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(x - r * 0.22, y + r * 0.90);
     ctx.quadraticCurveTo(x - r * 0.15, y + r * 0.46, x - r * 0.16, y + r * 0.14);
@@ -38235,7 +38225,7 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
         ctx.beginPath();
         ctx.moveTo(x, topY);
         ctx.quadraticCurveTo(x + hw * 0.52, (topY + baseY) * 0.55, x + hw, baseY);
-        ctx.quadraticCurveTo(x, baseY + 7, x - hw, baseY);
+        ctx.quadraticCurveTo(x, baseY + 6, x - hw, baseY);
         ctx.quadraticCurveTo(x - hw * 0.52, (topY + baseY) * 0.55, x, topY);
         ctx.closePath(); ctx.fill(); ctx.stroke();
       });
@@ -38269,7 +38259,7 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
           ctx.quadraticCurveTo(xm, ym, x2, y2);
         }
         ctx.closePath(); ctx.fill();
-        if (doStroke) { ctx.strokeStyle = ink; ctx.lineWidth = 2.1; ctx.stroke(); }
+        if (doStroke) { ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke(); }
       };
       drawCloud(x, y - r * 0.16, r * 0.90, shadeCol, true);
       drawCloud(x - 2, y - r * 0.24, r * 0.76, mainCol, false);
@@ -38283,102 +38273,102 @@ function drawExplorablePlazaCanvas(cv, seasonId, period, force = false) {
   // 9. GUIRNALDAS DE LUCES CÁLIDAS & ARCO FLORAL DE ENTRADA SUR
   // ===================================================
   ctx.save();
-  [[308, 214, 464, 168], [676, 168, 832, 214]].forEach(([x1, y1, x2, y2]) => {
-    ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2, Math.max(y1, y2) + 16, x2, y2); ctx.stroke();
-    for (let i = 1; i <= 6; i++) {
-      const t = i / 7;
+  [[240, 170, 366, 134], [534, 134, 660, 170]].forEach(([x1, y1, x2, y2]) => {
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2, Math.max(y1, y2) + 13, x2, y2); ctx.stroke();
+    for (let i = 1; i <= 5; i++) {
+      const t = i / 6;
       const bx = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * ((x1 + x2) / 2) + t * t * x2;
-      const by = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * (Math.max(y1, y2) + 16) + t * t * y2;
+      const by = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * (Math.max(y1, y2) + 13) + t * t * y2;
       if (isNight || isSunset) {
-        const g = ctx.createRadialGradient(bx, by, 1, bx, by, 16);
+        const g = ctx.createRadialGradient(bx, by, 1, bx, by, 14);
         g.addColorStop(0, 'rgba(255,232,145,0.75)'); g.addColorStop(1, 'rgba(255,232,145,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, 14, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = i % 2 === 0 ? '#fff2a6' : '#ffd1dc';
-      ctx.beginPath(); ctx.arc(bx, by, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = ink; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bx, by, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.stroke();
     }
   });
   ctx.restore();
 
-  // Arco Floral Sur (pilares x: 494 y 646, y: 980)
+  // Arco Floral Sur (pilares x: 388 y 512, y: 774)
   ctx.save();
-  ctx.fillStyle = '#ebe2dc'; ctx.strokeStyle = ink; ctx.lineWidth = 2.1;
-  worldRoundRect(ctx, 484, 964, 20, 30, 4); ctx.fill(); ctx.stroke();
-  worldRoundRect(ctx, 636, 964, 20, 30, 4); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = '#6e4e58'; ctx.lineWidth = 4.6;
-  ctx.beginPath(); ctx.arc(570, 966, 76, Math.PI, 0); ctx.stroke();
+  ctx.fillStyle = '#ebe2dc'; ctx.strokeStyle = ink; ctx.lineWidth = 2;
+  worldRoundRect(ctx, 379, 760, 18, 28, 4); ctx.fill(); ctx.stroke();
+  worldRoundRect(ctx, 503, 760, 18, 28, 4); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#6e4e58'; ctx.lineWidth = 4.2;
+  ctx.beginPath(); ctx.arc(450, 762, 62, Math.PI, 0); ctx.stroke();
   for (let a = 0; a <= 6; a++) {
     const ang = Math.PI + (a / 6) * Math.PI;
-    const fx = 570 + Math.cos(ang) * 76;
-    const fy = 966 + Math.sin(ang) * 76;
+    const fx = 450 + Math.cos(ang) * 62;
+    const fy = 762 + Math.sin(ang) * 62;
     ctx.fillStyle = a % 2 === 0 ? pal.fl1 : pal.fl2;
-    ctx.beginPath(); ctx.arc(fx, fy, 5.6, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = ink; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(fx, fy, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.2; ctx.stroke();
   }
-  ctx.font = '900 11px "Fredoka", Nunito, sans-serif';
+  ctx.font = '900 10.5px "Fredoka", Nunito, sans-serif';
   const exitTxt = '⬇️ SALIDA AL CENTRO';
-  const ew = ctx.measureText(exitTxt).width + 22;
+  const ew = ctx.measureText(exitTxt).width + 20;
   ctx.fillStyle = 'rgba(255,253,249,0.95)';
-  worldRoundRect(ctx, 570 - ew / 2, 1024, ew, 22, 11); ctx.fill();
+  worldRoundRect(ctx, 450 - ew / 2, 810, ew, 21, 10.5); ctx.fill();
   ctx.strokeStyle = ink; ctx.lineWidth = 1.8; ctx.stroke();
   ctx.fillStyle = ink; ctx.textAlign = 'center';
-  ctx.fillText(exitTxt, 570, 1039);
+  ctx.fillText(exitTxt, 450, 824);
   ctx.restore();
 
   // ===================================================
-  // 10. 8 FAROLES VINTAGE ALTOS (50px — PROPORCIÓN REAL!)
+  // 10. 8 FAROLES VINTAGE ALTOS
   // ===================================================
   PLAZA_LAMPS.forEach(([lx, ly]) => {
-    const glowR = isNight ? 102 : (isSunset ? 68 : 38);
+    const glowR = isNight ? 88 : (isSunset ? 58 : 34);
     const glowA = isNight ? 0.82 : (isSunset ? 0.56 : 0.24);
-    const gl = ctx.createRadialGradient(lx, ly - 38, 4, lx, ly - 38, glowR);
+    const gl = ctx.createRadialGradient(lx, ly - 34, 4, lx, ly - 34, glowR);
     gl.addColorStop(0, `rgba(255, 232, 145, ${glowA})`);
     gl.addColorStop(1, 'rgba(255, 232, 145, 0)');
     ctx.fillStyle = gl;
-    ctx.beginPath(); ctx.arc(lx, ly - 38, glowR, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(lx, ly - 34, glowR, 0, Math.PI * 2); ctx.fill();
 
     ctx.fillStyle = 'rgba(43,34,30,0.20)';
-    ctx.beginPath(); ctx.ellipse(lx, ly + 4, 9, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#5c4b52'; ctx.strokeStyle = ink; ctx.lineWidth = 1.8;
-    worldRoundRect(ctx, lx - 4, ly - 4, 8, 7, 2); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = ink; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(lx, ly - 3); ctx.lineTo(lx, ly - 35); ctx.stroke();
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(lx - 11, ly - 33); ctx.quadraticCurveTo(lx, ly - 40, lx + 11, ly - 33); ctx.stroke();
-    [lx - 11, lx + 11].forEach(gx => {
+    ctx.beginPath(); ctx.ellipse(lx, ly + 3.5, 8, 3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#5c4b52'; ctx.strokeStyle = ink; ctx.lineWidth = 1.7;
+    worldRoundRect(ctx, lx - 3.5, ly - 3.5, 7, 6.5, 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = ink; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(lx, ly - 2.5); ctx.lineTo(lx, ly - 32); ctx.stroke();
+    ctx.lineWidth = 1.9;
+    ctx.beginPath(); ctx.moveTo(lx - 10, ly - 30); ctx.quadraticCurveTo(lx, ly - 36, lx + 10, ly - 30); ctx.stroke();
+    [lx - 10, lx + 10].forEach(gx => {
       ctx.fillStyle = '#fff5b8';
-      ctx.beginPath(); ctx.arc(gx, ly - 37, 5.4, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(gx, ly - 34, 4.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.4; ctx.stroke();
     });
   });
 
-  // Detalles estacionales sutiles en los claros (pétalos, hojas caídas, florcitas o copos)
-  for (let i = 0; i < 42; i++) {
-    const wx = 110 + ((i * 97) % (PLAZA_W - 220));
-    const wy = 120 + ((i * 131) % (PLAZA_H - 230));
-    if (Math.hypot(wx - 570, wy - 500) < 172) continue;
-    if (Math.hypot(wx - pcx, wy - pcy) < 118) continue;
-    if (wx > 425 && wx < 715 && wy > 685 && wy < 905) continue;
+  // Detalles estacionales sutiles en los claros
+  for (let i = 0; i < 36; i++) {
+    const wx = 86 + ((i * 83) % (PLAZA_W - 172));
+    const wy = 96 + ((i * 107) % (PLAZA_H - 184));
+    if (Math.hypot(wx - 450, wy - 398) < 136) continue;
+    if (Math.hypot(wx - pcx, wy - pcy) < 96) continue;
+    if (wx > 336 && wx < 564 && wy > 544 && wy < 716) continue;
     if (seasonId === 'autumn' && i % 2 === 0) {
       ctx.fillStyle = i % 4 === 0 ? '#e37b3d' : '#f2bd52';
-      ctx.beginPath(); ctx.ellipse(wx, wy, 4.2, 2.2, i * 0.7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(wx, wy, 3.8, 2.0, i * 0.7, 0, Math.PI * 2); ctx.fill();
     } else if (seasonId === 'spring' && i % 2 === 0) {
       ctx.fillStyle = i % 4 === 0 ? '#f9bfd3' : '#fffdf9';
-      ctx.beginPath(); ctx.ellipse(wx, wy, 3.4, 2.0, i * 0.9, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(wx, wy, 3.2, 1.9, i * 0.9, 0, Math.PI * 2); ctx.fill();
     } else if (i % 3 === 0) {
       ctx.fillStyle = i % 2 === 0 ? pal.fl1 : pal.fl2;
-      ctx.beginPath(); ctx.arc(wx, wy, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(wx, wy, 2.4, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fffdf9';
-      ctx.beginPath(); ctx.arc(wx, wy, 1.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(wx, wy, 1.0, 0, Math.PI * 2); ctx.fill();
     } else {
       ctx.strokeStyle = seasonId === 'winter' ? 'rgba(150,180,208,0.4)' : 'rgba(72,126,64,0.34)';
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.moveTo(wx - 4, wy); ctx.lineTo(wx - 5.5, wy - 5.5);
-      ctx.moveTo(wx, wy); ctx.lineTo(wx, wy - 7.5);
-      ctx.moveTo(wx + 4, wy); ctx.lineTo(wx + 5.5, wy - 5.5);
+      ctx.moveTo(wx - 3.5, wy); ctx.lineTo(wx - 5, wy - 5);
+      ctx.moveTo(wx, wy); ctx.lineTo(wx, wy - 6.5);
+      ctx.moveTo(wx + 3.5, wy); ctx.lineTo(wx + 5, wy - 5);
       ctx.stroke();
     }
   }
@@ -38680,7 +38670,7 @@ function getPlazaInteractables() {
     list.push({
       key: 'fix_' + fp.id,
       x: fp.doorX, y: fp.doorY, cx: fp.x, cy: fp.y,
-      radius: fp.id === 'soccer_pitch' ? 114 : 82,
+      radius: fp.id === 'soccer_pitch' ? 102 : 74,
       label: fp.label,
       run: () => {
         if (fp.act === 'openFountainGame') openFountainGameModal();
@@ -38692,7 +38682,7 @@ function getPlazaInteractables() {
     });
   });
   list.push({
-    key: 'don_alberto', x: 418, y: 444, cx: 392, cy: 426, radius: 74,
+    key: 'don_alberto', x: 336, y: 358, cx: 314, cy: 342, radius: 68,
     label: '🐦 Don Alberto',
     run: () => openDonAlbertoModal()
   });
@@ -38706,7 +38696,7 @@ function getPlazaInteractables() {
     });
   });
   list.push({
-    key: 'exit_south', x: 570, y: 1012, cx: 570, cy: 1028, radius: 54,
+    key: 'exit_south', x: 450, y: 800, cx: 450, cy: 814, radius: 48,
     label: '🏙️ Salir al Centro',
     run: () => exitLaPlazaToCenter()
   });
@@ -38988,7 +38978,7 @@ function mountExplorableLaPlaza(layer, period) {
   });
 
   // 3. Palomas picoteando junto a Don Alberto
-  [[424, 456, 0], [452, 472, 0.55], [406, 476, 1.1]].forEach(([px, py, delay]) => {
+  [[340, 366, 0], [362, 378, 0.55], [326, 382, 1.1]].forEach(([px, py, delay]) => {
     const pEl = document.createElement('div');
     pEl.className = 'plaza-pigeon-ambient';
     pEl.style.left = px + 'px';
@@ -39003,14 +38993,14 @@ function mountExplorableLaPlaza(layer, period) {
   const albEl = document.createElement('div');
   albEl.id = 'plaza-don-alberto';
   albEl.className = 'plaza-ow-actor';
-  albEl.style.left = '392px';
-  albEl.style.top = '426px';
-  albEl.style.zIndex = '426';
+  albEl.style.left = '314px';
+  albEl.style.top = '342px';
+  albEl.style.zIndex = '342';
   albEl.innerHTML = `<div class="speech-bubble">🐦 ¡Migas o ajedrez!</div><div class="world-name-tag">Don Alberto</div>${renderDonAlbertoSVG(46)}`;
   albEl.addEventListener('pointerdown', e => {
     e.stopPropagation();
     sfx.click();
-    walkPlazaToAndRun(418, 444, () => openDonAlbertoModal());
+    walkPlazaToAndRun(336, 358, () => openDonAlbertoModal());
   });
   actors.appendChild(albEl);
 
@@ -39049,7 +39039,7 @@ function mountExplorableLaPlaza(layer, period) {
     if (act && act.phase === 'finished' && state.day <= (act.celebrationUntilDay || 0)) {
       const champ = typeof getClubInfo === 'function' ? getClubInfo(act.championId) : null;
       if (champ) {
-        [[492, 404, '🎉'], [648, 404, '🏆'], [480, 594, '🎊'], [660, 594, champ.badge]].forEach(([cx, cy, em]) => {
+        [[388, 322, '🎉'], [512, 322, '🏆'], [378, 472, '🎊'], [522, 472, champ.badge]].forEach(([cx, cy, em]) => {
           const cEl = document.createElement('div');
           cEl.className = 'plaza-confetti-spot';
           cEl.style.left = cx + 'px'; cEl.style.top = cy + 'px'; cEl.style.zIndex = '650';
@@ -39058,7 +39048,7 @@ function mountExplorableLaPlaza(layer, period) {
         });
         let fanNids = Object.keys(NPC_CLUBS || {}).filter(nid => nid !== 'alberto' && NPC_CLUBS[nid] === champ.id && NEIGHBORS[nid]);
         if (!fanNids.length) fanNids = ['milo', 'dora'];
-        const cSlots = [[446, 558], [694, 558], [570, 636]];
+        const cSlots = [[354, 446], [546, 446], [450, 504]];
         const cLines = [`🏆 ¡DALE ${champ.short.toUpperCase()} CAMPEÓN!`, '🎉 ¡Festejamos en la fuente!', `${champ.badge} ¡La Copa es nuestra!`];
         fanNids.slice(0, 3).forEach((nid, idx) => {
           const nb = NEIGHBORS[nid];
@@ -39147,8 +39137,8 @@ function mountExplorableLaPlaza(layer, period) {
   vp.addEventListener('pointerdown', e => {
     if (e.target.closest('.plaza-ow-dpad') || e.target.closest('.plaza-ctx-btn') || e.target.closest('.plaza-ow-prop') || e.target.closest('.plaza-ow-actor')) return;
     const rect = vp.getBoundingClientRect();
-    const tx = clamp((e.clientX - rect.left) + (plazaCamX || 0), 48, PLAZA_W - 48);
-    const ty = clamp((e.clientY - rect.top) + (plazaCamY || 0), 98, PLAZA_H - 28);
+    const tx = clamp((e.clientX - rect.left) + (plazaCamX || 0), 40, PLAZA_W - 40);
+    const ty = clamp((e.clientY - rect.top) + (plazaCamY || 0), 80, PLAZA_H - 22);
     plazaTapTarget = { x: tx, y: ty };
     plazaPendingAction = null;
     plazaStuckTime = 0;
