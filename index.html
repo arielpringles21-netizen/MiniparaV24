@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.29 — Nuevo Mapa, La Plaza Explorable, Bolos, Tejo & Fútbol</title>
+<title>Mini Para V.39.2 — Mapa del Barrio Amplio & Aviso Nocturno</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -1965,6 +1965,27 @@
   .entity.character.walking svg, .entity.pet.walking svg {
     animation: walkStepBob .22s ease-in-out infinite alternate;
   }
+  .entity.character.pose-sleeping svg {
+    animation: sleepBreathe 2.8s ease-in-out infinite !important;
+  }
+  .entity.character.pose-sitting svg {
+    animation: idleBreathe 3.6s ease-in-out infinite !important;
+  }
+  .entity.character.pose-sleeping_hammock svg {
+    animation: sleepBreathe 2.8s ease-in-out infinite !important;
+  }
+  .entity.character.pose-bathing svg,
+  .entity.character.pose-showering svg {
+    animation: bathBob 1.9s ease-in-out infinite !important;
+  }
+  @keyframes sleepBreathe {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-1.2px) scale(1.02); }
+  }
+  @keyframes bathBob {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50% { transform: translateY(-2px) rotate(1deg); }
+  }
   @keyframes walkStepBob {
     0% { transform: translateY(0px) rotate(-1.6deg); }
     100% { transform: translateY(-2.8px) rotate(1.6deg); }
@@ -2204,11 +2225,46 @@
   .drive-btn.brake { background: #f8b7c4; }
   .drive-btn.gas { background: var(--sage); }
 
-  /* V.14: BRISA KART (MARIO KART COZY PSEUDO-3D) */
+  /* V.38.1: BRISA KART 3D PANTALLA COMPLETA */
+  .modal-backdrop.kart-fullscreen-open {
+    padding: 0 !important;
+  }
+  .modal-backdrop.kart-fullscreen-open .modal {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    border: none !important;
+    padding: 8px 8px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    background: linear-gradient(180deg, #fff6f9 0%, #fde6ef 100%) !important;
+  }
+  .modal-backdrop.kart-fullscreen-open h2 {
+    margin: 0 0 5px !important;
+    font-size: 15px !important;
+    flex-shrink: 0;
+  }
+  .modal-backdrop.kart-fullscreen-open #kart-rival-slot {
+    flex-shrink: 0;
+  }
+  .modal-backdrop.kart-fullscreen-open #kart-rival-slot .rival-chat-bar {
+    margin: 0 0 5px !important;
+    padding: 4px 8px !important;
+  }
   .kart-canvas {
-    width: 100%; max-width: 340px; height: 224px; display: block; margin: 0 auto 6px;
+    width: 100%; max-width: 100%; flex: 1 1 0; min-height: 220px;
+    display: block; margin: 0 auto 6px;
     border: 2.5px solid var(--ink); border-radius: 16px; background: #bde0f5;
     touch-action: none; user-select: none; box-shadow: 0 3px 0 rgba(89,67,54,0.16);
+  }
+  .modal-backdrop.kart-fullscreen-open .kart-controls {
+    max-width: 100%; width: 100%; flex-shrink: 0; margin: 0 auto 5px;
+  }
+  .modal-backdrop.kart-fullscreen-open .kart-sub-bar {
+    max-width: 100%; width: 100%; flex-shrink: 0;
   }
   .kart-controls {
     display: grid; grid-template-columns: 1fr 1fr 1.08fr 1.02fr; gap: 6px;
@@ -3899,6 +3955,71 @@
     border-radius: 12px; background: #ebd094; touch-action: none; cursor: grab;
   }
   .tejo-canvas:active { cursor: grabbing; }
+
+  /* V.39: VECINOS CON MÁS VIDA — BADGES DE ESTADO, BURBUJAS CALLEJERAS & ANIMACIONES SOCIALES */
+  .nb-live-status {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 9.5px; font-weight: 900; padding: 1.5px 7px;
+    border-radius: 999px; border: 1.4px solid var(--ink);
+    background: #dff3e4; color: var(--ink); white-space: nowrap;
+  }
+  .nb-live-status.night { background: #dfd5ec; color: #3c2a54; }
+  .nb-live-status.home-go { background: #fff0c2; color: #6e4e10; }
+  .nb-live-status.work { background: #dceefa; color: #244b6b; }
+  .world-npc-bub {
+    position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+    background: rgba(255,253,249,0.96); border: 1.6px solid var(--ink);
+    border-radius: 10px; padding: 2px 6px; font-size: 8.8px; font-weight: 900;
+    color: var(--ink); white-space: nowrap; pointer-events: none;
+    box-shadow: 0 2px 0 rgba(89,67,54,0.18); margin-bottom: 2px; z-index: 30;
+  }
+  @keyframes v39Bounce { 0%,100%{transform:translateY(0);} 40%{transform:translateY(-7px) scale(1.06);} }
+  @keyframes v39Angry  { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px) rotate(-3deg);} 75%{transform:translateX(4px) rotate(3deg);} }
+  @keyframes v39Love   { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);filter:drop-shadow(0 0 6px #f48fb1);} }
+  .v39-anim-bounce svg { animation: v39Bounce 0.45s ease 2 !important; }
+  .v39-anim-angry svg  { animation: v39Angry 0.22s ease 4 !important; }
+  .v39-anim-love svg   { animation: v39Love 0.55s ease 2 !important; }
+
+
+  /* V.39.2: MAPA DEL BARRIO PROTAGONISTA, BARRA COMPACTA ABAJO & AVISO NOCTURNO */
+  #view-hood .pad {
+    padding: 4px 8px 8px !important;
+    gap: 5px !important;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  #view-hood .open-world-viewport {
+    height: clamp(355px, calc(100dvh - 258px), 560px) !important;
+    min-height: 330px !important;
+    border-radius: 22px !important;
+  }
+  .v39-hood-top-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    width: 100%; max-width: 416px; margin: 0 auto;
+  }
+  .v39-hood-bottom-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    width: 100%; max-width: 416px; margin: 0 auto;
+  }
+  .v39-hood-bottom-bar .sub-tab-btn {
+    padding: 6px 3px; font-size: 10.5px; font-weight: 900; border-radius: 13px;
+    background: var(--card); border: 2px solid var(--ink);
+    box-shadow: 0 2px 0 rgba(89,67,54,0.16);
+  }
+  .v39-hood-bottom-bar .sub-tab-btn.active {
+    background: linear-gradient(180deg, var(--butter) 0%, var(--peach) 100%);
+  }
+  .v39-night-banner {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    z-index: 26; max-width: calc(100% - 18px);
+    background: rgba(43, 30, 62, 0.92); color: #fff7dc;
+    border: 2px solid #fce3a1; border-radius: 999px;
+    padding: 4px 11px; font-size: 10.2px; font-weight: 900;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.28); pointer-events: none;
+  }
+
 </style>
 </head>
 <body>
@@ -3920,7 +4041,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨💡⭕ Mini Para · V.36.3</div>
+    <div class="start-badge">✨🗺️🌙 Mini Para · V.39.2</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -4072,24 +4193,24 @@
     <!-- 2. BARRIO & CENTRO -->
     <div class="view" id="view-hood">
       <div class="pad">
-        <div style="display:flex;gap:6px;align-items:stretch;">
+        <div class="v39-hood-top-bar">
           <div class="zone-switch" style="flex:1;margin-bottom:0;">
             <button class="zone-btn active" id="btn-zone-hood" data-act="switchZone" data-zone="hood">🌳 Barrio</button>
             <button class="zone-btn" id="btn-zone-center" data-act="switchZone" data-zone="center">🏙️ Centro</button>
           </div>
-          <button class="zone-btn" id="btn-toggle-map" style="padding:8px 10px;white-space:nowrap;" data-act="toggleWorldMap" title="Mostrar u ocultar mapa">🗺️</button>
-        </div>
-
-        <div id="hood-subtabs-bar">
-          <div class="sub-tabs-4" id="hood-subtabs">
-            <button class="sub-tab-btn active" data-act="switchHoodTab" data-htab="neighbors"><span class="ht-ico">👥</span><span>Vecinos</span></button>
-            <button class="sub-tab-btn" data-act="switchHoodTab" data-htab="social"><span class="ht-ico">📖</span><span>Social</span></button>
-            <button class="sub-tab-btn" data-act="switchHoodTab" data-htab="cafe"><span class="ht-ico">☕</span><span>Café</span></button>
-            <button class="sub-tab-btn" data-act="switchHoodTab" data-htab="status"><span class="ht-ico">🏛️</span><span>Estatus</span></button>
-          </div>
+          <button class="zone-btn" id="btn-toggle-map" style="padding:7px 10px;white-space:nowrap;" data-act="toggleWorldMap" title="Mostrar u ocultar mapa">🗺️</button>
         </div>
 
         <div class="card" id="open-world-card"></div>
+
+        <div id="hood-subtabs-bar" style="max-width:416px;">
+          <div class="v39-hood-bottom-bar" id="hood-subtabs">
+            <button class="sub-tab-btn active" data-act="switchHoodTab" data-htab="neighbors">👥 Vecinos</button>
+            <button class="sub-tab-btn" data-act="switchHoodTab" data-htab="social">📖 Social</button>
+            <button class="sub-tab-btn" data-act="switchHoodTab" data-htab="cafe">☕ Café</button>
+            <button class="sub-tab-btn" data-act="switchHoodTab" data-htab="status">🏛️ Estatus</button>
+          </div>
+        </div>
 
         <div id="zone-hood-content">
 
@@ -4456,7 +4577,7 @@ const CATALOG = [
   { id:'guitar', name:'Guitarrita Indie', cat:'cozy', price:85, action:'music_guitar' },
   { id:'central_sofa', name:'Sillón Central Perk', cat:'cafe_only', price:0, w:2, h:1, action:'central_perk_couch' },
   { id:'central_coffee_table', name:'Mesa Ratona Central', cat:'cafe_only', price:0, w:2, h:1, action:'central_perk_coffee' },
-  { id:'bistro_table', name:'Mesita Café Bistró', cat:'cafe_only', price:0, w:1, h:1, action:'central_perk_coffee' },
+  { id:'bistro_table', name:'Mesa Café Bistró', cat:'cafe_only', price:0, w:2, h:1, action:'central_perk_coffee' },
   { id:'central_side_lamp', name:'Mesita Lámpara Vintage', cat:'cafe_only', price:0, w:1, h:1, action:'relax' },
   { id:'cp_stairs_up', name:'Escalera al 2° Piso', cat:'cafe_only', price:0, w:1, h:1, action:'go_cafe_f2' },
   { id:'cp_stairs_down', name:'Escalera a Planta Baja', cat:'cafe_only', price:0, w:1, h:1, action:'go_cafe_f1' },
@@ -4488,7 +4609,7 @@ const CATALOG = [
   { id:'ex_mika', name:'PlayStation de Mika', cat:'exclusive', price:125, action:'play_ps', unlockBy:'mika' },
   { id:'ex_silvia', name:'Boutique de Silvia', cat:'exclusive', price:120, action:'showroom_look', unlockBy:'silvia' },
   { id:'ex_elio', name:'Banco Aluar Elio', cat:'exclusive', price:115, action:'mate', unlockBy:'elio' },
-  { id:'ex_milo', name:'Consola Fiesta Milo', cat:'exclusive', price:125, action:'relax', unlockBy:'milo' },
+  { id:'ex_milo', name:'Consola Fiesta Mila', cat:'exclusive', price:125, action:'relax', unlockBy:'milo' },
   { id:'ex_alma', name:'Rincón Foto Alma', cat:'exclusive', price:120, action:'admire', unlockBy:'alma' },
   { id:'ex_bruno', name:'Set Deportivo Bruno', cat:'exclusive', price:125, action:'relax', unlockBy:'bruno' },
   { id:'truco_trophy', name:'Mesa & Copa Truco #1', cat:'exclusive', price:0, w:2, h:1, action:'admire', unlockTruco1:true },
@@ -4666,7 +4787,7 @@ const NEIGHBORS = {
     hobbies:['Organizar encuentros', 'Skate por la plaza', 'Cocina rápida'],
     aspiration:'Alma de la Fiesta',
     tags:['Extrovertida 🎉', 'Espontánea ⚡', 'Súper chic ✨', 'Competitiva 🏆', 'Sociable 💬'],
-    vibe:'Milo Vega (24): chica extrovertida, divertida, espontánea y súper sociable. Siempre toma la iniciativa para conocer gente, armar planes, organizar juntadas y competir en buena onda.',
+    vibe:'Mila Vega (24): chica extrovertida, divertida, espontánea y súper sociable. Siempre toma la iniciativa para conocer gente, armar planes, organizar juntadas y competir en buena onda.',
     favGift:'parlante', likesTag:'neon', mapX: 75, mapY: 444,
             interiorWall:'#fde9db', interiorFloor:'#e6cfb6',
     interiorFurn:[
@@ -4949,7 +5070,7 @@ const PERSONALITY_DATE_WALK_DB = {
     ],
     dateRounds: [
       {
-        prompt: 'Ronda 1 · ¿Qué pedís al Barista para Milo?',
+        prompt: 'Ronda 1 · ¿Qué pedís al Barista para Mila?',
         choices: [
           { label:'🧋 Dos iced latte caramel, cookies y música alegre', pts:9, you:'¡Nico! Dos cafés fríos y cookies para brindar por una gran tarde 🧋🍪', partner:'¡Acertaste al 100%! Energía pura para esta cita 😍🎉', barista:'¡Marchando onda festiva para la mesa! 🧋✨' },
           { label:'☕ Dos cafés clásicos y medialunas',                  pts:4, you:'Unos cafés con medialunas, Nico ☕', partner:'¡Buenísimo! Con buena compañía todo va bien 😊', barista:'¡Sale enseguida!' },
@@ -4957,7 +5078,7 @@ const PERSONALITY_DATE_WALK_DB = {
         ]
       },
       {
-        prompt: 'Ronda 2 · ¿De qué tema charlan con Milo?',
+        prompt: 'Ronda 2 · ¿De qué tema charlan con Mila?',
         choices: [
           { label:'🏆 Inventar un desafío divertido y planear una escapada espontánea', pts:10, you:'¿Y si el sábado armamos torneo y después merienda sorpresa? 🎉🏆', partner:'¡Sos increíble! Nunca me aburro con vos, me tenés re enganchado 💖⚡' },
           { label:'🎶 Hablar de las bandas y playlists del barrio',                     pts:5,  you:'¿Qué tema no puede faltar en tu playlist de fiesta? 🎶', partner:'¡Uf, tengo mil! Después te paso la lista entera 😄' },
@@ -4965,10 +5086,10 @@ const PERSONALITY_DATE_WALK_DB = {
         ]
       },
       {
-        prompt: 'Ronda 3 · ¿Cómo cerrás la cita con Milo?',
+        prompt: 'Ronda 3 · ¿Cómo cerrás la cita con Mila?',
         choices: [
           { label:'📸 Sacarse una selfie graciosa y prometer segunda cita', pts:9, you:'¡Selfie para el recuerdo! La próxima invito yo 📸💕', partner:'¡Me muero de amor! La mejor cita de Brisa Pastel 💖🎉' },
-          { label:'🤗 Darle un abrazo fuerte antes de salir',                pts:4, you:'¡La pasé genial, Milo! 🤗', partner:'¡Yo también, repetimos seguro! ✨' },
+          { label:'🤗 Darle un abrazo fuerte antes de salir',                pts:4, you:'¡La pasé genial, Mila! 🤗', partner:'¡Yo también, repetimos seguro! ✨' },
           { label:'⌚ Mirar la hora apurado/a para irte rápido',             pts:-6,you:'Bueno listo, ya cumplimos el horario ⌚', partner:'Qué bajón… pensé que la estabas pasando bien 😕' }
         ]
       }
@@ -5114,7 +5235,7 @@ const NEIGHBOR_MOMENTS = {
   tomi:   { label:'Jugar UNO, Sea Battle o Mini Golf contra Tomi',    hint:'Desafialo desde su ficha o en la Sala de Juegos.' },
   ricky:  { label:'Acariciar a Bruce o tomar mates con Ricky',    hint:'Visitá a Ricky y acariciá a Bruce (o chateá con él).' },
   dora:   { label:'Preparar Budín de Dora o Empanadas de Lila',   hint:'Cociná en la cocina y compartí comida con Dora.' },
-  milo:   { label:'Jugar una partida o charlar de fiestas con Milo', hint:'Desafialo en juegos o pasate por su casa.' },
+  milo:   { label:'Jugar una partida o charlar de fiestas con Mila', hint:'Desafialo en juegos o pasate por su casa.' },
   alma:   { label:'Salir de paseo o visitar el rincón foto de Alma', hint:'Visitá su casa o salgan a pasear juntos.' },
   bruno:  { label:'Competir en Mini Golf, Truco o UNO con Bruno',    hint:'Desafialo desde su ficha o en la Sala de Juegos.' }
 };
@@ -5425,7 +5546,7 @@ function defaultState() {
       tomi:   [{ from: 'tomi', text: '¿Sale un UNO Cozy o tenés miedo de perder? 🃏' }],
       dora:   [{ from: 'dora', text: '¡Hola corazón! Tengo budín recién salido del horno y mil chismes sanos para contarte 👀🧁' }],
       ricky:  [{ from: 'ricky', text: '¡Hola! Soy Ricky, tu vecino. Bruce ya quiere conocerte, pasate cuando quieras a tomar unos mates 🧉🐕' }],
-      milo:   [{ from: 'milo', text: '¡Ey! Soy Milo Vega 🎉 Recién me instalé en la cuadra de abajo, ¿cuándo armamos una juntada o un partido?' }],
+      milo:   [{ from: 'milo', text: '¡Ey! Soy Mila Vega 🎉 Recién me instalé en la cuadra de abajo, ¿cuándo armamos una juntada o un partido?' }],
       alma:   [{ from: 'alma', text: 'Hola… soy Alma Navarro 📷💜 Qué lindo pasaje tienen, estoy sacando fotos de la luz de la tarde.' }],
       bruno:  [{ from: 'bruno', text: 'Buenas, soy Bruno Herrera 🏅 Si te animás a un Mini Golf o un Truco, avisame.' }],
       office_group: [
@@ -5648,6 +5769,9 @@ function migrateParsedState(parsed) {
   if (!merged.para.outfitCustomColors || typeof merged.para.outfitCustomColors !== 'object') merged.para.outfitCustomColors = {};
   if (!merged.para.dir) merged.para.dir = 'down';
   merged.para.walkFrame = 0;
+  merged.para.pose = 'standing';
+  merged.para.poseFurnUid = null;
+  merged.para.poseHouseId = null;
   if (!Array.isArray(merged.ownedOutfits) || !merged.ownedOutfits.length) merged.ownedOutfits = ['casual'];
   if (!Array.isArray(merged.ownedGlasses) || !merged.ownedGlasses.length) merged.ownedGlasses = ['none'];
   if (!Array.isArray(merged.ownedAccessories) || !merged.ownedAccessories.length) merged.ownedAccessories = ['none'];
@@ -7572,10 +7696,11 @@ function spawnRoomParticles(gx, gy, emojis = ['✨','💛']) {
   });
 }
 
-function runRoomAction(gx, gy, label, durationMs, particles, onDone) {
+function runRoomAction(gx, gy, label, durationMs, particles, onDone, opts = null) {
   if (activeActionTimer) { toast('⏳ Esperá a terminar la acción actual'); return; }
   const layer = document.getElementById('action-prog-layer');
   if (!layer) { onDone(); return; }
+  const placeBelow = !!(opts && opts.below);
   let leftCss = '50%', topCss = '50%';
   if (visitingHouseId === 'la_plaza' && typeof plazaPos !== 'undefined') {
     const rb = document.getElementById('room-box');
@@ -7588,9 +7713,11 @@ function runRoomAction(gx, gy, label, durationMs, particles, onDone) {
   } else {
     const { cols, rows } = getActiveGridDims();
     leftCss = clamp(((gx + 0.5) / cols) * 100, 18, 82) + '%';
-    topCss  = clamp(getRoomRowY(clamp(gy, 0, rows - 0.2), rows), 22, 92) + '%';
+    const rowY = placeBelow ? clamp(gy + 1.08, 0.8, rows - 0.15) : clamp(gy, 0, rows - 0.2);
+    topCss  = clamp(getRoomRowY(rowY, rows), 22, 93) + '%';
   }
-  layer.innerHTML = `<div class="action-prog-box" style="left:${leftCss};top:${topCss};">
+  const transCss = placeBelow ? 'transform:translate(-50%, 6%);' : '';
+  layer.innerHTML = `<div class="action-prog-box" style="left:${leftCss};top:${topCss};${transCss}">
     <div class="action-prog-lbl">${escapeHtml(label)}</div>
     <div class="action-prog-track"><div class="action-prog-fill" id="act-prog-fill" style="width:8%;"></div></div>
   </div>`;
@@ -8305,6 +8432,11 @@ function enterNeighborHouse(rawNid) {
     nid = state.customNeighbors[nid].id;
   }
   if (!NEIGHBORS[nid]) return;
+  if (typeof isNeighborNightRest === 'function' && isNeighborNightRest() && !isPartnerOrSpouse(nid)) {
+    sfx.nope();
+    toast(`🌙 Es muy tarde para molestar a ${NEIGHBORS[nid].name}. Los vecinos descansan de 23:00 a 06:00.`);
+    return;
+  }
   closeModal();
   if (typeof stopWorldLoop === 'function') stopWorldLoop();
   if (typeof stopPlazaLoop === 'function') stopPlazaLoop();
@@ -9661,7 +9793,7 @@ function updateOpenWorldDom() {
     }
     html += `<div class="world-actor" id="wplayer-actor" style="left:${state.worldPos.x}px;top:${state.worldPos.y}px;z-index:${Math.round(state.worldPos.y)+2};">
       <div class="world-name-tag" style="background:var(--butter);">${escapeHtml(state.para.name)}</div>
-      <div class="world-svg-slot">${renderParaSVG({ ...state.para, dir: state.worldPos.dir, walkFrame: state.para.walkFrame }, 40)}</div>
+      <div class="world-svg-slot">${renderParaSVG({ ...state.para, dir: state.worldPos.dir, walkFrame: state.para.walkFrame, pose: 'standing' }, 40)}</div>
     </div>`;
     actorsEl.innerHTML = html;
   } else {
@@ -9676,7 +9808,7 @@ function updateOpenWorldDom() {
       if (pEl.dataset.svgKey !== pKey) {
         pEl.dataset.svgKey = pKey;
         const slot = pEl.querySelector('.world-svg-slot');
-        if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: state.worldPos.dir, walkFrame: state.para.walkFrame, emote: pEmote || undefined }, 40);
+        if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: state.worldPos.dir, walkFrame: state.para.walkFrame, emote: pEmote || undefined, pose: 'standing' }, 40);
       }
     }
     if (state.pet) {
@@ -9822,6 +9954,45 @@ function stepWorld(ts) {
   }
 
   worldNPCActors.forEach((npc, idx) => {
+    const isPartner = typeof isPartnerOrSpouse === 'function' && isPartnerOrSpouse(npc.nid);
+    const goingHome = typeof isNeighborGoingHome === 'function' && isNeighborGoingHome();
+    const nightRest = typeof isNeighborNightRest === 'function' && isNeighborNightRest();
+    if (goingHome && !isPartner) {
+      if (nightRest && !npc.goingHome && !npc.insideHome && (npc._everSawDay !== true)) {
+        npc.insideHome = true;
+      }
+      if (npc.insideHome) {
+        npc.walkFrame = 0;
+        npc.bubble = '';
+        return;
+      }
+      npc.goingHome = true;
+      npc.bubble = '🌙 Yendo a dormir…';
+      const door = typeof getNeighborDoorCoords === 'function' ? getNeighborDoorCoords(npc.nid) : { x: 210, y: 140 };
+      const ddx = door.x - npc.x;
+      const ddy = door.y - npc.y;
+      const ddist = Math.hypot(ddx, ddy);
+      if (ddist <= 18) {
+        npc.insideHome = true;
+        npc.goingHome = false;
+        npc.bubble = '';
+        npc.walkFrame = 0;
+      } else {
+        const gspd = 68 * dt;
+        npc.x += (ddx / ddist) * gspd;
+        npc.y += (ddy / ddist) * gspd;
+        npc.dir = Math.abs(ddx) >= Math.abs(ddy) ? (ddx >= 0 ? 'right' : 'left') : (ddy >= 0 ? 'down' : 'up');
+        npc.walkFrame = 1;
+      }
+      return;
+    } else {
+      npc._everSawDay = true;
+      if (npc.insideHome || npc.goingHome) {
+        npc.insideHome = false;
+        npc.goingHome = false;
+        npc.bubble = '';
+      }
+    }
     if ((window._mpSocialLock && window._mpSocialLock.nid === npc.nid) || (window._mpRadialNid && window._mpRadialNid === npc.nid)) {
       npc.walkFrame = 0;
       return;
@@ -10003,6 +10174,7 @@ function handleWorldKeyUp(e) {
 }
 
 function switchZone(zone, fromWalk=false) {
+  if (typeof clearParaPose === 'function') clearParaPose();
   activeZone = (zone === 'center') ? 'center' : 'hood';
   state.zone = activeZone;
   ensureWorldState();
@@ -13270,7 +13442,7 @@ function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
       <circle cx="31" cy="29" r="2" fill="#a8d5ba" stroke="#594336" stroke-width="1"/>
       <rect x="19" y="35" width="10" height="4" rx="1.5" fill="#594336"/>
     </svg>`,
-    bistro_table: `<svg width="${Math.round(size * 1.65)}" height="${Math.round(size * 1.05)}" viewBox="0 0 120 70">
+    bistro_table: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 120 70">
       <ellipse cx="60" cy="59" rx="46" ry="8" fill="rgba(92,50,66,0.18)"/>
       <rect x="10" y="25" width="9" height="22" rx="3" fill="#8b5a3c" ${sThin}/>
       <ellipse cx="22" cy="45" rx="11" ry="6.5" fill="#d95f5f" ${sThin}/>
@@ -14929,9 +15101,9 @@ const CAFE_PLAZA_INTERIOR = [
   { id:'cp_stairs_up',         x:0, y:0 },
   { id:'central_sofa',         x:2, y:1 },
   { id:'central_coffee_table', x:2, y:2 },
-  { id:'bistro_table',         x:1, y:4 },
+  { id:'bistro_table',         x:0, y:4 },
   { id:'bistro_table',         x:4, y:4 },
-  { id:'central_side_lamp',    x:0, y:5 }
+  { id:'central_side_lamp',    x:2, y:5 }
 ];
 
 const CAFE_PLAZA_F2_INTERIOR = [
@@ -15565,28 +15737,34 @@ function renderEntities() {
     const isSpouseMoved = state.romance && state.romance.movedIn && state.romance.marriedTo === visitingHouseId;
     const nbLay = getNeighborHouseLayout(visitingHouseId) || {};
     if (isSilviaElioHouse) {
-      const sPos = nbLay.silviaPos || { x: 1, y: 1 };
-      const ePos = nbLay.elioPos || { x: 2, y: 4 };
+      const hs = window._v39HostState || {};
+      const sSt = hs.silvia;
+      const eSt = hs.elio;
+      const sPos = sSt ? { x: sSt.x, y: sSt.y } : (nbLay.silviaPos || { x: 1, y: 1 });
+      const ePos = eSt ? { x: eSt.x, y: eSt.y } : (nbLay.elioPos || { x: 2, y: 4 });
       const silEl = document.createElement('div');
       silEl.className = 'entity visitor';
       Object.assign(silEl.style, posStyle(sPos.x, sPos.y));
+      silEl.style.transition = 'left 0.85s ease, top 0.85s ease';
       silEl.dataset.act = 'openSimsRadial';
       silEl.dataset.ctx = 'room';
       silEl.dataset.nid = 'silvia';
-      silEl.innerHTML = `<div class="speech-bubble">¡Pasá! Showroom y serie con Elio 👗📺</div><div class="room-npc-svg">${renderParaSVG(NEIGHBORS.silvia, 40)}</div>`;
+      silEl.innerHTML = `<div class="speech-bubble">${escapeHtml(sSt?.bubble || '¡Pasá! Showroom y serie con Elio 👗📺')}</div><div class="room-npc-svg">${renderParaSVG({ ...NEIGHBORS.silvia, dir: sSt?.dir || 'down', pose: sSt?.pose || 'standing' }, 40)}</div>`;
       layer.appendChild(silEl);
 
       const elioEl = document.createElement('div');
       elioEl.className = 'entity visitor';
       Object.assign(elioEl.style, posStyle(ePos.x, ePos.y));
+      elioEl.style.transition = 'left 0.85s ease, top 0.85s ease';
       elioEl.dataset.act = 'openSimsRadial';
       elioEl.dataset.ctx = 'room';
       elioEl.dataset.nid = 'elio';
-      elioEl.innerHTML = `<div class="speech-bubble">¡Buenas! Ya calenté el mate 🏭🧉</div><div class="room-npc-svg">${renderParaSVG(NEIGHBORS.elio, 40)}</div>`;
+      elioEl.innerHTML = `<div class="speech-bubble">${escapeHtml(eSt?.bubble || '¡Buenas! Ya calenté el mate 🏭🧉')}</div><div class="room-npc-svg">${renderParaSVG({ ...NEIGHBORS.elio, dir: eSt?.dir || 'down', pose: eSt?.pose || 'standing' }, 40)}</div>`;
       layer.appendChild(elioEl);
     } else if (!isSpouseMoved && NEIGHBORS[visitingHouseId]) {
       const nb = NEIGHBORS[visitingHouseId];
-      const hPos = nbLay.hostPos || { x: 3, y: 2 };
+      const hSt = (window._v39HostState && window._v39HostState[visitingHouseId]) || null;
+      const hPos = hSt ? { x: hSt.x, y: hSt.y } : (nbLay.hostPos || { x: 3, y: 2 });
       const hostEl = document.createElement('div');
       hostEl.className = 'entity visitor';
       Object.assign(hostEl.style, posStyle(hPos.x, hPos.y));
@@ -15648,7 +15826,11 @@ function renderEntities() {
   paraEl.id = 'room-para-actor';
   const isFirePanic = !visitingHouseId && typeof activeFire !== 'undefined' && activeFire && activeFire.active && activeFire.phase === 'burning';
   const isBurglarAlert = !visitingHouseId && typeof activeBurglar !== 'undefined' && activeBurglar && activeBurglar.active;
-  paraEl.className = 'entity character' + ((state.para.walkFrame || 0) > 0 ? ' walking' : '') + ((isFirePanic || isBurglarAlert) ? ' panic-shake' : '');
+  if (state.para.pose && state.para.pose !== 'standing' && state.para.poseHouseId && state.para.poseHouseId !== (visitingHouseId || 'home')) {
+    clearParaPose();
+  }
+  const activePose = (!isFirePanic && !isBurglarAlert && state.para.pose && state.para.pose !== 'standing') ? state.para.pose : '';
+  paraEl.className = 'entity character' + ((state.para.walkFrame || 0) > 0 ? ' walking' : '') + ((isFirePanic || isBurglarAlert) ? ' panic-shake' : '') + (activePose ? ' pose-' + activePose : '');
   const px = (isCafe && activeDate) ? 2.0 : state.para.x;
   const py = (isCafe && activeDate) ? 1.1 : state.para.y;
   Object.assign(paraEl.style, posStyle(px, py));
@@ -15670,7 +15852,7 @@ function renderEntities() {
     : (typeof getPlayerFootballBubble === 'function' ? getPlayerFootballBubble() : '');
   paraEl.style.zIndex = String(8 + Math.round(py) * 3);
   const inPoolPartyNow = !visitingHouseId && !!(state.seasons && state.seasons.poolParty && state.seasons.poolParty.active);
-  const paraRenderObj = inPoolPartyNow ? { ...state.para, swimwear: true } : state.para;
+  const paraRenderObj = { ...state.para, ...(inPoolPartyNow ? { swimwear: true } : {}), pose: activePose || 'standing' };
   paraEl.innerHTML = `${lowNeedMsg ? `<div class="speech-bubble">${escapeHtml(lowNeedMsg)}</div>` : ''}<div class="room-svg-slot">${renderParaSVG(paraRenderObj, activeGridSize()>=8?40:(activeGridSize()===7?45:50), (isFirePanic || isBurglarAlert) ? { shocked: true } : null)}</div>`;
   layer.appendChild(paraEl);
 
@@ -16237,7 +16419,59 @@ function stepRoomWalk(ts) {
   }
 }
 
+function clearParaPose() {
+  if (state && state.para) {
+    state.para.pose = 'standing';
+    state.para.poseFurnUid = null;
+    state.para.poseHouseId = null;
+  }
+}
+
+function getFurnPoseInfo(fid, item) {
+  if (!item) return null;
+  const act = item.action;
+  if (act === 'sleep') {
+    if (fid === 'patio_hammock') return { pose: 'sleeping_hammock', persist: true, dx: 0.50, dy: -0.10, dir: 'down' };
+    if (fid === 'bed')           return { pose: 'sleeping', persist: true, dx: 0.38, dy: -0.08, dir: 'down' };
+    if (fid === 'bed_bunk')      return { pose: 'sleeping', persist: true, dx: 0.44, dy: 0.06,  dir: 'down' };
+    return { pose: 'sleeping', persist: true, dx: 0.50, dy: -0.06, dir: 'down' };
+  }
+  if (act === 'work') return { pose: 'sitting', persist: true, dx: 0.0, dy: 0.14, dir: 'up' };
+  if (act === 'dine') return { pose: 'sitting', persist: true, dx: -0.28, dy: -0.06, dir: 'right' };
+  if (act === 'toilet') return { pose: 'sitting', persist: false, dx: -0.02, dy: -0.08, dir: 'down' };
+  if (act === 'lux_sofa' || act === 'central_perk_couch') {
+    return { pose: 'sitting', persist: true, dx: 0.50, dy: -0.16, dir: 'down' };
+  }
+  if (act === 'central_perk_coffee') {
+    if (fid === 'bistro_table') return { pose: 'sitting', persist: true, dx: 0.08, dy: -0.10, dir: 'right' };
+    return { pose: 'sitting', persist: true, dx: 0.50, dy: -0.45, dir: 'down' };
+  }
+  if (act === 'relax') {
+    if (fid === 'sofa') return { pose: 'sitting', persist: true, dx: 0.45, dy: -0.24, dir: 'down' };
+    if (['sofa_cloud','sofa_chester','central_sofa'].includes(fid)) return { pose: 'sitting', persist: true, dx: 0.50, dy: -0.18, dir: 'down' };
+    if (['armchair_cozy','patio_bench','ex_tomi','ex_elio'].includes(fid)) return { pose: 'sitting', persist: true, dx: 0.0, dy: -0.14, dir: 'down' };
+  }
+  if (act === 'hygiene') return { pose: 'showering', persist: false, dx: 0.0, dy: -0.04, dir: 'down' };
+  if (act === 'bath_relax') return { pose: 'bathing', persist: true, dx: 0.56, dy: -0.14, dir: 'down' };
+  if (act === 'patio_pool') return { pose: 'bathing', persist: true, dx: 0.46, dy: -0.10, dir: 'down' };
+  if (act === 'lux_jacuzzi') return { pose: 'bathing', persist: true, dx: 0.50, dy: 0.34, dir: 'down' };
+  return null;
+}
+
+function applyParaFurnPose(uid, fid, fx, fy, item) {
+  const info = getFurnPoseInfo(fid, item);
+  if (!info || !state || !state.para) return null;
+  state.para.pose = info.pose;
+  state.para.poseFurnUid = uid || fid;
+  state.para.poseHouseId = visitingHouseId || 'home';
+  state.para.dir = info.dir || 'down';
+  state.para.x = fx + (info.dx || 0);
+  state.para.y = fy + (info.dy || 0);
+  return info;
+}
+
 function walkParaInRoomTo(tx, ty, onArrive, standAdjacent = false, targetFurnUid = null) {
+  clearParaPose();
   stopRoomWalk();
   const { cols, rows } = getActiveGridDims();
   const path = findRoomPath(state.para.x, state.para.y, tx, ty, standAdjacent, targetFurnUid);
@@ -16868,6 +17102,8 @@ function executeFurnAction(uid, fid, fx, fy) {
       openPantryModal();
       return;
     }
+    applyParaFurnPose(uid, fid, fx, fy, item);
+    renderEntities();
     runRoomAction(fx, fy, '🍽️ Merendando en la mesa…', 700, ['🥐', '☕', '✨'], () => {
       const boost = state.para.trait === 'foodie' ? 28 : 22;
       state.stats.hunger = clamp(state.stats.hunger + boost, 0, 100);
@@ -16977,6 +17213,7 @@ function executeFurnAction(uid, fid, fx, fy) {
     if (state.stats.energy < 6) { sfx.nope(); toast('😴 Descansá un poco antes de practicar (necesitás 6 ⚡)'); renderEntities(); return; }
   }
 
+  const _poseApplied = applyParaFurnPose(uid, fid, fx, fy, item);
   renderEntities();
   const eff = getMoodEfficiency();
 
@@ -16994,11 +17231,12 @@ function executeFurnAction(uid, fid, fx, fy) {
       }
       renderHUD(); renderEntities(); saveState();
       if (typeof maybeTriggerBurglarEvent === 'function') maybeTriggerBurglarEvent('sleep');
-    });
+    }, { below: true });
   } else if (item.action === 'hygiene') {
     runRoomAction(fx, fy, '🚿 Duchándose…', 800, ['🫧', '💧'], () => {
       state.stats.hygiene = clamp(state.stats.hygiene + 45, 0, 100);
       advanceClockMinutes(20);
+      clearParaPose();
       spawnFloater(fx, fy, '🚿 +45 Higiene'); sfx.happy();
       if (state.health && state.health.sick) {
         state.health.criticalZeroTicks = Math.max(0, Math.round((state.health.criticalZeroTicks || 0) * 0.5));
@@ -17015,6 +17253,7 @@ function executeFurnAction(uid, fid, fx, fy) {
       state.stats.fun = clamp(state.stats.fun + 8, 0, 100);
       state.stats.energy = clamp(state.stats.energy + 4, 0, 100);
       advanceClockMinutes(8);
+      clearParaPose();
       spawnFloater(fx, fy, '🚽✨ ¡Qué alivio! Vejiga 100%'); sfx.happy();
       if (state.health && state.health.sick) checkNaturalCure();
       renderHUD(); renderEntities(); saveState();
@@ -17589,6 +17828,7 @@ function renderDecoPanel() {
    NEIGHBORHOOD & VISITABLE INTERIORS
    ========================================================= */
 function renderHood() {
+  if (typeof clearParaPose === 'function') clearParaPose();
   syncCustomNeighbors(state);
   ensureDailyForage();
   const wPill = document.getElementById('hood-weather-pill');
@@ -18051,7 +18291,7 @@ async function generateReply(cid, userText, isGroup=false, chatKey=null) {
         : cid === 'dora'
         ? ' Regla clave para Dora: sos chismosa, metiche, graciosísima, muy buena y excelente cocinera. Siempre querés saber los chismes del barrio con cariño y convidás comida rica.'
         : cid === 'milo'
-        ? ' Regla clave para Milo Vega (24): sos extrovertido, divertido, espontáneo, algo impulsivo, sociable y competitivo. Te encanta conocer gente, organizar fiestas y juntadas.'
+        ? ' Regla clave para Mila Vega (24): sos extrovertido, divertido, espontáneo, algo impulsivo, sociable y competitivo. Te encanta conocer gente, organizar fiestas y juntadas.'
         : cid === 'alma'
         ? ' Regla clave para Alma Navarro (23): sos creativa, sensible, romántica, un poco tímida y observadora. Amás la fotografía analógica, la música acústica y las conversaciones profundas.'
         : cid === 'bruno'
@@ -18910,6 +19150,7 @@ function openModal(html, gameKey = null, wideKind = null) {
   const effectiveWide = wideKind || gameKey || (isGameHtml ? 'game' : null);
   mb.classList.toggle('game-modal-open', !!effectiveWide);
   mb.classList.toggle('solitaire-modal-open', effectiveWide === 'solitaire');
+  mb.classList.toggle('kart-fullscreen-open', effectiveWide === 'kart');
   mb.classList.add('open');
 }
 function closeModal() {
@@ -18924,6 +19165,7 @@ function closeModal() {
   clearTimeout(cookDiffTimer);
   cookDiffTimer = null;
   cancelRoomAction();
+  if (typeof clearParaPose === 'function') clearParaPose();
   if (typeof stopRoomWalk === 'function') stopRoomWalk();
   if (typeof stopWorldLoop === 'function') stopWorldLoop();
   if (typeof stopPlazaLoop === 'function') stopPlazaLoop();
@@ -26453,7 +26695,7 @@ function openInfoModal(tab = null) {
     <div class="info-sec">
       <h4>✨ 3 Vecinos Nuevos + Elegibilidad Romántica + Temas <span class="info-badge-new">V.12</span></h4>
       <ul>
-        <li><b>Milo Vega, Alma Navarro y Bruno Herrera:</b> 3 nuevos habitantes ficticios con casa propia, personalidad profunda, edición personalizable y romance habilitado.</li>
+        <li><b>Mila Vega, Alma Navarro y Bruno Herrera:</b> 3 nuevos habitantes ficticios con casa propia, personalidad profunda, edición personalizable y romance habilitado.</li>
         <li><b>Regla familiar respetada:</b> Mika, Rocío, Silvia, Elio, Ricky, Bruce y Dora están protegidos permanentemente para amistad y mejores amigos (nunca romance).</li>
         <li><b>🎨 Personalizar mi juego:</b> 8 temas pastel prediseñados (Strawberry Milk, Matcha Cozy, Lavender Dream, Peachy, Vanilla Cream, Blueberry Milk, Cherry Blossom, Chocolate Café) + creador manual HEX con vista previa y contraste seguro.</li>
       </ul>
@@ -27953,6 +28195,11 @@ document.addEventListener('click', async (e) => {
     }
     case 'inviteVisitor': {
       const nid = target.dataset.nid;
+      if (typeof isNeighborNightRest === 'function' && isNeighborNightRest() && !isPartnerOrSpouse(nid)) {
+        sfx.nope();
+        toast(`🌙 Es muy tarde para molestar a ${NEIGHBORS[nid]?.name || 'tu vecino'}. Los vecinos descansan de 23:00 a 06:00.`);
+        break;
+      }
       if (state.romance && state.romance.movedIn && state.romance.marriedTo === nid) {
         closeModal();
         visitingHouseId = null; activeChatId = null;
@@ -28151,6 +28398,14 @@ document.addEventListener('click', async (e) => {
         if (inp) inp.value = '';
         const cid = activeChatId;
         const isGrp = (cid === 'group' || cid === 'office_group');
+        if (!isGrp && NEIGHBORS[cid] && typeof isNeighborNightRest === 'function' && isNeighborNightRest() && !isPartnerOrSpouse(cid)) {
+          sfx.nope();
+          toast(`🌙 ${NEIGHBORS[cid].name} está durmiendo (23:00–06:00). Probá escribirle a la mañana.`);
+          state.chats[cid].push({ from: cid, text: `💤 (${NEIGHBORS[cid].name} está durmiendo. Los vecinos descansan de 23:00 a 06:00)` });
+          renderPhone();
+          saveState();
+          return;
+        }
         state.chats[cid].push({ from:'me', text:txt });
         markProgress('social'); renderPhone();
         const speaker = cid === 'group' ? pick(Object.keys(NEIGHBORS)) : (cid === 'office_group' ? 'coworker' : cid);
@@ -29323,7 +29578,7 @@ document.addEventListener('keyup', (e) => {
 
 /* =========================================================
    MINI PARA V.12 — GRAN ACTUALIZACIÓN MODULAR
-   1. Elegibilidad Romántica y Personalidades + Editor de Milo/Alma/Bruno
+   1. Elegibilidad Romántica y Personalidades + Editor de Mila/Alma/Bruno
    2. Sistema de Recuerdos (Los Sims 2) + Postales SVG + Historia del Barrio
    3. Vida Social Autónoma (Tomodachi Life) + Pensamientos + Notificaciones
    4. Personalización Completa de la Interfaz (8 Temas + Manual HEX)
@@ -32935,7 +33190,7 @@ function mountKartModal() {
   openModal(`
     <h2>🏎️ ${escapeHtml(kart.track.name)} <small style="font-size:11px;color:var(--muted);">(${kart.cc}cc)</small> ${gameHdrBtns('kart')}</h2>
     <div id="kart-rival-slot">${renderRivalBubbleHtml(kart.rival, kart.rivalLine)}</div>
-    <canvas id="kart-canvas" class="kart-canvas" width="340" height="224"></canvas>
+    <canvas id="kart-canvas" class="kart-canvas" width="400" height="440"></canvas>
     <div class="kart-controls" id="kart-controls">
       <button type="button" class="kart-btn steer" data-kbtn="left"><span>◀</span><small>Izq</small></button>
       <button type="button" class="kart-btn steer" data-kbtn="right"><span>▶</span><small>Der</small></button>
@@ -32975,6 +33230,35 @@ function mountKartModal() {
     ctrl.querySelectorAll('[data-kbtn]').forEach(b => bindHold(b, b.dataset.kbtn));
   }
   bindHold(document.getElementById('kart-manual-gas'), 'gas');
+  const kcv = document.getElementById('kart-canvas');
+  if (kcv) {
+    let dragActive = false;
+    const applyDragSteer = (clientX) => {
+      if (!kart) return;
+      const rect = kcv.getBoundingClientRect();
+      const rel = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+      kart.input.left = rel < -0.14;
+      kart.input.right = rel > 0.14;
+    };
+    kcv.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      dragActive = true;
+      applyDragSteer(e.clientX);
+    });
+    kcv.addEventListener('pointermove', e => {
+      if (!dragActive) return;
+      e.preventDefault();
+      applyDragSteer(e.clientX);
+    });
+    const endDrag = () => {
+      if (!dragActive) return;
+      dragActive = false;
+      if (kart) { kart.input.left = false; kart.input.right = false; }
+    };
+    kcv.addEventListener('pointerup', endDrag);
+    kcv.addEventListener('pointercancel', endDrag);
+    kcv.addEventListener('pointerleave', endDrag);
+  }
   syncKartItemButton();
 
   kart.lastTs = performance.now();
@@ -33225,6 +33509,16 @@ function stepKartLoop(ts) {
 
     const segIdx = Math.floor(((r.z % totalLen) + totalLen) % totalLen / KART_SEG_LEN) % n;
     const seg = segs[segIdx];
+    const normTrackPos = segIdx / n;
+    if ((Math.abs(normTrackPos - 0.22) < 0.016 || Math.abs(normTrackPos - 0.54) < 0.016 || Math.abs(normTrackPos - 0.82) < 0.016) && Math.abs(r.x) < 0.42 && r.boostT < 0.75) {
+      r.boostT = Math.max(r.boostT, 0.95);
+      r.speed = Math.max(r.speed, r.maxBaseSpeed * 1.26);
+      if (r.isPlayer) {
+        kart.bannerText = '⚡ ¡TURBO EN PISTA!';
+        kart.bannerT = 1.0;
+        playTone(620, 0.09, 'triangle', 0.06, 980);
+      }
+    }
     const coinMult = 1 + Math.min(10, r.coins) * 0.012;
     let maxSpd = r.maxBaseSpeed * coinMult;
     if (r.boostT > 0) maxSpd *= 1.30;
@@ -33557,371 +33851,378 @@ function drawKartVehicle(ctx, sx, sy, scale, racer, isPlayer, time) {
   ctx.restore();
 }
 
-function renderKartCanvas(cv) {
-  const ctx = cv.getContext('2d');
-  if (!ctx || !kart) return;
-  const W = cv.width, H = cv.height;
-  const horizonY = Math.round(H * 0.40);
-  const { track, tdata, racers, hazards, projectiles } = kart;
-  const { segs, n, totalLen, itemBoxes, coins, mapPts } = tdata;
-  const p = racers[0];
-  const camZ = ((p.z - 220) % totalLen + totalLen) % totalLen;
-  const baseIdx = Math.floor(camZ / KART_SEG_LEN) % n;
-  const baseFrac = (camZ % KART_SEG_LEN) / KART_SEG_LEN;
-  const camX = p.x * KART_ROAD_W;
-  const camH = 540 + (segs[baseIdx]?.elev || 0) * 7;
-  const camD = 0.86;
+function getKartCircuitPoint(trackId, tNorm) {
+  const a = ((tNorm % 1) + 1) % 1 * Math.PI * 2;
+  let cx, cy;
+  if (trackId === 'playa') {
+    cx = Math.cos(a) * 126 + Math.sin(a * 2) * 18;
+    cy = Math.sin(a) * 74 + Math.cos(a * 3) * 10;
+  } else if (trackId === 'centro') {
+    cx = Math.cos(a) * 130 + Math.cos(a * 3) * 14;
+    cy = Math.sin(a) * 76 - Math.sin(a * 2) * 12;
+  } else {
+    cx = Math.cos(a) * 124 + Math.sin(a * 2) * 10;
+    cy = Math.sin(a) * 72;
+  }
+  return { x: 170 + cx, y: 118 + cy };
+}
 
-  // 1. Sky + Clouds/Stars + Smooth Parallax Hills
+function getKartCircuitFrame(trackId, tNorm) {
+  const eps = 0.002;
+  const p0 = getKartCircuitPoint(trackId, tNorm);
+  const p1 = getKartCircuitPoint(trackId, tNorm + eps);
+  const dx = p1.x - p0.x, dy = p1.y - p0.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const tx = dx / len, ty = dy / len;
+  return { x: p0.x, y: p0.y, tx, ty, nx: -ty, ny: tx, ang: Math.atan2(ty, tx) };
+}
+
+function renderKartCanvas(cv) {
+  if (!cv || !kart) return;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  const W = cv.width, H = cv.height;
+  const tr = kart.track || KART_TRACKS[0];
+  const tdata = kart.tdata;
+  const totalLen = (tdata && tdata.totalLen) || 4000;
+  const segLen = (typeof KART_SEG_LEN !== 'undefined' ? KART_SEG_LEN : 180);
+  const segs = (tdata && tdata.segs) || [];
+  const segCount = segs.length || 120;
+  const me = kart.racers[0];
+  const nowSec = kart.raceTime || 0;
+  const horizonY = Math.round(H * 0.36);
+
+  // 1. Sky Gradient + Sun + Clouds + Distant Scenery
   const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-  skyGrad.addColorStop(0, track.skyTop);
-  skyGrad.addColorStop(1, track.skyBot);
+  if (tr.id === 'playa') {
+    skyGrad.addColorStop(0, '#7cc8f5');
+    skyGrad.addColorStop(1, '#fff1d6');
+  } else if (tr.id === 'centro') {
+    skyGrad.addColorStop(0, '#9cb8e8');
+    skyGrad.addColorStop(1, '#fde2ec');
+  } else {
+    skyGrad.addColorStop(0, '#9ad0f0');
+    skyGrad.addColorStop(1, '#fff4e6');
+  }
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, W, horizonY + 4);
 
-  if (track.night) {
-    ctx.fillStyle = '#fff7d6';
-    for (let s = 0; s < 18; s++) {
-      const sx = ((s * 67 + 23) % W);
-      const sy = 10 + ((s * 29) % (horizonY - 22));
-      ctx.fillRect(sx, sy, 2, 2);
-    }
-    ctx.beginPath(); ctx.arc(W * 0.78, 28, 12, 0, Math.PI * 2); ctx.fill();
-  } else {
-    ctx.fillStyle = 'rgba(255,253,249,0.88)';
-    [[58, 26, 17], [156, 20, 21], [268, 30, 16]].forEach(([cx, cy, cr]) => {
-      ctx.beginPath();
-      ctx.arc(cx, cy, cr * 0.65, 0, Math.PI * 2);
-      ctx.arc(cx + cr * 0.55, cy + 2, cr * 0.5, 0, Math.PI * 2);
-      ctx.arc(cx - cr * 0.55, cy + 3, cr * 0.45, 0, Math.PI * 2);
-      ctx.fill();
-    });
+  // Sun
+  ctx.fillStyle = '#fff3b0';
+  ctx.beginPath(); ctx.arc(W * 0.78, horizonY * 0.38, 22, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,243,176,0.35)';
+  ctx.beginPath(); ctx.arc(W * 0.78, horizonY * 0.38, 32, 0, Math.PI * 2); ctx.fill();
+
+  // Clouds
+  const cloudShift = ((me.z * 0.04) % (W + 80));
+  ctx.fillStyle = 'rgba(255,253,249,0.86)';
+  for (let c = 0; c < 3; c++) {
+    const cx = ((c * 155 - cloudShift) % (W + 80) + (W + 80)) % (W + 80) - 40;
+    const cy = 28 + (c % 2) * 24;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+    ctx.arc(cx + 15, cy - 4, 17, 0, Math.PI * 2);
+    ctx.arc(cx + 31, cy, 13, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  const hillShift = -(p.z * 0.01) % W;
-  ctx.fillStyle = track.hillCol;
+  // Horizon Hills / City Silhouette
+  ctx.fillStyle = tr.id === 'playa' ? '#82c8e8' : (tr.id === 'centro' ? '#c8b8dc' : '#a8d5ba');
   ctx.beginPath();
-  ctx.moveTo(0, horizonY + 2);
-  for (let x = 0; x <= W; x += 20) {
-    const y = horizonY - 12 - Math.sin((x - hillShift) * 0.022) * 10 - Math.cos((x - hillShift) * 0.045) * 5;
-    ctx.lineTo(x, y);
+  ctx.moveTo(0, horizonY);
+  for (let x = 0; x <= W; x += 28) {
+    const hOff = tr.id === 'centro'
+      ? ((Math.floor(x / 28) % 3) * 14 + 12)
+      : (Math.sin(x * 0.025 + me.z * 0.001) * 14 + 18);
+    ctx.lineTo(x, horizonY - hOff);
   }
-  ctx.lineTo(W, horizonY + 2); ctx.closePath(); ctx.fill();
+  ctx.lineTo(W, horizonY);
+  ctx.closePath();
+  ctx.fill();
 
-  ctx.fillStyle = track.grassB;
+  // Ground base
+  const groundA = tr.id === 'playa' ? '#f5dfa8' : (tr.id === 'centro' ? '#c5d8c0' : '#b2dc9c');
+  const groundB = tr.id === 'playa' ? '#ebd08e' : (tr.id === 'centro' ? '#b8ceb3' : '#a2cf8c');
+  ctx.fillStyle = groundA;
   ctx.fillRect(0, horizonY, W, H - horizonY);
 
-  // 2. Smooth, well-proportioned road projection (never whips off-screen)
+  // 2. Pseudo-3D Road Projection (smooth, wide & clear)
+  const drawDist = 56;
+  const baseIdx = Math.floor(((me.z % totalLen) + totalLen) % totalLen / segLen) % segCount;
+  const subZ = (((me.z % totalLen) + totalLen) % totalLen) % segLen;
   const proj = [];
-  let xOff = 0, dx = -(segs[baseIdx].curve * baseFrac);
-  for (let i = 0; i < KART_DRAW_DIST; i++) {
-    const idx = (baseIdx + i) % n;
-    const seg = segs[idx];
-    const dz = Math.max(18, (i - baseFrac + 1) * KART_SEG_LEN);
-    const scale = camD / (dz / KART_SEG_LEN);
-    const wy = (seg.elev || 0) * 7 - camH;
-    const sy = horizonY - (wy * scale * 0.34);
-    const sx = W / 2 + ((xOff - camX) * scale * (W / (KART_ROAD_W * 2.15)));
-    const rw = KART_ROAD_W * scale * (W / (KART_ROAD_W * 2.15));
-    proj.push({ idx, seg, sx, sy, rw, scale, dz });
-    xOff += dx * 10;
-    dx += seg.curve;
+  let curveX = 0;
+  let curveDx = 0;
+
+  for (let i = 0; i <= drawDist; i++) {
+    const segIdx = (baseIdx + i) % segCount;
+    const seg = segs[segIdx] || { curve: 0 };
+    const dist = Math.max(0.45, i - subZ / segLen + 0.65);
+    const scale = 1.0 / (dist * 0.095 + 0.32);
+    curveDx += (seg.curve || 0) * 0.14;
+    curveX += curveDx;
+    const sy = horizonY + Math.pow(scale / 3.12, 1.12) * (H - horizonY + 12);
+    const roadW = clamp(scale * W * 0.25, 10, W * 0.88);
+    const sx = W * 0.5 - (me.x * roadW * 0.85) + curveX * scale * 1.15;
+    proj.push({ i, segIdx, sx, sy, roadW, scale, seg });
   }
 
-  // 3. Draw road back-to-front with longer non-flickering bands (idx / 4)
-  const sprites = [];
-  for (let i = proj.length - 1; i >= 1; i--) {
-    const a = proj[i], b = proj[i - 1];
-    if (b.sy <= a.sy || b.sy < horizonY - 4) continue;
-    const alt = Math.floor(a.idx / 4) % 2 === 0;
+  // Draw road strips back-to-front
+  for (let i = drawDist - 1; i >= 0; i--) {
+    const p1 = proj[i + 1];
+    const p2 = proj[i];
+    if (p2.sy <= horizonY || p1.sy >= H) continue;
+    const band = Math.floor(p2.segIdx / 2) % 2;
 
-    ctx.fillStyle = alt ? track.grassA : track.grassB;
-    ctx.fillRect(0, a.sy, W, b.sy - a.sy + 1);
+    // Alternating grass/sand bands
+    ctx.fillStyle = band ? groundA : groundB;
+    ctx.fillRect(0, Math.max(horizonY, p1.sy), W, Math.max(1, p2.sy - p1.sy + 1));
 
-    const curbA = a.rw * 1.15, curbB = b.rw * 1.15;
-    ctx.fillStyle = alt ? track.curbA : track.curbB;
+    // Pastel red/white curbs
+    const curb1 = p1.roadW * 1.14, curb2 = p2.roadW * 1.14;
+    ctx.fillStyle = band ? '#f48fb1' : '#fffdf9';
     ctx.beginPath();
-    ctx.moveTo(a.sx - curbA, a.sy); ctx.lineTo(a.sx + curbA, a.sy);
-    ctx.lineTo(b.sx + curbB, b.sy + 1); ctx.lineTo(b.sx - curbB, b.sy + 1);
+    ctx.moveTo(p1.sx - curb1, p1.sy); ctx.lineTo(p1.sx + curb1, p1.sy);
+    ctx.lineTo(p2.sx + curb2, p2.sy); ctx.lineTo(p2.sx - curb2, p2.sy);
     ctx.closePath(); ctx.fill();
 
-    ctx.fillStyle = alt ? track.roadA : track.roadB;
+    // Asphalt
+    const isStartStrip = p2.segIdx <= 1;
+    ctx.fillStyle = isStartStrip ? '#fffdf9' : (band ? '#686272' : '#5e5868');
     ctx.beginPath();
-    ctx.moveTo(a.sx - a.rw, a.sy); ctx.lineTo(a.sx + a.rw, a.sy);
-    ctx.lineTo(b.sx + b.rw, b.sy + 1); ctx.lineTo(b.sx - b.rw, b.sy + 1);
+    ctx.moveTo(p1.sx - p1.roadW, p1.sy); ctx.lineTo(p1.sx + p1.roadW, p1.sy);
+    ctx.lineTo(p2.sx + p2.roadW, p2.sy); ctx.lineTo(p2.sx - p2.roadW, p2.sy);
     ctx.closePath(); ctx.fill();
 
-    if (a.idx === 0 || a.idx === 1) {
-      const cols = 8;
-      for (let c = 0; c < cols; c++) {
-        const f1 = -1 + (c * 2) / cols, f2 = -1 + ((c + 1) * 2) / cols;
-        ctx.fillStyle = ((c + a.idx) % 2 === 0) ? '#fffdf9' : '#3b2b33';
-        ctx.beginPath();
-        ctx.moveTo(a.sx + a.rw * f1, a.sy); ctx.lineTo(a.sx + a.rw * f2, a.sy);
-        ctx.lineTo(b.sx + b.rw * f2, b.sy + 1); ctx.lineTo(b.sx + b.rw * f1, b.sy + 1);
-        ctx.closePath(); ctx.fill();
-      }
-    } else if (alt) {
-      ctx.fillStyle = track.laneCol;
-      ctx.beginPath();
-      ctx.moveTo(a.sx - a.rw * 0.028, a.sy); ctx.lineTo(a.sx + a.rw * 0.028, a.sy);
-      ctx.lineTo(b.sx + b.rw * 0.028, b.sy + 1); ctx.lineTo(b.sx - b.rw * 0.028, b.sy + 1);
-      ctx.closePath(); ctx.fill();
-    }
-
-    if (a.seg.boost) {
-      ctx.fillStyle = '#ffd54f';
-      ctx.beginPath();
-      ctx.moveTo(a.sx - a.rw * 0.45, a.sy); ctx.lineTo(a.sx + a.rw * 0.45, a.sy);
-      ctx.lineTo(b.sx + b.rw * 0.45, b.sy + 1); ctx.lineTo(b.sx - b.rw * 0.45, b.sy + 1);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#ff6f00';
-      ctx.beginPath();
-      ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx + b.rw * 0.34, b.sy); ctx.lineTo(b.sx - b.rw * 0.34, b.sy);
-      ctx.closePath(); ctx.fill();
-    }
-
-    if (a.seg.slick) {
-      ctx.fillStyle = 'rgba(255, 133, 179, 0.52)';
-      ctx.beginPath();
-      ctx.moveTo(a.sx - a.rw * 0.58, a.sy); ctx.lineTo(a.sx + a.rw * 0.58, a.sy);
-      ctx.lineTo(b.sx + b.rw * 0.58, b.sy + 1); ctx.lineTo(b.sx - b.rw * 0.58, b.sy + 1);
-      ctx.closePath(); ctx.fill();
-    }
-
-    // Roadside props + curve warning chevrons
-    if (a.idx % 8 === 0 && a.scale > 0.07) {
-      const nextCurve = segs[(a.idx + 8) % n]?.curve || 0;
-      [-1.46, 1.46].forEach(side => {
-        const px = a.sx + a.rw * side;
-        const sc = Math.min(1.25, a.scale * 1.4);
-        if (Math.abs(nextCurve) >= 1.15 && ((nextCurve > 0 && side < 0) || (nextCurve < 0 && side > 0))) {
-          // Curve warning signpost!
-          ctx.fillStyle = '#594336';
-          ctx.fillRect(px - 1.8 * sc, a.sy - 20 * sc, 3.6 * sc, 20 * sc);
-          ctx.fillStyle = '#fce3a1';
-          ctx.strokeStyle = '#594336'; ctx.lineWidth = Math.max(1, 1.5 * sc);
-          worldRoundRect(ctx, px - 9 * sc, a.sy - 32 * sc, 18 * sc, 14 * sc, 3 * sc);
-          ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#d94862';
-          ctx.font = `900 ${Math.max(7, Math.round(10 * sc))}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.fillText(nextCurve > 0 ? '↪' : '↩', px, a.sy - 21.5 * sc);
-        } else if (track.propType === 'tree') {
-          ctx.fillStyle = '#9c6b49';
-          ctx.fillRect(px - 3 * sc, a.sy - 19 * sc, 6 * sc, 19 * sc);
-          ctx.fillStyle = (a.idx % 16 === 0) ? '#f7b9c8' : '#7ec288';
-          ctx.beginPath(); ctx.arc(px, a.sy - 25 * sc, 12.5 * sc, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#594336'; ctx.lineWidth = Math.max(1, 1.5 * sc); ctx.stroke();
-        } else if (track.propType === 'lamp') {
-          ctx.fillStyle = '#6c7a89';
-          ctx.fillRect(px - 2 * sc, a.sy - 30 * sc, 4 * sc, 30 * sc);
-          ctx.fillStyle = '#fff2b2';
-          ctx.beginPath(); ctx.arc(px, a.sy - 32 * sc, 5.2 * sc, 0, Math.PI * 2); ctx.fill();
-        } else {
-          ctx.fillStyle = '#ffb3d1';
-          ctx.fillRect(px - 2 * sc, a.sy - 28 * sc, 4 * sc, 28 * sc);
-          ctx.fillStyle = (a.idx % 16 === 0) ? '#ff85b3' : '#fce3a1';
-          ctx.beginPath(); ctx.arc(px, a.sy - 31 * sc, 6.8 * sc, 0, Math.PI * 2); ctx.fill();
+    // Checkered finish line pattern
+    if (isStartStrip) {
+      const checks = 8;
+      for (let c = 0; c < checks; c++) {
+        if ((c + p2.segIdx) % 2 === 0) {
+          const t0 = -1 + (c * 2) / checks;
+          const t1 = -1 + ((c + 1) * 2) / checks;
+          ctx.fillStyle = '#3b232c';
+          ctx.beginPath();
+          ctx.moveTo(p1.sx + p1.roadW * t0, p1.sy); ctx.lineTo(p1.sx + p1.roadW * t1, p1.sy);
+          ctx.lineTo(p2.sx + p2.roadW * t1, p2.sy); ctx.lineTo(p2.sx + p2.roadW * t0, p2.sy);
+          ctx.closePath(); ctx.fill();
         }
-      });
+      }
+    } else if (band === 0) {
+      // Center dashed line
+      const dw1 = Math.max(1.2, p1.roadW * 0.032);
+      const dw2 = Math.max(1.5, p2.roadW * 0.032);
+      ctx.fillStyle = 'rgba(255,253,249,0.72)';
+      ctx.beginPath();
+      ctx.moveTo(p1.sx - dw1, p1.sy); ctx.lineTo(p1.sx + dw1, p1.sy);
+      ctx.lineTo(p2.sx + dw2, p2.sy); ctx.lineTo(p2.sx - dw2, p2.sy);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Turbo boost pads on track (at 22%, 54%, 82%)
+    const normPos = p2.segIdx / segCount;
+    if (Math.abs(normPos - 0.22) < 0.015 || Math.abs(normPos - 0.54) < 0.015 || Math.abs(normPos - 0.82) < 0.015) {
+      ctx.fillStyle = '#ffe066';
+      ctx.beginPath();
+      ctx.moveTo(p1.sx - p1.roadW * 0.34, p1.sy); ctx.lineTo(p1.sx + p1.roadW * 0.34, p1.sy);
+      ctx.lineTo(p2.sx + p2.roadW * 0.34, p2.sy); ctx.lineTo(p2.sx - p2.roadW * 0.34, p2.sy);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Roadside trees / palms / lamps every 5 segments
+    if (p2.segIdx % 5 === 0 && i > 2) {
+      const sc = p2.scale;
+      for (const side of [-1, 1]) {
+        const ox = p2.sx + side * (p2.roadW * 1.48);
+        const oy = p2.sy;
+        const rSz = clamp(sc * 11, 3, 24);
+        ctx.fillStyle = '#8b5e3c';
+        ctx.fillRect(ox - rSz * 0.2, oy - rSz * 1.3, rSz * 0.4, rSz * 1.3);
+        ctx.fillStyle = tr.id === 'playa' ? '#6ec488' : (tr.id === 'centro' ? '#f4a8be' : '#7bc47f');
+        ctx.strokeStyle = '#5c3242'; ctx.lineWidth = Math.max(1, rSz * 0.12);
+        ctx.beginPath(); ctx.arc(ox, oy - rSz * 1.6, rSz * 0.95, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
     }
   }
 
-  const projectObj = (z, x) => {
-    const dz = kartZDelta(camZ, z, totalLen);
-    if (dz < 110 || dz > (KART_DRAW_DIST - 2) * KART_SEG_LEN) return null;
-    const f = dz / KART_SEG_LEN;
-    const i0 = Math.min(proj.length - 2, Math.max(0, Math.floor(f)));
-    const frac = f - i0;
-    const a = proj[i0], b = proj[i0 + 1];
-    if (!a || !b) return null;
-    const sy = a.sy + (b.sy - a.sy) * frac;
-    const sx = (a.sx + (b.sx - a.sx) * frac) + (a.rw + (b.rw - a.rw) * frac) * x;
-    const scale = a.scale + (b.scale - a.scale) * frac;
-    return { sx, sy, scale, dz };
+  // Helper to project any world (z, x) ahead of player into screen coords
+  const projectAhead = (targetZ, targetX) => {
+    const dz = kartZDelta(targetZ, me.z, totalLen);
+    if (dz <= 0 || dz > drawDist * segLen) return null;
+    const fIdx = dz / segLen;
+    const i0 = Math.min(drawDist - 1, Math.max(0, Math.floor(fIdx)));
+    const p = proj[i0];
+    if (!p) return null;
+    return {
+      sx: p.sx + (targetX || 0) * p.roadW * 0.85,
+      sy: p.sy,
+      scale: clamp(p.scale * 0.42, 0.22, 1.35),
+      dz
+    };
   };
 
-  coins.forEach(c => {
-    if (c.respawn > 0) return;
-    const pr = projectObj(c.z, c.x);
-    if (pr) sprites.push({ ...pr, kind: 'coin' });
-  });
-  itemBoxes.forEach(b => {
-    if (b.respawn > 0) return;
-    const pr = projectObj(b.z, b.x);
-    if (pr) sprites.push({ ...pr, kind: 'itemBox' });
-  });
-  hazards.forEach(h => {
-    const pr = projectObj(h.z, h.x);
-    if (pr) sprites.push({ ...pr, kind: 'banana' });
-  });
-  projectiles.forEach(sh => {
-    const pr = projectObj(sh.z, sh.x);
-    if (pr) sprites.push({ ...pr, kind: sh.kind });
-  });
-  for (let i = 1; i < racers.length; i++) {
-    const pr = projectObj(racers[i].z, racers[i].x);
-    if (pr) sprites.push({ ...pr, kind: 'racer', racer: racers[i] });
+  // 3. Draw Item Boxes, Coins, Hazards (bananas) & Projectiles ahead
+  const drawables = [];
+  for (const ib of ((tdata && tdata.itemBoxes) || [])) {
+    if ((ib.respawn || 0) > 0) continue;
+    const pr = projectAhead(ib.z, ib.x);
+    if (pr) drawables.push({ kind: 'itembox', ...pr });
   }
+  for (const cn of ((tdata && tdata.coins) || [])) {
+    if ((cn.respawn || 0) > 0) continue;
+    const pr = projectAhead(cn.z, cn.x);
+    if (pr) drawables.push({ kind: 'coin', ...pr });
+  }
+  for (const hz of (kart.hazards || [])) {
+    const pr = projectAhead(hz.z, hz.x);
+    if (pr) drawables.push({ kind: 'banana', ...pr });
+  }
+  for (const prj of (kart.projectiles || [])) {
+    const pr = projectAhead(prj.z, prj.x);
+    if (pr) drawables.push({ kind: 'shell', ...pr });
+  }
+  for (let rIdx = 1; rIdx < (kart.racers || []).length; rIdx++) {
+    const r = kart.racers[rIdx];
+    const pr = projectAhead(r.z, r.x);
+    if (pr) drawables.push({ kind: 'racer', racer: r, ...pr });
+  }
+  drawables.sort((a, b) => b.dz - a.dz);
 
-  sprites.sort((a, b) => b.dz - a.dz);
-
-  sprites.forEach(sp => {
-    const sc = Math.min(1.25, sp.scale * 1.15);
-    if (sp.kind === 'coin') {
-      const r = Math.max(3, 10 * sc);
-      ctx.fillStyle = '#f6d887';
-      ctx.strokeStyle = '#594336';
-      ctx.lineWidth = Math.max(1, 1.8 * sc);
-      ctx.beginPath();
-      ctx.ellipse(sp.sx, sp.sy - r * 1.1, r * (0.55 + Math.abs(Math.sin(kart.raceTime * 5)) * 0.45), r, 0, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-    } else if (sp.kind === 'itemBox') {
-      const sz = Math.max(7, 23 * sc);
-      const bob = Math.sin(kart.raceTime * 4.5 + sp.sx) * 3 * sc;
+  for (const d of drawables) {
+    if (d.kind === 'itembox') {
+      const sz = clamp(24 * d.scale, 10, 30);
+      const bob = Math.sin(nowSec * 6 + d.dz * 0.02) * 3 * d.scale;
       ctx.save();
-      ctx.translate(sp.sx, sp.sy - sz * 0.85 + bob);
-      ctx.rotate(Math.sin(kart.raceTime * 2.5) * 0.12);
-      ctx.fillStyle = `hsl(${(Math.floor(kart.raceTime * 120 + sp.sx) % 360)}, 85%, 80%)`;
-      ctx.strokeStyle = '#594336';
-      ctx.lineWidth = Math.max(1.2, 2 * sc);
-      worldRoundRect(ctx, -sz / 2, -sz / 2, sz, sz, 5 * sc);
-      ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#594336';
-      ctx.font = `900 ${Math.max(8, Math.round(sz * 0.7))}px Fredoka, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText('?', 0, sz * 0.25);
+      ctx.translate(d.sx, d.sy - sz * 0.65 + bob);
+      ctx.fillStyle = '#ffe066';
+      ctx.strokeStyle = '#5c3242'; ctx.lineWidth = Math.max(1.2, 1.8 * d.scale);
+      ctx.beginPath(); ctx.roundRect(-sz * 0.5, -sz * 0.5, sz, sz, Math.max(3, 5 * d.scale)); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#5c3242'; ctx.font = `900 ${Math.round(sz * 0.62)}px Fredoka, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('?', 0, 1);
       ctx.restore();
-    } else if (sp.kind === 'banana') {
-      ctx.font = `${Math.max(10, Math.round(24 * sc))}px sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText('🍌', sp.sx, sp.sy);
-    } else if (sp.kind === 'green' || sp.kind === 'red') {
-      const r = Math.max(4, 12 * sc);
-      ctx.fillStyle = sp.kind === 'red' ? '#ef5350' : '#4caf50';
-      ctx.strokeStyle = '#594336';
-      ctx.lineWidth = Math.max(1.2, 2 * sc);
-      ctx.beginPath(); ctx.arc(sp.sx, sp.sy - r * 0.85, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fffdf9';
-      ctx.beginPath(); ctx.arc(sp.sx - r * 0.28, sp.sy - r * 1.1, r * 0.28, 0, Math.PI * 2); ctx.fill();
-    } else if (sp.kind === 'racer') {
-      drawKartVehicle(ctx, sp.sx, sp.sy, sc * 1.05, sp.racer, false, kart.raceTime);
-    }
-  });
-
-  // 5. Player kart foreground (shifts subtly with steering for clear feel)
-  const playerBounce = p.speed > 350 ? Math.sin(kart.raceTime * 20) * 1.0 : 0;
-  const playerScreenX = W / 2 + p.steer * 14 + p.drifting * 8;
-  drawKartVehicle(ctx, playerScreenX, H - 19 + playerBounce, 0.94, p, true, kart.raceTime);
-
-  // Subtle speed lines only during turbo
-  if (p.boostT > 0 || p.starT > 0) {
-    ctx.strokeStyle = 'rgba(255,253,249,0.45)';
-    ctx.lineWidth = 2;
-    for (let l = 0; l < 6; l++) {
-      const ang = (l / 6) * Math.PI * 2 + kart.raceTime * 2.5;
-      ctx.beginPath();
-      ctx.moveTo(W / 2 + Math.cos(ang) * 78, H / 2 + Math.sin(ang) * 48);
-      ctx.lineTo(W / 2 + Math.cos(ang) * 185, H / 2 + Math.sin(ang) * 120);
-      ctx.stroke();
+    } else if (d.kind === 'coin') {
+      const cr = clamp(9 * d.scale, 4, 12);
+      ctx.fillStyle = '#f6d860'; ctx.strokeStyle = '#a66f1c'; ctx.lineWidth = Math.max(1, 1.5 * d.scale);
+      ctx.beginPath(); ctx.arc(d.sx, d.sy - cr * 1.1, cr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff9d6';
+      ctx.beginPath(); ctx.arc(d.sx - cr * 0.25, d.sy - cr * 1.35, cr * 0.3, 0, Math.PI * 2); ctx.fill();
+    } else if (d.kind === 'banana') {
+      ctx.font = `${Math.round(clamp(22 * d.scale, 10, 26))}px sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText('🍌', d.sx, d.sy);
+    } else if (d.kind === 'shell') {
+      ctx.fillStyle = '#6ad48b'; ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(d.sx, d.sy - 6 * d.scale, Math.max(4, 8 * d.scale), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (d.kind === 'racer') {
+      drawKartVehicle(ctx, d.sx, d.sy, d.scale, d.racer, false, nowSec);
+      // Floating rival name tag above kart
+      if (d.scale > 0.34) {
+        const tagY = d.sy - 46 * d.scale;
+        const meters = Math.max(1, Math.round(d.dz / 18));
+        const label = `${d.racer.name} · ${meters}m`;
+        ctx.font = 'bold 10px Nunito, sans-serif';
+        const tw = ctx.measureText(label).width + 12;
+        ctx.fillStyle = 'rgba(255,253,249,0.92)';
+        ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(d.sx - tw / 2, tagY - 14, tw, 16, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#5c3242'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(label, d.sx, tagY - 6);
+      }
     }
   }
 
-  if (kart.flashT > 0) {
-    ctx.fillStyle = `rgba(180,230,255,${(kart.flashT * 1.4).toFixed(2)})`;
-    ctx.fillRect(0, 0, W, H);
+  // 4. Player Kart in Foreground + Drift Sparks + Speed Lines
+  const playerX = W * 0.5;
+  const playerY = H - 36;
+  drawKartVehicle(ctx, playerX, playerY, 1.24, me, true, nowSec);
+
+  if ((me.driftTime || 0) > 0.15) {
+    const sparkCol = (me.driftTime || 0) > 0.7 ? '#ff9f43' : '#54a0ff';
+    ctx.fillStyle = sparkCol;
+    for (let s = 0; s < 5; s++) {
+      const ang = nowSec * 16 + s * 1.3;
+      const sx = playerX + (kart.input.left ? 24 : -24) + Math.cos(ang) * 10;
+      const sy = playerY - 6 + Math.sin(ang) * 6;
+      ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
   }
 
-  // Incoming red shell warning
-  const incomingRed = projectiles.some(pr => pr.kind === 'red' && pr.targetIdx === 0);
-  if (incomingRed) {
-    ctx.fillStyle = '#ffebee';
-    ctx.strokeStyle = '#c62828'; ctx.lineWidth = 2;
-    worldRoundRect(ctx, W / 2 - 48, H - 64, 96, 20, 9); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#c62828';
-    ctx.font = '900 10px Nunito, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('⚠️ ¡ROJO ATRÁS!', W / 2, H - 51);
+  if (me.boostT > 0) {
+    ctx.strokeStyle = 'rgba(255,253,249,0.75)';
+    ctx.lineWidth = 2.2;
+    for (let l = 0; l < 8; l++) {
+      const side = l % 2 === 0 ? 1 : -1;
+      const lx = side === -1 ? (10 + (l * 9) % 36) : (W - 10 - (l * 9) % 36);
+      const ly = horizonY + 25 + ((nowSec * 420 + l * 65) % (H - horizonY - 30));
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx - side * 8, ly + 22); ctx.stroke();
+    }
   }
 
-  // 6. Clean On-Canvas HUD + Speedometer + Drift Charge Bar
-  const myRank = getKartRankOf(p);
-  const rankStr = ['1º','2º','3º','4º'][myRank - 1] || '1º';
-  const kmh = Math.round((p.speed / Math.max(1, p.maxBaseSpeed)) * (kart.cc === 50 ? 75 : (kart.cc === 150 ? 145 : 110)));
-  ctx.fillStyle = 'rgba(255,253,249,0.92)';
-  ctx.strokeStyle = '#594336';
-  ctx.lineWidth = 1.8;
-  worldRoundRect(ctx, 7, 7, 114, 44, 11); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = myRank === 1 ? '#d97592' : '#594336';
-  ctx.font = '900 17px Fredoka, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(`${rankStr}/4`, 14, 25);
-  ctx.fillStyle = '#594336';
-  ctx.font = '800 10px Nunito, sans-serif';
-  ctx.fillText(`Vta ${Math.max(1, Math.min(KART_LAPS, p.lap))}/${KART_LAPS}`, 60, 22);
-  ctx.fillText(`🪙${p.coins} · ${kmh} km/h`, 14, 42);
-
-  // Item Box HUD (top center)
-  worldRoundRect(ctx, W / 2 - 22, 7, 44, 42, 12);
-  ctx.fillStyle = p.item ? '#fff3cc' : 'rgba(255,253,249,0.9)';
-  ctx.fill(); ctx.stroke();
-  ctx.font = '22px sans-serif';
-  ctx.textAlign = 'center';
-  const hudIco = p.rouletteT > 0 ? p.rouletteIcon : (p.item && KART_ITEMS[p.item] ? KART_ITEMS[p.item].icon : '❔');
-  ctx.fillText(hudIco, W / 2, 35);
-
-  // Drift charge mini-bar under item box when drifting
-  if (p.drifting !== 0) {
-    const pct = Math.min(1, p.driftTime / 1.2);
-    ctx.fillStyle = 'rgba(255,253,249,0.9)';
-    worldRoundRect(ctx, W / 2 - 34, 52, 68, 9, 4.5); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = p.driftTime >= 1.2 ? '#ff9100' : (p.driftTime >= 0.5 ? '#4fc3f7' : '#fce3a1');
-    worldRoundRect(ctx, W / 2 - 33, 53, Math.max(4, 66 * pct), 7, 3.5); ctx.fill();
+  // 5. Rear-View Mirror / Behind-You Warning! (Super clear indicator when someone is behind you)
+  let closestBehind = null;
+  let closestDist = 9999;
+  for (let rIdx = 1; rIdx < (kart.racers || []).length; rIdx++) {
+    const r = kart.racers[rIdx];
+    const dzBehind = kartZDelta(me.z, r.z, totalLen);
+    if (dzBehind > 0 && dzBehind < 380 && dzBehind < closestDist) {
+      closestDist = dzBehind;
+      closestBehind = r;
+    }
+  }
+  if (closestBehind) {
+    const metersB = Math.max(1, Math.round(closestDist / 18));
+    const warnTxt = `⚠️ DETRÁS: ${closestBehind.name} · ${metersB}m`;
+    ctx.fillStyle = metersB <= 6 ? 'rgba(232, 75, 92, 0.94)' : 'rgba(59, 35, 44, 0.88)';
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(W * 0.5 - 92, 34, 184, 24, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = closestBehind.kartColor || '#a9d2eb';
+    ctx.beginPath(); ctx.arc(W * 0.5 - 78, 46, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fffdf9'; ctx.font = 'bold 11px Nunito, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(warnTxt, W * 0.5 + 6, 46);
   }
 
-  // Mini-Map (top right)
-  const mmX = W - 62, mmY = 7, mmW = 55, mmH = 55;
-  ctx.fillStyle = 'rgba(255,253,249,0.9)';
-  worldRoundRect(ctx, mmX, mmY, mmW, mmH, 11); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = '#8f7768';
-  ctx.lineWidth = 3.2;
-  ctx.beginPath();
-  mapPts.forEach((pt, i) => {
-    const px = mmX + mmW / 2 + pt.x * (mmW - 16);
-    const py = mmY + mmH / 2 + pt.y * (mmH - 16);
-    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-  });
-  ctx.closePath(); ctx.stroke();
-  racers.forEach(r => {
-    const sIdx = Math.floor((((r.z % totalLen) + totalLen) % totalLen) / KART_SEG_LEN) % n;
-    const pt = mapPts[sIdx] || mapPts[0];
-    const rx = mmX + mmW / 2 + pt.x * (mmW - 16);
-    const ry = mmY + mmH / 2 + pt.y * (mmH - 16);
-    ctx.fillStyle = r.isPlayer ? '#ff5c8d' : (r.isRival ? '#f6b93b' : '#5e9ed6');
-    ctx.beginPath(); ctx.arc(rx, ry, r.isPlayer ? 4.2 : 3.0, 0, Math.PI * 2); ctx.fill();
-    if (r.isPlayer) { ctx.strokeStyle = '#fffdf9'; ctx.lineWidth = 1.4; ctx.stroke(); }
-  });
+  // 6. Top-Left HUD Pill (Rank, Lap, Speed)
+  const myRank = getKartRankOf(me);
+  const kmh = Math.round((me.speed || 0) * 0.42);
+  ctx.fillStyle = 'rgba(255,253,249,0.94)';
+  ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.roundRect(8, 8, 178, 22, 11); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#5c3242'; ctx.font = 'bold 11px Nunito, sans-serif';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(`🏆 ${myRank}°/4 · Vuelta ${Math.min(3, me.lap || 1)}/3 · ${kmh} km/h`, 16, 19);
 
+  // 7. Compact Minimap in Top-Right Corner
+  const mmX = W - 44, mmY = 42, mmRx = 28, mmRy = 18;
+  ctx.fillStyle = 'rgba(255,253,249,0.88)';
+  ctx.strokeStyle = '#5c3242'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(mmX - 36, mmY - 26, 72, 52, 12); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#686272'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(mmX, mmY, mmRx, mmRy, 0, 0, Math.PI * 2); ctx.stroke();
+  for (const r of (kart.racers || [])) {
+    const a = (((r.z % totalLen) + totalLen) % totalLen / totalLen) * Math.PI * 2 - Math.PI / 2;
+    const dx = mmX + Math.cos(a) * mmRx;
+    const dy = mmY + Math.sin(a) * mmRy;
+    ctx.fillStyle = r.isPlayer ? '#ffe066' : (r.kartColor || '#a9d2eb');
+    ctx.strokeStyle = '#5c3242'; ctx.lineWidth = r.isPlayer ? 1.8 : 1.1;
+    ctx.beginPath(); ctx.arc(dx, dy, r.isPlayer ? 4.5 : 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+
+  // 8. Countdown or Race Banner
   if (kart.countdown > 0) {
-    const num = Math.ceil(kart.countdown);
-    ctx.fillStyle = 'rgba(43,34,30,0.74)';
-    worldRoundRect(ctx, W / 2 - 80, 62, 160, 54, 15); ctx.fill();
-    ctx.fillStyle = num === 3 ? '#ff8a80' : (num === 2 ? '#ffe57f' : '#a8e6cf');
-    ctx.font = '900 30px Fredoka, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(String(num), W / 2, 94);
-    ctx.fillStyle = '#fffdf9';
-    ctx.font = '800 9.5px Nunito, sans-serif';
-    ctx.fillText('Mantené 🔥 en "2" para Turbo de salida', W / 2, 110);
+    const n = Math.ceil(kart.countdown);
+    ctx.fillStyle = 'rgba(59,35,44,0.72)';
+    ctx.beginPath(); ctx.roundRect(W / 2 - 46, H / 2 - 30, 92, 60, 18); ctx.fill();
+    ctx.fillStyle = '#ffe066'; ctx.font = '900 36px Fredoka, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(n > 0 ? String(n) : '¡YA!', W / 2, H / 2);
   } else if (kart.bannerT > 0 && kart.bannerText) {
-    ctx.fillStyle = 'rgba(255,253,249,0.95)';
-    ctx.strokeStyle = '#594336';
-    ctx.lineWidth = 2;
-    worldRoundRect(ctx, W / 2 - 102, 62, 204, 28, 12); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#594336';
-    ctx.font = '900 13px Fredoka, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(kart.bannerText, W / 2, 81);
+    ctx.fillStyle = 'rgba(59,35,44,0.85)';
+    ctx.beginPath(); ctx.roundRect(W / 2 - 108, H - 86, 216, 24, 12); ctx.fill();
+    ctx.fillStyle = '#ffe066'; ctx.font = 'bold 11.5px Nunito, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(kart.bannerText, W / 2, H - 74);
   }
 }
 
@@ -34420,6 +34721,7 @@ function startBurglarEscapeTimer() {
 }
 
 function startBrianBoxing(sparring = false) {
+  if (typeof clearParaPose === 'function') clearParaPose();
   stopBoxingLoop();
   stopBurglarEscapeTimer();
   wordleOpen = false;
@@ -34432,8 +34734,8 @@ function startBrianBoxing(sparring = false) {
       bRounds: 0,
       roundTime: 45,
       pHp: 100,
-      bHp: 145,
-      bMaxHp: 145,
+      bHp: 105,
+      bMaxHp: 105,
       pSpec: 0,
       bSpec: 0,
       phase: 'intro', // intro | fight | finish_him | round_end
@@ -34522,7 +34824,7 @@ function startBrianBoxing(sparring = false) {
       return;
     }
 
-    const spdMult = m.round === 1 ? 1.0 : (m.round === 2 ? 0.88 : 0.79);
+    const spdMult = m.round === 1 ? 1.0 : (m.round === 2 ? 0.94 : 0.90);
     m.bTimer -= dt;
     if (m.bTimer <= 0) {
       if (m.bState === 'idle' || m.bState === 'hurt' || m.bState === 'dizzy' || m.bState === 'guard' || m.bState === 'duck' || m.bState === 'punch') {
@@ -34530,7 +34832,7 @@ function startBrianBoxing(sparring = false) {
         if (m.bSpec >= 100) {
           m.bSpec = 0;
           m.bState = 'windup_super';
-          m.bTimer = 1.05 * spdMult;
+          m.bTimer = 1.45 * spdMult;
           m.banner = '💀 ¡BRIAN CARGA SÚPER X-RAY!';
           m.log = '🚨💀 ¡SÚPER X-RAY DE BRIAN! ¡Tocá 🛡️ Bloquear o 🦘 Saltar YA (-28 HP)!';
           playTone(190, 0.14, 'sawtooth', 0.06, 520);
@@ -34538,20 +34840,20 @@ function startBrianBoxing(sparring = false) {
           const roll = Math.random();
           if (roll < 0.28) {
             m.bState = 'windup_high';
-            m.bTimer = 0.88 * spdMult;
-            m.banner = '⚠️ ¡KOMBO ALTO DE BRIAN!';
+            m.bTimer = 1.25 * spdMult;
+            m.banner = '🛡️ ¡BLOQUEÁ! KOMBO ALTO';
             m.log = '👊⚠️ ¡BRIAN LANZA KOMBO ALTO! ¡Frenalo con 🛡️ Bloquear!';
             playTone(350, 0.08, 'sawtooth', 0.05, 510);
           } else if (roll < 0.56) {
             m.bState = 'windup_low';
-            m.bTimer = 0.92 * spdMult;
-            m.banner = '🦵⚠️ ¡BARRIDA BAJA! (ATRAVIESA BLOQUEO)';
+            m.bTimer = 1.32 * spdMult;
+            m.banner = '🦘 ¡SALTÁ! BARRIDA BAJA';
             m.log = '🦵🚨 ¡BARRIDA BAJA DE BRIAN! ¡Tocá 🦘 Saltar/Esq. (NO bloquees)!';
             playTone(230, 0.10, 'sawtooth', 0.05, 160);
           } else if (roll < 0.76) {
             m.bState = 'windup_grab';
-            m.bTimer = 0.95 * spdMult;
-            m.banner = '💣⚠️ ¡AGARRE / BOLSAZO!';
+            m.bTimer = 1.35 * spdMult;
+            m.banner = '🦘 ¡SALTÁ O PEGÁ! AGARRE';
             m.log = '💣🚨 ¡BRIAN VA A AGARRARTE! ¡Tocá 🦘 Saltar o cortalo con 👊 Golpe Alto!';
             playTone(290, 0.09, 'square', 0.05, 420);
           } else if (roll < 0.90) {
@@ -34582,7 +34884,7 @@ function startBrianBoxing(sparring = false) {
 
         if ((isLow || isGrab) && jumped) {
           m.bState = 'dizzy';
-          m.bTimer = 1.45 * spdMult;
+          m.bTimer = 2.05 * spdMult;
           m.pJumpT = 0;
           mkAddPlayerSpec(m, 28);
           m.combo++;
@@ -34603,14 +34905,14 @@ function startBrianBoxing(sparring = false) {
           const chip = 3;
           m.pHp = Math.max(1, m.pHp - chip);
           m.bState = 'dizzy';
-          m.bTimer = 1.25 * spdMult;
+          m.bTimer = 1.85 * spdMult;
           m.pBlockT = 0;
           mkAddPlayerSpec(m, 20);
           m.banner = '🛡️ ¡BLOQUEO PERFECTO!';
           m.log = `🛡️ ¡Bloqueaste el Kombo Alto (-${chip} HP · +20% ⚡)! ¡Contraatacá ya!`;
           sfx.happy();
         } else {
-          const baseDmg = isSuper ? 28 : (isGrab ? 22 : (isLow ? 20 : 18));
+          const baseDmg = isSuper ? 18 : (isGrab ? 13 : (isLow ? 12 : 11));
           const roundBonus = (m.round - 1) * 2;
           const hitDmg = baseDmg + roundBonus;
           m.pHp = Math.max(0, m.pHp - hitDmg);
@@ -34684,7 +34986,7 @@ function startNextMKRound() {
   m.round++;
   m.roundTime = 45;
   m.pHp = 100;
-  m.bMaxHp = m.round >= 2 ? 160 : 145;
+  m.bMaxHp = m.round >= 2 ? 115 : 105;
   m.bHp = m.bMaxHp;
   m.pSpec = Math.min(50, m.pSpec);
   m.bSpec = Math.min(35, m.bSpec);
@@ -34701,12 +35003,12 @@ function startNextMKRound() {
 }
 
 function triggerBrianCounterCombo(m, reasonTxt) {
-  const cDmg = 18 + (m.round - 1) * 2;
+  const cDmg = 8 + (m.round - 1);
   m.pHp = Math.max(0, m.pHp - cDmg);
   m.bSpec = Math.min(100, m.bSpec + 24);
   m.spamCount = 0;
   m.combo = 0;
-  m.pCd = 0.65;
+  m.pCd = 0.35;
   m.pAnim = 'hit';
   m.bAnim = 'lunge-l';
   m.ringShake = true;
@@ -37785,6 +38087,7 @@ function exitLaPlazaToCenter() {
 }
 
 function enterLaPlaza() {
+  if (typeof clearParaPose === 'function') clearParaPose();
   if (typeof activeFire !== 'undefined' && activeFire && activeFire.active) { sfx.nope(); toast('🔥 ¡Apagá el incendio desde 📱 Celu primero!'); return; }
   if (typeof activeBurglar !== 'undefined' && activeBurglar && activeBurglar.active) { sfx.nope(); toast('🦹‍♂️ ¡Resolvé lo de Brian primero!'); return; }
   ensurePlazaState();
@@ -38878,7 +39181,7 @@ function updatePlazaDom() {
     if (pEl.dataset.svgKey !== pKey) {
       pEl.dataset.svgKey = pKey;
       const slot = pEl.querySelector('.plaza-svg-slot');
-      if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: plazaPos.dir, walkFrame: state.para.walkFrame, emote: pEmote || undefined }, 46);
+      if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: plazaPos.dir, walkFrame: state.para.walkFrame, emote: pEmote || undefined, pose: 'standing' }, 46);
     }
   }
 
@@ -39225,7 +39528,7 @@ function mountExplorableLaPlaza(layer, period) {
   playerEl.style.left = plazaPos.x + 'px';
   playerEl.style.top = plazaPos.y + 'px';
   playerEl.style.zIndex = String(Math.round(plazaPos.y) + 2);
-  playerEl.innerHTML = `<div class="world-name-tag" style="background:var(--butter);">${escapeHtml(state.para.name)}</div><div class="plaza-svg-slot">${renderParaSVG({ ...state.para, dir: plazaPos.dir, walkFrame: 0 }, 46)}</div>`;
+  playerEl.innerHTML = `<div class="world-name-tag" style="background:var(--butter);">${escapeHtml(state.para.name)}</div><div class="plaza-svg-slot">${renderParaSVG({ ...state.para, dir: plazaPos.dir, walkFrame: 0, pose: 'standing' }, 46)}</div>`;
   actors.appendChild(playerEl);
 
   cam.appendChild(actors);
@@ -41401,7 +41704,7 @@ function buildCupNeighborComments(champId, runnerId) {
   if (champId === 'velez') {
     return [
       { who: 'Milo', text: '¡VAMOS EL FORTÍN! 🤍💙🏆 ¡FIESTA TOTAL EN LA PLAZA, PONGAN MÚSICA! 🎉🔊' },
-      { who: 'Alma', text: '¡Jajaja Milo está tirando papelitos desde la fuente, felicidades! 📷✨' },
+      { who: 'Alma', text: '¡Jajaja Mila está tirando papelitos desde la fuente, felicidades! 📷✨' },
       { who: 'Elio', text: '🎉🤍💙🏆👍' }
     ];
   }
@@ -43545,7 +43848,7 @@ function triggerFunBarrioSituation() {
       text: 'Milo jura que si das una vuelta a la fuente con la camiseta puesta antes de las 18, tu club no pierde en todo el año.',
       choices: [
         { label: '🏃 ¡Hacer la vuelta cábala ya!', run: () => { changeRel('milo', 8); state.stats.fun = clamp(state.stats.fun + 22, 0, 100); sfx.happy(); toast('⚽🍀 ¡Cábala activada entre risas! (+8 Milo, +22 Div)'); } },
-        { label: '📸 Grabar a Milo haciéndola solo', run: () => { addCoins(25); state.stats.fun = clamp(state.stats.fun + 16, 0, 100); sfx.happy(); toast('📸 ¡Video viral en el grupo del pasaje! (+25 🪙)'); } }
+        { label: '📸 Grabar a Mila haciéndola solo', run: () => { addCoins(25); state.stats.fun = clamp(state.stats.fun + 16, 0, 100); sfx.happy(); toast('📸 ¡Video viral en el grupo del pasaje! (+25 🪙)'); } }
       ]
     },
     {
@@ -43835,7 +44138,7 @@ function triggerFunBarrioSituation() {
       ]
     },
     {
-      id: 'milo_water_balloons', badge: '🎉 ¡Locura de Milo!', badgeCls: 'social', icon: '🎈', actorId: 'milo',
+      id: 'milo_water_balloons', badge: '🎉 ¡Locura de Mila!', badgeCls: 'social', icon: '🎈', actorId: 'milo',
       title: 'Milo armó recreo sorpresa en la plaza',
       text: 'Milo apareció con globos pastel, tereré y música proponiendo un recreo espontáneo en la vereda.',
       choices: [
@@ -50605,7 +50908,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   /* =====================================================================
      OUTFITS 100% INTRO (ESTILO EDITORIAL MATE + SILUETA MASC AESTHETIC + ALUAR)
      ===================================================================== */
-  function renderOutfitLayer(p, color, ink, sw, uid, isPlayer, isMasc) {
+  function renderOutfitLayer(p, color, ink, sw, uid, isPlayer, isMasc, isSitting = false) {
     const oid = resolveOutfitId(p);
     const acc = p.acc || '';
     const dark = mpShade(color, -24);
@@ -50647,7 +50950,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const st = `stroke="${ink}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"`;
     const legW = isMasc ? 12.6 : 11.4;
 
-    const drawLeg = (cls, xBase, shoeX) => `
+    const drawLeg = (cls, xBase, shoeX) => isSitting ? `
+      <g class="${cls}">
+        <rect x="${xBase - 1}" y="93" width="${(legW + 2).toFixed(1)}" height="11.5" rx="5.5" fill="${bareLegs ? skin : pantColor}" ${st}/>
+        <ellipse cx="${(xBase + legW * 0.5).toFixed(1)}" cy="105.5" rx="7.6" ry="4.4" fill="${shoeColor}" ${st}/>
+        <path d="M${(xBase + legW * 0.5 - 5.2).toFixed(1)} 106.5 H${(xBase + legW * 0.5 + 5.2).toFixed(1)}" stroke="${shoeTrim}" stroke-width="2" stroke-linecap="round"/>
+      </g>` : `
       <g class="${cls}">
         <rect x="${xBase}" y="95" width="${legW}" height="21" rx="5.2" fill="${bareLegs ? skin : pantColor}" ${st}/>
         ${isShorts && !isSwim ? `<rect x="${xBase - 0.5}" y="95" width="${legW + 1}" height="9.5" rx="3.5" fill="${pantColor}" ${st}/>` : ''}
@@ -51100,9 +51408,115 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
          ${faceMarkup}
          ${hairLayers.front}`;
 
-    const flipWrapOpen = dir === 'left' ? `<g transform="translate(120,0) scale(-1,1)">` : `<g>`;
+    const pose = (moodMode !== 'neutral' && data && data.pose) ? data.pose : 'standing';
+    const flipWrapOpen = (dir === 'left' && (pose === 'standing' || pose === 'sitting')) ? `<g transform="translate(120,0) scale(-1,1)">` : `<g>`;
     const flipWrapClose = `</g>`;
     const vb = customViewBox || '0 0 120 132';
+
+    const headBlockSvg = `
+      <g class="mp-head">
+        <ellipse cx="35.2" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+        <path d="M34.2 44.2 Q36 46 34.6 47.8" fill="none" stroke="${skinDark}" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="84.8" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+        <path d="M85.8 44.2 Q84 46 85.4 47.8" fill="none" stroke="${skinDark}" stroke-width="1.3" stroke-linecap="round"/>
+        ${headInner}
+        ${(pose === 'sleeping' || pose === 'sleeping_hammock' || pose === 'bathing' || pose === 'showering') ? '' : renderAccessory(data.hatId, data.acc, data.costume, ink, sw)}
+      </g>`;
+
+    const buildClosedEyesHead = (happy = false) => {
+      const eyeCurve = happy
+        ? `<path d="M44.2 45.8 Q49.0 41.2 53.8 45.8" fill="none" stroke="#3d241c" stroke-width="2.4" stroke-linecap="round"/>
+           <path d="M66.2 45.8 Q71.0 41.2 75.8 45.8" fill="none" stroke="#3d241c" stroke-width="2.4" stroke-linecap="round"/>`
+        : `<path d="M44.2 44.8 Q49.0 48.2 53.8 44.8" fill="none" stroke="#3d241c" stroke-width="2.3" stroke-linecap="round"/>
+           <path d="M66.2 44.8 Q71.0 48.2 75.8 44.8" fill="none" stroke="#3d241c" stroke-width="2.3" stroke-linecap="round"/>`;
+      const mPath = happy
+        ? `<path d="M54.6 53.4 Q60 58.2 65.4 53.4" fill="none" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>`
+        : `<path d="M56.5 54.4 Q60 56.4 63.5 54.4" fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round"/>`;
+      return `<g class="mp-head">
+        <ellipse cx="35.2" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+        <ellipse cx="84.8" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
+        <path d="${headShapePath}" fill="${skin}" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <ellipse cx="42.5" cy="50.4" rx="6.2" ry="3.3" fill="url(#${uid}_blush)" opacity="0.65"/>
+        <ellipse cx="77.5" cy="50.4" rx="6.2" ry="3.3" fill="url(#${uid}_blush)" opacity="0.65"/>
+        ${eyeCurve}
+        ${mPath}
+        ${hairLayers.front}
+      </g>`;
+    };
+
+    let poseBodySvg = '';
+    if (pose === 'sleeping' || pose === 'sleeping_hammock') {
+      const isHam = pose === 'sleeping_hammock';
+      poseBodySvg = `
+        <g transform="translate(60, 62) scale(0.84) translate(-60, -58)">
+          ${hairLayers.back}
+          <rect x="${isMasc ? 54.0 : 54.8}" y="60.5" width="${isMasc ? 12.0 : 10.4}" height="8" rx="4" fill="${skin}" stroke="${ink}" stroke-width="1.9"/>
+          ${buildClosedEyesHead(false)}
+          ${isHam
+            ? `<path d="M36 69 Q60 64 84 69 L81 98 Q60 106 39 98 Z" fill="#f7c8d6" stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"/>
+               <path d="M36 69 Q60 64 84 69 L84 75 Q60 70 36 75 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.7" stroke-linejoin="round"/>`
+            : `<rect x="33" y="67" width="54" height="40" rx="8" fill="#f9cfd9" stroke="${ink}" stroke-width="2.3"/>
+               <rect x="33" y="67" width="54" height="9" rx="4" fill="#fffdf9" stroke="${ink}" stroke-width="1.8"/>`
+          }
+          <circle cx="44" cy="70" r="4.4" fill="${skin}" stroke="${ink}" stroke-width="1.8"/>
+          <circle cx="76" cy="70" r="4.4" fill="${skin}" stroke="${ink}" stroke-width="1.8"/>
+          <text x="86" y="34" font-size="15" font-weight="900" fill="#7a68a6" stroke="#fffdf9" stroke-width="0.9">Z</text>
+          <text x="98" y="22" font-size="11" font-weight="900" fill="#7a68a6">z</text>
+        </g>`;
+    } else if (pose === 'bathing') {
+      poseBodySvg = `
+        <g transform="translate(60, 66) scale(0.84) translate(-60, -56)">
+          ${hairLayers.back}
+          <rect x="${isMasc ? 54.0 : 54.8}" y="60.5" width="${isMasc ? 12.0 : 10.4}" height="10" rx="4.5" fill="${skin}" stroke="${ink}" stroke-width="1.9"/>
+          <path d="M41 72 Q60 65 79 72 L80 86 L40 86 Z" fill="${skin}" stroke="${ink}" stroke-width="2.1" stroke-linejoin="round"/>
+          ${buildClosedEyesHead(true)}
+          <ellipse cx="60" cy="86" rx="26" ry="7" fill="#9cd8f7" opacity="0.72"/>
+          <g fill="#ffffff" stroke="#8fd3f4" stroke-width="1.5">
+            <circle cx="42" cy="84" r="6.5"/><circle cx="53" cy="86" r="7.5"/><circle cx="66" cy="86" r="7.5"/><circle cx="77" cy="84" r="6.5"/>
+          </g>
+          <circle cx="33" cy="60" r="3.4" fill="#eef9ff" stroke="#7fc8f8" stroke-width="1.2"/>
+          <circle cx="88" cy="54" r="4" fill="#eef9ff" stroke="#7fc8f8" stroke-width="1.2"/>
+          <circle cx="82" cy="36" r="2.6" fill="#eef9ff" stroke="#7fc8f8" stroke-width="1.1"/>
+        </g>`;
+    } else if (pose === 'showering') {
+      poseBodySvg = `
+        <g transform="translate(60, 64) scale(0.86) translate(-60, -56)">
+          <g stroke="#6ebae8" stroke-width="2" stroke-linecap="round" opacity="0.85">
+            <line x1="38" y1="8" x2="35" y2="18"/><line x1="52" y1="5" x2="50" y2="16"/>
+            <line x1="68" y1="5" x2="70" y2="16"/><line x1="82" y1="8" x2="85" y2="18"/>
+          </g>
+          ${hairLayers.back}
+          <rect x="${isMasc ? 54.0 : 54.8}" y="60.5" width="${isMasc ? 12.0 : 10.4}" height="10" rx="4.5" fill="${skin}" stroke="${ink}" stroke-width="1.9"/>
+          <path d="M41 72 Q60 65 79 72 L81 98 Q60 103 39 98 Z" fill="${skin}" stroke="${ink}" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M39 79 Q60 75 81 79 L80 101 Q60 106 40 101 Z" fill="#bde0f5" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M40 83 Q60 80 80 83" fill="none" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/>
+          ${buildClosedEyesHead(true)}
+          <g fill="#ffffff" stroke="#8fd3f4" stroke-width="1.4" opacity="0.96">
+            <circle cx="48" cy="24" r="6"/><circle cx="60" cy="21" r="7.5"/><circle cx="72" cy="24" r="5.5"/>
+            <circle cx="41" cy="79" r="4.5"/><circle cx="79" cy="79" r="4.5"/>
+          </g>
+          <circle cx="29" cy="46" r="3.4" fill="#eef9ff" stroke="#7fc8f8" stroke-width="1.2"/>
+          <circle cx="91" cy="42" r="4" fill="#eef9ff" stroke="#7fc8f8" stroke-width="1.2"/>
+          <circle cx="87" cy="64" r="2.6" fill="#eef9ff" stroke="#7fc8f8" stroke-width="1.1"/>
+        </g>`;
+    } else if (pose === 'sitting') {
+      poseBodySvg = `
+        <g transform="translate(60, 68) scale(0.94) translate(-60, -56)">
+          ${isUp ? '' : hairLayers.back}
+          ${renderOutfitLayer(data, outColor, ink, sw, uid, isPlayer, isMasc, true)}
+          <rect x="${isMasc ? 54.0 : 54.8}" y="60.5" width="${isMasc ? 12.0 : 10.4}" height="10" rx="4.5" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.85).toFixed(2)}"/>
+          <ellipse cx="60" cy="64.5" rx="5.8" ry="2.4" fill="${skinDark}" opacity="0.52"/>
+          ${headBlockSvg}
+        </g>`;
+    } else {
+      poseBodySvg = `
+        <ellipse cx="60" cy="124.8" rx="23.5" ry="5.0" fill="rgba(86,57,46,0.17)"/>
+        ${isUp ? '' : hairLayers.back}
+        ${renderOutfitLayer(data, outColor, ink, sw, uid, isPlayer, isMasc, false)}
+        <rect x="${isMasc ? 54.0 : 54.8}" y="60.5" width="${isMasc ? 12.0 : 10.4}" height="10" rx="4.5" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.85).toFixed(2)}"/>
+        <ellipse cx="60" cy="64.5" rx="5.8" ry="2.4" fill="${skinDark}" opacity="0.52"/>
+        ${headBlockSvg}`;
+    }
 
     return `<svg class="mp-intro-svg" width="${s}" height="${s}" viewBox="${vb}" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
@@ -51113,19 +51527,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         </radialGradient>
       </defs>
       ${flipWrapOpen}
-        <ellipse cx="60" cy="124.8" rx="23.5" ry="5.0" fill="rgba(86,57,46,0.17)"/>
-        ${isUp ? '' : hairLayers.back}
-        ${renderOutfitLayer(data, outColor, ink, sw, uid, isPlayer, isMasc)}
-        <rect x="${isMasc ? 54.0 : 54.8}" y="60.5" width="${isMasc ? 12.0 : 10.4}" height="10" rx="4.5" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.85).toFixed(2)}"/>
-        <ellipse cx="60" cy="64.5" rx="5.8" ry="2.4" fill="${skinDark}" opacity="0.52"/>
-        <g class="mp-head">
-          <ellipse cx="35.2" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
-          <path d="M34.2 44.2 Q36 46 34.6 47.8" fill="none" stroke="${skinDark}" stroke-width="1.3" stroke-linecap="round"/>
-          <ellipse cx="84.8" cy="46" rx="4.2" ry="5.0" fill="${skin}" stroke="${ink}" stroke-width="${(sw * 0.9).toFixed(2)}"/>
-          <path d="M85.8 44.2 Q84 46 85.4 47.8" fill="none" stroke="${skinDark}" stroke-width="1.3" stroke-linecap="round"/>
-          ${headInner}
-          ${renderAccessory(data.hatId, data.acc, data.costume, ink, sw)}
-        </g>
+        ${poseBodySvg}
       ${flipWrapClose}
     </svg>`;
   }
@@ -52135,6 +52537,448 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     setTimeout(refreshIntroAvatars, 0);
   }
 })();
+
+/* =========================================================
+   MINI PARA V.39.1 — VECINOS CON MÁS VIDA (COMPLETO)
+   (Horarios, Regreso a Casa en Barrio + La Plaza,
+    Vida Interior Autónoma Real, Animaciones Sociales y Timbre)
+   ========================================================= */
+window._v39HostState = window._v39HostState || {};
+
+function isPartnerOrSpouse(nid) {
+  if (!nid || !state || !state.romance) return false;
+  return state.romance.datingId === nid || state.romance.marriedTo === nid;
+}
+
+function isNeighborNightRest() {
+  const h = (state && state.clock) ? state.clock.hour : 12;
+  return h >= 23 || h < 6;
+}
+
+function isNeighborGoingHome() {
+  const h = (state && state.clock) ? state.clock.hour : 12;
+  const m = (state && state.clock) ? state.clock.minute : 0;
+  return (h === 22 && m >= 30) || h >= 23 || h < 6;
+}
+
+function getNeighborLiveStatus(nid) {
+  const h = (state && state.clock) ? state.clock.hour : 12;
+  const m = (state && state.clock) ? state.clock.minute : 0;
+  if (isNeighborNightRest()) {
+    if (isPartnerOrSpouse(nid)) return { icon:'💕', text:'Despierto/a para vos', cls:'', sleeping:false, goingHome:false };
+    return { icon:'💤', text:'Durmiendo (23–06h)', cls:'night', sleeping:true, goingHome:true };
+  }
+  if (h === 22 && m >= 30) {
+    return { icon:'🚶', text:'Volviendo a casa', cls:'home-go', sleeping:false, goingHome:true };
+  }
+  if (h >= 6 && h < 9) {
+    return { icon:'☕', text:'Desayunando en casa', cls:'', sleeping:false, goingHome:false };
+  }
+  if (h >= 9 && h < 13) {
+    if (nid === 'mika' || nid === 'elio') return { icon:'🔧', text:'En Aluar', cls:'work', sleeping:false, goingHome:false };
+    if (nid === 'silvia') return { icon:'👗', text:'En su showroom', cls:'work', sleeping:false, goingHome:false };
+    if (nid === 'ricky') return { icon:'🐕', text:'Paseando a Bruce', cls:'', sleeping:false, goingHome:false };
+    if (nid === 'mateo') return { icon:'☕', text:'En Central Perk', cls:'', sleeping:false, goingHome:false };
+    return { icon:'🟢', text:'En casa', cls:'', sleeping:false, goingHome:false };
+  }
+  if (h >= 13 && h < 17) {
+    if (nid === 'dora' || nid === 'mateo' || nid === 'alma') return { icon:'☕', text:'En Central Perk', cls:'', sleeping:false, goingHome:false };
+    return { icon:'🌳', text:'Paseando', cls:'', sleeping:false, goingHome:false };
+  }
+  if (nid === 'tomi' || nid === 'bruno' || nid === 'milo') return { icon:'✨', text:'En La Plaza / Bar', cls:'', sleeping:false, goingHome:false };
+  return { icon:'🌳', text:'Paseando', cls:'', sleeping:false, goingHome:false };
+}
+
+function getNeighborDoorCoords(nid) {
+  const key = (nid === 'elio') ? 'silvia' : nid;
+  if (typeof WORLD_BUILDINGS !== 'undefined') {
+    const b = WORLD_BUILDINGS.find(x => x.nid === key || x.id === key);
+    if (b) return { x: b.doorX, y: b.doorY };
+  }
+  return { x: 210, y: 140 };
+}
+
+const V39_PAIR_CHATS = {
+  'dora|silvia': ['👀 ¿Viste el look nuevo?', '👗 ¡Sí! Después venite al showroom'],
+  'elio|mika':   ['🔧 ¿Cómo estuvo el turno?', '🏭 Impecable, ahora unos mates'],
+  'bruno|tomi':  ['🎮 ¿Sale revancha de UNO?', '🏅 Cuando quieras, te gano'],
+  'alma|mateo':  ['☕ Qué lindo café hoy', '📷 La luz está hermosa para fotos'],
+  'milo|rocio':  ['🎉 ¿Venís a la juntada?', '🎸 Si ponen buena música sí']
+};
+const V39_GEN_CHATS = [
+  ['👋 ¡Hola! ¿Todo bien?', '✨ ¡Súper! Lindo día en el barrio'],
+  ['☕ ¿Vamos a Central Perk?', '💛 ¡De una, ya nos vemos ahí!'],
+  ['🌳 Qué lindo está el pasaje', '😊 ¡Mal, re tranquilo hoy!']
+];
+
+// 1. Sync World DOM visibility & bubbles + spontaneous NPC-to-NPC chats
+(function installV39WorldDomHook() {
+  if (typeof updateOpenWorldDom === 'function' && !window._v39WorldDomWrapped) {
+    window._v39WorldDomWrapped = true;
+    const origDom = updateOpenWorldDom;
+    updateOpenWorldDom = function() {
+      origDom();
+      if (typeof worldNPCActors === 'undefined' || !Array.isArray(worldNPCActors)) return;
+      const goingHome = isNeighborGoingHome();
+      const nightRest = isNeighborNightRest();
+      const now = performance.now();
+
+      worldNPCActors.forEach(npc => {
+        const isPartner = isPartnerOrSpouse(npc.nid);
+        if (nightRest && !isPartner && !npc.goingHome && npc._everSawDay !== true) {
+          npc.insideHome = true;
+        }
+        const nEl = document.getElementById('wnpc-' + npc.nid);
+        if (nEl) {
+          nEl.style.display = npc.insideHome ? 'none' : 'flex';
+          let bEl = nEl.querySelector('.world-npc-bub');
+          if (npc.bubble && !npc.insideHome) {
+            if (!bEl) {
+              bEl = document.createElement('div');
+              bEl.className = 'world-npc-bub';
+              nEl.appendChild(bEl);
+            }
+            if (bEl.textContent !== npc.bubble) bEl.textContent = npc.bubble;
+          } else if (bEl) {
+            bEl.remove();
+          }
+        }
+      });
+
+      if (!goingHome && !nightRest) {
+        for (let i = 0; i < worldNPCActors.length; i++) {
+          const a = worldNPCActors[i];
+          if (a.insideHome || a.goingHome) continue;
+          if (a._chatUntil && now < a._chatUntil) {
+            a.pauseAt = Math.max(a.pauseAt || 0, 0.25);
+            continue;
+          } else if (a._chatUntil && now >= a._chatUntil) {
+            a._chatUntil = 0;
+            if (!a.goingHome) a.bubble = '';
+          }
+          if (a._chatCd && now < a._chatCd) continue;
+          for (let j = i + 1; j < worldNPCActors.length; j++) {
+            const b = worldNPCActors[j];
+            if (b.insideHome || b.goingHome || (b._chatUntil && now < b._chatUntil) || (b._chatCd && now < b._chatCd)) continue;
+            if (Math.hypot(a.x - b.x, a.y - b.y) < 48 && Math.random() < 0.018) {
+              const pairKey = [a.nid, b.nid].sort().join('|');
+              const lines = V39_PAIR_CHATS[pairKey] || V39_GEN_CHATS[Math.floor(Math.random() * V39_GEN_CHATS.length)];
+              a.bubble = lines[0]; b.bubble = lines[1];
+              a.dir = (b.x >= a.x) ? 'right' : 'left';
+              b.dir = (a.x >= b.x) ? 'right' : 'left';
+              a._chatUntil = now + 3600; b._chatUntil = now + 3600;
+              a._chatCd = now + 18000; b._chatCd = now + 18000;
+              a.pauseAt = 3.6; b.pauseAt = 3.6;
+              break;
+            }
+          }
+        }
+      }
+    };
+  }
+})();
+
+// 2. La Plaza Night Rest & Progressive Exit (22:30+)
+(function installV39PlazaHook() {
+  if (typeof stepPlazaWorld === 'function' && !window._v39PlazaWrapped) {
+    window._v39PlazaWrapped = true;
+    const origPlazaStep = stepPlazaWorld;
+    stepPlazaWorld = function(ts) {
+      origPlazaStep(ts);
+      const actorsEl = document.getElementById('plaza-ow-actors');
+      if (!actorsEl) return;
+      const nightRest = isNeighborNightRest();
+      const goingHome = isNeighborGoingHome();
+      actorsEl.querySelectorAll('.plaza-ow-actor[data-nid]').forEach(el => {
+        const nid = el.dataset.nid;
+        if (!nid || isPartnerOrSpouse(nid)) return;
+        if (nightRest) {
+          el.style.display = 'none';
+        } else if (goingHome) {
+          el.style.display = 'flex';
+          const curX = parseFloat(el.style.left) || 450;
+          const curY = parseFloat(el.style.top) || 420;
+          const dx = 450 - curX, dy = 800 - curY;
+          const d = Math.hypot(dx, dy);
+          if (d < 22) {
+            el.style.display = 'none';
+          } else {
+            el.style.left = (curX + (dx / d) * 1.1) + 'px';
+            el.style.top = (curY + (dy / d) * 1.1) + 'px';
+            const bub = el.querySelector('.speech-bubble');
+            if (bub) bub.textContent = '🌙 Yendo a dormir…';
+          }
+        } else {
+          el.style.display = 'flex';
+        }
+      });
+    };
+  }
+})();
+
+// 3. Live Status Badges in Neighbor Profile & ParaChat List
+(function installV39StatusBadges() {
+  if (typeof openNeighborProfile === 'function' && !window._v39ProfileWrapped) {
+    window._v39ProfileWrapped = true;
+    const origProfile = openNeighborProfile;
+    openNeighborProfile = function(nid) {
+      origProfile(nid);
+      const st = getNeighborLiveStatus(nid);
+      const mb = document.getElementById('modal-box');
+      if (mb && st) {
+        const head = mb.querySelector('.profile-head');
+        if (head && !head.querySelector('.nb-live-status')) {
+          const badge = document.createElement('div');
+          badge.style.marginTop = '4px';
+          badge.innerHTML = `<span class="nb-live-status ${st.cls}">${st.icon} ${st.text}</span>`;
+          const infoCol = head.children[1] || head;
+          infoCol.appendChild(badge);
+        }
+      }
+    };
+  }
+  if (typeof renderPhone === 'function' && !window._v39PhoneWrapped) {
+    window._v39PhoneWrapped = true;
+    const origPhone = renderPhone;
+    renderPhone = function() {
+      origPhone();
+      if (activePhoneApp !== 'chat' || activeChatId) return;
+      const body = document.getElementById('phone-body');
+      if (!body) return;
+      body.querySelectorAll('.chat-item[data-cid]').forEach(el => {
+        const cid = el.dataset.cid;
+        if (!NEIGHBORS[cid] || el.querySelector('.nb-live-status')) return;
+        const st = getNeighborLiveStatus(cid);
+        const span = document.createElement('span');
+        span.className = `nb-live-status ${st.cls}`;
+        span.style.marginLeft = 'auto';
+        span.textContent = `${st.icon} ${st.text}`;
+        el.appendChild(span);
+      });
+    };
+  }
+})();
+
+// 4. Connect Social Micro-Animations (bounce / love / angry) to runLiveSocialScene
+(function installV39SocialAnimHook() {
+  if (typeof runLiveSocialScene === 'function' && !window._v39SocialAnimWrapped) {
+    window._v39SocialAnimWrapped = true;
+    const origSocial = runLiveSocialScene;
+    runLiveSocialScene = function(nid, actionKey, ctx = 'auto') {
+      const res = origSocial(nid, actionKey, ctx);
+      const cls = (actionKey === 'argue' || actionKey === 'fight')
+        ? 'v39-anim-angry'
+        : ((actionKey === 'flirt' || actionKey === 'hug' || actionKey === 'kiss') ? 'v39-anim-love' : 'v39-anim-bounce');
+      const targets = [
+        document.querySelector(`.entity.visitor[data-nid="${nid}"]`),
+        document.getElementById('wnpc-' + nid),
+        document.getElementById('room-para-actor'),
+        document.getElementById('wplayer-actor')
+      ].filter(Boolean);
+      targets.forEach(el => {
+        el.classList.remove('v39-anim-bounce', 'v39-anim-angry', 'v39-anim-love');
+        void el.offsetWidth;
+        el.classList.add(cls);
+        setTimeout(() => el.classList.remove(cls), 1150);
+      });
+      if (window._v39HostState && window._v39HostState[nid]) {
+        window._v39HostState[nid].pose = 'standing';
+        window._v39HostState[nid].pauseUntil = performance.now() + 6000;
+      }
+      return res;
+    };
+  }
+})();
+
+// 5. Autonomous Indoor Life for Neighbors (Host + Roommate in neighbor house, Visitor in player house)
+const V39_FURN_BUBBLES = {
+  sofa:'📖 Leyendo un rato', sofa_cloud:'😌 Qué cómodo está esto', sofa_chester:'📺 Mirando una serie',
+  armchair_cozy:'📖 Leyendo', lux_sofa:'📺 Maratoneando', pc:'💻 En la PC',
+  ex_mika:'🎮 Jugando a la Play', arcade:'🕹️ Rompiendo el récord',
+  kitchen:'🍳 Cocinando algo rico', ex_dora:'🧁 Horneando budín',
+  ex_mateo:'☕ Preparando café', pro_cafe:'☕ Haciendo espresso',
+  guitar:'🎸 Tocando un tema', ex_rocio:'🎶 Escuchando música',
+  art_easel:'🎨 Pintando un cuadro', rack:'👗 Probando looks', mirror:'✨ Checando el look',
+  plant:'🪴 Regando la monstera', bookshelf:'📚 Buscando un libro',
+  dining_table:'🍽️ Picando algo rico', bed:'😌 Descansando un poco'
+};
+const V39_SIT_IDS = new Set(['sofa','sofa_cloud','sofa_chester','armchair_cozy','lux_sofa','pc','ex_tomi','patio_bench']);
+
+function v39MoveIndoorActor(nid, furnList) {
+  const nb = NEIGHBORS[nid];
+  if (!nb || !furnList || !furnList.length) return;
+  const prev = window._v39HostState[nid];
+  if (prev && prev.pauseUntil && performance.now() < prev.pauseUntil) return;
+
+  const pickF = furnList[Math.floor(Math.random() * furnList.length)];
+  const { cols, rows } = getActiveGridDims();
+  const nx = clamp(pickF.x, 0, cols - 1);
+  const ny = clamp(pickF.y, 0, rows - 1);
+  const isSit = V39_SIT_IDS.has(pickF.id);
+  const bubble = V39_FURN_BUBBLES[pickF.id] || '✨ Dando una vuelta por casa';
+  const dir = prev ? (nx > prev.x ? 'right' : (nx < prev.x ? 'left' : 'down')) : 'down';
+
+  window._v39HostState[nid] = { x: nx, y: ny, pose: isSit ? 'sitting' : 'standing', bubble, dir, pauseUntil: 0 };
+
+  const el = document.querySelector(`.entity.visitor[data-nid="${nid}"]`);
+  if (el) {
+    el.style.transition = 'left 0.85s ease, top 0.85s ease';
+    el.style.left = ((nx + 0.5) / cols) * 100 + '%';
+    el.style.top = getRoomRowY(ny, rows) + '%';
+    let bub = el.querySelector('.speech-bubble');
+    if (!bub) {
+      bub = document.createElement('div');
+      bub.className = 'speech-bubble';
+      el.prepend(bub);
+    }
+    bub.textContent = bubble;
+    const svgBox = el.querySelector('.room-npc-svg') || el;
+    const oldSvg = svgBox.querySelector('svg');
+    if (oldSvg) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = renderParaSVG({ ...nb, dir, pose: isSit ? 'sitting' : 'standing' }, 40);
+      if (tmp.firstElementChild) oldSvg.replaceWith(tmp.firstElementChild);
+    }
+  }
+}
+
+function v39TickIndoorLife() {
+  if (!state || !state.created || currentTab !== 'home' || modalOpen || decorateMode) return;
+  if (visitingHouseId === 'la_plaza' || visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2') return;
+  if (window._mpSocialLock && performance.now() < (window._mpSocialLock.until || 0)) return;
+
+  if (visitingHouseId && NEIGHBORS[visitingHouseId]) {
+    const nb = NEIGHBORS[visitingHouseId];
+    const furns = nb.interiorFurn || [];
+    if (visitingHouseId === 'silvia' || visitingHouseId === 'elio') {
+      v39MoveIndoorActor('silvia', furns);
+      setTimeout(() => v39MoveIndoorActor('elio', furns), 900);
+    } else {
+      v39MoveIndoorActor(visitingHouseId, furns);
+    }
+    return;
+  }
+
+  if (!visitingHouseId && state.visitor && NEIGHBORS[state.visitor.id]) {
+    const furns = state.furniture || [];
+    if (furns.length && Math.random() < 0.8) {
+      const pickF = furns[Math.floor(Math.random() * furns.length)];
+      const { cols, rows } = getActiveGridDims();
+      state.visitor.x = clamp(pickF.x, 0, cols - 1);
+      state.visitor.y = clamp(pickF.y, 0, rows - 1);
+      state.visitor.moodText = V39_FURN_BUBBLES[pickF.id] || '🏡 ¡Qué linda tu casa!';
+      renderEntities();
+    }
+    return;
+  }
+
+  const h = state.clock ? state.clock.hour : 12;
+  if (!visitingHouseId && !state.visitor && h >= 10 && h < 20 && state._lastDoorbellDay !== state.day) {
+    if (Math.random() < 0.12) {
+      const friends = Object.keys(NEIGHBORS).filter(nid => (state.relations?.[nid]?.score || 0) >= 30 && !isPartnerOrSpouse(nid));
+      if (friends.length && typeof enqueueNotification === 'function') {
+        const nid = friends[Math.floor(Math.random() * friends.length)];
+        const nb = NEIGHBORS[nid];
+        state._lastDoorbellDay = state.day;
+        const gifts = {
+          dora: 'Te trajo un budín tibio recién salido del horno 🍋',
+          mateo: 'Pasó con el termo a saludar y charlar un rato ☕',
+          silvia: 'Vino a chusmear tu look y traerte buena onda 👗',
+          mika: 'Salió de Aluar y pasó a saludar con Sid y Polo 🌭',
+          ricky: 'Pasó por la cuadra con Bruce a saludar 🧉🐕'
+        };
+        const msg = gifts[nid] || 'Pasó por tu casa a saludarte y charlar un rato 🌸';
+        enqueueNotification({
+          priority: 2,
+          badge: '🔔 ¡Tocaron el timbre!',
+          badgeCls: 'social',
+          icon: '🔔',
+          actorId: nid,
+          title: `¡${nb.name} está en tu puerta!`,
+          text: msg,
+          choices: [
+            {
+              label: '🚪 Abrirle',
+              run: () => {
+                state.visitor = { id: nid, x: 3, y: 2, moodText: `¡Hola ${state.para.name}! ${msg}` };
+                markNeighborActivity(nid, 'visit');
+                changeRel(nid, 4);
+                sfx.happy();
+                renderEntities();
+                saveState();
+                toast(`🚪 ¡${nb.name} entró de visita! (+4 amistad)`);
+              }
+            },
+            { label: '🙅 Ahora no', run: () => toast(`🔔 Le avisaste a ${nb.name} que después se ven`) }
+          ]
+        });
+      }
+    }
+  }
+}
+
+if (window._v39IndoorTimer) clearInterval(window._v39IndoorTimer);
+window._v39IndoorTimer = setInterval(v39TickIndoorLife, 4200);
+
+
+/* =========================================================
+   MINI PARA V.39.2 — AVISO NOCTURNO EN MAPA Y PLAZA
+   ========================================================= */
+function v39_2SyncNightBanners() {
+  const isNight = (typeof isNeighborNightRest === 'function') && isNeighborNightRest();
+  const hasPartner = !!(state && state.romance && (state.romance.datingId || state.romance.marriedTo));
+  const msg = hasPartner
+    ? '🌙 Noche (23–06h) · Vecinos durmiendo (tu pareja sigue disponible)'
+    : '🌙 Noche tranquila (23:00–06:00) · Los vecinos están durmiendo';
+
+  const vp = document.querySelector('#open-world-card .open-world-viewport');
+  if (vp) {
+    let b = vp.querySelector('.v39-night-banner');
+    if (isNight) {
+      if (!b) {
+        b = document.createElement('div');
+        b.className = 'v39-night-banner';
+        vp.appendChild(b);
+      }
+      b.textContent = msg;
+    } else if (b) {
+      b.remove();
+    }
+  }
+
+  const pvp = document.querySelector('.plaza-ow-viewport');
+  if (pvp) {
+    let pb = pvp.querySelector('.v39-night-banner');
+    if (isNight) {
+      if (!pb) {
+        pb = document.createElement('div');
+        pb.className = 'v39-night-banner';
+        pb.style.top = '34px';
+        pvp.appendChild(pb);
+      }
+      pb.textContent = msg;
+    } else if (pb) {
+      pb.remove();
+    }
+  }
+}
+
+if (typeof switchTab === 'function' && !window._v39_2SwitchTabWrapped) {
+  window._v39_2SwitchTabWrapped = true;
+  const origSwitchTab = switchTab;
+  switchTab = function(tab, isDeco=false) {
+    origSwitchTab(tab, isDeco);
+    if (tab === 'hood' && typeof isNeighborNightRest === 'function' && isNeighborNightRest()) {
+      toast('🌙 Los vecinos están durmiendo (23:00–06:00). Las calles están tranquilas.');
+    }
+    setTimeout(v39_2SyncNightBanners, 120);
+  };
+}
+
+if (window._v39_2BannerTimer) clearInterval(window._v39_2BannerTimer);
+window._v39_2BannerTimer = setInterval(v39_2SyncNightBanners, 1500);
+setTimeout(v39_2SyncNightBanners, 300);
+
 </script>
 </body>
 </html>
