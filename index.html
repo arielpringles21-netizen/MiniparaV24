@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.40.8 — Postal de Amanecer Cozy, Veterinaria Boutique & Encargos de Silvia</title>
+<title>Mini Para V.40.11 — Testigos Dinámicos por Lugar & Estación en Historias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -4862,6 +4862,107 @@
   .morning-postcard.seas-autumn { --mp-tint: #fce9da; --mp-btn: #f3c49f; --mp-sec: #f8e3ca; }
   .morning-postcard.seas-winter { --mp-tint: #e8f1fb; --mp-btn: #c9dff5; --mp-sec: #ece4f9; }
 
+  /* V.40.9 — INVESTIGACIÓN CRÍPTICA DE HISTORIAS DE PERSONAJES */
+  .v409-clue-slot {
+    background: #fffdf9; border: 1.8px solid var(--ink); border-radius: 13px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;
+    white-space: normal; overflow-wrap: break-word; word-break: break-word;
+  }
+  .v409-clue-slot.locked {
+    background: #f5eff4; border-style: dashed; border-color: rgba(92,50,66,0.45);
+  }
+  .v409-clue-slot.unlocked {
+    background: linear-gradient(135deg, #fffaf0 0%, #f5ecfc 100%);
+    border-left: 5px solid #8c6bb1;
+  }
+  .v409-clue-quote {
+    font-size: 11.2px; font-weight: 800; font-style: italic;
+    color: var(--ink); line-height: 1.38;
+  }
+  .v409-witness-banner {
+    background: linear-gradient(135deg, #f3e8fc 0%, #fff4cc 100%);
+    border: 2px solid #8c6bb1; border-radius: 14px;
+    padding: 8px 10px; margin-bottom: 8px;
+    display: flex; flex-direction: column; gap: 5px;
+    white-space: normal; overflow-wrap: break-word;
+  }
+
+  /* V.40.10 — FESTIVAL LIMPIO EN SVG + AVISO INTUITIVO DE INVESTIGACIÓN */
+  .v40f3-plaza-spot.is-kiosk,
+  .v40f3-plaza-spot.is-post {
+    animation: none !important;
+    transform: translate(-50%, -75%);
+    z-index: 620;
+    transition: transform .13s ease;
+  }
+  .v40f3-plaza-spot.is-kiosk:active,
+  .v40f3-plaza-spot.is-post:active {
+    transform: translate(-50%, -75%) scale(0.94);
+  }
+  .v40f3-plaza-spot.is-kiosk svg,
+  .v40f3-plaza-spot.is-post svg {
+    filter: drop-shadow(0 3px 2px rgba(59, 35, 44, 0.22));
+    display: block;
+  }
+  .v4010-hint-pill {
+    position: absolute;
+    left: 12px; right: 12px; bottom: 72px;
+    z-index: 86;
+    background: linear-gradient(135deg, #fffaf2 0%, #f5ecfc 100%);
+    border: 2px solid #7d5662;
+    border-radius: 18px;
+    padding: 9px 11px;
+    box-shadow: 0 8px 20px rgba(59, 35, 44, 0.22), 0 3px 0 rgba(125, 86, 98, 0.2);
+    display: flex; align-items: center; gap: 9px;
+    animation: notifSlideIn .24s cubic-bezier(.2,.9,.3,1);
+  }
+  .v4010-hint-ico {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background: #ece0f9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .v4010-hint-body {
+    flex: 1; min-width: 0; line-height: 1.3;
+    white-space: normal; overflow-wrap: break-word;
+  }
+  .v4010-hint-body b {
+    display: block; font-size: 11.4px; font-weight: 900; color: #52333f;
+  }
+  .v4010-hint-body small {
+    display: block; font-size: 10.4px; font-weight: 800; color: #7a5765; margin-top: 1px;
+  }
+  .v4010-hint-acts {
+    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .v4010-hint-btn {
+    border: none; border-radius: 999px;
+    background: #e3d2f7; color: #4c2d6e;
+    padding: 5px 9px; font-size: 10.2px; font-weight: 900; cursor: pointer;
+    white-space: nowrap;
+  }
+  .v4010-hint-btn:active { transform: scale(0.95); }
+  .v4010-hint-x {
+    border: none; border-radius: 50%; width: 22px; height: 22px;
+    background: rgba(125,86,98,0.14); color: #5c3242;
+    font-size: 13px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .v4010-flow-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 2px 0 4px;
+  }
+  .v4010-flow-step {
+    border-radius: 9px; padding: 3px 2px; text-align: center;
+    font-size: 9.2px; font-weight: 900; line-height: 1.15;
+    background: #f4ecf2; color: #8c6b78; border: 1.3px solid rgba(92,50,66,0.22);
+  }
+  .v4010-flow-step.done {
+    background: #dff5e4; color: #24683b; border-color: #6aa380;
+  }
+  .v4010-flow-step.now {
+    background: #fff1bf; color: #6e4a0c; border-color: #c78b1c;
+  }
+
 </style>
 </head>
 <body>
@@ -4883,7 +4984,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨💌🌅 Mini Para · V.40.8</div>
+    <div class="start-badge">✨🕵️🌳 Mini Para · V.40.11</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -5811,6 +5912,42 @@ const PERSONALITY_DATE_WALK_DB = {
           { label:'🔔 Prometer ir a tocarle el timbre diez veces mañana',        pts:-7,you:'¡Mañana a las 8 AM te toco el timbre para charlar! 🔔', partner:'Te juro que pongo llave y me voy a Córdoba 😠🚪' }
         ]
       }
+    ]
+  },
+  silvia: {
+    walk: [
+      { label:'👗 Recorrer las vidrieras del Centro comentando tendencias y looks', rel:11, react:'¡Ay corazón, tenés un ojo increíble para la moda! Después pasá por el Showroom 💕👗' },
+      { label:'🎬 Caminar charlando de novelas de Pablo Echarri y si ya almorzaste', rel:9, react:'¡OBVIOOO! Pablo Echarri es lo más grande 😍 Y prometeme que hoy cenás bien eh ✨' },
+      { label:'🏃 Apurar la caminata sin mirar ninguna vidriera', rel:2, react:'Ay qué apurada estás hoy, ¡ni te dejaste abrigar bien! 😅' }
+    ],
+    dateRounds: [
+      { prompt:'Ronda 1 · Merienda con Silvia', choices:[
+        { label:'🥐 Café con leche y medialunas dulces', pts:8, you:'Un café calentito y medialunas, Nico ☕', partner:'¡Qué rico corazón! ¿Ya comiste bien hoy? 💕', barista:'¡Sale mesa dulce enseguida!' }
+      ]},
+      { prompt:'Ronda 2 · Charla con Silvia', choices:[
+        { label:'👗 Hablar de colecciones y series de Pablo Echarri', pts:10, you:'¿Qué novela de Pablo Echarri recomendás hoy? 🎬', partner:'¡Ay me muero, podríamos hablar horas! 😍' }
+      ]},
+      { prompt:'Ronda 3 · Despedida', choices:[
+        { label:'🤗 Abrazo cariñoso de vecinas', pts:8, you:'¡Gracias por la charla, Silvia! 💖', partner:'¡Cuidate y abrigáte que refresca! 💕' }
+      ]}
+    ]
+  },
+  elio: {
+    walk: [
+      { label:'🧉 Caminar tranqui por el pasaje compartiendo mates y buena onda', rel:11, react:'👍🧉😄✨ ¡Elio levantó los dos pulgares súper contento!' },
+      { label:'🏭 Preguntarle cómo estuvo el turno en Aluar y charlar de carpintería', rel:9, react:'🏭🔧🪵👍🔥 (Elio te mostró orgulloso un boceto dibujado con emojis)' },
+      { label:'📢 Quejarse sin parar durante toda la vuelta', rel:2, react:'😅🙈🤷‍♂️ (Elio hizo gesto de calma y te cebó un mate)' }
+    ],
+    dateRounds: [
+      { prompt:'Ronda 1 · Parada con Elio', choices:[
+        { label:'🧉 Agua caliente para mate y empanadas', pts:8, you:'¡Nico, empanadas y termo para Elio! 🧉🥟', partner:'👍👍🥟🔥😄', barista:'¡Marchando pedido bien argento!' }
+      ]},
+      { prompt:'Ronda 2 · Charla con Elio', choices:[
+        { label:'🔧 Hablar de talleres, Aluar y proyectos en casa', pts:10, you:'¿Cómo viene el nuevo proyecto de madera? 🪵', partner:'🪵🔨✨👌💪' }
+      ]},
+      { prompt:'Ronda 3 · Despedida', choices:[
+        { label:'🤝 Chocar puños buena onda', pts:8, you:'¡Un lujo caminar con vos, Elio! 👍', partner:'🤝😄🧉👋✨' }
+      ]}
     ]
   },
   tomi: {
@@ -17029,21 +17166,43 @@ function renderEntities() {
         `;
       }
       layer.appendChild(hud);
+    } else if (typeof v4011GetCafeDailyCustomer === 'function') {
+      const custNid = v4011GetCafeDailyCustomer();
+      const custNb = custNid ? NEIGHBORS[custNid] : null;
+      if (custNb) {
+        const hasClue = typeof v40ArcIsPendingWitness === 'function' && v40ArcIsPendingWitness(custNb.id);
+        const cEl = document.createElement('div');
+        cEl.className = 'entity visitor';
+        Object.assign(cEl.style, posStyle(1.2, 2.7));
+        cEl.dataset.act = 'openSimsRadial';
+        cEl.dataset.ctx = 'room';
+        cEl.dataset.nid = custNb.id;
+        cEl.innerHTML = `<div class="speech-bubble">${hasClue ? '🔎 ' : '☕ '}¡Qué rico el café de Nico hoy!</div><div class="room-npc-svg">${renderParaSVG(custNb, 39)}</div>`;
+        layer.appendChild(cEl);
+      }
     }
   } else if (isCafeF2) {
-    const f2PoolNids = ['tomi', 'bruno', 'milo', 'ricky'].filter(id => NEIGHBORS[id]);
-    const hostNid = f2PoolNids[(state.day || 1) % f2PoolNids.length] || 'tomi';
-    const hostNb = NEIGHBORS[hostNid];
-    if (hostNb) {
+    const f2Nids = typeof v4011GetCafeF2Neighbors === 'function'
+      ? v4011GetCafeF2Neighbors()
+      : [['tomi', 'bruno', 'milo', 'ricky'][(state.day || 1) % 4]];
+    const f2Coords = [[4.2, 2.1], [1.5, 4.1]];
+    f2Nids.forEach((fnid, idx) => {
+      const nb = NEIGHBORS[fnid];
+      if (!nb) return;
+      const hasClue = typeof v40ArcIsPendingWitness === 'function' && v40ArcIsPendingWitness(nb.id);
       const hEl = document.createElement('div');
       hEl.className = 'entity visitor';
-      Object.assign(hEl.style, posStyle(4.2, 2.1));
+      const pt = f2Coords[idx] || [4.2, 2.1];
+      Object.assign(hEl.style, posStyle(pt[0], pt[1]));
       hEl.dataset.act = 'openSimsRadial';
       hEl.dataset.ctx = 'room';
-      hEl.dataset.nid = hostNb.id;
-      hEl.innerHTML = `<div class="speech-bubble">🎱 ¿Sale un Pool o unos Dardos? 🎯</div><div class="room-npc-svg">${renderParaSVG(hostNb, 40)}</div>`;
+      hEl.dataset.nid = nb.id;
+      const msg = idx === 0
+        ? (hasClue ? '🔎 🎱 ¿Sale un Pool o buscás algo?' : '🎱 ¿Sale un Pool o unos Dardos? 🎯')
+        : (hasClue ? '🔎 🎳 ¡Qué buena ronda en el 2° Piso!' : '🎳 ¡Aguante el lounge del 2° Piso!');
+      hEl.innerHTML = `<div class="speech-bubble">${msg}</div><div class="room-npc-svg">${renderParaSVG(nb, 40)}</div>`;
       layer.appendChild(hEl);
-    }
+    });
   } else if (isVet) {
     // 1. Dra. Clara en el consultorio
     const docEl = document.createElement('div');
@@ -17073,8 +17232,9 @@ function renderEntities() {
     pup2.innerHTML = `${renderPetSVG({ type:'cat', breed:'cat', colorVariant:'peach', dir:'left', walkFrame:0 }, 29)}`;
     layer.appendChild(pup2);
 
-    // 3. Vecino de visita con su mascota en sala de espera (rota por día)
-    const isRickyDay = ((state.day || 1) % 2) === 0;
+    // 3. Vecino de visita con su mascota en sala de espera (rota por día; si la historia de Ricky está activa hoy, viene Mika para dar pistas)
+    const _rickyArcActive = typeof v40ArcEnsureStepState === 'function' && (() => { const _i = v40ArcEnsureStepState('ricky'); return !!(_i && _i.st.s1Active && !_i.st.s1Found && _i.st.step === 0); })();
+    const isRickyDay = (((state.day || 1) % 2) === 0) && !_rickyArcActive;
     const waitNid = isRickyDay ? 'ricky' : 'mika';
     const waitNb = NEIGHBORS[waitNid];
     if (waitNb) {
@@ -17206,8 +17366,27 @@ function renderEntities() {
         : '¡Bienvenido a mi casa!';
       const hostBubTxt = (hSt && hSt.walking) ? '' : (hSt?.bubble || hostGreeting);
       hostEl.classList.toggle('walking', !!(hSt && hSt.walking));
-      hostEl.innerHTML = `${hostBubTxt ? `<div class="speech-bubble">${escapeHtml(hostBubTxt)}</div>` : ''}<div class="room-npc-svg">${renderParaSVG({ ...nb, dir: hSt?.dir || 'down', walkFrame: hSt?.walkFrame || 0, pose: hSt?.pose || 'standing' }, 40)}</div>`;
+      const _hostClue = typeof v40ArcIsPendingWitness === 'function' && v40ArcIsPendingWitness(nb.id);
+      const _hostBubFinal = hostBubTxt ? (_hostClue ? `🔎 ${hostBubTxt}` : hostBubTxt) : (_hostClue ? '🔎 ¡Preguntame!' : '');
+      hostEl.innerHTML = `${_hostBubFinal ? `<div class="speech-bubble">${escapeHtml(_hostBubFinal)}</div>` : ''}<div class="room-npc-svg">${renderParaSVG({ ...nb, dir: hSt?.dir || 'down', walkFrame: hSt?.walkFrame || 0, pose: hSt?.pose || 'standing' }, 40)}</div>`;
       layer.appendChild(hostEl);
+      if (typeof v4011GetHouseDailyGuest === 'function') {
+        const guestNid = v4011GetHouseDailyGuest(visitingHouseId);
+        const guestNb = guestNid ? NEIGHBORS[guestNid] : null;
+        if (guestNb) {
+          const gClue = typeof v40ArcIsPendingWitness === 'function' && v40ArcIsPendingWitness(guestNb.id);
+          const gEl = document.createElement('div');
+          gEl.className = 'entity visitor';
+          const gx = (hPos.x >= 3) ? 1.4 : 4.2;
+          const gy = (hPos.y >= 3) ? 1.8 : 3.6;
+          Object.assign(gEl.style, posStyle(gx, gy));
+          gEl.dataset.act = 'openSimsRadial';
+          gEl.dataset.ctx = 'room';
+          gEl.dataset.nid = guestNb.id;
+          gEl.innerHTML = `<div class="speech-bubble">${gClue ? '🔎 ' : '🧉 '}¡Pasé a visitar a ${escapeHtml(nb.name)}!</div><div class="room-npc-svg">${renderParaSVG(guestNb, 39)}</div>`;
+          layer.appendChild(gEl);
+        }
+      }
       if (visitingHouseId === 'ricky') {
         const bPos = (nbLay.pets && nbLay.pets[0]) || { x: 3, y: 5 };
         const bruceEl = document.createElement('div');
@@ -24613,7 +24792,16 @@ function openNeighborProfile(nid, tab = null) {
            <span style="font-size:9.2px;color:var(--muted);">Preguntale en 💬 Amistoso</span>
          </div>`;
 
+    const walkedToday = r.lastWalkDay === state.day;
+    const quickSocialRow = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+        <button class="n-btn" style="padding:7px 8px;background:${walkedToday ? '#e6f4ea' : 'var(--butter)'};" data-act="startWalk" data-nid="${nid}">${walkedToday ? '✅ Paseo hoy listo' : '🚶 Salir de paseo'}</button>
+        <button class="n-btn" style="padding:7px 8px;background:var(--sky);" data-act="openSimsRadial" data-ctx="profile" data-nid="${nid}">💬 Interactuar</button>
+      </div>`;
+    const witnessCardHtml = typeof v40ArcRenderWitnessProfileBanner === 'function' ? v40ArcRenderWitnessProfileBanner(nid) : '';
     tabBody = `
+      ${witnessCardHtml}
+      ${quickSocialRow}
       ${typeof v40f4RenderNeighborArcCardHtml === 'function' ? v40f4RenderNeighborArcCardHtml(nid) : ''}
       ${gateHtml}
       ${romanceBlock}
@@ -27882,8 +28070,57 @@ function openInfoModal(tab = null) {
   if (tab === 'news' || tab === 'guide') activeInfoTab = tab;
 
   const newsHtml = `
+    <div style="background:linear-gradient(135deg,#f3e8fc,#dff5e4,#fff4cc,#ffe9f0);border:2.2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🆕🕵️🌳 Actualización V.40.11 · Testigos Dinámicos Reales en Cada Lugar</b>
+      <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;line-height:1.38;">
+        ¡Ahora las pistas de las <b>📖 Historias de Vecinos</b> se adaptan a <b>quién esté realmente en el lugar</b> en ese momento y estación! Ya no te manda a buscar testigos que no están ahí.
+      </div>
+    </div>
+
+    <div class="info-sec">
+      <h4>🕵️ Testigos Dinámicos por Lugar y Estación <span class="info-badge-new">V.40.11</span></h4>
+      <ul>
+        <li><b>🌳 Varía según quién esté presente:</b> si la historia te lleva a <b>La Plaza</b>, las pistas 2 y 3 te las dan los vecinos de la estación actual (Primavera: Alma/Bruno · Verano: Mila/Alma · Otoño: Tomi/Rocío · Invierno: Ricky/Silvia) y <b>Don Alberto</b>.</li>
+        <li><b>☕🏥🏠 Todos los lugares con testigos vivos:</b> ahora <b>Nico el Barista</b> (junto a un cliente diario en Central Perk), la <b>Dra. Clara</b> (y el vecino en espera en Veterinaria), los vecinos del <b>2° Piso</b> y el dueño + visita de cada casa pueden darte las pistas ahí mismo.</li>
+        <li><b>🔒 Cero spoilers en la Libreta y Vecinos:</b> ya no te revela de entrada el nombre del testigo ni dónde está el objeto; al entrar al lugar correcto te avisa de forma intuitiva para que charles con 2 personas distintas del lugar y hagas aparecer el objeto.</li>
+      </ul>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#dff5e4,#fff4cc,#f3e8fc,#ffe9f0);border:2.2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🎪🔎 Actualización V.40.10 · Festival Limpio en La Plaza &amp; Pistas Más Intuitivas</b>
+      <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;line-height:1.38;">
+        Limpiamos el exceso de emojis flotantes del Festival en <b>🌳 La Plaza</b> y sumamos avisos intuitivos de detective al entrar a cada lugar para que investigar las historias de tus vecinos se entienda al instante.
+      </div>
+    </div>
+
+    <div class="info-sec">
+      <h4>🎪 Festival Limpio + Investigación Intuitiva <span class="info-badge-new">V.40.10</span></h4>
+      <ul>
+        <li><b>🎪 Una sola Carpa de Festival en SVG:</b> el Día 7 ya no aparecen 3 globos flotantes con emojis encimados en La Plaza; ahora hay un único <b>Kiosco de Festival ilustrado</b> que abre todos los puestos y la tienda de tickets.</li>
+        <li><b>🎀 Postes discretos sin doble barra:</b> en la preparación (Días 4–6) se ven postes de madera con banderín pastel en vez de círculos rebotando, y el estado del festival va integrado en la barra superior de La Plaza.</li>
+        <li><b>🕵️ Avisos intuitivos al entrar a cada lugar:</b> si acertás el lugar de una historia pero todavía te faltan pistas, aparece un aviso cálido (<i>«¿Estarás en el lugar correcto? Buscá primero a quien te dé la siguiente pista»</i>) con acceso a tu libreta; si ya reuniste las 3/3 pistas te confirma que el objeto ya brilla ahí, y los testigos pendientes muestran un <b>🔎</b> discreto.</li>
+        <li><b>📍 Coordenadas corregidas en La Plaza:</b> el manuscrito de <b>Mateo</b> ahora aparece al costado despejado de la Fuente (no tapado encima) y el rollo de <b>Alma</b> justo al pie del puente del estanque.</li>
+      </ul>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#f3e8fc,#fff4cc,#dff5e4,#ffe9f0);border:2.2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🔎🚶 Actualización V.40.9 · Historias con Pistas Crípticas &amp; Paseo para Todos</b>
+      <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;line-height:1.38;">
+        ¡Las <b>📖 Historias de los Vecinos</b> ahora son un verdadero misterio! Reuní <b>3 pistas crípticas</b> charlando con testigos para que el objeto aparezca y deducí en qué casa, local o rincón del mapa se esconde. Además restauramos <b>🚶 Pasear</b> para todos los vecinos.
+      </div>
+    </div>
+
+    <div class="info-sec">
+      <h4>🔎 Historias Crípticas + Corrección de Paseo y Bugs <span class="info-badge-new">V.40.9</span></h4>
+      <ul>
+        <li><b>🕵️ Investigación en 3 pistas (sin GPS):</b> en el Paso 1 de las 11 historias de vecinos, el objeto escondido <b>no aparece hasta que descubrís las 3 pistas</b>. Empezá la investigación, buscá a los 2 testigos en el barrio o sus perfiles y descifrá sus acertijos para saber a qué casa, Central Perk (PB o 2°P), <b>Veterinaria</b>, <b>La Plaza</b> o esquina del mapa ir.</li>
+        <li><b>🚶 Botón «Pasear» restaurado para todos:</b> ahora <b>🚶 Pasear</b> aparece dentro de <b>💬 Amistoso</b> en el menú radial y directamente en el perfil de <b>todos</b> los vecinos (incluidos Mateo, Tomi, Mila, Alma y Bruno) para destrabar el nivel Amigo (30+) sin trabas.</li>
+        <li><b>🔧 Correcciones extra:</b> paseos con diálogos propios para <b>Silvia y Elio</b>, toques protegidos sobre pines dentro de <b>La Plaza</b>, y objetos de historias compatibles adentro de la <b>🏥 Veterinaria Brisa</b>.</li>
+      </ul>
+    </div>
+
     <div style="background:linear-gradient(135deg,#ffe9f0,#fff4d2,#dff5e4,#efe4f9);border:2.2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
-      <b style="font-size:13.2px;">🆕💌🌅 Actualización V.40.8 · Postal de Amanecer Ilustrada y Cozy</b>
+      <b style="font-size:13.2px;">💌🌅 Actualización V.40.8 · Postal de Amanecer Ilustrada y Cozy</b>
       <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;line-height:1.38;">
         Rediseñamos el inicio de cada nuevo día como una <b>💌 Postal de Amanecer centrada</b> con cielito ilustrado del barrio según la estación y el clima, hoja de libreta crema sin cajitas pesadas y cameo de tu mascota o mate humeante.
       </div>
@@ -40800,7 +41037,13 @@ function updatePlazaDom() {
   const pill = document.getElementById('plaza-sector-pill');
   if (pill) {
     const s = getCurrentSeason();
-    pill.textContent = `${s.icon} LA PLAZA · ${s.name.toUpperCase()} · ${getPlazaSectorLabel(plazaPos.x, plazaPos.y)}`;
+    let extra = '';
+    if (typeof v40f3EnsureFestState === 'function' && !(typeof isNeighborNightRest === 'function' && isNeighborNightRest())) {
+      const fv = v40f3EnsureFestState();
+      if (s.dayInSeason === 7) extra = ` · 🎪 Festival (${fv.during.mood || 0}%)`;
+      else if (s.dayInSeason >= 4 && !fv.prep.garlands.every(Boolean)) extra = ` · 🎀 Prep. (${fv.prep.garlands.filter(Boolean).length}/3)`;
+    }
+    pill.textContent = `${s.icon} LA PLAZA · ${getPlazaSectorLabel(plazaPos.x, plazaPos.y)}${extra}`;
   }
 
   let best = null, bestD = 9999;
@@ -41211,7 +41454,7 @@ function mountExplorableLaPlaza(layer, period) {
   vp.appendChild(ctxBtn);
 
   vp.addEventListener('pointerdown', e => {
-    if (e.target.closest('.plaza-ow-dpad') || e.target.closest('.plaza-ctx-btn') || e.target.closest('.plaza-ow-prop') || e.target.closest('.plaza-ow-actor')) return;
+    if (e.target.closest('.plaza-ow-dpad') || e.target.closest('.plaza-ctx-btn') || e.target.closest('.plaza-ow-prop') || e.target.closest('.plaza-ow-actor') || e.target.closest('[data-act]') || e.target.closest('.v40-lost-marker') || e.target.closest('.v40f3-plaza-spot') || e.target.closest('.v40f4-corner-pin')) return;
     const rect = vp.getBoundingClientRect();
     const tx = clamp((e.clientX - rect.left) + (plazaCamX || 0), 40, PLAZA_W - 40);
     const ty = clamp((e.clientY - rect.top) + (plazaCamY || 0), 80, PLAZA_H - 22);
@@ -41349,6 +41592,7 @@ function openDonAlbertoModal() {
       <div style="margin-top:3px;"><span class="club-pill">❤️👹 Hincha de Independiente</span></div>
       <div style="font-size:11.5px;color:var(--muted);font-weight:800;margin-top:3px;">${greetings[s.id] || greetings.spring}</div>
     </div>
+    ${typeof v4011RenderSpecialWitnessBtns === 'function' ? v4011RenderSpecialWitnessBtns('alberto') : ''}
     <div style="display:flex;flex-direction:column;gap:7px;">
       <button class="btn-full sky" data-act="startPigeonGame">🐦 Tirar migas a las palomas juntos (Récord: ${state.statsGames.pigeonBest || 0})</button>
       <button class="btn-full lav" data-act="openChessHub" data-rival="alberto">♟️ Desafiar a Don Alberto al Ajedrez</button>
@@ -53340,12 +53584,17 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       const _rf = (state.relations && state.relations[nid]) || {};
       items = [
         { label: '💬 Charlar',    cls: 'cat-friendly', op: 'live', val: 'chat' },
+        { label: '🚶 Pasear',     cls: 'cat-friendly', op: 'walk' },
         { label: '🌤️ Clima',      cls: 'cat-friendly', op: 'live', val: 'weather_talk' },
         { label: '⭐ Gustos',     cls: 'cat-friendly', op: 'live', val: 'likes_talk' },
         { label: _rf.knownZodiac ? '🔮 Su signo' : '🔮 Preg. signo', cls: 'cat-friendly', op: 'ask_zodiac' },
         { label: _rf.knownClub ? '⚽ Su cuadro' : '⚽ Preg. cuadro', cls: 'cat-friendly', op: 'ask_club' },
         { label: '🔓 Más...',     cls: 'cat-profile',  op: 'sub',  val: 'friendly2' }
       ];
+      if (typeof v40ArcGetWitnessRadialActions === 'function') {
+        const wActs = v40ArcGetWitnessRadialActions(nid);
+        wActs.forEach(wa => items.splice(1, 0, wa));
+      }
       if (typeof v40GetRadialBoardAction === 'function') {
         const bAct = v40GetRadialBoardAction(nid);
         if (bAct) items.splice(1, 0, bAct);
@@ -54200,6 +54449,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
     if (op === 'v40f4_arc_open') {
       if (typeof v40f4OpenArcStepModal === 'function') v40f4OpenArcStepModal(nid);
+      return;
+    }
+    if (op === 'v40_arc_witness') {
+      if (typeof v40ArcAskWitness === 'function') v40ArcAskWitness(val, nid);
       return;
     }
     if (op === 'profile') { openNeighborProfile(nid); return; }
@@ -61062,6 +61315,7 @@ function openVetConsultModal() {
 
   openModal(`
     <h2>🩺 Consultorio · Dra. Clara <button class="close-x" data-act="closeModal">×</button></h2>
+    ${typeof v4011RenderSpecialWitnessBtns === 'function' ? v4011RenderSpecialWitnessBtns('vet_clara') : ''}
     ${myPetHtml}
     <div style="font-size:11.5px;font-weight:900;color:var(--muted);margin:6px 0 4px;">🏥 Práctica Veterinaria del Día</div>
     ${shiftHtml}
@@ -62022,6 +62276,1385 @@ handleV40Action = function(act, target) {
   }
   return _origHandleV40ActionF67(act, target);
 };
+/* =========================================================
+   MINI PARA V.40.9 — HISTORIAS DE PERSONAJES CON PISTAS CRÍPTICAS
+   (3 pistas difíciles de descifrar por historia · El objeto NO aparece
+    hasta descubrir las 3 pistas · Escondido en cualquier casa,
+    Central Perk PB/2°P, Veterinaria, La Plaza o mapa abierto)
+   ========================================================= */
+const V409_ARC_MYSTERIES = {
+  mika: {
+    loc:'cafe', houseId:'cafe_plaza', gx:4, gy:3, spotLabel:'Central Perk (Planta Baja)',
+    anecdote:'Mika apoyó la llave en la barra mientras le mostraba fotos de Sid y Polo a Nico, y salió volando cuando vio pasar a Elio por la ventana.',
+    clue1:'«Salí del turno con el mameluco azul y frené un minuto en el local de paredes de ladrillo cálido donde reina un sillón naranja famoso.»',
+    w1:'elio',
+    clue2:'«☕🛋️🧱👇 — Elio señaló hacia abajo con gesto de revolver una taza humeante, aclarando que NO subieron ninguna escalera.»',
+    w2:'silvia',
+    clue3:'«El chico de boina francesa y anteojos redondos me juró que algo azul y pesado quedó junto a las mesitas bistró, justo frente a su barra espresso.»'
+  },
+  rocio: {
+    loc:'house', houseId:'alma', gx:2, gy:3, spotLabel:'la casa de Alma',
+    anecdote:'El viento de la tarde arrastró el demo violeta por la ventana de Alma, que lo confundió con un reflector para sus fotos analógicas.',
+    clue1:'«Un golpe de viento se llevó mi demo justo al atardecer hacia la cuadra nueva del sur, donde casi nadie grita y la luz cae suave.»',
+    w1:'milo',
+    clue2:'«En mi fiesta no entró y en la del deportista tampoco… pasó flotando hacia la casa del medio en esa fila, la que tiene piso color lavanda y aroma a té.»',
+    w2:'mateo',
+    clue3:'«Quien vive ahí guarda recuerdos en rollos de 35mm y pinta frente a un atril; me comentó que algo brillante rodó junto a su sillón nube.»'
+  },
+  silvia: {
+    loc:'house', houseId:'dora', gx:2, gy:3, spotLabel:'la casa de Dora',
+    anecdote:'Silvia y Dora se engancharon hablando de la última novela de Pablo Echarri y el boceto quedó escondido debajo de una fuente de budín.',
+    clue1:'«Lo llevaba doblado bajo el brazo cuando fui a visitar a la vecina que todo lo observa desde la ventana mientras perfuma la cuadra a limón horneado.»',
+    w1:'elio',
+    clue2:'«👀🍋🧁🏠 — Elio dibujó un techo amarillo manteca y una cortina moviéndose con chismes frescos de la mañana.»',
+    w2:'ricky',
+    clue3:'«Charlamos de novelas en esa casa de paredes color crema dulce: seguro quedó apoyado en el living, cerca del horno más famoso del pasaje.»'
+  },
+  mateo: {
+    loc:'plaza', lx:455, ly:390, spotLabel:'la Fuente de La Plaza',
+    anecdote:'Mateo estaba corrigiendo un poema sentado en el borde de la fuente cuando una paloma se posó sobre su taza y la hoja salió volando.',
+    clue1:'«No quedó bajo ningún techo de ladrillo ni madera: el viento lo empujó al gran pulmón verde donde cambian las cuatro estaciones.»',
+    w1:'alma',
+    clue2:'«Hace un rato saqué fotos ahí: se escuchaba el murmullo constante de agua cayendo sobre piedra, con tres palomas picoteando alrededor de un papel.»',
+    w2:'dora',
+    clue3:'«Dicen que si tirás una moneda en ese corazón circular de agua se cumple un deseo… ¡justo al costado del borde quedó la hoja manuscrita!»'
+  },
+  ricky: {
+    loc:'vet', houseId:'vet_clinic', gx:3, gy:3, spotLabel:'la Veterinaria & Pet Shop Brisa',
+    anecdote:'Bruce vio a un gatito en el corralito de la Veterinaria, pegó un tirón feliz y la bombilla saltó del bolso matero de Ricky sobre la alfombra de huella.',
+    clue1:'«Antes de perderla, Bruce empezó a tirar con fuerza de la correa rumbo a donde siempre huele a shampoo de lavanda y hay premios en un frasco de vidrio.»',
+    w1:'dora',
+    clue2:'«¡Los vi cruzar el puente hacia el este! No entraron a tomar café, sino al salón de paredes color menta con retratos de cuatro patas en la pared.»',
+    w2:'mika',
+    clue3:'«Cuando fui con Polo, una doctora de anteojos redondos y guardapolvo verde comentó que algo plateado brillaba junto a la gran alfombra con huella.»'
+  },
+  dora: {
+    loc:'house', houseId:'silvia', gx:3, gy:4, spotLabel:'la casa de Silvia y Elio',
+    anecdote:'Elio quiso anotar el secreto del repulgue usando solo emojis y dejó la tarjeta original sobre la mesa del living-showroom.',
+    clue1:'«¡Ay corazón! Fui con un tupper a la única casa del pasaje donde viven dos casados: uno vuelve de la fábrica y la otra vive entre percheros.»',
+    w1:'mika',
+    clue2:'«Mi compañero de Aluar se rió todo el turno porque en su hogar —el del techo rosado y espejo chic— apareció una tarjeta manchada de harina.»',
+    w2:'mateo',
+    clue3:'«Al pasar por la vereda izquierda, vi esa tarjeta doblada brillando en la casa donde cada noche maratonean series de Pablo Echarri.»'
+  },
+  tomi: {
+    loc:'cafe', houseId:'cafe_plaza_f2', gx:2, gy:3, spotLabel:'el 2° Piso de Central Perk',
+    anecdote:'Tomi festejó un tiro imposible de Pool tirando el joystick al aire y quedó escondido al costado de la pista de bolos.',
+    clue1:'«Lo perdí después de subir unos escalones de madera oscura donde el aroma a espresso se mezcla con luces neón de lounge nocturno.»',
+    w1:'mateo',
+    clue2:'«Nico me juró que abajo junto al sillón naranja no quedó nada… pero del techo caían risas, choques de bolas numeradas y dardos clavándose.»',
+    w2:'bruno',
+    clue3:'«En ese salón elevado de paño verde y pista brillante de madera, vi dos palanquitas asomando cerca de la mesa donde se canta la bola 8.»'
+  },
+  milo: {
+    loc:'world_center', lx:1145, ly:250, spotLabel:'la calle comercial del Centro',
+    anecdote:'Mila iba bailando con auriculares frente a las vidrieras del Centro, saltó un charquito con estilo y el pendrive salió volando hacia la vereda.',
+    clue1:'«Crucé el puente hacia la zona de comercios bailando a full, así que no quedó adentro de ninguna casa ni en el parque cerrado.»',
+    w1:'tomi',
+    clue2:'«La vi pasar cantando a mil por hora por el lado este del mapa, cerca de la vidriera donde venden semillas y anillos de compromiso.»',
+    w2:'alma',
+    clue3:'«Escuché un tintineo metálico sobre la vereda comercial, a pocos pasos de la Galería del Centro, donde corre la brisa del paseo.»'
+  },
+  alma: {
+    loc:'plaza', lx:330, ly:560, spotLabel:'el puente del estanque (La Plaza)',
+    anecdote:'Alma se inclinó para fotografiar un reflejo dorado en el agua y el rollo rodó suavemente hasta quedar frenado por una flor junto al puente.',
+    clue1:'«Buscaba un reflejo dorado sobre agua quieta, al aire libre, lejos de las fachadas del barrio y junto a unos tablones de madera.»',
+    w1:'ricky',
+    clue2:'«Bruce quiso mojarse las patitas en la laguna del gran parque de las cuatro estaciones; justo donde se cruza por arriba del agua rodó un tubito oscuro.»',
+    w2:'milo',
+    clue3:'«Cuando caminaba entre el sector de ajedrez y el agua del parque abierto, vi un cilindro fotográfico frenado justo al pie del puentecito.»'
+  },
+  bruno: {
+    loc:'house', houseId:'ricky', gx:2, gy:3, spotLabel:'la casa de Ricky y Bruce',
+    anecdote:'Bruce escuchó el pitido del cronómetro deportivo de Bruno, pensó que era un juguete nuevo y lo llevó feliz al lado de su cucha XXL.',
+    clue1:'«Después de entrenar pasé a saludar a un vecino pelirrojo con pecas que siempre tiene el termo listo a 80 grados exactos.»',
+    w1:'tomi',
+    clue2:'«Estuve charlando de gráficos y ahorros en esa casa de techo terracota: un perro blanco andaba olfateando algo que marcaba segundos sin parar.»',
+    w2:'dora',
+    clue3:'«Lo vi entrar a la casa del medio en la fila baja del pasaje clásico; seguro quedó escondido entre el sillón vintage y la cucha acolchada.»'
+  },
+  elio: {
+    loc:'house', houseId:'mika', gx:3, gy:2, spotLabel:'la casa de Mika',
+    anecdote:'Mika y Elio intercambiaron herramientas después del turno en Aluar y Sid se acostó arriba del plano para dormir la siesta.',
+    clue1:'«🔧💙🏠🌭🌭 — Elio señaló su mameluco industrial azul y dibujó dos perritos muy largos mirando una consola de videojuegos.»',
+    w1:'silvia',
+    clue2:'«Mi marido fue a cambiar llaves con su compañera de fábrica; vive en la casa de techo celeste, justo en el medio de la fila superior.»',
+    w2:'bruno',
+    clue3:'«Pasé por lo de la técnica industrial y vi al salchicha ancianito durmiendo la siesta arriba de una hoja llena de emojis cerca de la cocina.»'
+  }
+};
+
+// Apply updated hiding spots & anecdotes into V40F4_PLAYABLE_ARCS so every system stays synchronized
+Object.keys(V409_ARC_MYSTERIES).forEach(nid => {
+  if (!V40F4_PLAYABLE_ARCS[nid]) return;
+  const m = V409_ARC_MYSTERIES[nid];
+  const s1 = V40F4_PLAYABLE_ARCS[nid].s1;
+  s1.loc = m.loc;
+  if (m.houseId) s1.houseId = m.houseId; else delete s1.houseId;
+  if (Number.isFinite(m.gx)) s1.gx = m.gx; else delete s1.gx;
+  if (Number.isFinite(m.gy)) s1.gy = m.gy; else delete s1.gy;
+  if (Number.isFinite(m.lx)) s1.lx = m.lx; else delete s1.lx;
+  if (Number.isFinite(m.ly)) s1.ly = m.ly; else delete s1.ly;
+  s1.spotLabel = m.spotLabel;
+  s1.anecdote = m.anecdote;
+  s1.desc = `El objeto «${s1.clueItem}» se perdió en algún rincón de Brisa Pastel. Reuní las 3 pistas crípticas con testigos para que pueda aparecer y descifrá dónde está escondido.`;
+});
+
+const _origEnsureArcStepV409 = v40ArcEnsureStepState;
+v40ArcEnsureStepState = function(nid) {
+  const info = _origEnsureArcStepV409(nid);
+  if (!info) return null;
+  const st = info.st;
+  if (!Array.isArray(st.s1Clues)) {
+    st.s1Clues = (st.s1Found || st.step >= 1) ? [0, 1, 2] : (st.s1Active ? [0] : []);
+  }
+  return info;
+};
+
+function v40ArcCanSpawnClue(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info) return false;
+  const st = info.st;
+  return !!(st.s1Active && !st.s1Found && st.step === 0 && Array.isArray(st.s1Clues) && st.s1Clues.length >= 3);
+}
+
+function v40ArcStartInvestigation(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.step !== 0 || info.st.s1Found) return;
+  info.st.s1Active = true;
+  if (!info.st.s1Clues.includes(0)) info.st.s1Clues.push(0);
+  sfx.happy();
+  saveState(true);
+  toast('🔎 ¡Investigación iniciada! Ya tenés la Pista 1 — hablá con los 2 testigos para reunir las 3 pistas.');
+  v40f4OpenArcStepModal(nid);
+}
+
+function v40ArcGetWitnessRadialActions(witnessNid) {
+  const out = [];
+  Object.keys(V409_ARC_MYSTERIES).forEach(arcNid => {
+    const m = V409_ARC_MYSTERIES[arcNid];
+    const info = v40ArcEnsureStepState(arcNid);
+    if (!info || !info.st.s1Active || info.st.s1Found || info.st.step !== 0) return;
+    const clues = info.st.s1Clues || [];
+    const need1 = m.w1 === witnessNid && !clues.includes(1);
+    const need2 = m.w2 === witnessNid && !clues.includes(2);
+    if (need1 || need2) {
+      const ownerName = NEIGHBORS[arcNid]?.name || arcNid;
+      out.push({ label: `🔎 Pista: ${ownerName}`, cls: 'cat-gift', op: 'v40_arc_witness', val: arcNid });
+    }
+  });
+  return out;
+}
+
+function v40ArcRenderWitnessProfileBanner(witnessNid) {
+  const pending = [];
+  Object.keys(V409_ARC_MYSTERIES).forEach(arcNid => {
+    const m = V409_ARC_MYSTERIES[arcNid];
+    const info = v40ArcEnsureStepState(arcNid);
+    if (!info || !info.st.s1Active || info.st.s1Found || info.st.step !== 0) return;
+    const clues = info.st.s1Clues || [];
+    if ((m.w1 === witnessNid && !clues.includes(1)) || (m.w2 === witnessNid && !clues.includes(2))) {
+      pending.push({ arcNid, ownerName: NEIGHBORS[arcNid]?.name || arcNid, item: info.tpl.s1.clueItem });
+    }
+  });
+  if (!pending.length) return '';
+  return pending.map(p => `
+    <div class="v409-witness-banner">
+      <b style="font-size:11.5px;">🔎 Testigo de Historia (${escapeHtml(p.ownerName)})</b>
+      <div style="font-size:10.8px;font-weight:800;color:var(--muted);">¡${escapeHtml(NEIGHBORS[witnessNid]?.name || witnessNid)} sabe una pista críptica sobre «${escapeHtml(p.item)}»!</div>
+      <button class="n-btn" style="background:var(--butter);padding:6px 8px;" data-act="v40ArcAskWitness" data-arcnid="${p.arcNid}" data-wnid="${witnessNid}">🕵️ Pedir pista sobre ${escapeHtml(p.ownerName)}</button>
+    </div>
+  `).join('');
+}
+
+function v40ArcAskWitness(arcNid, witnessNid) {
+  const m = V409_ARC_MYSTERIES[arcNid];
+  const info = v40ArcEnsureStepState(arcNid);
+  if (!m || !info || info.st.step !== 0 || info.st.s1Found) return;
+  info.st.s1Active = true;
+  if (!info.st.s1Clues.includes(0)) info.st.s1Clues.push(0);
+  let unlockedIdx = -1;
+  let clueText = '';
+  if (m.w1 === witnessNid && !info.st.s1Clues.includes(1)) {
+    info.st.s1Clues.push(1);
+    unlockedIdx = 2;
+    clueText = m.clue2;
+  } else if (m.w2 === witnessNid && !info.st.s1Clues.includes(2)) {
+    info.st.s1Clues.push(2);
+    unlockedIdx = 3;
+    clueText = m.clue3;
+  } else {
+    toast('🔎 Ya anotaste la pista de este testigo en tu libreta.');
+    v40f4OpenArcStepModal(arcNid);
+    return;
+  }
+  info.st.s1Clues.sort((a, b) => a - b);
+  const allReady = info.st.s1Clues.length >= 3;
+  changeRel(witnessNid, 3);
+  markProgress('social');
+  sfx.happy();
+  if (allReady) {
+    v40SyncLostMarkers();
+    renderEntities();
+  }
+  saveState(true);
+  const wNb = NEIGHBORS[witnessNid];
+  const oNb = NEIGHBORS[arcNid];
+  openModal(`
+    <h2>🔎 Pista ${unlockedIdx}/3 Descubierta <button class="close-x" data-act="v40f4OpenArc" data-nid="${arcNid}">📖</button></h2>
+    <div class="v40-anecdote-card">
+      <div style="display:flex;justify-content:center;">${wNb ? renderParaSVG(wNb, 58) : ''}</div>
+      <div class="v40-title">${escapeHtml(wNb ? wNb.name : witnessNid)} te confió una pista sobre ${escapeHtml(oNb ? oNb.name : arcNid)}:</div>
+      <div class="v409-clue-quote">${escapeHtml(clueText)}</div>
+      <div class="v40-clue-box">
+        ${allReady
+          ? `🔮✨ <b>¡Reuniste las 3 pistas!</b> Ahora ${info.tpl.s1.clueIcon} <b>${escapeHtml(info.tpl.s1.clueItem)}</b> ya apareció en el lugar secreto. ¡Descifrá los acertijos y andá a buscarlo sin mapa!`
+          : `📝 Pistas reunidas: <b>${info.st.s1Clues.length}/3</b>. El objeto recién aparecerá cuando descubras la última pista con el otro testigo.`
+        }
+      </div>
+    </div>
+    <button class="btn-full sage" data-act="v40f4OpenArc" data-nid="${arcNid}">📖 Ver Libreta de Pistas (${info.st.s1Clues.length}/3)</button>
+  `);
+}
+
+// Override Arc Card & Step 1 Modal so Step 1 is pure cryptic clue deduction with NO spoilers or teleport!
+v40f4RenderNeighborArcCardHtml = function(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info) return '';
+  const { tpl, st } = info;
+  const cCnt = (st.s1Clues || []).length;
+  const stepNames = [
+    st.step === 0 && st.s1Active ? `1. Pistas (${cCnt}/3)` : '1. Misterio (3 pistas)',
+    '2. Desafío real',
+    '3. Clímax en vivo'
+  ];
+  const stepsHtml = stepNames.map((nm, i) => {
+    const cls = i < st.step ? 'done' : (i === st.step && !st.done ? 'now' : '');
+    return `<div class="v40f4-arc-step ${cls}">${i < st.step ? '✅ ' : ''}${nm}</div>`;
+  }).join('');
+  return `
+    <div class="v40f4-arc-card">
+      <div class="v40-note-top">
+        <b style="font-size:11.8px;">📖 Historia Jugable: ${escapeHtml(tpl.title)}</b>
+        <span class="v40-badge" style="background:${st.done?'#dff5e4':'var(--butter)'};">${st.done ? '🏆 3/3 Completa' : `Paso ${st.step + 1}/3`}</span>
+      </div>
+      <div class="v40f4-arc-steps">${stepsHtml}</div>
+      ${st.done
+        ? `<div style="font-size:10.5px;font-weight:900;color:#266b3d;">✨ ¡Completaste los 3 desafíos jugables y sumaste el sello al Pasaporte!</div>`
+        : `<button class="n-btn" style="background:var(--butter);padding:6px 8px;" data-act="v40f4OpenArc" data-nid="${nid}">🎯 ${st.step === 0 ? (st.s1Active ? `Libreta de Pistas (${cCnt}/3)` : `Iniciar Misterio: ${escapeHtml(tpl.s1.title)}`) : `Ver Paso ${st.step + 1}/3 (${escapeHtml(st.step === 1 ? tpl.s2.title : tpl.s3.title)})`}</button>`
+      }
+    </div>
+  `;
+};
+
+const _origOpenArcStepModalV409 = v40f4OpenArcStepModal;
+v40f4OpenArcStepModal = function(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.done) { toast('✅ Ya completaste toda la historia de este vecino.'); return; }
+  if (info.st.step !== 0) {
+    return _origOpenArcStepModalV409(nid);
+  }
+  wordleOpen = false;
+  const { tpl, st } = info;
+  const m = V409_ARC_MYSTERIES[nid];
+  const nb = NEIGHBORS[nid];
+  const clues = st.s1Clues || [];
+  const has1 = clues.includes(0);
+  const has2 = clues.includes(1);
+  const has3 = clues.includes(2);
+  const allReady = clues.length >= 3;
+  const w1Name = m && NEIGHBORS[m.w1] ? NEIGHBORS[m.w1].name : 'Vecino 1';
+  const w2Name = m && NEIGHBORS[m.w2] ? NEIGHBORS[m.w2].name : 'Vecino 2';
+
+  const statusBanner = !st.s1Active
+    ? `<div class="v40-clue-box">🔒 <b>Objeto oculto:</b> ${tpl.s1.clueIcon} <b>${escapeHtml(tpl.s1.clueItem)}</b> todavía no aparece en el mundo. Iniciá la investigación y reuní las <b>3 pistas crípticas</b> para hacerlo aparecer y descifrar dónde está.</div>
+       <button class="btn-full sage" data-act="v40ArcStartInv" data-nid="${nid}">🕵️ Iniciar Investigación (Leer Pista 1)</button>`
+    : allReady
+    ? `<div class="v40-clue-box" style="background:#e6f6ec;border-color:#3d7a4f;">
+         🔮✨ <b>¡Las 3 pistas están reunidas!</b><br/>
+         ${tpl.s1.clueIcon} <b>${escapeHtml(tpl.s1.clueItem)}</b> ya apareció brillando en violeta en el lugar secreto (puede ser cualquier casa, Central Perk PB/2°P, la Veterinaria, La Plaza o el mapa abierto). ¡Descifrá los 3 acertijos y andá a buscarlo!
+       </div>`
+    : `<div class="v40-clue-box">
+         🕵️ <b>Pistas reunidas: ${clues.length}/3</b> · El objeto <b>todavía NO apareció</b>.<br/>
+         Buscá a los testigos pendientes en el barrio (o abrí su perfil) para descubrir las pistas faltantes.
+       </div>`;
+
+  const cluesListHtml = m ? `
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+      <div class="v409-clue-slot ${has1 ? 'unlocked' : 'locked'}">
+        <b style="font-size:11px;">${has1 ? '📜 Pista 1/3 · Nota de ' + escapeHtml(nb ? nb.name : nid) : '🔒 Pista 1/3 (Sin leer)'}</b>
+        ${has1 ? `<div class="v409-clue-quote">${escapeHtml(m.clue1)}</div>` : `<div style="font-size:10.5px;color:var(--muted);">Tocá «Iniciar Investigación» para leer el primer acertijo.</div>`}
+      </div>
+      <div class="v409-clue-slot ${has2 ? 'unlocked' : 'locked'}">
+        <b style="font-size:11px;">${has2 ? '🗣️ Pista 2/3 · Testimonio de ' + escapeHtml(w1Name) : '🔒 Pista 2/3 · Preguntale a ' + escapeHtml(w1Name)}</b>
+        ${has2
+          ? `<div class="v409-clue-quote">${escapeHtml(m.clue2)}</div>`
+          : `<div style="font-size:10.5px;color:var(--muted);">Hablá con <b>${escapeHtml(w1Name)}</b> en el mapa (💬 Amistoso → 🔎 Pista) o abrí su perfil para escuchar su pista.</div>
+             ${st.s1Active ? `<button class="n-btn" style="align-self:flex-start;background:var(--soft);margin-top:2px;" data-act="openNeighborProfile" data-nid="${m.w1}">👤 Ver ficha de ${escapeHtml(w1Name)}</button>` : ''}`
+        }
+      </div>
+      <div class="v409-clue-slot ${has3 ? 'unlocked' : 'locked'}">
+        <b style="font-size:11px;">${has3 ? '🗣️ Pista 3/3 · Testimonio de ' + escapeHtml(w2Name) : '🔒 Pista 3/3 · Preguntale a ' + escapeHtml(w2Name)}</b>
+        ${has3
+          ? `<div class="v409-clue-quote">${escapeHtml(m.clue3)}</div>`
+          : `<div style="font-size:10.5px;color:var(--muted);">Hablá con <b>${escapeHtml(w2Name)}</b> en el mapa (💬 Amistoso → 🔎 Pista) o abrí su perfil para destrabar el último acertijo.</div>
+             ${st.s1Active ? `<button class="n-btn" style="align-self:flex-start;background:var(--soft);margin-top:2px;" data-act="openNeighborProfile" data-nid="${m.w2}">👤 Ver ficha de ${escapeHtml(w2Name)}</button>` : ''}`
+        }
+      </div>
+    </div>` : '';
+
+  openModal(`
+    <h2>🕵️ Paso 1/3 · ${escapeHtml(nb ? nb.name : nid)} <button class="close-x" data-act="openNeighborProfile" data-nid="${nid}">↩️</button></h2>
+    <div class="v40-step-card">
+      <div class="v40-title">🔎 ${escapeHtml(tpl.s1.title)}</div>
+      ${statusBanner}
+      ${cluesListHtml}
+    </div>
+  `);
+};
+
+// Gate physical rendering of Step 1 Story Arc objects strictly on v40ArcCanSpawnClue(nid) + support vet_clinic too!
+v40RenderIndoorWorldItems = function(layer, posStyleFn) {
+  if (!layer || !visitingHouseId || visitingHouseId === 'la_plaza') return;
+  // 1. Render board lost items (houses, Central Perk, Veterinaria)
+  const b = v40EnsureBoardState();
+  const activeLost = b.quests.filter(q => q && q.kind === 'lost' && q.accepted && !q.done && !q.found && (q.loc === 'house' || q.loc === 'cafe' || q.loc === 'vet') && q.houseId === visitingHouseId);
+  activeLost.forEach(q => {
+    const el = document.createElement('div');
+    el.className = 'v40-lost-room-item';
+    Object.assign(el.style, posStyleFn(q.gx ?? 2, q.gy ?? 2));
+    el.dataset.act = 'v40PickupLost';
+    el.dataset.qid = q.id;
+    el.innerHTML = `<div class="v40-lost-room-orb">${q.lostIcon}</div><div class="v40-lost-tag">✨ ${escapeHtml(q.lostItem)}</div>`;
+    layer.appendChild(el);
+  });
+
+  // 2. Render Story Arc Step 1 objects ONLY if all 3 cryptic clues were discovered! (Supports houses, Central Perk 1F/2F & Veterinaria)
+  Object.keys(V40F4_PLAYABLE_ARCS).forEach(nid => {
+    if (!v40ArcCanSpawnClue(nid)) return;
+    const tpl = V40F4_PLAYABLE_ARCS[nid];
+    if ((tpl.s1.loc === 'house' || tpl.s1.loc === 'cafe' || tpl.s1.loc === 'vet') && tpl.s1.houseId === visitingHouseId) {
+      const el = document.createElement('div');
+      el.className = 'v40-lost-room-item';
+      Object.assign(el.style, posStyleFn(tpl.s1.gx ?? 2, tpl.s1.gy ?? 2));
+      el.dataset.act = 'v40ArcPickupClue';
+      el.dataset.nid = nid;
+      el.innerHTML = `<div class="v40-lost-room-orb arc-clue">${tpl.s1.clueIcon}</div><div class="v40-lost-tag">📖 ${escapeHtml(tpl.s1.clueItem)}</div>`;
+      layer.appendChild(el);
+    }
+  });
+};
+
+// Also gate World & Plaza Story Arc markers strictly on v40ArcCanSpawnClue(nid)!
+v40SyncLostMarkersV4 = function() {
+  const b = v40EnsureBoardState();
+  const activeLost = b.quests.filter(q => q && q.kind === 'lost' && q.accepted && !q.done && !q.found);
+  const activeArcClues = Object.keys(V40F4_PLAYABLE_ARCS)
+    .filter(nid => v40ArcCanSpawnClue(nid))
+    .map(nid => ({ nid, s1: V40F4_PLAYABLE_ARCS[nid].s1 }));
+
+  const isWorldLoc = loc => loc === 'world' || loc === 'world_hood' || loc === 'world_center';
+
+  // 1. Open World (#world-actors)
+  const wActors = document.getElementById('world-actors');
+  if (wActors) {
+    wActors.querySelectorAll('.v40-lost-marker').forEach(el => {
+      const qid = el.dataset.qid;
+      const anid = el.dataset.arcnid;
+      if (qid && !activeLost.some(q => isWorldLoc(q.loc) && q.id === qid)) el.remove();
+      if (anid && !activeArcClues.some(a => isWorldLoc(a.s1.loc) && a.nid === anid)) el.remove();
+    });
+    activeLost.filter(q => isWorldLoc(q.loc)).forEach(q => {
+      if (!wActors.querySelector(`.v40-lost-marker[data-qid="${q.id}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.qid = q.id;
+        el.dataset.act = 'v40PickupLost';
+        el.style.left = q.lx + 'px';
+        el.style.top = q.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-orb">${q.lostIcon}</div><div class="v40-lost-tag">✨ ${escapeHtml(q.lostItem)}</div>`;
+        wActors.appendChild(el);
+      }
+    });
+    activeArcClues.filter(a => isWorldLoc(a.s1.loc)).forEach(a => {
+      if (!wActors.querySelector(`.v40-lost-marker[data-arcnid="${a.nid}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.arcnid = a.nid;
+        el.dataset.act = 'v40ArcPickupClue';
+        el.dataset.nid = a.nid;
+        el.style.left = a.s1.lx + 'px';
+        el.style.top = a.s1.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-room-orb arc-clue">${a.s1.clueIcon}</div><div class="v40-lost-tag">📖 ${escapeHtml(a.s1.clueItem)}</div>`;
+        wActors.appendChild(el);
+      }
+    });
+  }
+
+  // 2. La Plaza (#plaza-ow-actors)
+  const pActors = document.getElementById('plaza-ow-actors');
+  if (pActors) {
+    pActors.querySelectorAll('.v40-lost-marker').forEach(el => {
+      const qid = el.dataset.qid;
+      const anid = el.dataset.arcnid;
+      if (qid && !activeLost.some(q => q.loc === 'plaza' && q.id === qid)) el.remove();
+      if (anid && !activeArcClues.some(a => a.s1.loc === 'plaza' && a.nid === anid)) el.remove();
+    });
+    activeLost.filter(q => q.loc === 'plaza').forEach(q => {
+      if (!pActors.querySelector(`.v40-lost-marker[data-qid="${q.id}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.qid = q.id;
+        el.style.left = q.lx + 'px';
+        el.style.top = q.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-orb">${q.lostIcon}</div><div class="v40-lost-tag">✨ ${escapeHtml(q.lostItem)}</div>`;
+        el.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          v40PickupLostItemV4(q.id);
+        });
+        pActors.appendChild(el);
+      }
+    });
+    activeArcClues.filter(a => a.s1.loc === 'plaza').forEach(a => {
+      if (!pActors.querySelector(`.v40-lost-marker[data-arcnid="${a.nid}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.arcnid = a.nid;
+        el.style.left = a.s1.lx + 'px';
+        el.style.top = a.s1.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-room-orb arc-clue">${a.s1.clueIcon}</div><div class="v40-lost-tag">📖 ${escapeHtml(a.s1.clueItem)}</div>`;
+        el.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          v40ArcPickupClue(a.nid);
+        });
+        pActors.appendChild(el);
+      }
+    });
+  }
+};
+v40SyncLostMarkers = v40SyncLostMarkersV4;
+
+// Guard pickup so it only completes when all 3 clues were unlocked
+const _origArcPickupV409 = v40ArcPickupClue;
+v40ArcPickupClue = function(nid) {
+  if (!v40ArcCanSpawnClue(nid)) return;
+  return _origArcPickupV409(nid);
+};
+
+// Route new V.40.9 actions
+const _origHandleV40ActionF89 = handleV40Action;
+handleV40Action = function(act, target) {
+  if (act === 'v40ArcStartInv') { v40ArcStartInvestigation(target.dataset.nid); return; }
+  if (act === 'v40ArcAskWitness') { v40ArcAskWitness(target.dataset.arcnid, target.dataset.wnid); return; }
+  return _origHandleV40ActionF89(act, target);
+};
+
+/* =========================================================
+   MINI PARA V.40.10 — FESTIVAL LIMPIO EN LA PLAZA +
+   PISTAS INTUITIVAS DE HISTORIAS + COORDENADAS CORREGIDAS
+   ========================================================= */
+
+// 1. Corregir coordenadas de Mateo y Alma en La Plaza para que sean 100% visibles y exactas
+if (typeof V409_ARC_MYSTERIES !== 'undefined') {
+  if (V409_ARC_MYSTERIES.mateo) {
+    V409_ARC_MYSTERIES.mateo.lx = 518;
+    V409_ARC_MYSTERIES.mateo.ly = 426;
+  }
+  if (V409_ARC_MYSTERIES.alma) {
+    V409_ARC_MYSTERIES.alma.lx = 644;
+    V409_ARC_MYSTERIES.alma.ly = 396;
+  }
+}
+if (typeof V40F4_PLAYABLE_ARCS !== 'undefined') {
+  if (V40F4_PLAYABLE_ARCS.mateo?.s1) {
+    V40F4_PLAYABLE_ARCS.mateo.s1.lx = 518;
+    V40F4_PLAYABLE_ARCS.mateo.s1.ly = 426;
+  }
+  if (V40F4_PLAYABLE_ARCS.alma?.s1) {
+    V40F4_PLAYABLE_ARCS.alma.s1.lx = 644;
+    V40F4_PLAYABLE_ARCS.alma.s1.ly = 396;
+  }
+}
+
+// 2. Helper para saber si un vecino tiene una pista pendiente para el jugador
+function v40ArcIsPendingWitness(witnessNid) {
+  if (typeof V409_ARC_MYSTERIES === 'undefined') return false;
+  return Object.keys(V409_ARC_MYSTERIES).some(arcNid => {
+    const m = V409_ARC_MYSTERIES[arcNid];
+    const info = v40ArcEnsureStepState(arcNid);
+    if (!info || !info.st.s1Active || info.st.s1Found || info.st.step !== 0) return false;
+    const clues = info.st.s1Clues || [];
+    return (m.w1 === witnessNid && !clues.includes(1)) || (m.w2 === witnessNid && !clues.includes(2));
+  });
+}
+
+// 3. Banner intuitivo de detective al entrar a lugares
+let _v4010HintTimer = null;
+function v4010HideDetectiveHint() {
+  clearTimeout(_v4010HintTimer);
+  const old = document.getElementById('v4010-detective-hint');
+  if (old) old.remove();
+}
+
+function v4010ShowDetectiveHint({ icon = '🔎', title = '', sub = '', arcNid = '' }) {
+  const app = document.getElementById('app');
+  if (!app) return;
+  v4010HideDetectiveHint();
+  const el = document.createElement('div');
+  el.id = 'v4010-detective-hint';
+  el.className = 'v4010-hint-pill';
+  el.innerHTML = `
+    <div class="v4010-hint-ico">${icon}</div>
+    <div class="v4010-hint-body">
+      <b>${escapeHtml(title)}</b>
+      <small>${escapeHtml(sub)}</small>
+    </div>
+    <div class="v4010-hint-acts">
+      ${arcNid ? `<button type="button" class="v4010-hint-btn" data-act="v4010OpenArcFromHint" data-nid="${arcNid}">📖 Libreta</button>` : ''}
+      <button type="button" class="v4010-hint-x" data-act="v4010CloseHint" aria-label="Cerrar">×</button>
+    </div>
+  `;
+  app.appendChild(el);
+  _v4010HintTimer = setTimeout(v4010HideDetectiveHint, 8500);
+}
+
+function v4010CheckLocationHint(locType, houseId = '') {
+  if (typeof V409_ARC_MYSTERIES === 'undefined') return;
+  const activeArcs = Object.keys(V409_ARC_MYSTERIES)
+    .map(nid => ({ nid, m: V409_ARC_MYSTERIES[nid], info: v40ArcEnsureStepState(nid) }))
+    .filter(x => x.info && x.info.st.s1Active && !x.info.st.s1Found && x.info.st.step === 0);
+  if (!activeArcs.length) return;
+
+  const isMatch = (m) => {
+    if (locType === 'plaza') return m.loc === 'plaza';
+    if (locType === 'world_center') return m.loc === 'world_center';
+    if (locType === 'vet') return m.loc === 'vet' && m.houseId === 'vet_clinic';
+    if (locType === 'cafe') return m.loc === 'cafe' && m.houseId === houseId;
+    if (locType === 'house') return m.loc === 'house' && m.houseId === houseId;
+    return false;
+  };
+
+  // A) Entró al lugar EXACTO de un misterio que ya tiene 3/3 pistas -> ¡Confirmar que brilla acá!
+  const readyMatch = activeArcs.find(x => isMatch(x.m) && (x.info.st.s1Clues || []).length >= 3);
+  if (readyMatch) {
+    const nbName = NEIGHBORS[readyMatch.nid]?.name || readyMatch.nid;
+    const item = readyMatch.info.tpl.s1;
+    v4010ShowDetectiveHint({
+      icon: '✨',
+      title: `¡Tu instinto acertó! (${nbName})`,
+      sub: `Revisá bien este lugar: ${item.clueIcon} ${item.clueItem} ya brilla en violeta por acá.`,
+      arcNid: readyMatch.nid
+    });
+    return;
+  }
+
+  // B) Entró al lugar EXACTO de un misterio, pero todavía faltan pistas (< 3/3) -> ¡Aviso intuitivo!
+  const earlyMatch = activeArcs.find(x => isMatch(x.m) && (x.info.st.s1Clues || []).length < 3);
+  if (earlyMatch) {
+    const clues = earlyMatch.info.st.s1Clues || [];
+    const nextOrdinal = clues.length === 1 ? 'segunda' : 'última';
+    const pendingWitnesses = [];
+    if (!clues.includes(1) && NEIGHBORS[earlyMatch.m.w1]) pendingWitnesses.push(NEIGHBORS[earlyMatch.m.w1].name);
+    if (!clues.includes(2) && NEIGHBORS[earlyMatch.m.w2]) pendingWitnesses.push(NEIGHBORS[earlyMatch.m.w2].name);
+    const nbName = NEIGHBORS[earlyMatch.nid]?.name || earlyMatch.nid;
+    v4010ShowDetectiveHint({
+      icon: '🔎',
+      title: `¿Estarás en el lugar correcto? (${clues.length}/3)`,
+      sub: `Todavía no se ve nada por la historia de ${nbName}… Buscá a ${pendingWitnesses.join(' o ')} para la ${nextOrdinal} pista.`,
+      arcNid: earlyMatch.nid
+    });
+    return;
+  }
+
+  // C) Entró a la casa de un testigo que tiene una pista pendiente -> ¡Guiño útil!
+  if (locType === 'house' && houseId) {
+    const witnessMatch = activeArcs.find(x => {
+      const clues = x.info.st.s1Clues || [];
+      const checkNid = (wnid) => wnid === houseId || (NEIGHBORS[houseId]?.roommate === wnid);
+      return (!clues.includes(1) && checkNid(x.m.w1)) || (!clues.includes(2) && checkNid(x.m.w2));
+    });
+    if (witnessMatch) {
+      const clues = witnessMatch.info.st.s1Clues || [];
+      const wId = (!clues.includes(1) && (witnessMatch.m.w1 === houseId || NEIGHBORS[houseId]?.roommate === witnessMatch.m.w1))
+        ? witnessMatch.m.w1
+        : witnessMatch.m.w2;
+      const wName = NEIGHBORS[wId]?.name || wId;
+      const oName = NEIGHBORS[witnessMatch.nid]?.name || witnessMatch.nid;
+      v4010ShowDetectiveHint({
+        icon: '🗣️',
+        title: `¡Justo acá vive ${wName}!`,
+        sub: `Tocá a ${wName} (o su perfil) para pedirle la siguiente pista de la historia de ${oName}.`,
+        arcNid: witnessMatch.nid
+      });
+    }
+  }
+}
+
+// Enganchar el aviso intuitivo al entrar a cualquier lugar del juego
+const _origEnterPlazaV4010 = enterLaPlaza;
+enterLaPlaza = function() {
+  _origEnterPlazaV4010();
+  setTimeout(() => {
+    v40SyncLostMarkers();
+    v40f3SyncPlazaFestivalMarkers();
+    v4010CheckLocationHint('plaza');
+  }, 220);
+};
+
+const _origEnterNeighborV4010 = enterNeighborHouse;
+enterNeighborHouse = function(rawNid) {
+  _origEnterNeighborV4010(rawNid);
+  if (visitingHouseId && NEIGHBORS[visitingHouseId]) {
+    setTimeout(() => v4010CheckLocationHint('house', visitingHouseId), 180);
+  }
+};
+
+const _origEnterCafeV4010 = enterCafe;
+enterCafe = function() {
+  _origEnterCafeV4010();
+  setTimeout(() => v4010CheckLocationHint('cafe', 'cafe_plaza'), 180);
+};
+
+const _origEnterCafeF2V4010 = enterCafeF2;
+enterCafeF2 = function() {
+  _origEnterCafeF2V4010();
+  setTimeout(() => v4010CheckLocationHint('cafe', 'cafe_plaza_f2'), 180);
+};
+
+const _origEnterVetV4010 = enterVetClinic;
+enterVetClinic = function(autoToast) {
+  _origEnterVetV4010(autoToast);
+  setTimeout(() => v4010CheckLocationHint('vet', 'vet_clinic'), 180);
+};
+
+const _origSwitchZoneV4010 = switchZone;
+switchZone = function(z) {
+  _origSwitchZoneV4010(z);
+  if (z === 'center') {
+    setTimeout(() => v4010CheckLocationHint('world_center'), 200);
+  }
+};
+
+// Mostrar el flujo visual de 4 pasos dentro de la Libreta de Pistas (Paso 1)
+const _origOpenArcStepV4010 = v40f4OpenArcStepModal;
+v40f4OpenArcStepModal = function(nid) {
+  _origOpenArcStepV4010(nid);
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.step !== 0 || info.st.done) return;
+  const card = document.querySelector('#modal-box .v40-step-card');
+  if (!card || card.querySelector('.v4010-flow-strip')) return;
+  const clues = info.st.s1Clues || [];
+  const c1 = clues.includes(0), c2 = clues.includes(1), c3 = clues.includes(2);
+  const all3 = clues.length >= 3;
+  const strip = document.createElement('div');
+  strip.className = 'v4010-flow-strip';
+  strip.innerHTML = `
+    <div class="v4010-flow-step ${c1 ? 'done' : 'now'}">${c1 ? '✓' : '1.'} Nota</div>
+    <div class="v4010-flow-step ${c2 ? 'done' : (c1 ? 'now' : '')}">${c2 ? '✓' : '2.'} Testigo</div>
+    <div class="v4010-flow-step ${c3 ? 'done' : (c1 ? 'now' : '')}">${c3 ? '✓' : '3.'} Testigo</div>
+    <div class="v4010-flow-step ${all3 ? 'now' : ''}">${all3 ? '✨ ¡Buscar!' : '🔒 Objeto'}</div>
+  `;
+  const titleEl = card.querySelector('.v40-title');
+  if (titleEl) titleEl.insertAdjacentElement('afterend', strip);
+};
+
+// Sutil indicador 🔎 en los carteles de vecinos testigos en Mapa Abierto y La Plaza
+function v4010SyncWitnessNameTags() {
+  document.querySelectorAll('#world-actors .world-actor[data-nid], #plaza-ow-actors .plaza-ow-actor[data-nid]').forEach(el => {
+    const nid = el.dataset.nid;
+    if (!nid || !NEIGHBORS[nid]) return;
+    const tag = el.querySelector('.world-name-tag');
+    if (!tag) return;
+    const isWit = v40ArcIsPendingWitness(nid);
+    const hasBadge = tag.dataset.wit === '1';
+    if (isWit && !hasBadge) {
+      tag.dataset.wit = '1';
+      tag.textContent = `🔎 ${NEIGHBORS[nid].name}`;
+      tag.style.background = '#f3e8fc';
+    } else if (!isWit && hasBadge) {
+      tag.dataset.wit = '0';
+      tag.textContent = NEIGHBORS[nid].name;
+      tag.style.background = '';
+    }
+  });
+}
+
+// 4. FESTIVAL LIMPIO EN LA PLAZA (Un solo Kiosco SVG en Día 7 · Postes discretos en Días 4–6 · Sin barra duplicada)
+function v4010RenderFestivalKioskSVG(seasonId = 'spring', allDone = false) {
+  const cols = {
+    spring: { a:'#f7a8be', b:'#fffdf9', wood:'#b9855c', flag:'#a8d5ba' },
+    summer: { a:'#fce38a', b:'#fffdf9', wood:'#c78f5c', flag:'#9ad0f0' },
+    autumn: { a:'#e69c73', b:'#fff6e6', wood:'#9e6945', flag:'#f6d887' },
+    winter: { a:'#a9d2eb', b:'#fffdf9', wood:'#8d7a8f', flag:'#e3c4f0' }
+  }[seasonId] || { a:'#f7a8be', b:'#fffdf9', wood:'#b9855c', flag:'#a8d5ba' };
+  return `<svg width="68" height="62" viewBox="0 0 76 68">
+    <ellipse cx="38" cy="62" rx="28" ry="4.5" fill="rgba(59,35,44,0.18)"/>
+    <rect x="13" y="34" width="50" height="26" rx="4" fill="#fff7ec" stroke="#5c3242" stroke-width="2"/>
+    <rect x="10" y="39" width="56" height="8" rx="3" fill="${cols.wood}" stroke="#5c3242" stroke-width="2"/>
+    <line x1="17" y1="22" x2="17" y2="39" stroke="#5c3242" stroke-width="2.4"/>
+    <line x1="59" y1="22" x2="59" y2="39" stroke="#5c3242" stroke-width="2.4"/>
+    <!-- Toldo rayado pastel -->
+    <path d="M8 24 L15 10 L61 10 L68 24 Z" fill="${cols.a}" stroke="#5c3242" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M22 10 L20 24 L31 24 L32 10 Z M44 10 L45 24 L56 24 L54 10 Z" fill="${cols.b}" opacity="0.88"/>
+    <path d="M8 24 Q14 29 20 24 Q26 29 32 24 Q38 29 44 24 Q50 29 56 24 Q62 29 68 24" fill="${cols.a}" stroke="#5c3242" stroke-width="1.8"/>
+    <!-- Banderín superior -->
+    <line x1="38" y1="2" x2="38" y2="10" stroke="#5c3242" stroke-width="2"/>
+    <polygon points="38,2 50,5.5 38,9" fill="${cols.flag}" stroke="#5c3242" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Detalle en mostrador -->
+    <circle cx="28" cy="36" r="3" fill="${cols.flag}" stroke="#5c3242" stroke-width="1.3"/>
+    <circle cx="48" cy="36" r="3" fill="${cols.a}" stroke="#5c3242" stroke-width="1.3"/>
+    <rect x="33" y="49" width="10" height="7" rx="2" fill="${allDone ? '#b9e2c7' : '#fce3a1'}" stroke="#5c3242" stroke-width="1.4"/>
+  </svg>`;
+}
+
+function v4010RenderGarlandPostSVG(seasonId = 'spring') {
+  const col = seasonId === 'summer' ? '#fce38a' : (seasonId === 'autumn' ? '#e69c73' : (seasonId === 'winter' ? '#a9d2eb' : '#f7a8be'));
+  return `<svg width="34" height="44" viewBox="0 0 36 46">
+    <ellipse cx="18" cy="42" rx="9" ry="2.6" fill="rgba(59,35,44,0.18)"/>
+    <rect x="15.5" y="10" width="5" height="31" rx="2" fill="#b9855c" stroke="#5c3242" stroke-width="1.8"/>
+    <circle cx="18" cy="9" r="3.6" fill="#fff4cc" stroke="#5c3242" stroke-width="1.6"/>
+    <polygon points="20.5,12 33,16.5 20.5,21" fill="${col}" stroke="#5c3242" stroke-width="1.6" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+// Reemplazar v40f3SyncPlazaFestivalMarkers por versión limpia sin saturación de emojis
+v40f3SyncPlazaFestivalMarkers = function() {
+  const actorsEl = document.getElementById('plaza-ow-actors');
+  const vp = document.getElementById('plaza-ow-viewport');
+  if (!actorsEl || !vp) return;
+  const s = getCurrentSeason();
+  const fv = v40f3EnsureFestState();
+  const isNight = typeof isNeighborNightRest === 'function' && isNeighborNightRest();
+
+  // Quitar siempre la barra flotante duplicada (ya se integra en la pastilla superior de La Plaza)
+  const oldBun = vp.querySelector('.v40f3-bunting-bar');
+  if (oldBun) oldBun.remove();
+
+  // Limpiar nodos obsoletos (incluyendo los viejos 3 globos st1/st2/st3)
+  actorsEl.querySelectorAll('.v40f3-plaza-spot').forEach(el => {
+    const k = el.dataset.fspot;
+    if (isNight) { el.remove(); return; }
+    if (k === 'st1' || k === 'st2' || k === 'st3') { el.remove(); return; }
+    if (k && k.startsWith('gar_')) {
+      const idx = Number(k.split('_')[1]);
+      if (s.dayInSeason < 4 || s.dayInSeason === 7 || fv.prep.garlands[idx]) el.remove();
+    } else if (k === 'fest_kiosk') {
+      if (s.dayInSeason !== 7) el.remove();
+    }
+  });
+
+  if (isNight) return;
+
+  // Días 4–6: Postes discretos de guirnaldas en SVG (sin globos brillantes rebotando)
+  if (s.dayInSeason >= 4 && s.dayInSeason < 7) {
+    V40F3_GARLAND_SPOTS.forEach(sp => {
+      if (fv.prep.garlands[sp.idx]) return;
+      const key = 'gar_' + sp.idx;
+      if (!actorsEl.querySelector(`.v40f3-plaza-spot[data-fspot="${key}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40f3-plaza-spot is-post';
+        el.dataset.fspot = key;
+        el.style.left = sp.x + 'px';
+        el.style.top = sp.y + 'px';
+        el.innerHTML = `${v4010RenderGarlandPostSVG(s.id)}<span class="plaza-prop-tag">🎀 Guirnalda ${sp.idx + 1}</span>`;
+        el.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          v40f3HangGarland(sp.idx, true);
+        });
+        actorsEl.appendChild(el);
+      }
+    });
+  }
+
+  // Día 7: UN SOLO Kiosco / Carpa de Festival en SVG que abre todos los puestos y la tienda
+  if (s.dayInSeason === 7) {
+    const doneCnt = (fv.during.station1Done ? 1 : 0) + (fv.during.station2Done ? 1 : 0);
+    const allDone = doneCnt >= 2 && fv.during.closed;
+    let kEl = actorsEl.querySelector('.v40f3-plaza-spot[data-fspot="fest_kiosk"]');
+    if (!kEl) {
+      kEl = document.createElement('div');
+      kEl.className = 'v40f3-plaza-spot is-kiosk';
+      kEl.dataset.fspot = 'fest_kiosk';
+      kEl.style.left = '450px';
+      kEl.style.top = '508px';
+      kEl.addEventListener('pointerdown', e => {
+        e.stopPropagation();
+        sfx.click();
+        v40f3OpenFestivalHub();
+      });
+      actorsEl.appendChild(kEl);
+    }
+    const nextKey = `${s.id}_${doneCnt}_${allDone ? 1 : 0}`;
+    if (kEl.dataset.kioskKey !== nextKey) {
+      kEl.dataset.kioskKey = nextKey;
+      kEl.innerHTML = `${v4010RenderFestivalKioskSVG(s.id, allDone)}<span class="plaza-prop-tag">${allDone ? '🎪 Festival ✓' : `🎪 Carpa Festival (${doneCnt}/2)`}</span>`;
+    }
+
+    if ((fv.during.mood || 0) >= 60 || fv.during.closed) {
+      actorsEl.querySelectorAll('.plaza-ow-actor[data-nid]').forEach((aEl, idx) => {
+        if (aEl.dataset.nid && aEl.dataset.nid !== 'alberto' && aEl.style.display !== 'none') {
+          aEl.classList.add('plaza-celebrate-jump');
+          aEl.style.setProperty('--jump-delay', ((idx % 4) * 0.14) + 's');
+        }
+      });
+    }
+  }
+};
+
+// Sincronizar badges de testigos en mundo y plaza junto con los marcadores
+const _origSyncMarkersV4010 = v40SyncLostMarkersV4;
+v40SyncLostMarkersV4 = function() {
+  _origSyncMarkersV4010();
+  v4010SyncWitnessNameTags();
+};
+v40SyncLostMarkers = v40SyncLostMarkersV4;
+
+// Router de acciones nuevas V.40.10
+const _origHandleV40ActionF910 = handleV40Action;
+handleV40Action = function(act, target) {
+  if (act === 'v4010CloseHint') { v4010HideDetectiveHint(); sfx.click(); return; }
+  if (act === 'v4010OpenArcFromHint') {
+    v4010HideDetectiveHint();
+    if (target.dataset.nid) v40f4OpenArcStepModal(target.dataset.nid);
+    return;
+  }
+  return _origHandleV40ActionF910(act, target);
+};
+
+/* =========================================================
+   MINI PARA V.40.11 — TESTIGOS DINÁMICOS SEGÚN QUIÉN ESTÉ
+   EN CADA LUGAR Y ESTACIÓN (ZERO HARDCODED MISSING WITNESSES)
+   ========================================================= */
+
+// Pistas 2 y 3 adaptativas (suenan naturales sin importar qué vecino/NPC esté presente hoy!)
+const V4011_ADAPTIVE_CLUES = {
+  mika: {
+    c2: '«Por acá pasó con su mameluco azul de Aluar buscando un café rápido, pero NO subió ninguna escalera: se quedó en esta misma planta.»',
+    c3: '«Si mirás bien cerca de las mesitas bistró frente a la barra espresso, dicen que algo metálico y azul quedó apoyado antes de salir corriendo.»'
+  },
+  rocio: {
+    c2: '«El viento de la tarde trajo algo violeta y brillante dando vueltas por esta misma casa del sur, justo cuando sonaba música bajita.»',
+    c3: '«Alguien lo vio frenar junto a los muebles del living de acá: brilla como un disco indie esperando que lo rescaten.»'
+  },
+  silvia: {
+    c2: '«Hace un rato estuvieron charlando de novelas de Pablo Echarri acá adentro entre mates y aroma a budín de limón recién horneado.»',
+    c3: '«Entre tantas risas se cayó una hoja doblada en el living de esta casa, cerca del sector de la cocina y el horno.»'
+  },
+  mateo: {
+    c2: '«El viento levantó una hoja manuscrita acá en el parque y la llevó hacia donde se escucha agua cayendo sobre piedra, con palomas alrededor.»',
+    c3: '«Dicen que si tirás una moneda en ese corazón circular de agua se cumple un deseo… ¡justo al costado despejado del borde quedó el prólogo!»'
+  },
+  ricky: {
+    c2: '«Bruce entró tirando de la correa súper emocionado por los premios y el aroma a shampoo de este salón menta.»',
+    c3: '«Con el tirón saltó algo plateado del bolso matero: quedó brillando en el piso de esta clínica, cerca de la alfombra con huella.»'
+  },
+  dora: {
+    c2: '«Pasó por acá con un tupper tibio y entre tantas charlas de moda y fábrica dejó olvidada una tarjeta manchada de harina.»',
+    c3: '«Alguien intentó copiar el secreto del repulgue acá en el living-showroom y la tarjeta original quedó brillando cerca de la mesa.»'
+  },
+  tomi: {
+    c2: '«Abajo junto al sillón naranja no quedó nada… pero acá arriba entre el paño verde, dardos y luces neón voló algo por el aire tras un festejo.»',
+    c3: '«Quedó escondido en este mismo 2° Piso, con dos palanquitas asomando entre la mesa de Pool y la pista brillante de madera.»'
+  },
+  milo: {
+    c2: '«La vieron pasar bailando con auriculares a mil por hora por esta misma zona comercial del este, saltando charquitos frente a las vidrieras.»',
+    c3: '«Se escuchó un tintineo metálico sobre la vereda del Centro, a pocos pasos de la vidriera donde venden semillas y anillos.»'
+  },
+  alma: {
+    c2: '«Estaba buscando un reflejo dorado sobre agua quieta acá en el parque, justo donde unos tablones de madera cruzan la laguna.»',
+    c3: '«Un tubito oscuro rodó suavemente por el borde del agua y quedó frenado al pie de ese mismo puentecito del estanque.»'
+  },
+  bruno: {
+    c2: '«Después de entrenar pasó a tomar unos mates a 80 grados por esta casa, y el perro blanco empezó a olfatear algo que marcaba segundos sin parar.»',
+    c3: '«Bruce pensó que era un juguete nuevo y lo dejó brillando por el living de acá, entre el sillón y su cucha acolchada.»'
+  },
+  elio: {
+    c2: '«Hubo intercambio de llaves y herramientas industriales acá adentro después del turno, y alguien dejó un plano lleno de emojis suelto.»',
+    c3: '«El perrito salchicha ancianito casi se acuesta arriba a dormir la siesta: quedó brillando acá en el medio, cerca de la cocina.»'
+  }
+};
+
+function v4011GetCafeDailyCustomer() {
+  const pool = ['mateo', 'dora', 'silvia', 'alma', 'ricky', 'bruno'].filter(id => NEIGHBORS[id]);
+  if (!pool.length) return null;
+  let pickId = pool[(state.day || 1) % pool.length];
+  // Si el elegido es dueño de un arco activo en Central Perk PB, rotar al siguiente
+  const st = v40ArcEnsureStepState(pickId)?.st;
+  if (st && st.s1Active && !st.s1Found && st.step === 0 && V409_ARC_MYSTERIES[pickId]?.houseId === 'cafe_plaza') {
+    pickId = pool[((state.day || 1) + 1) % pool.length];
+  }
+  return pickId;
+}
+
+function v4011GetCafeF2Neighbors() {
+  const tomiInfo = v40ArcEnsureStepState('tomi');
+  const tomiActive = !!(tomiInfo && tomiInfo.st.s1Active && !tomiInfo.st.s1Found && tomiInfo.st.step === 0);
+  const pool = (tomiActive ? ['bruno', 'milo', 'ricky', 'mateo'] : ['tomi', 'bruno', 'milo', 'ricky']).filter(id => NEIGHBORS[id]);
+  if (!pool.length) return [];
+  const first = pool[(state.day || 1) % pool.length];
+  if (tomiActive && pool.length >= 2) {
+    const second = pool[((state.day || 1) + 1) % pool.length];
+    return [first, second];
+  }
+  return [first];
+}
+
+function v4011GetHouseDailyGuest(houseId) {
+  if (!houseId || houseId === 'silvia' || houseId === 'elio') return null;
+  const activeHere = Object.keys(V409_ARC_MYSTERIES).find(nid => {
+    const m = V409_ARC_MYSTERIES[nid];
+    const info = v40ArcEnsureStepState(nid);
+    return m.loc === 'house' && m.houseId === houseId && info && info.st.s1Active && !info.st.s1Found && info.st.step === 0 && (info.st.s1Clues || []).length < 3;
+  });
+  if (!activeHere) return null;
+  const candidates = ['mateo', 'milo', 'dora', 'silvia', 'bruno', 'tomi', 'alma'].filter(
+    id => NEIGHBORS[id] && id !== houseId && id !== activeHere
+  );
+  if (!candidates.length) return null;
+  return candidates[((state.day || 1) + houseId.length) % candidates.length];
+}
+
+function v4011GetCurrentLocInfo() {
+  if (currentTab === 'home') {
+    if (visitingHouseId === 'la_plaza') return { loc: 'plaza', houseId: '' };
+    if (visitingHouseId === 'cafe_plaza') return { loc: 'cafe', houseId: 'cafe_plaza' };
+    if (visitingHouseId === 'cafe_plaza_f2') return { loc: 'cafe', houseId: 'cafe_plaza_f2' };
+    if (visitingHouseId === 'vet_clinic') return { loc: 'vet', houseId: 'vet_clinic' };
+    if (visitingHouseId && NEIGHBORS[visitingHouseId]) return { loc: 'house', houseId: visitingHouseId };
+    return { loc: 'my_home', houseId: '' };
+  }
+  if (currentTab === 'hood') {
+    const inCenter = activeZone === 'center' || (state.worldPos && state.worldPos.x >= 700);
+    return { loc: inCenter ? 'world_center' : 'world_hood', houseId: '' };
+  }
+  return { loc: 'other', houseId: '' };
+}
+
+function v4011ArcMatchesLoc(m, locInfo) {
+  if (!m || !locInfo) return false;
+  if (m.loc === 'plaza') return locInfo.loc === 'plaza';
+  if (m.loc === 'vet') return locInfo.loc === 'vet';
+  if (m.loc === 'world_center') return locInfo.loc === 'world_center';
+  if (m.loc === 'cafe') {
+    if (m.houseId === 'cafe_plaza_f2') return locInfo.loc === 'cafe' && (locInfo.houseId === 'cafe_plaza_f2' || locInfo.houseId === 'cafe_plaza');
+    return locInfo.loc === 'cafe' && locInfo.houseId === m.houseId;
+  }
+  if (m.loc === 'house') {
+    if (m.houseId === 'silvia' || m.houseId === 'elio') return locInfo.loc === 'house' && (locInfo.houseId === 'silvia' || locInfo.houseId === 'elio');
+    return locInfo.loc === 'house' && locInfo.houseId === m.houseId;
+  }
+  return false;
+}
+
+function v4011GetPresentWitnessIds(locInfo) {
+  if (!locInfo) return [];
+  const isNight = typeof isNeighborNightRest === 'function' && isNeighborNightRest();
+  if (locInfo.loc === 'plaza') {
+    if (isNight) return [];
+    const cfg = typeof getPlazaSeasonConfig === 'function' ? getPlazaSeasonConfig() : { npcs: [] };
+    const npcs = (cfg.npcs || []).map(x => x.nid).filter(id => NEIGHBORS[id]);
+    return [...new Set(['alberto', ...npcs])];
+  }
+  if (locInfo.loc === 'cafe' && locInfo.houseId === 'cafe_plaza') {
+    const out = ['barista_nico'];
+    const c = v4011GetCafeDailyCustomer();
+    if (c) out.push(c);
+    if (activeDate && activeDate.nid && NEIGHBORS[activeDate.nid]) out.push(activeDate.nid);
+    return [...new Set(out)];
+  }
+  if (locInfo.loc === 'cafe' && locInfo.houseId === 'cafe_plaza_f2') {
+    return [...new Set(v4011GetCafeF2Neighbors())];
+  }
+  if (locInfo.loc === 'vet') {
+    const _rInfo = v40ArcEnsureStepState('ricky');
+    const _rAct = !!(_rInfo && _rInfo.st.s1Active && !_rInfo.st.s1Found && _rInfo.st.step === 0);
+    const waitNid = ((((state.day || 1) % 2) === 0) && !_rAct) ? 'ricky' : 'mika';
+    return ['vet_clara', waitNid];
+  }
+  if (locInfo.loc === 'house' && locInfo.houseId) {
+    if (locInfo.houseId === 'silvia' || locInfo.houseId === 'elio') return ['silvia', 'elio'];
+    const out = [locInfo.houseId];
+    const g = v4011GetHouseDailyGuest(locInfo.houseId);
+    if (g) out.push(g);
+    return [...new Set(out)];
+  }
+  if (locInfo.loc === 'world_center') {
+    if (isNight) return [];
+    const walkers = (typeof worldNPCActors !== 'undefined' && Array.isArray(worldNPCActors))
+      ? worldNPCActors.filter(a => a && NEIGHBORS[a.nid]).map(a => a.nid)
+      : Object.keys(NEIGHBORS);
+    return [...new Set(walkers)];
+  }
+  return [];
+}
+
+function v4011GetWitnessName(wid) {
+  if (wid === 'alberto') return 'Don Alberto';
+  if (wid === 'barista_nico') return 'Nico (Barista)';
+  if (wid === 'vet_clara') return 'Dra. Clara';
+  return NEIGHBORS[wid]?.name || wid;
+}
+
+function v4011GetWitnessAvatarHtml(wid, size = 58) {
+  if (wid === 'alberto' && typeof renderDonAlbertoSVG === 'function') return renderDonAlbertoSVG(size);
+  if (wid === 'barista_nico' && typeof renderParaSVG === 'function') return renderParaSVG(CAFE_BARISTA, size);
+  if (wid === 'vet_clara' && typeof renderParaSVG === 'function' && typeof VET_DOCTOR_CLARA !== 'undefined') return renderParaSVG(VET_DOCTOR_CLARA, size);
+  return NEIGHBORS[wid] ? renderParaSVG(NEIGHBORS[wid], size) : '';
+}
+
+// Asegurar campo s1Witnesses en el estado de cada arco
+const _origEnsureArcV4011 = v40ArcEnsureStepState;
+v40ArcEnsureStepState = function(nid) {
+  const info = _origEnsureArcV4011(nid);
+  if (!info) return null;
+  if (!Array.isArray(info.st.s1Witnesses)) info.st.s1Witnesses = [];
+  return info;
+};
+
+// Qué arcos activos permiten pedirle una pista a witnessId AHORA MISMO en este lugar
+function v4011GetPendingArcsForWitnessHere(witnessId) {
+  const locInfo = v4011GetCurrentLocInfo();
+  const presentIds = v4011GetPresentWitnessIds(locInfo);
+  if (!presentIds.includes(witnessId)) return [];
+
+  const out = [];
+  Object.keys(V409_ARC_MYSTERIES).forEach(arcNid => {
+    if (arcNid === witnessId) return; // el dueño no se da pista a sí mismo
+    const m = V409_ARC_MYSTERIES[arcNid];
+    const info = v40ArcEnsureStepState(arcNid);
+    if (!info || !info.st.s1Active || info.st.s1Found || info.st.step !== 0) return;
+    const clues = info.st.s1Clues || [];
+    if (clues.length >= 3) return;
+    if (!v4011ArcMatchesLoc(m, locInfo)) return;
+    // Para Central Perk 2° Piso, en Planta Baja solo Nico sabe lo que se escuchó arriba (no el cliente de abajo)
+    if (m.loc === 'cafe' && m.houseId === 'cafe_plaza_f2' && locInfo.houseId === 'cafe_plaza' && witnessId !== 'barista_nico') return;
+    // No repetir un testigo que ya habló en esta investigación
+    const alreadyTalked = (info.st.s1Witnesses || []).some(w => w.id === witnessId);
+    if (alreadyTalked) return;
+    out.push({ arcNid, ownerName: NEIGHBORS[arcNid]?.name || arcNid, item: info.tpl.s1.clueItem, nextNum: clues.length + 1 });
+  });
+  return out;
+}
+
+// Reemplazar helpers de testigos de V.40.9 / V.40.10 por versión 100% dinámica y contextual al lugar actual!
+v40ArcIsPendingWitness = function(witnessId) {
+  return v4011GetPendingArcsForWitnessHere(witnessId).length > 0;
+};
+
+v40ArcGetWitnessRadialActions = function(witnessNid) {
+  return v4011GetPendingArcsForWitnessHere(witnessNid).map(p => ({
+    label: `🔎 Pista: ${p.ownerName}`,
+    cls: 'cat-gift',
+    op: 'v40_arc_witness',
+    val: p.arcNid
+  }));
+};
+
+v40ArcRenderWitnessProfileBanner = function(witnessNid) {
+  const pending = v4011GetPendingArcsForWitnessHere(witnessNid);
+  if (!pending.length) return '';
+  return pending.map(p => `
+    <div class="v409-witness-banner">
+      <b style="font-size:11.5px;">🔎 Pista disponible acá (${escapeHtml(p.ownerName)})</b>
+      <div style="font-size:10.8px;font-weight:800;color:var(--muted);">¡${escapeHtml(v4011GetWitnessName(witnessNid))} está justo acá y vio algo sobre «${escapeHtml(p.item)}»!</div>
+      <button class="n-btn" style="background:var(--butter);padding:6px 8px;" data-act="v40ArcAskWitness" data-arcnid="${p.arcNid}" data-wnid="${witnessNid}">🕵️ Pedir Pista ${p.nextNum}/3 sobre ${escapeHtml(p.ownerName)}</button>
+    </div>
+  `).join('');
+};
+
+function v4011RenderSpecialWitnessBtns(specialId) {
+  const pending = v4011GetPendingArcsForWitnessHere(specialId);
+  if (!pending.length) return '';
+  return pending.map(p => `
+    <div class="v409-witness-banner">
+      <b style="font-size:11.5px;">🔎 Investigación de ${escapeHtml(p.ownerName)} (Pista ${p.nextNum}/3)</b>
+      <div style="font-size:10.6px;font-weight:800;color:var(--muted);">${escapeHtml(v4011GetWitnessName(specialId))} vio algo relacionado con «${escapeHtml(p.item)}» por acá.</div>
+      <button class="btn-full butter" style="padding:7px;font-size:11.5px;" data-act="v40ArcAskWitness" data-arcnid="${p.arcNid}" data-wnid="${specialId}">🕵️ Preguntar a ${escapeHtml(v4011GetWitnessName(specialId))}</button>
+    </div>
+  `).join('');
+}
+
+// Envolver talkToBarista para que Nico pueda dar pistas de Central Perk (PB o 2° Piso) cuando haya alguna pendiente
+const _origTalkBaristaV4011 = talkToBarista;
+talkToBarista = function() {
+  const pending = v4011GetPendingArcsForWitnessHere('barista_nico');
+  if (pending.length && !activeDate) {
+    sfx.click();
+    wordleOpen = false;
+    openModal(`
+      <h2>☕ Nico · Barista de Central Perk <button class="close-x" data-act="closeModal">×</button></h2>
+      <div style="background:linear-gradient(135deg,#fff4d6,#fce9df);border:2px solid var(--ink);border-radius:16px;padding:10px;text-align:center;margin-bottom:9px;">
+        <div>${renderParaSVG(CAFE_BARISTA, 58)}</div>
+        <div style="font-size:12.5px;font-weight:900;margin-top:4px;">Nico · Barista de Central Perk</div>
+        <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:2px;">«¡Hola! Acá detrás de la barra se ve y se escucha todo lo que pasa en el café ☕👀»</div>
+      </div>
+      ${v4011RenderSpecialWitnessBtns('barista_nico')}
+      <button class="btn-full soft" style="margin-top:6px;padding:8px;font-size:12px;" data-act="v4011BaristaNormalChat">☕ Charlar un rato con Nico</button>
+    `);
+    return;
+  }
+  return _origTalkBaristaV4011();
+};
+
+// Reemplazar v40ArcAskWitness por versión dinámica (funciona con cualquier vecino/NPC presente en el lugar!)
+v40ArcAskWitness = function(arcNid, witnessId) {
+  const m = V409_ARC_MYSTERIES[arcNid];
+  const ad = V4011_ADAPTIVE_CLUES[arcNid];
+  const info = v40ArcEnsureStepState(arcNid);
+  if (!m || !info || info.st.step !== 0 || info.st.s1Found) return;
+
+  info.st.s1Active = true;
+  if (!info.st.s1Clues.includes(0)) info.st.s1Clues.push(0);
+  if (!Array.isArray(info.st.s1Witnesses)) info.st.s1Witnesses = [];
+
+  if (info.st.s1Witnesses.some(w => w.id === witnessId)) {
+    toast(`🔎 ${v4011GetWitnessName(witnessId)} ya te contó todo lo que sabía. Preguntale a otra persona de acá.`);
+    v40f4OpenArcStepModal(arcNid);
+    return;
+  }
+
+  let slot = -1;
+  let clueText = '';
+  if (!info.st.s1Clues.includes(1)) {
+    slot = 1;
+    info.st.s1Clues.push(1);
+    clueText = (ad && ad.c2) || m.clue2;
+  } else if (!info.st.s1Clues.includes(2)) {
+    slot = 2;
+    info.st.s1Clues.push(2);
+    clueText = (ad && ad.c3) || m.clue3;
+  } else {
+    toast('🔎 Ya tenés las 3 pistas completas.');
+    v40f4OpenArcStepModal(arcNid);
+    return;
+  }
+
+  if (witnessId === 'elio') clueText = '👀👍 ' + clueText;
+  const wName = v4011GetWitnessName(witnessId);
+  info.st.s1Witnesses.push({ slot, id: witnessId, name: wName, text: clueText });
+  info.st.s1Clues.sort((a, b) => a - b);
+
+  const allReady = info.st.s1Clues.length >= 3;
+  if (NEIGHBORS[witnessId]) changeRel(witnessId, 3);
+  markProgress('social');
+  sfx.happy();
+  v4010HideDetectiveHint();
+  if (allReady) {
+    v40SyncLostMarkers();
+    renderEntities();
+  } else {
+    v4010SyncWitnessNameTags();
+  }
+  saveState(true);
+
+  const oNb = NEIGHBORS[arcNid];
+  const unlockedNum = slot + 1;
+  openModal(`
+    <h2>🔎 Pista ${unlockedNum}/3 Descubierta <button class="close-x" data-act="closeModal">×</button></h2>
+    <div class="v40-anecdote-card">
+      <div style="display:flex;justify-content:center;">${v4011GetWitnessAvatarHtml(witnessId, 58)}</div>
+      <div class="v40-title">${escapeHtml(wName)} te confió una pista sobre ${escapeHtml(oNb ? oNb.name : arcNid)}:</div>
+      <div class="v409-clue-quote">${escapeHtml(clueText)}</div>
+      <div class="v40-clue-box">
+        ${allReady
+          ? `🔮✨ <b>¡Reuniste las 3 pistas!</b> ${info.tpl.s1.clueIcon} <b>${escapeHtml(info.tpl.s1.clueItem)}</b> acaba de aparecer brillando en violeta por acá. ¡Cerrá esta ventana y buscalo!`
+          : `📝 Pistas reunidas: <b>${info.st.s1Clues.length}/3</b>. Buscá a <b>otra persona distinta</b> que esté en este lugar para conseguir la última pista.`
+        }
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <button class="btn-full soft" data-act="v40f4OpenArc" data-nid="${arcNid}">📖 Libreta (${info.st.s1Clues.length}/3)</button>
+      <button class="btn-full sage" data-act="closeModal">${allReady ? '✨ ¡Ir a buscarlo!' : '🔍 Seguir acá'}</button>
+    </div>
+  `);
+};
+
+// Reemplazar Libreta de Pistas (Paso 1) para que NO haga spoiler de nombres fijos y muestre el testigo real que te la dio!
+v40f4OpenArcStepModal = function(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.done) { toast('✅ Ya completaste toda la historia de este vecino.'); return; }
+  if (info.st.step !== 0) {
+    return _origOpenArcStepModalV409(nid);
+  }
+  wordleOpen = false;
+  const { tpl, st } = info;
+  const m = V409_ARC_MYSTERIES[nid];
+  const ad = V4011_ADAPTIVE_CLUES[nid];
+  const nb = NEIGHBORS[nid];
+  const clues = st.s1Clues || [];
+  const wits = st.s1Witnesses || [];
+  const wRec1 = wits.find(w => w.slot === 1);
+  const wRec2 = wits.find(w => w.slot === 2);
+  const has1 = clues.includes(0);
+  const has2 = clues.includes(1);
+  const has3 = clues.includes(2);
+  const allReady = clues.length >= 3;
+
+  const flowStrip = `
+    <div class="v4010-flow-strip">
+      <div class="v4010-flow-step ${has1 ? 'done' : 'now'}">${has1 ? '✓' : '1.'} Nota</div>
+      <div class="v4010-flow-step ${has2 ? 'done' : (has1 ? 'now' : '')}">${has2 ? '✓' : '2.'} Testigo</div>
+      <div class="v4010-flow-step ${has3 ? 'done' : (has2 ? 'now' : '')}">${has3 ? '✓' : '3.'} Testigo</div>
+      <div class="v4010-flow-step ${allReady ? 'now' : ''}">${allReady ? '✨ ¡Buscar!' : '🔒 Objeto'}</div>
+    </div>`;
+
+  const statusBanner = !st.s1Active
+    ? `<div class="v40-clue-box">🔒 <b>Objeto oculto:</b> ${tpl.s1.clueIcon} <b>${escapeHtml(tpl.s1.clueItem)}</b> todavía no aparece en el mundo. Iniciá la investigación, descifrá a qué lugar te lleva la Pista 1 y preguntale a quienes estén allí.</div>
+       <button class="btn-full sage" data-act="v40ArcStartInv" data-nid="${nid}">🕵️ Iniciar Investigación (Leer Pista 1)</button>`
+    : allReady
+    ? `<div class="v40-clue-box" style="background:#e6f6ec;border-color:#3d7a4f;">
+         🔮✨ <b>¡Las 3 pistas están reunidas!</b><br/>
+         ${tpl.s1.clueIcon} <b>${escapeHtml(tpl.s1.clueItem)}</b> ya apareció brillando en violeta en el lugar secreto. ¡Buscalo y tocalo para completar el Paso 1!
+       </div>`
+    : `<div class="v40-clue-box">
+         🕵️ <b>Pistas reunidas: ${clues.length}/3</b> · El objeto <b>todavía NO apareció</b>.<br/>
+         Descifrá el lugar de la Pista 1, andá hasta allá y hablá con quienes estén en ese sitio (cambian según la estación y el día).
+       </div>`;
+
+  const cluesListHtml = m ? `
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+      <div class="v409-clue-slot ${has1 ? 'unlocked' : 'locked'}">
+        <b style="font-size:11px;">${has1 ? '📜 Pista 1/3 · Nota de ' + escapeHtml(nb ? nb.name : nid) : '🔒 Pista 1/3 (Sin leer)'}</b>
+        ${has1 ? `<div class="v409-clue-quote">${escapeHtml(m.clue1)}</div>` : `<div style="font-size:10.5px;color:var(--muted);">Tocá «Iniciar Investigación» para leer el primer acertijo.</div>`}
+      </div>
+      <div class="v409-clue-slot ${has2 ? 'unlocked' : 'locked'}">
+        <b style="font-size:11px;">${has2 ? '🗣️ Pista 2/3 · Testimonio de ' + escapeHtml(wRec1 ? wRec1.name : 'Testigo del lugar') : '🔒 Pista 2/3 · Preguntale a alguien en ese lugar'}</b>
+        ${has2
+          ? `<div class="v409-clue-quote">${escapeHtml((wRec1 && wRec1.text) || (ad && ad.c2) || m.clue2)}</div>`
+          : `<div style="font-size:10.5px;color:var(--muted);">Cuando entres al lugar correcto, buscá a quien esté ahí (vecinos de la estación, Don Alberto, Nico o Dra. Clara) y pedile la pista.</div>`
+        }
+      </div>
+      <div class="v409-clue-slot ${has3 ? 'unlocked' : 'locked'}">
+        <b style="font-size:11px;">${has3 ? '🗣️ Pista 3/3 · Testimonio de ' + escapeHtml(wRec2 ? wRec2.name : 'Segundo testigo') : '🔒 Pista 3/3 · Segunda persona en ese lugar'}</b>
+        ${has3
+          ? `<div class="v409-clue-quote">${escapeHtml((wRec2 && wRec2.text) || (ad && ad.c3) || m.clue3)}</div>`
+          : `<div style="font-size:10.5px;color:var(--muted);">Charlá con una segunda persona distinta que esté en ese mismo lugar para destrabar el último acertijo y hacer aparecer el objeto.</div>`
+        }
+      </div>
+    </div>` : '';
+
+  openModal(`
+    <h2>🕵️ Paso 1/3 · ${escapeHtml(nb ? nb.name : nid)} <button class="close-x" data-act="openNeighborProfile" data-nid="${nid}">↩️</button></h2>
+    <div class="v40-step-card">
+      <div class="v40-title">🔎 ${escapeHtml(tpl.s1.title)}</div>
+      ${flowStrip}
+      ${statusBanner}
+      ${cluesListHtml}
+    </div>
+  `);
+};
+
+// Actualizar el aviso intuitivo al entrar a un lugar (sin nombres que no estén ahí!)
+v4010CheckLocationHint = function(locType, houseId = '') {
+  const locInfo = { loc: locType, houseId: houseId || '' };
+  const activeArcs = Object.keys(V409_ARC_MYSTERIES)
+    .map(nid => ({ nid, m: V409_ARC_MYSTERIES[nid], info: v40ArcEnsureStepState(nid) }))
+    .filter(x => x.info && x.info.st.s1Active && !x.info.st.s1Found && x.info.st.step === 0);
+  if (!activeArcs.length) return;
+
+  const isNight = typeof isNeighborNightRest === 'function' && isNeighborNightRest();
+
+  // A) Entró al lugar EXACTO con 3/3 pistas -> ¡Confirmar que ya brilla acá!
+  const readyMatch = activeArcs.find(x => v4011ArcMatchesLoc(x.m, locInfo) && (x.info.st.s1Clues || []).length >= 3);
+  if (readyMatch) {
+    const nbName = NEIGHBORS[readyMatch.nid]?.name || readyMatch.nid;
+    const item = readyMatch.info.tpl.s1;
+    v4010ShowDetectiveHint({
+      icon: '✨',
+      title: `¡Tu instinto acertó! (${nbName})`,
+      sub: `Revisá bien este lugar: ${item.clueIcon} ${item.clueItem} ya brilla en violeta por acá.`,
+      arcNid: readyMatch.nid
+    });
+    return;
+  }
+
+  // B) Entró al lugar EXACTO pero todavía faltan pistas (< 3/3)
+  const earlyMatch = activeArcs.find(x => v4011ArcMatchesLoc(x.m, locInfo) && (x.info.st.s1Clues || []).length < 3);
+  if (earlyMatch) {
+    const clues = earlyMatch.info.st.s1Clues || [];
+    const nbName = NEIGHBORS[earlyMatch.nid]?.name || earlyMatch.nid;
+    if ((locType === 'plaza' || locType === 'world_center') && isNight) {
+      v4010ShowDetectiveHint({
+        icon: '🌙',
+        title: `¿Estarás en el lugar correcto? (${clues.length}/3)`,
+        sub: `Es de noche y no hay nadie por acá… Volvé de día (06:00–22:59) para buscar quien te dé la siguiente pista de ${nbName}.`,
+        arcNid: earlyMatch.nid
+      });
+      return;
+    }
+    const presentWits = v4011GetPresentWitnessIds(locInfo).filter(wid => {
+      if (wid === earlyMatch.nid) return false;
+      return !(earlyMatch.info.st.s1Witnesses || []).some(w => w.id === wid);
+    });
+    const nextOrdinal = clues.length === 1 ? 'segunda' : 'última';
+    const subTxt = clues.length === 1
+      ? `Todavía no se ve nada por la historia de ${nbName}… Buscá acá a quien te dé la ${nextOrdinal} pista.`
+      : `¡Vas muy bien con ${nbName}! Hablá con otra persona distinta de acá para la ${nextOrdinal} pista y hacer aparecer el objeto.`;
+    v4010ShowDetectiveHint({
+      icon: '🔎',
+      title: clues.length === 1 ? `¿Estarás en el lugar correcto? (${clues.length}/3)` : `¡Cada vez más cerca! (${clues.length}/3)`,
+      sub: presentWits.length ? subTxt : `Revisá tu libreta para continuar la historia de ${nbName}.`,
+      arcNid: earlyMatch.nid
+    });
+  }
+};
+
+// Sutil 🔎 en los carteles de quienes estén presentes en La Plaza (incl. Don Alberto) o en el Centro SOLO si tienen pista acá!
+v4010SyncWitnessNameTags = function() {
+  const locInfo = v4011GetCurrentLocInfo();
+  // En La Plaza: vecinos presentes + Don Alberto
+  if (locInfo.loc === 'plaza') {
+    document.querySelectorAll('#plaza-ow-actors .plaza-ow-actor[data-nid]').forEach(el => {
+      const nid = el.dataset.nid;
+      if (!nid) return;
+      const tag = el.querySelector('.world-name-tag');
+      if (!tag) return;
+      const baseName = nid === 'alberto' ? 'Don Alberto' : (NEIGHBORS[nid]?.name || nid);
+      const isWit = v40ArcIsPendingWitness(nid);
+      const hasBadge = tag.dataset.wit === '1';
+      if (isWit && !hasBadge) {
+        tag.dataset.wit = '1';
+        tag.textContent = `🔎 ${baseName}`;
+        tag.style.background = '#f3e8fc';
+      } else if (!isWit && hasBadge) {
+        tag.dataset.wit = '0';
+        tag.textContent = baseName;
+        tag.style.background = '';
+      }
+    });
+    return;
+  }
+  // En Mapa Abierto: solo mostrar 🔎 si estás en Centro y hay historia activa de Centro
+  document.querySelectorAll('#world-actors .world-actor[data-nid]').forEach(el => {
+    const nid = el.dataset.nid;
+    if (!nid || !NEIGHBORS[nid]) return;
+    const tag = el.querySelector('.world-name-tag');
+    if (!tag) return;
+    const isWit = locInfo.loc === 'world_center' && v40ArcIsPendingWitness(nid);
+    const hasBadge = tag.dataset.wit === '1';
+    if (isWit && !hasBadge) {
+      tag.dataset.wit = '1';
+      tag.textContent = `🔎 ${NEIGHBORS[nid].name}`;
+      tag.style.background = '#f3e8fc';
+    } else if (!isWit && hasBadge) {
+      tag.dataset.wit = '0';
+      tag.textContent = NEIGHBORS[nid].name;
+      tag.style.background = '';
+    }
+  });
+};
+
+// Router para charla normal con Nico desde su modal de pista
+const _origHandleV40ActionF1011 = handleV40Action;
+handleV40Action = function(act, target) {
+  if (act === 'v4011BaristaNormalChat') {
+    closeModal();
+    _origTalkBaristaV4011();
+    return;
+  }
+  return _origHandleV40ActionF1011(act, target);
+};
+
 </script>
 </body>
 </html>
