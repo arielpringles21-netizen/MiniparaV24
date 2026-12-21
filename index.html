@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.40.6 — Veterinaria Boutique, Encargos de Silvia & Novedades</title>
+<title>Mini Para V.40.8 — Postal de Amanecer Cozy, Veterinaria Boutique & Encargos de Silvia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -4575,6 +4575,293 @@
     white-space: normal; overflow-wrap: break-word;
   }
 
+  /* V.40.8 — POSTAL DE AMANECER COZY ILUSTRADA (ESTÉTICA LIBRETA SIN CAJAS PESADAS) */
+  #social-notif-slot.postcard-overlay {
+    inset: 0 !important;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(59, 35, 44, 0.34);
+    backdrop-filter: blur(3.5px);
+    -webkit-backdrop-filter: blur(3.5px);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    pointer-events: auto !important;
+    z-index: 95;
+  }
+  @keyframes postcardPopIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes mpSteamRise {
+    0%   { transform: translateY(2px); opacity: 0.35; }
+    50%  { transform: translateY(-2.5px); opacity: 0.85; }
+    100% { transform: translateY(-5px); opacity: 0.2; }
+  }
+  .notif-card.morning-postcard {
+    width: 100%;
+    max-width: 344px;
+    background: #fffaf2;
+    border: 2.2px solid #7d5662;
+    border-radius: 26px;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    box-shadow: 0 16px 36px rgba(59, 35, 44, 0.24), 0 4px 0 rgba(125, 86, 98, 0.16);
+    animation: postcardPopIn .26s cubic-bezier(.2, .9, .3, 1);
+  }
+  .mp-sky-banner {
+    position: relative;
+    width: 100%;
+    height: 92px;
+    overflow: hidden;
+    border-bottom: 1.5px solid rgba(125, 86, 98, 0.18);
+  }
+  .mp-sky-banner svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .mp-sky-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 10px 14px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+  }
+  .mp-date-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mp-date-title {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #52333f;
+    line-height: 1.1;
+    text-shadow: 0 1px 6px rgba(255, 250, 242, 0.92), 0 0 2px rgba(255, 250, 242, 0.95);
+  }
+  .mp-date-sub {
+    font-size: 10.6px;
+    font-weight: 800;
+    color: #74505d;
+    text-shadow: 0 1px 5px rgba(255, 250, 242, 0.95);
+  }
+  .mp-close-soft {
+    pointer-events: auto;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 250, 242, 0.78);
+    color: #6b4855;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+    transition: transform .12s, background .15s;
+  }
+  .mp-close-soft:active { transform: scale(0.9); background: #fffdf9; }
+
+  .mp-paper-body {
+    padding: 13px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background:
+      radial-gradient(circle at 92% 10%, rgba(252, 227, 161, 0.16), transparent 45%),
+      #fffaf2;
+  }
+  .mp-top-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mp-soft-tags {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .mp-soft-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: none;
+    font-size: 10.8px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #5c3b46;
+    background: var(--mp-tint, #f7e9ef);
+  }
+  .mp-soft-tag.money  { background: #e3f3e6; color: #2d6641; }
+  .mp-soft-tag.alert  { background: #fce3e6; color: #912c39; }
+  .mp-soft-tag.bday   { background: #fde6f0; color: #8c2d54; }
+  .mp-soft-tag.fest   { background: #fdf0c8; color: #7a5414; }
+  .mp-soft-tag.spec   { background: #eee5fa; color: #543778; }
+  .mp-soft-tag.quiet  { background: var(--mp-tint, #f6ece4); color: #7d5b66; }
+
+  .mp-cameo {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--mp-tint, #f9edf1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .mp-cameo-spark {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .mp-steam {
+    animation: mpSteamRise 2.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .mp-divider {
+    height: 1px;
+    width: 100%;
+    border-top: 1.4px dashed rgba(125, 86, 98, 0.22);
+  }
+
+  .mp-event-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mp-event-dot {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--mp-tint, #fbeed7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+  }
+  .mp-event-copy {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .mp-event-copy b {
+    display: block;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #52333f;
+    line-height: 1.22;
+  }
+  .mp-event-copy small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10.8px;
+    font-weight: 700;
+    color: #8b6873;
+    line-height: 1.35;
+  }
+
+  .mp-notes-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mp-bookmark-btn {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font-size: 10.8px;
+    font-weight: 800;
+    color: #8b6370;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .mp-bookmark-btn:active { opacity: 0.7; }
+  .mp-notes-list {
+    background: rgba(247, 238, 226, 0.58);
+    border-radius: 14px;
+    padding: 8px 11px;
+    max-height: 126px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .mp-note-line {
+    font-size: 10.6px;
+    font-weight: 700;
+    color: #63434e;
+    line-height: 1.34;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed rgba(125, 86, 98, 0.16);
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .mp-note-line:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .mp-footer-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-top: 2px;
+  }
+  .mp-btn-main {
+    flex: 1.3;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4f313c;
+    background: var(--mp-btn, #cde9d5);
+    box-shadow: 0 3px 0 rgba(125, 86, 98, 0.22);
+    cursor: pointer;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .mp-btn-main:active { transform: translateY(2px); box-shadow: none; }
+  .mp-btn-sec {
+    flex: 1;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 11px;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #6b4653;
+    background: var(--mp-sec, #f6e6ec);
+    cursor: pointer;
+    transition: transform .1s, opacity .15s;
+  }
+  .mp-btn-sec:active { transform: scale(0.97); }
+
+  /* Paletas unificadas por estación */
+  .morning-postcard.seas-spring { --mp-tint: #fcebf1; --mp-btn: #c8e8d3; --mp-sec: #f9e0ea; }
+  .morning-postcard.seas-summer { --mp-tint: #fff3d2; --mp-btn: #fce09b; --mp-sec: #ddf0fb; }
+  .morning-postcard.seas-autumn { --mp-tint: #fce9da; --mp-btn: #f3c49f; --mp-sec: #f8e3ca; }
+  .morning-postcard.seas-winter { --mp-tint: #e8f1fb; --mp-btn: #c9dff5; --mp-sec: #ece4f9; }
+
 </style>
 </head>
 <body>
@@ -4596,7 +4883,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨🏥👗 Mini Para · V.40.6</div>
+    <div class="start-badge">✨💌🌅 Mini Para · V.40.8</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -7316,6 +7603,7 @@ function advanceClockMinutes(mins) {
         window._morningDigestLines = [];
       }
       const morningLines = window._morningDigestLines;
+      const _coinsBeforeMorning = state.coins || 0;
       // Liquidación nocturna de la Caja de Envíos Stardew
       if (state.shippingBin && (state.shippingBin.totalPending || 0) > 0) {
         const earned = state.shippingBin.totalPending;
@@ -7375,21 +7663,35 @@ function advanceClockMinutes(mins) {
       }
       if (typeof enqueueNotification === 'function' && state.created && morningLines.length) {
         const pendingB = getPendingBillsCount();
-        const choices = [];
-        if (pendingB.due > 0) choices.push({ label: `📄 Pagar Facturas (${pendingB.total}🪙)`, run: () => openBillsModal() });
-        if (state.football && state.football.active && state.football.active.phase === 'betting') {
-          choices.push({ label: '⚽ Ir a la Copa', run: () => openFootballHubModal() });
+        const _morningCoinsEarned = Math.max(0, (state.coins || 0) - _coinsBeforeMorning);
+        const _wMetaNow = typeof getWeatherMeta === 'function' ? getWeatherMeta(state.weather) : { icon:'☀️', label:'Soleado' };
+        if (typeof buildV407MorningNotif === 'function') {
+          enqueueNotification(buildV407MorningNotif({
+            morningLines,
+            coinsEarned: _morningCoinsEarned,
+            nextSeason,
+            weatherMeta: _wMetaNow,
+            ev,
+            bdaysToday,
+            pendingB
+          }));
+        } else {
+          const choices = [];
+          if (pendingB.due > 0) choices.push({ label: `📄 Pagar Facturas (${pendingB.total}🪙)`, run: () => openBillsModal() });
+          if (state.football && state.football.active && state.football.active.phase === 'betting') {
+            choices.push({ label: '⚽ Ir a la Copa', run: () => openFootballHubModal() });
+          }
+          choices.push({ label: '☀️ ¡Buen día!', run: () => {} });
+          enqueueNotification({
+            priority: 2,
+            badge: `🗞️ Diario de la Mañana · Día ${state.day}`,
+            badgeCls: 'social',
+            icon: '🗞️',
+            title: `${WEEK_DAYS[state.clock.dayOfWeek]} · Día ${state.day} en Brisa Pastel`,
+            text: morningLines.join(' · '),
+            choices
+          });
         }
-        choices.push({ label: '☀️ ¡Buen día!', run: () => {} });
-        enqueueNotification({
-          priority: 2,
-          badge: `🗞️ Diario de la Mañana · Día ${state.day}`,
-          badgeCls: 'social',
-          icon: '🗞️',
-          title: `${WEEK_DAYS[state.clock.dayOfWeek]} · Día ${state.day} en Brisa Pastel`,
-          text: morningLines.join(' · '),
-          choices
-        });
       } else {
         toast(`🌅 ¡Día ${state.day} (${WEEK_DAYS[state.clock.dayOfWeek]})!${ev ? ' ' + ev.icon + ' ' + ev.title : ''}`);
       }
@@ -27580,11 +27882,20 @@ function openInfoModal(tab = null) {
   if (tab === 'news' || tab === 'guide') activeInfoTab = tab;
 
   const newsHtml = `
-    <div style="background:linear-gradient(135deg,#dff6e7,#fff4cc,#fde2ec,#efe4f9);border:2.2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
-      <b style="font-size:13.2px;">🆕🏥👗✨ Mega Actualización V.40.6 · Veterinaria Visitable, Encargos de Silvia y Barrio Vivo</b>
+    <div style="background:linear-gradient(135deg,#ffe9f0,#fff4d2,#dff5e4,#efe4f9);border:2.2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🆕💌🌅 Actualización V.40.8 · Postal de Amanecer Ilustrada y Cozy</b>
       <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;line-height:1.38;">
-        ¡La <b>🏥 Veterinaria & Pet Shop Brisa</b> ya es un lugar visitable! Además sumamos la <b>🧶 Mesa de Artesanías física</b>, <b>👗 Encargos de Estilismo de Silvia</b>, <b>📋 Tablón Vivo</b>, <b>📅 Calendario Semanal</b>, <b>🎉 Festivales en 3 Etapas</b>, <b>📬 Buzón</b>, <b>📖 Historias Jugables</b> y <b>🛂 Pasaporte</b>.
+        Rediseñamos el inicio de cada nuevo día como una <b>💌 Postal de Amanecer centrada</b> con cielito ilustrado del barrio según la estación y el clima, hoja de libreta crema sin cajitas pesadas y cameo de tu mascota o mate humeante.
       </div>
+    </div>
+
+    <div class="info-sec">
+      <h4>💌 Postal de Amanecer Ilustrada (Estética Libreta Cozy) <span class="info-badge-new">V.40.8</span></h4>
+      <ul>
+        <li><b>🌤️ Cielito ilustrado vivo:</b> la cabecera dibuja el amanecer sobre los techitos y árboles del pasaje con paleta unificada por estación y detalles reales del clima (sol naciente, nubes, gotitas de lluvia, pétalos, hojas de otoño o nieve).</li>
+        <li><b>📖 Diseño limpio de papel crema:</b> un solo contorno cálido exterior, etiquetas pastel suaves sin bordes duros, separadores punteados finitos y cameo ilustrado de tu <b>🐾 mascota</b> (o un <b>🧉 matecito humeante</b>).</li>
+        <li><b>☕ Cierre cálido + notitas opcionales:</b> abrí <i>Ver notitas de la mañana</i> solo cuando quieras leer el desglose y horóscopo, o tocá <b>☕ Empezar el día</b> (o fuera de la postal) para seguir jugando al toque.</li>
+      </ul>
     </div>
 
     <div class="info-sec">
@@ -28509,6 +28820,7 @@ document.addEventListener('click', async (e) => {
       || (typeof boxingMatch !== 'undefined' && boxingMatch && !boxingMatch.over)
       || (typeof activeBurglar !== 'undefined' && activeBurglar && activeBurglar.active && document.getElementById('modal-backdrop')?.classList.contains('open'))
       || (state.health && (state.health.hospitalized || state.health.takenByReaper));
+    if (e.target.id === 'social-notif-slot' && activeNotif && activeNotif.centeredModal) { dismissActiveNotif(); return; }
     if (e.target.id === 'modal-backdrop' && state.created && !emergencyModalLocked) closeModal();
     return;
   }
@@ -31524,8 +31836,12 @@ function renderNextNotification() {
          <button class="n-btn" style="padding:4px 8px;font-size:10.5px;margin-left:auto;" data-act="dismissNotif">Cerrar</button>
        </div>`;
 
-  slot.innerHTML = `
-    <div class="notif-card">
+  slot.classList.toggle('postcard-overlay', !!n.centeredModal);
+  const footerHtml = n.hideDefaultChoices ? '' : choicesHtml;
+  slot.innerHTML = n.customHtml
+    ? `<div class="notif-card ${n.cardCls || ''}">${n.customHtml}${footerHtml}</div>`
+    : `
+    <div class="notif-card ${n.cardCls || ''}">
       <div class="notif-head">
         <div class="notif-ava">${avaHtml}</div>
         <div style="flex:1;min-width:0;">
@@ -31548,7 +31864,10 @@ function dismissActiveNotif() {
   clearTimeout(notifAutoTimer);
   activeNotif = null;
   const slot = document.getElementById('social-notif-slot');
-  if (slot) slot.innerHTML = '';
+  if (slot) {
+    slot.classList.remove('postcard-overlay');
+    slot.innerHTML = '';
+  }
   if (notifQueue.length) setTimeout(renderNextNotification, 450);
 }
 
@@ -61402,6 +61721,307 @@ setTimeout(() => {
   }
 }, 1400);
 
+/* =========================================================
+   MINI PARA V.40.8 — POSTAL DE AMANECER COZY ILUSTRADA
+   (Cielito SVG vivo del barrio · Hoja de libreta crema ·
+    Cameo de mascota o mate humeante · Paleta estacional unificada)
+   ========================================================= */
+const V408_FULL_DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+function renderV408MorningSkySVG(seasId = 'spring', weather = 'sunny') {
+  const palettes = {
+    spring: { skyA: '#ffdce9', skyB: '#fff3d9', hill: '#c4e3c2', hillBack: '#d7edd5', tree1: '#f4a8c4', tree2: '#95ca9a', roof1: '#efb0be', roof2: '#9fc9ae', wall: '#fffaf2', sun: '#ffe294' },
+    summer: { skyA: '#b8e3fa', skyB: '#fff4cf', hill: '#b4de99', hillBack: '#ceeab9', tree1: '#7ec482', tree2: '#99d48d', roof1: '#f2a885', roof2: '#f6d57a', wall: '#fffdf7', sun: '#ffd966' },
+    autumn: { skyA: '#f9d7ba', skyB: '#fff1d6', hill: '#d6c489', hillBack: '#e6d8aa', tree1: '#e08b5c', tree2: '#e9b76b', roof1: '#d9896c', roof2: '#c99b6d', wall: '#fff8ee', sun: '#ffd285' },
+    winter: { skyA: '#d4e4f7', skyB: '#f2eafc', hill: '#e3eff7', hillBack: '#eef6fc', tree1: '#8db4c9', tree2: '#a4c7d6', roof1: '#b8a8d8', roof2: '#8fb4d6', wall: '#ffffff', sun: '#fff3c4' }
+  };
+  const pal = palettes[seasId] || palettes.spring;
+  const isRain = weather === 'rainy' || weather === 'stormy';
+  const isSnow = weather === 'snowy';
+  const isCloudy = weather === 'cloudy';
+  const skyTop = isRain ? '#c8d9ec' : pal.skyA;
+  const skyBot = isRain ? '#e7eef6' : pal.skyB;
+  const uid = 'mpSky_' + seasId + '_' + weather;
+
+  const sunHtml = !isRain
+    ? `<circle cx="256" cy="46" r="24" fill="${pal.sun}" opacity="0.32"/>
+       <circle cx="256" cy="46" r="15" fill="${pal.sun}" opacity="0.95"/>`
+    : '';
+
+  const cloudsHtml = (isCloudy || isRain || isSnow)
+    ? `<g opacity="0.88">
+         <path d="M188 30 Q192 20 204 22 Q212 14 224 22 Q234 22 234 31 Z" fill="#fffdf9"/>
+         <path d="M262 26 Q266 18 276 20 Q284 14 294 20 Q302 21 301 28 Z" fill="#fffdf9"/>
+       </g>`
+    : `<g opacity="0.68">
+         <path d="M196 27 Q201 20 211 22 Q218 16 227 23 Q234 24 233 29 Z" fill="#fffdf9"/>
+       </g>`;
+
+  let fxHtml = '';
+  if (isRain) {
+    fxHtml = `<g stroke="#7caad4" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
+      <line x1="176" y1="34" x2="171" y2="45"/><line x1="204" y1="36" x2="199" y2="48"/>
+      <line x1="236" y1="32" x2="231" y2="44"/><line x1="274" y1="34" x2="269" y2="46"/>
+      <line x1="306" y1="32" x2="301" y2="43"/><line x1="146" y1="42" x2="141" y2="52"/>
+    </g>`;
+  } else if (isSnow || seasId === 'winter') {
+    fxHtml = `<g fill="#ffffff" opacity="0.9">
+      <circle cx="168" cy="28" r="2.2"/><circle cx="206" cy="40" r="1.8"/><circle cx="238" cy="24" r="2.4"/>
+      <circle cx="282" cy="36" r="2"/><circle cx="314" cy="22" r="1.9"/><circle cx="132" cy="48" r="1.7"/>
+    </g>`;
+  } else if (seasId === 'spring') {
+    fxHtml = `<g fill="#f7a8c4" opacity="0.72">
+      <ellipse cx="182" cy="28" rx="3.4" ry="2" transform="rotate(-22 182 28)"/>
+      <ellipse cx="222" cy="38" rx="3" ry="1.8" transform="rotate(18 222 38)"/>
+      <ellipse cx="292" cy="26" rx="3.2" ry="1.9" transform="rotate(-15 292 26)"/>
+    </g>`;
+  } else if (seasId === 'autumn') {
+    fxHtml = `<g fill="#df8857" opacity="0.72">
+      <ellipse cx="186" cy="30" rx="3.6" ry="2" transform="rotate(-28 186 30)"/>
+      <ellipse cx="232" cy="36" rx="3.2" ry="1.8" transform="rotate(24 232 36)"/>
+      <ellipse cx="294" cy="28" rx="3.4" ry="1.9" transform="rotate(-18 294 28)"/>
+    </g>`;
+  }
+
+  const roofSnow = (seasId === 'winter' || isSnow)
+    ? `<path d="M180 68 L196 54 L212 68" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+       <path d="M222 70 L236 58 L250 70" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`
+    : '';
+
+  return `<svg viewBox="0 0 340 96" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${skyTop}"/>
+        <stop offset="100%" stop-color="${skyBot}"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="340" height="96" fill="url(#${uid})"/>
+    ${sunHtml}
+    ${cloudsHtml}
+    <!-- Colinas suaves del pasaje -->
+    <path d="M0 78 Q90 56 190 72 T340 68 L340 96 L0 96 Z" fill="${pal.hillBack}"/>
+    <path d="M0 84 Q115 66 225 78 T340 76 L340 96 L0 96 Z" fill="${pal.hill}"/>
+    <!-- Casitas pastel del barrio en la esquina derecha -->
+    <g stroke="#7d5662" stroke-width="1.5" stroke-linejoin="round">
+      <rect x="184" y="67" width="24" height="19" rx="2.5" fill="${pal.wall}"/>
+      <polygon points="180,68 196,54 212,68" fill="${pal.roof1}"/>
+      <rect x="193" y="75" width="6" height="11" rx="2" fill="#f6d887"/>
+      <rect x="225" y="69" width="22" height="17" rx="2.5" fill="${pal.wall}"/>
+      <polygon points="222,70 236,58 250,70" fill="${pal.roof2}"/>
+      <rect x="233" y="76" width="5.5" height="10" rx="1.8" fill="#efb08c"/>
+      <rect x="282" y="66" width="26" height="20" rx="2.5" fill="${pal.wall}"/>
+      <polygon points="278,67 295,53 312,67" fill="${pal.roof1}"/>
+      <circle cx="295" cy="75" r="3.5" fill="#bde0f5"/>
+    </g>
+    ${roofSnow}
+    <!-- Arbolitos cozy -->
+    <g>
+      <rect x="163" y="76" width="3.5" height="11" rx="1.5" fill="#9c7258"/>
+      <circle cx="165" cy="70" r="9.5" fill="${pal.tree1}"/>
+      <rect x="263" y="76" width="3.5" height="11" rx="1.5" fill="#9c7258"/>
+      <circle cx="265" cy="70" r="9" fill="${pal.tree2}"/>
+      <rect x="321" y="75" width="3.5" height="12" rx="1.5" fill="#9c7258"/>
+      <circle cx="323" cy="68" r="10" fill="${pal.tree1}"/>
+    </g>
+    ${fxHtml}
+  </svg>`;
+}
+
+function renderV408CozyMateSVG() {
+  return `<svg width="36" height="36" viewBox="0 0 42 42">
+    <path class="mp-steam" d="M16 11 Q14 7 17 4 M23 10 Q21 6 24 3" fill="none" stroke="#c9957b" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="21" cy="35" rx="11" ry="2.8" fill="rgba(125,86,98,0.14)"/>
+    <path d="M12 18 C11 28 14 34 21 34 C28 34 31 28 30 18 Z" fill="#d9a578" stroke="#7d5662" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="21" cy="18" rx="9" ry="3.2" fill="#8cc48e" stroke="#7d5662" stroke-width="1.6"/>
+    <line x1="24" y1="18" x2="31" y2="8" stroke="#96a8b8" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="18" cy="26" r="1.2" fill="#7d5662"/><circle cx="24" cy="26" r="1.2" fill="#7d5662"/>
+    <path d="M19.5 28.5 Q21 30 22.5 28.5" fill="none" stroke="#7d5662" stroke-width="1.3" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function buildV407MorningNotif({ morningLines = [], coinsEarned = 0, nextSeason = null, weatherMeta = null, ev = null, bdaysToday = [], pendingB = { due:0, total:0 } }) {
+  const dowIdx = state.clock?.dayOfWeek || 0;
+  const dowFull = V408_FULL_DAYS[dowIdx] || WEEK_DAYS[dowIdx] || 'Lunes';
+  const seasId = nextSeason ? nextSeason.id : 'spring';
+  const seasName = nextSeason ? `${nextSeason.icon} ${nextSeason.name} (${nextSeason.dayInSeason}/7)` : '🌸 Primavera';
+  const wPill = weatherMeta ? `${weatherMeta.icon} ${weatherMeta.label}` : '☀️ Soleado';
+  const isFestToday = !!(nextSeason && nextSeason.daysLeft === 0);
+  const se = state.seasons?.specialEvents || {};
+  const hasOverdue = !!(state.bills && ['light','internet','hoa','school'].some(k => state.bills[k]?.overdue));
+
+  // 1. Etiquetas pastel suaves (sin contorno duro)
+  const tags = [];
+  if (coinsEarned > 0) {
+    tags.push(`<span class="mp-soft-tag money">💰 +${coinsEarned} 🪙</span>`);
+  }
+  if (pendingB && pendingB.due > 0) {
+    tags.push(`<span class="mp-soft-tag alert">${hasOverdue ? '⚠️' : '📄'} ${pendingB.due} factura${pendingB.due > 1 ? 's' : ''} (${pendingB.total} 🪙)</span>`);
+  }
+  if (isFestToday) {
+    tags.push(`<span class="mp-soft-tag fest">🎉 ¡Festival hoy!</span>`);
+  }
+  if (Array.isArray(bdaysToday) && bdaysToday.length) {
+    tags.push(`<span class="mp-soft-tag bday">🎂 Cumple de ${escapeHtml(bdaysToday.join(' y '))}</span>`);
+  }
+  if (se.blackoutDay === state.day) {
+    tags.push(`<span class="mp-soft-tag spec">🕯️ Apagón Cozy</span>`);
+  }
+  if (se.mateadaDay === state.day) {
+    tags.push(`<span class="mp-soft-tag spec">🧉 Mateada en La Plaza</span>`);
+  }
+  if (!tags.length) {
+    tags.push(`<span class="mp-soft-tag quiet">✨ Mañana tranquila en el pasaje</span>`);
+  }
+
+  // Cameo cálido: tu propia mascota si tenés, o un matecito humeante
+  const cameoInner = state.pet && typeof renderPetSVG === 'function'
+    ? `${renderPetSVG(state.pet, 40)}<span class="mp-cameo-spark">💛</span>`
+    : `${renderV408CozyMateSVG()}<span class="mp-cameo-spark">✨</span>`;
+
+  // 2. Un solo destacado editorial limpio
+  let hiIco = ev ? ev.icon : '✨';
+  let hiTitle = ev ? ev.title : 'Nuevo día en Brisa Pastel';
+  let hiSub = ev ? ev.desc : '¡Que tengas una hermosa mañana en el pasaje!';
+  if (isFestToday && nextSeason) {
+    hiIco = '🎉';
+    hiTitle = `¡Hoy es el Festival de ${nextSeason.name}!`;
+    hiSub = 'Te esperan los puestos jugables, tickets y premios en La Plaza.';
+  } else if (ev) {
+    const shortSubs = {
+      cal_lunes:   'Dora trae pistas de la semana y trámites exprés (+30% Tablón).',
+      cal_martes:  'Semillas -30%, puesto de trueque y Semillas Misteriosas.',
+      cal_mierc:   '3 vecinos esperan entregas relámpago antes de las 19:00.',
+      cal_jueves:  'Torneo relámpago de 2 rondas por el título semanal.',
+      cal_viernes: 'Jurado vecinal de cocina y Dress Code de Silvia.',
+      cal_sabado:  'Muebles -25%, remates vecinales y subasta en vivo.',
+      cal_domingo: `Cierre semanal · Energía del Pasaje: ${state.calendar?.weekEnergy || 0}%.`
+    };
+    hiSub = shortSubs[ev.id] || ev.desc;
+  }
+
+  // 3. Notitas opcionales limpias (sin duplicar señales del mapa ni lo ya mostrado arriba)
+  const detailLines = [];
+  const seenDetail = new Set();
+  (morningLines || []).forEach(raw => {
+    const line = String(raw || '').trim();
+    if (!line) return;
+    if (nextSeason && line.includes(`(Día ${nextSeason.dayInSeason}/7)`)) return;
+    if (ev && line.includes(ev.title)) return;
+    if (line.startsWith('🎂 Cumpleaños hoy:')) return;
+    if (line.startsWith('🎉 ¡Hoy es el Festival de ')) return;
+    if (line.startsWith('📬 Llegó carta nueva al Buzón')) return;
+    if (line.startsWith('❗ Hay una Escena de Esquina activa')) return;
+    if (line.startsWith('🗞️ Lunes de Rumores:')) return;
+    if (line.startsWith('🛵 Miércoles Delivery:')) return;
+    if (line.startsWith('🎉 Domingo de Cierre:')) return;
+    if (line.startsWith('🕯️ Tormenta fuerte: se armó Apagón')) return;
+    if (line.startsWith('🧉 Hoy es Día de la Tradición')) return;
+    if (!seenDetail.has(line)) {
+      seenDetail.add(line);
+      detailLines.push(line);
+    }
+  });
+
+  const notesHtml = detailLines.length
+    ? `<div class="mp-notes-wrap">
+         <button type="button" class="mp-bookmark-btn" id="v407-md-toggle" data-act="v40ToggleMorningDetail">
+           <span>🔖 Ver notitas de la mañana (${detailLines.length}) ▾</span>
+         </button>
+         <div class="mp-notes-list" id="v407-md-details" style="display:none;">
+           ${detailLines.map(l => `<div class="mp-note-line">${escapeHtml(l)}</div>`).join('')}
+         </div>
+       </div>`
+    : '';
+
+  // 4. Botones de cierre cálidos (máximo 2, nunca amontonados)
+  const choices = [];
+  let secChoiceIdx = -1;
+  if (pendingB && pendingB.due > 0) {
+    secChoiceIdx = choices.length;
+    choices.push({ label: `📄 Facturas`, run: () => openBillsModal() });
+  } else if (isFestToday && typeof v40f3OpenFestivalHub === 'function') {
+    secChoiceIdx = choices.length;
+    choices.push({ label: '🎉 Ir al Festival', run: () => v40f3OpenFestivalHub() });
+  } else if (state.football && state.football.active && state.football.active.phase === 'betting') {
+    secChoiceIdx = choices.length;
+    choices.push({ label: '⚽ Ver la Copa', run: () => openFootballHubModal() });
+  }
+  const mainChoiceIdx = choices.length;
+  choices.push({ label: '☕ Empezar el día', run: () => {} });
+
+  const footerBtnsHtml = `
+    <div class="mp-footer-actions">
+      ${secChoiceIdx >= 0 ? `<button type="button" class="mp-btn-sec" data-act="notifChoice" data-cidx="${secChoiceIdx}">${escapeHtml(choices[secChoiceIdx].label)}</button>` : ''}
+      <button type="button" class="mp-btn-main" data-act="notifChoice" data-cidx="${mainChoiceIdx}">☕ Empezar el día</button>
+    </div>
+  `;
+
+  const customHtml = `
+    <div class="mp-sky-banner">
+      ${renderV408MorningSkySVG(seasId, state.weather || 'sunny')}
+      <div class="mp-sky-overlay">
+        <div class="mp-date-stack">
+          <div class="mp-date-title">${escapeHtml(dowFull)} · Día ${state.day}</div>
+          <div class="mp-date-sub">${escapeHtml(seasName)} · ${escapeHtml(wPill)}</div>
+        </div>
+        <button type="button" class="mp-close-soft" data-act="dismissNotif" aria-label="Cerrar">×</button>
+      </div>
+    </div>
+    <div class="mp-paper-body">
+      <div class="mp-top-summary">
+        <div class="mp-soft-tags">${tags.join('')}</div>
+        <div class="mp-cameo" title="${state.pet ? escapeHtml(state.pet.name) : 'Matecito de la mañana'}">${cameoInner}</div>
+      </div>
+      <div class="mp-divider"></div>
+      <div class="mp-event-row">
+        <div class="mp-event-dot">${hiIco}</div>
+        <div class="mp-event-copy">
+          <b>${escapeHtml(hiTitle)}</b>
+          <small>${escapeHtml(hiSub)}</small>
+        </div>
+      </div>
+      ${notesHtml}
+      ${footerBtnsHtml}
+    </div>
+  `;
+
+  const shortLogParts = [`${seasName} · ${wPill}`];
+  if (coinsEarned > 0) shortLogParts.push(`+${coinsEarned} 🪙`);
+  if (pendingB && pendingB.due > 0) shortLogParts.push(`${pendingB.due} factura(s)`);
+  if (bdaysToday.length) shortLogParts.push(`Cumple: ${bdaysToday.join(' y ')}`);
+  shortLogParts.push(hiTitle);
+
+  return {
+    priority: 2,
+    badge: `🌅 Día ${state.day}`,
+    badgeCls: 'social',
+    icon: hiIco,
+    cardCls: `morning-postcard seas-${seasId}`,
+    centeredModal: true,
+    hideDefaultChoices: true,
+    title: `${dowFull} · Día ${state.day} en Brisa Pastel`,
+    text: shortLogParts.join(' · '),
+    customHtml,
+    choices
+  };
+}
+
+const _origHandleV40ActionF67 = handleV40Action;
+handleV40Action = function(act, target) {
+  if (act === 'v40ToggleMorningDetail') {
+    const box = document.getElementById('v407-md-details');
+    const btn = document.getElementById('v407-md-toggle');
+    if (box && btn) {
+      const opening = box.style.display === 'none';
+      box.style.display = opening ? 'flex' : 'none';
+      const cnt = box.children.length;
+      btn.innerHTML = opening ? `<span>🔖 Ocultar notitas ▴</span>` : `<span>🔖 Ver notitas de la mañana (${cnt}) ▾</span>`;
+      sfx.click();
+    }
+    return;
+  }
+  return _origHandleV40ActionF67(act, target);
+};
 </script>
 </body>
 </html>
