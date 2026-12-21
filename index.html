@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.39.2 — Mapa del Barrio Amplio & Aviso Nocturno</title>
+<title>Mini Para V.39.8 — Textos Completos Sin Cortes, Diálogos Contextuales y Plaza Viva</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -387,13 +387,19 @@
     position: absolute; bottom: 102%; left: 50%; transform: translateX(-50%);
     background: #fffdf9; border: 2px solid var(--ink); border-radius: 12px;
     padding: 4px 8px; font-size: 9.8px; font-weight: 800; color: var(--ink);
-    white-space: normal; max-width: 158px; width: max-content; text-align: center;
-    line-height: 1.22; word-wrap: break-word; overflow-wrap: break-word;
+    white-space: normal; max-width: 175px; width: max-content; text-align: center;
+    line-height: 1.25; word-wrap: break-word; overflow-wrap: break-word;
     overflow: visible; text-overflow: clip;
-    z-index: 25; box-shadow: 0 2px 0 rgba(89,67,54,0.16);
+    z-index: 28; box-shadow: 0 2px 0 rgba(89,67,54,0.16);
   }
-  .speech-bubble.edge-l { left: 0; transform: none; }
-  .speech-bubble.edge-r { left: auto; right: 0; transform: none; }
+  .speech-bubble.edge-l, .world-npc-bub.edge-l { left: 0; transform: none; }
+  .speech-bubble.edge-r, .world-npc-bub.edge-r { left: auto; right: 0; transform: none; }
+  .speech-bubble.edge-top, .world-npc-bub.edge-top { bottom: auto; top: 104%; }
+  .mp-live-bubble.edge-l { transform: translate(0, -100%); }
+  .mp-live-bubble.edge-r { transform: translate(-100%, -100%); }
+  .mp-live-bubble.edge-top { transform: translate(-50%, 16px); }
+  .mp-live-bubble.edge-l.edge-top { transform: translate(0, 16px); }
+  .mp-live-bubble.edge-r.edge-top { transform: translate(-100%, 16px); }
   .lighting-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 12; transition: background 1s ease; }
   .rain-layer { position: absolute; inset: 0; pointer-events: none; z-index: 13; overflow: hidden; display: none; }
   .rain-layer.on { display: block; }
@@ -617,7 +623,8 @@
     animation: walkStepBob .22s ease-in-out infinite alternate;
   }
   .plaza-ow-actor .speech-bubble {
-    font-size: 9px; padding: 3px 7px; max-width: 132px;
+    font-size: 9.2px; padding: 3px 7px; max-width: 175px;
+    white-space: normal; line-height: 1.25; overflow-wrap: break-word;
     border-width: 1.7px; border-radius: 10px; bottom: 98%;
     pointer-events: none;
   }
@@ -2761,7 +2768,7 @@
     cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 5px;
     white-space: nowrap; overflow: hidden;
   }
-  .hud-goals-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hud-goals-txt { white-space: normal; line-height: 1.18; overflow-wrap: break-word; }
   .hud-goal-dot {
     background: var(--sage); border: 1.4px solid var(--ink); border-radius: 99px;
     padding: 0 5px; font-size: 9px; font-weight: 900; flex-shrink: 0;
@@ -3967,11 +3974,13 @@
   .nb-live-status.home-go { background: #fff0c2; color: #6e4e10; }
   .nb-live-status.work { background: #dceefa; color: #244b6b; }
   .world-npc-bub {
-    position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
-    background: rgba(255,253,249,0.96); border: 1.6px solid var(--ink);
-    border-radius: 10px; padding: 2px 6px; font-size: 8.8px; font-weight: 900;
-    color: var(--ink); white-space: nowrap; pointer-events: none;
-    box-shadow: 0 2px 0 rgba(89,67,54,0.18); margin-bottom: 2px; z-index: 30;
+    position: absolute; bottom: 102%; left: 50%; transform: translateX(-50%);
+    background: rgba(255,253,249,0.97); border: 1.6px solid var(--ink);
+    border-radius: 11px; padding: 3px 7px; font-size: 9.2px; font-weight: 800;
+    color: var(--ink); white-space: normal; max-width: 175px; width: max-content;
+    line-height: 1.25; text-align: center; overflow-wrap: break-word; word-wrap: break-word;
+    pointer-events: none; box-shadow: 0 2px 0 rgba(89,67,54,0.18);
+    margin-bottom: 2px; z-index: 34;
   }
   @keyframes v39Bounce { 0%,100%{transform:translateY(0);} 40%{transform:translateY(-7px) scale(1.06);} }
   @keyframes v39Angry  { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px) rotate(-3deg);} 75%{transform:translateX(4px) rotate(3deg);} }
@@ -3979,6 +3988,76 @@
   .v39-anim-bounce svg { animation: v39Bounce 0.45s ease 2 !important; }
   .v39-anim-angry svg  { animation: v39Angry 0.22s ease 4 !important; }
   .v39-anim-love svg   { animation: v39Love 0.55s ease 2 !important; }
+  .world-actor.v39-door-fade, .plaza-ow-actor.v39-door-fade {
+    opacity: 0 !important;
+    transition: opacity 0.6s ease !important;
+  }
+  .entity.visitor.walking { transition: none !important; }
+  .entity.visitor.walking svg { animation: walkStepBob .22s ease-in-out infinite alternate !important; }
+
+  /* V.39.6: La Plaza viva — idle suave para personajes quietos + festejos saltando con brazos arriba */
+  @keyframes plazaIdleAlive {
+    0%, 100% { transform: translateY(0px) scaleY(1) rotate(0deg); }
+    35%      { transform: translateY(-2.4px) scaleY(1.022) rotate(1.1deg); }
+    70%      { transform: translateY(-0.6px) scaleY(0.995) rotate(-1.0deg); }
+  }
+  @keyframes plazaCelebJump {
+    0%   { transform: translateY(0px) scaleX(1.07) scaleY(0.92) rotate(0deg); }
+    18%  { transform: translateY(-10px) scaleX(0.95) scaleY(1.06) rotate(-3deg); }
+    38%  { transform: translateY(-16px) scaleX(0.96) scaleY(1.04) rotate(2.5deg); }
+    56%  { transform: translateY(0px) scaleX(1.08) scaleY(0.91) rotate(0deg); }
+    74%  { transform: translateY(-12px) scaleX(0.95) scaleY(1.05) rotate(3.5deg); }
+    92%  { transform: translateY(-2px) scaleX(1.02) scaleY(0.98) rotate(-1deg); }
+    100% { transform: translateY(0px) scaleX(1.07) scaleY(0.92) rotate(0deg); }
+  }
+  @keyframes plazaCelebArmL {
+    0%, 100% { transform: rotate(116deg); }
+    50%      { transform: rotate(150deg); }
+  }
+  @keyframes plazaCelebArmR {
+    0%, 100% { transform: rotate(-116deg); }
+    50%      { transform: rotate(-150deg); }
+  }
+  @keyframes plazaCelebHead {
+    0%, 100% { transform: rotate(-5deg) translateY(-1px); }
+    50%      { transform: rotate(5deg) translateY(-2px); }
+  }
+  .plaza-ow-actor .plaza-svg-slot {
+    display: flex; align-items: flex-end; justify-content: center;
+    transform-origin: center bottom;
+  }
+  .plaza-ow-actor.plaza-look-flip .plaza-svg-slot {
+    transform: scaleX(-1);
+  }
+  .plaza-ow-actor:not(.walking):not(.plaza-celebrate-jump):not(.v39-social-pause):not(.mp-anim-talk):not(.mp-anim-flirt):not(.mp-anim-argue):not(.mp-anim-joy):not(.v39-anim-bounce):not(.v39-anim-love):not(.v39-anim-angry) .plaza-svg-slot svg {
+    animation: plazaIdleAlive 2.7s ease-in-out infinite;
+    animation-delay: var(--idle-delay, 0s);
+    transform-origin: center bottom;
+  }
+  .plaza-ow-actor.plaza-celebrate-jump:not(.walking):not(.v39-door-fade):not(.v39-social-pause):not(.mp-anim-talk):not(.mp-anim-flirt):not(.mp-anim-argue):not(.mp-anim-joy):not(.v39-anim-bounce):not(.v39-anim-love):not(.v39-anim-angry) .plaza-svg-slot svg,
+  .entity.visitor.plaza-celebrate-jump svg {
+    animation: plazaCelebJump 0.92s cubic-bezier(.25,.75,.35,1) infinite !important;
+    animation-delay: var(--jump-delay, 0s) !important;
+    transform-origin: center bottom !important;
+  }
+  .plaza-ow-actor.plaza-celebrate-jump:not(.walking):not(.v39-door-fade):not(.v39-social-pause) .mp-intro-svg .mp-arm-l,
+  .entity.visitor.plaza-celebrate-jump .mp-intro-svg .mp-arm-l {
+    transform-origin: 41px 71px;
+    animation: plazaCelebArmL 0.46s ease-in-out infinite !important;
+    animation-delay: var(--jump-delay, 0s) !important;
+  }
+  .plaza-ow-actor.plaza-celebrate-jump:not(.walking):not(.v39-door-fade):not(.v39-social-pause) .mp-intro-svg .mp-arm-r,
+  .entity.visitor.plaza-celebrate-jump .mp-intro-svg .mp-arm-r {
+    transform-origin: 79px 71px;
+    animation: plazaCelebArmR 0.46s ease-in-out infinite !important;
+    animation-delay: var(--jump-delay, 0s) !important;
+  }
+  .plaza-ow-actor.plaza-celebrate-jump:not(.walking):not(.v39-door-fade):not(.v39-social-pause) .mp-intro-svg .mp-head,
+  .entity.visitor.plaza-celebrate-jump .mp-intro-svg .mp-head {
+    transform-origin: 60px 62px;
+    animation: plazaCelebHead 0.46s ease-in-out infinite !important;
+    animation-delay: var(--jump-delay, 0s) !important;
+  }
 
 
   /* V.39.2: MAPA DEL BARRIO PROTAGONISTA, BARRA COMPACTA ABAJO & AVISO NOCTURNO */
@@ -4041,7 +4120,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨🗺️🌙 Mini Para · V.39.2</div>
+    <div class="start-badge">✨📖🌙 Mini Para · V.39.8</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -6575,7 +6654,7 @@ function renderWishesStrip() {
         <span>${asp.icon} ${escapeHtml(asp.cat)}</span>
         <span>${prog}%</span>
       </div>
-      <div style="font-size:10px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(asp.name)}</div>
+      <div style="font-size:10px;font-weight:900;line-height:1.18;overflow-wrap:break-word;">${escapeHtml(asp.name)}</div>
       <div class="asp-prog-mini"><div class="asp-prog-fill" style="width:${prog}%;"></div></div>
     </button>
     <div class="single-wish-box ${w.pinned ? 'pinned' : ''}">
@@ -7396,7 +7475,7 @@ function openMayorModal() {
     const sc = state.relations[nb.id]?.score || 0;
     const askedToday = state.politics && state.politics.voteCooldowns && state.politics.voteCooldowns[nb.id] === state.day;
     return `<div class="vote-chip ${hasVote ? 'yes' : ''}">
-      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${hasVote ? '✅' : '⬜'} ${escapeHtml(nb.name)} <small>(${sc})</small></span>
+      <span style="min-width:0;line-height:1.2;overflow-wrap:break-word;">${hasVote ? '✅' : '⬜'} ${escapeHtml(nb.name)} <small>(${sc})</small></span>
       ${!hasVote && m.campaignActive
         ? `<button class="n-btn" style="padding:2px 5px;font-size:9.5px;background:${askedToday?'#e3ddd5':'var(--butter)'};" data-act="askNeighborVote" data-nid="${nb.id}" ${askedToday?'disabled':''}>${askedToday?'Mañana':'🗳️ Pedir'}</button>`
         : `<span style="font-size:9.5px;font-weight:900;color:${hasVote?'#2f6c43':'var(--muted)'};">${hasVote?'Vota':'Falta'}</span>`
@@ -9679,7 +9758,7 @@ function drawWorldCanvas(forceRedraw=false) {
     // Crisp Rounded Label Pill under every building (skip Central Perk)
     if (b.kind !== 'cafe') {
       ctx.font = '900 8.8px "Fredoka", Nunito, sans-serif';
-      const labelTxt = lbl.slice(0, 17);
+      const labelTxt = lbl;
       const pw = Math.max(76, ctx.measureText(labelTxt).width + 16);
       ctx.fillStyle = 'rgba(89,67,54,0.16)';
       worldRoundRect(ctx, b.x + b.w / 2 - pw / 2, b.y + b.h + 5.5, pw, 16.5, 8.2); ctx.fill();
@@ -9955,41 +10034,72 @@ function stepWorld(ts) {
 
   worldNPCActors.forEach((npc, idx) => {
     const isPartner = typeof isPartnerOrSpouse === 'function' && isPartnerOrSpouse(npc.nid);
-    const goingHome = typeof isNeighborGoingHome === 'function' && isNeighborGoingHome();
+    const goingHome = typeof isNeighborGoingHome === 'function' && isNeighborGoingHome(npc.nid);
     const nightRest = typeof isNeighborNightRest === 'function' && isNeighborNightRest();
     if (goingHome && !isPartner) {
-      if (nightRest && !npc.goingHome && !npc.insideHome && (npc._everSawDay !== true)) {
+      if (nightRest && !npc.goingHome && !npc.insideHome && !npc._doorFading && (npc._everSawDay !== true)) {
         npc.insideHome = true;
       }
       if (npc.insideHome) {
         npc.walkFrame = 0;
         npc.bubble = '';
+        npc._doorFading = false;
+        return;
+      }
+      if (npc._doorFading) {
+        npc.walkFrame = 0;
+        npc._fadeLeft = (npc._fadeLeft || 0) - dt;
+        if (npc._fadeLeft <= 0) {
+          npc._doorFading = false;
+          npc.insideHome = true;
+          npc.goingHome = false;
+          npc.bubble = '';
+          npc._homePath = null;
+        }
         return;
       }
       npc.goingHome = true;
-      npc.bubble = '🌙 Yendo a dormir…';
+      if (!npc.bubble || npc.bubble === '🌙 Yendo a dormir…') {
+        npc.bubble = '🌙 Volviendo a casa…';
+      }
       const door = typeof getNeighborDoorCoords === 'function' ? getNeighborDoorCoords(npc.nid) : { x: 210, y: 140 };
-      const ddx = door.x - npc.x;
-      const ddy = door.y - npc.y;
+      if (!Array.isArray(npc._homePath)) {
+        npc._homePath = (typeof v39BuildStreetPathToDoor === 'function')
+          ? v39BuildStreetPathToDoor(npc.x, npc.y, door.x, door.y)
+          : [{ x: door.x, y: door.y }];
+      }
+      const wp = npc._homePath[0] || door;
+      const ddx = wp.x - npc.x;
+      const ddy = wp.y - npc.y;
       const ddist = Math.hypot(ddx, ddy);
-      if (ddist <= 18) {
-        npc.insideHome = true;
-        npc.goingHome = false;
-        npc.bubble = '';
-        npc.walkFrame = 0;
+      const calmSpd = clamp(npc.speed || 37, 34, 40);
+      if (ddist <= Math.max(12, calmSpd * dt + 2)) {
+        npc.x = wp.x;
+        npc.y = wp.y;
+        npc._homePath.shift();
+        if (!npc._homePath.length) {
+          npc._doorFading = true;
+          npc._fadeLeft = 0.6;
+          npc.walkFrame = 0;
+          npc.dir = 'up';
+          npc.bubble = '🏠 Hasta mañana…';
+        }
       } else {
-        const gspd = 68 * dt;
+        const gspd = calmSpd * dt;
         npc.x += (ddx / ddist) * gspd;
         npc.y += (ddy / ddist) * gspd;
         npc.dir = Math.abs(ddx) >= Math.abs(ddy) ? (ddx >= 0 ? 'right' : 'left') : (ddy >= 0 ? 'down' : 'up');
-        npc.walkFrame = 1;
+        npc.walkFrame = (Math.floor(ts / 180) % 2) + 1;
       }
       return;
     } else {
       npc._everSawDay = true;
-      if (npc.insideHome || npc.goingHome) {
+      if (npc.insideHome || npc.goingHome || npc._doorFading) {
         npc.insideHome = false;
         npc.goingHome = false;
+        npc._doorFading = false;
+        npc._fadeLeft = 0;
+        npc._homePath = null;
         npc.bubble = '';
       }
     }
@@ -10739,13 +10849,26 @@ function startDateModal(nid) {
   closeModal();
   state.coins = Math.max(0, state.coins - 45);
   state.stats.energy = clamp(state.stats.energy - 14, 0, 100);
+  const _pickD = (arr) => (typeof v39PickNoRepeat === 'function' ? v39PickNoRepeat(arr) : arr[0]);
   activeDate = {
     nid,
     step: 0,
     score: 0,
-    paraLine: `¡Qué lindo salir con vos, ${nb.name}! 💕`,
-    partnerLine: '¡El Café está divino! ¿Qué pedimos? ☕',
-    baristaLine: '¡Mesa reservada lista! ¿Qué van a tomar? ☕🥐'
+    paraLine: _pickD([
+      `¡Qué lindo salir con vos, ${nb.name}! 💕`,
+      `Tenía muchas ganas de esta cita, ${nb.name} ✨`,
+      `Qué lindo plan venir al Café juntos, ${nb.name} ☕💗`
+    ]),
+    partnerLine: _pickD([
+      '¡El Café está divino hoy! ¿Qué pedimos? ☕',
+      'Qué linda mesa nos tocó… ¿qué tenés ganas de tomar? 💕',
+      '¡Me encanta venir acá con vos! Miremos la carta ✨🥐'
+    ]),
+    baristaLine: _pickD([
+      '¡Mesa reservada lista! ¿Qué van a tomar? ☕🥐',
+      '¡Bienvenidos a Central Perk! Hoy el café salió espectacular ☕✨',
+      '¡Qué linda pareja! Díganme qué les preparo hoy 🥐💛'
+    ])
   };
   visitingHouseId = 'cafe_plaza';
   state.para.x = 2; state.para.y = 3;
@@ -15782,7 +15905,9 @@ function renderEntities() {
         : nb.isCustom
         ? '¡Qué lindo que viniste a mi nueva casa! 🌸'
         : '¡Bienvenido a mi casa!';
-      hostEl.innerHTML = `<div class="speech-bubble">${escapeHtml(hostGreeting)}</div><div class="room-npc-svg">${renderParaSVG(nb, 40)}</div>`;
+      const hostBubTxt = (hSt && hSt.walking) ? '' : (hSt?.bubble || hostGreeting);
+      hostEl.classList.toggle('walking', !!(hSt && hSt.walking));
+      hostEl.innerHTML = `${hostBubTxt ? `<div class="speech-bubble">${escapeHtml(hostBubTxt)}</div>` : ''}<div class="room-npc-svg">${renderParaSVG({ ...nb, dir: hSt?.dir || 'down', walkFrame: hSt?.walkFrame || 0, pose: hSt?.pose || 'standing' }, 40)}</div>`;
       layer.appendChild(hostEl);
       if (visitingHouseId === 'ricky') {
         const bPos = (nbLay.pets && nbLay.pets[0]) || { x: 3, y: 5 };
@@ -15856,14 +15981,11 @@ function renderEntities() {
   paraEl.innerHTML = `${lowNeedMsg ? `<div class="speech-bubble">${escapeHtml(lowNeedMsg)}</div>` : ''}<div class="room-svg-slot">${renderParaSVG(paraRenderObj, activeGridSize()>=8?40:(activeGridSize()===7?45:50), (isFirePanic || isBurglarAlert) ? { shocked: true } : null)}</div>`;
   layer.appendChild(paraEl);
 
-  // Ajustar globos de diálogo en bordes laterales para que ninguna frase se recorte
+  // Ajustar globos de diálogo en bordes laterales y superior para lectura completa
+  const roomBoxEl = document.getElementById('room-box');
   layer.querySelectorAll('.speech-bubble').forEach(bub => {
-    const parent = bub.parentElement;
-    if (!parent) return;
-    const leftVal = parseFloat(parent.style.left);
-    if (Number.isFinite(leftVal)) {
-      if (leftVal <= 14) bub.classList.add('edge-l');
-      else if (leftVal >= 76) bub.classList.add('edge-r');
+    if (typeof v39AdjustBubbleEdges === 'function') {
+      v39AdjustBubbleEdges(bub, roomBoxEl);
     }
   });
 
@@ -18051,7 +18173,7 @@ function renderPhone() {
         <div class="chat-head">
           <button class="n-btn" data-act="closeChatRoom">←</button>
           <div style="flex:1;min-width:0;">
-            <b style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(title)}</b>
+            <b style="font-size:13px;display:block;line-height:1.22;overflow-wrap:break-word;">${escapeHtml(title)}</b>
             <span style="font-size:9.5px;font-weight:800;color:var(--muted);">${isInternetCut() ? '📵 Sin Internet' : (state.settings.geminiKey ? '✨ IA Gemini activa' : '💬 Modo Local (cargá API Key en ⚙️)')}</span>
           </div>
           ${!isOffice && activeChatId !== 'group' ? `<button class="n-btn" data-act="inviteVisitor" data-nid="${activeChatId}">🏠 Invitar</button>` : ''}
@@ -18105,14 +18227,14 @@ function renderPhone() {
     </div>
     <div class="chat-item" data-act="openChatRoom" data-chat="group">
       <div class="avatar-box" style="background:#fff2cf;">🏘️</div>
-      <div style="min-width:0;flex:1;"><b>Pasaje Cozy</b><div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(state.chats.group.slice(-1)[0]?.text || '')}</div></div>
+      <div style="min-width:0;flex:1;"><b>Pasaje Cozy</b><div style="font-size:11px;color:var(--muted);line-height:1.25;overflow-wrap:break-word;">${escapeHtml(state.chats.group.slice(-1)[0]?.text || '')}</div></div>
     </div>
     ${Object.values(NEIGHBORS).map(n => `
       <div class="chat-item" data-act="openChatRoom" data-chat="${n.id}">
         <div class="avatar-box" style="background:${n.bg};">${renderParaSVG(n, 40)}</div>
         <div style="min-width:0;flex:1;">
           <b>${n.name}</b>
-          <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml((state.chats[n.id]||[]).slice(-1)[0]?.text || '')}</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.25;overflow-wrap:break-word;">${escapeHtml((state.chats[n.id]||[]).slice(-1)[0]?.text || '')}</div>
         </div>
       </div>
     `).join('')}
@@ -18300,8 +18422,18 @@ async function generateReply(cid, userText, isGroup=false, chatKey=null) {
       const mayorCtx = state.mayor && state.mayor.elected
         ? ` Dato especial: ${state.para.name} ganó las elecciones y es la actual Alcaldesa de Brisa Pastel; celebralo con cariño si viene al caso.`
         : (state.mayor && state.mayor.campaignActive ? ` Dato especial: ${state.para.name} está en campaña para ser Alcaldesa de Brisa Pastel.` : '');
+      const _wm = typeof getWeatherMeta === 'function' ? getWeatherMeta(state.weather) : { label:'Soleado' };
+      const _seas = typeof getCurrentSeason === 'function' ? getCurrentSeason() : { name:'Primavera' };
+      const _nbZ = nb && typeof getNeighborZodiacInfo === 'function' ? getNeighborZodiacInfo(cid) : null;
+      const _myZ = typeof getZodiacInfo === 'function' ? getZodiacInfo(state.para?.zodiac) : null;
+      const _chem = (_nbZ && _myZ && typeof getZodiacChemistry === 'function') ? getZodiacChemistry(_myZ.id, _nbZ.id) : null;
+      const _cl = nb && typeof getNeighborClubInfo === 'function' ? getNeighborClubInfo(cid) : null;
+      const _myCl = typeof getClubInfo === 'function' ? getClubInfo(state.para?.clubId) : null;
+      const _likes = nb && typeof v39GetNpcLikes === 'function' ? v39GetNpcLikes(cid).join(', ') : '';
+      const _dislikes = nb && typeof v39GetNpcDislikes === 'function' ? v39GetNpcDislikes(cid).join(', ') : '';
+      const extraCtx = nb ? ` Estación: ${_seas.name}. Clima: ${_wm.label.toLowerCase()}.${_nbZ ? ` Tu signo: ${_nbZ.name} (jugador: ${_myZ?.name || ''}, química: ${_chem?.label || ''}).` : ''}${_cl ? ` Tu cuadro de fútbol: ${_cl.name}${_myCl ? ` (jugador: ${_myCl.name})` : ''}.` : ''}${_likes ? ` Te gusta: ${_likes}.` : ''}${_dislikes ? ` No te gusta: ${_dislikes}.` : ''}` : '';
       const persona = nb
-        ? `Sos ${nb.name} (${nb.role}), vecino argentino de ${state.para.name} en el juego cozy "Mini Para — Barrio Brisa Pastel". Personalidad: ${nb.vibe}.${charRule}${mayorCtx} Vínculo actual: ${rel.label} (afinidad ${score}/100). Clima: ${state.weather === 'rainy' ? 'lloviendo' : 'soleado'}. Hora: ${WEEK_DAYS[state.clock.dayOfWeek]} ${formatTimeStr()}.`
+        ? `Sos ${nb.name} (${nb.role}), vecino argentino de ${state.para.name} en el juego cozy "Mini Para — Barrio Brisa Pastel". Personalidad: ${nb.vibe}.${charRule}${mayorCtx}${extraCtx} Vínculo actual: ${rel.label} (afinidad ${score}/100). Hora: ${WEEK_DAYS[state.clock.dayOfWeek]} ${formatTimeStr()}.`
         : (cid === 'boss' ? 'Sos la Jefa Clara, supervisora amable, clara y motivadora en Mini Para.' : 'Sos Santi, compañero de trabajo buena onda y ocurrente en Mini Para.');
 
       const prompt = `${persona}\nContexto: ${isGroup ? 'Chat grupal vecinal Pasaje Cozy.' : 'Chat privado.'}\nHistorial reciente:\n${history}\n\nRespondé en español rioplatense natural, cálido y con identidad propia (máximo 2 o 3 oraciones, sin prefijo de nombre) al último mensaje de ${state.para.name}: "${userText}"`;
@@ -18354,6 +18486,25 @@ async function generateReply(cid, userText, isGroup=false, chatKey=null) {
       mateo: '¡Salud por la mejor Alcaldesa del pasaje! Te invito un café cuando salgas del despacho ☕🏛️'
     };
     if (mayorReplies[cid]) return mayorReplies[cid];
+  }
+
+  if (nb && typeof v39GetContextualPlayerReply === 'function') {
+    if (/(clima|lluv|torment|calor|fr[ií]o|nev|vient|sol|nublad|estaci[oó]n)/.test(t)) {
+      const rW = v39GetContextualPlayerReply(cid, 'weather');
+      if (rW) return rW;
+    }
+    if (/(signo|zodiac|hor[oó]scop|astro|qu[ií]mica|aries|tauro|g[eé]minis|c[aá]ncer|leo|virgo|libra|escorpio|sagitario|capricornio|acuario|piscis)/.test(t)) {
+      const rZ = v39GetContextualPlayerReply(cid, 'zodiac');
+      if (rZ) return rZ;
+    }
+    if (/(equipo|cuadro|f[uú]tbol|futbol|boca|river|racing|independiente|san lorenzo|estudiantes|velez|v[eé]lez|copa|campe[oó]n)/.test(t)) {
+      const rC = v39GetContextualPlayerReply(cid, 'club');
+      if (rC) return rC;
+    }
+    if (/(te gusta|no te gusta|gustos|odias|molesta|disgust)/.test(t)) {
+      const rL = v39GetContextualPlayerReply(cid, 'likes');
+      if (rL) return rL;
+    }
   }
 
   if (cid === 'ricky') {
@@ -25054,7 +25205,7 @@ function openChildBirthdayPartyModal() {
     const sel = bdayInviteSelection.includes(nid);
     return `<button class="party-guest-chip ${sel ? 'selected' : ''}" data-act="toggleBdayGuest" data-nid="${nid}">
       ${renderParaSVG(nb, 28, 'neutral')}
-      <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sel ? '✅' : '⬜'} ${escapeHtml(nb.name)}</span>
+      <span style="flex:1;min-width:0;line-height:1.2;overflow-wrap:break-word;">${sel ? '✅' : '⬜'} ${escapeHtml(nb.name)}</span>
     </button>`;
   }).join('');
 
@@ -31522,7 +31673,7 @@ function openPlayerHubModal(tab = null) {
       <div style="width:70px;height:74px;flex-shrink:0;background:#fffdf9;border:2px solid var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(89,67,54,0.16);overflow:hidden;">${renderParaSVG(state.para, 66)}</div>
       <div style="flex:1;min-width:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;">
-          <b style="font-size:15px;font-family:'Fredoka',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isMayor ? gTxt('🏛️ Alcaldesa ','🏛️ Alcalde ','🏛️ Alcalde ') : ''}${escapeHtml(state.para.name)}</b>
+          <b style="font-size:15px;font-family:'Fredoka',sans-serif;line-height:1.2;overflow-wrap:break-word;">${isMayor ? gTxt('🏛️ Alcaldesa ','🏛️ Alcalde ','🏛️ Alcalde ') : ''}${escapeHtml(state.para.name)}</b>
           <button type="button" class="n-btn" style="background:var(--lav);padding:3px 7px;font-size:10px;flex-shrink:0;" data-act="openWardrobe">🪞 Vestidor</button>
         </div>
         <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
@@ -37924,7 +38075,7 @@ function renderFurnColorBar() {
   }
   bar.classList.add('show');
   bar.innerHTML = `
-    <span style="font-size:10.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(label)}</span>
+    <span style="font-size:10.5px;font-weight:900;line-height:1.18;overflow-wrap:break-word;">${escapeHtml(label)}</span>
     <div style="display:flex;gap:6px;align-items:center;">
       ${opts.map((o, idx) => `<button type="button" class="furn-col-dot ${curVar===idx?'active':''}" style="background:${o.swatch};" data-act="${actName}" data-cvar="${idx}" title="${escapeHtml(o.name)}"></button>`).join('')}
     </div>
@@ -39123,16 +39274,29 @@ function getPlazaInteractables() {
       }
     });
   });
-  list.push({
-    key: 'don_alberto', x: 336, y: 358, cx: 314, cy: 342, radius: 68,
-    label: '🐦 Don Alberto',
-    run: () => openDonAlbertoModal()
-  });
+  const isNightNow = (typeof isNeighborNightRest === 'function') && isNeighborNightRest();
+  const albDom = document.getElementById('plaza-don-alberto');
+  const albVisible = !isNightNow && (!albDom || (albDom.style.display !== 'none' && albDom.dataset.v39Exited !== '1' && albDom.dataset.v39Fading !== '1'));
+  if (albVisible) {
+    const ax = albDom ? (parseFloat(albDom.style.left) || 314) : 314;
+    const ay = albDom ? (parseFloat(albDom.style.top) || 342) : 342;
+    list.push({
+      key: 'don_alberto', x: ax + 22, y: ay + 16, cx: ax, cy: ay, radius: 68,
+      label: '🐦 Don Alberto',
+      run: () => openDonAlbertoModal()
+    });
+  }
   cfg.npcs.forEach(item => {
     const nb = NEIGHBORS[item.nid];
     if (!nb) return;
+    const isPartnerHere = (typeof isPartnerOrSpouse === 'function') && isPartnerOrSpouse(item.nid);
+    if (isNightNow && !isPartnerHere) return;
+    const nDom = document.getElementById('plaza-npc-' + item.nid);
+    if (nDom && (nDom.style.display === 'none' || nDom.dataset.v39Exited === '1' || nDom.dataset.v39Fading === '1')) return;
+    const nx = nDom ? (parseFloat(nDom.style.left) || item.x) : item.x;
+    const ny = nDom ? (parseFloat(nDom.style.top) || item.y) : item.y;
     list.push({
-      key: 'npc_' + item.nid, x: item.x, y: item.y, cx: item.x, cy: item.y, radius: 68,
+      key: 'npc_' + item.nid, x: nx, y: ny, cx: nx, cy: ny, radius: 68,
       label: `💬 ${nb.name}`,
       run: () => handlePlazaNpcTap(item.nid)
     });
@@ -39350,12 +39514,17 @@ function refreshExplorableLaPlaza(period) {
   const pz = ensurePlazaState();
   const cfg = getPlazaSeasonConfig();
   cfg.npcs.forEach(item => {
-    const bubEl = document.querySelector(`#plaza-npc-${item.nid} .speech-bubble`);
+    const npcEl = document.getElementById('plaza-npc-' + item.nid);
+    if (npcEl && npcEl.dataset.v39Going === '1') return;
+    const bubEl = npcEl ? npcEl.querySelector('.speech-bubble') : null;
     if (bubEl) {
       const alreadyGiven = item.costume && pz.trickedNids.includes(item.nid);
-      bubEl.textContent = alreadyGiven ? '🍬 ¡Gracias!' : item.line;
+      const nextLine = alreadyGiven ? '🍬 ¡Gracias!' : item.line;
+      bubEl.textContent = nextLine;
+      if (npcEl) npcEl.dataset.origLine = nextLine;
     }
   });
+  if (typeof v39SyncPlazaActorsImmediate === 'function') v39SyncPlazaActorsImmediate();
   updatePlazaDom();
   ensurePlazaLoop();
 }
@@ -39432,28 +39601,45 @@ function mountExplorableLaPlaza(layer, period) {
     actors.appendChild(pEl);
   });
 
+  window._plazaNpcRenderCfg = {};
+  window._plazaNpcLife = {};
+  const isSeasonFestDay = s.dayInSeason === 7;
+
   // 4. Don Alberto interactivo (46px en viewBox 64×76 — EXACTA misma estatura humana que el jugador!)
   const albEl = document.createElement('div');
   albEl.id = 'plaza-don-alberto';
   albEl.className = 'plaza-ow-actor';
+  albEl.dataset.nid = 'alberto';
+  albEl.dataset.homeX = '314';
+  albEl.dataset.homeY = '342';
+  albEl.dataset.origLine = '🐦 ¡Migas o ajedrez!';
+  albEl.style.setProperty('--idle-delay', '0.4s');
   albEl.style.left = '314px';
   albEl.style.top = '342px';
   albEl.style.zIndex = '342';
-  albEl.innerHTML = `<div class="speech-bubble">🐦 ¡Migas o ajedrez!</div><div class="world-name-tag">Don Alberto</div>${renderDonAlbertoSVG(46)}`;
+  albEl.innerHTML = `<div class="speech-bubble">🐦 ¡Migas o ajedrez!</div><div class="world-name-tag">Don Alberto</div><div class="plaza-svg-slot">${renderDonAlbertoSVG(46)}</div>`;
   albEl.addEventListener('pointerdown', e => {
     e.stopPropagation();
     sfx.click();
-    walkPlazaToAndRun(336, 358, () => openDonAlbertoModal());
+    const ax = parseFloat(albEl.style.left) || 314;
+    const ay = parseFloat(albEl.style.top) || 342;
+    walkPlazaToAndRun(ax + 22, ay + 16, () => openDonAlbertoModal());
   });
   actors.appendChild(albEl);
 
-  // 5. Vecinos estacionales (45px)
-  cfg.npcs.forEach(item => {
+  // 5. Vecinos estacionales (45px) — con data-nid, paseo autónomo y saltos en día de Festival
+  cfg.npcs.forEach((item, idx) => {
     const nb = NEIGHBORS[item.nid];
     if (!nb) return;
     const el = document.createElement('div');
     el.id = 'plaza-npc-' + item.nid;
-    el.className = 'plaza-ow-actor';
+    el.className = 'plaza-ow-actor' + (isSeasonFestDay ? ' plaza-celebrate-jump' : '');
+    el.dataset.nid = item.nid;
+    el.dataset.isSeasonNpc = '1';
+    el.dataset.homeX = String(item.x);
+    el.dataset.homeY = String(item.y);
+    el.style.setProperty('--idle-delay', (idx * 0.65).toFixed(2) + 's');
+    el.style.setProperty('--jump-delay', (idx * 0.28).toFixed(2) + 's');
     el.style.left = item.x + 'px';
     el.style.top = item.y + 'px';
     el.style.zIndex = String(Math.round(item.y));
@@ -39463,19 +39649,24 @@ function mountExplorableLaPlaza(layer, period) {
       ? { ...nb, costume: item.costume }
       : item.winter
       ? { ...nb, hatId: 'santa_hat' }
-      : nb;
+      : { ...nb };
+    if (isSeasonFestDay) renderNb.emote = 'radiant';
+    window._plazaNpcRenderCfg[el.id] = renderNb;
     const alreadyGiven = item.costume && pz.trickedNids.includes(item.nid);
-    const bub = alreadyGiven ? '🍬 ¡Gracias!' : item.line;
+    const bub = alreadyGiven ? '🍬 ¡Gracias!' : (isSeasonFestDay ? `🎉 ¡Feliz ${s.name}!` : item.line);
+    el.dataset.origLine = bub;
     el.innerHTML = `<div class="speech-bubble">${escapeHtml(bub)}</div><div class="world-name-tag">${escapeHtml(nb.name)}</div><div class="plaza-svg-slot">${renderParaSVG(renderNb, 45)}</div>`;
     el.addEventListener('pointerdown', e => {
       e.stopPropagation();
       sfx.click();
-      walkPlazaToAndRun(item.x - 28, item.y + 12, () => handlePlazaNpcTap(item.nid));
+      const lx = parseFloat(el.style.left) || item.x;
+      const ly = parseFloat(el.style.top) || item.y;
+      walkPlazaToAndRun(lx - 28, ly + 12, () => handlePlazaNpcTap(item.nid));
     });
     actors.appendChild(el);
   });
 
-  // 6. Festejos de Campeón de la Copa Argentina alrededor de la Fuente
+  // 6. Festejos de Campeón de la Copa Argentina alrededor de la Fuente (¡saltando con brazos arriba!)
   if (typeof ensureFootballState === 'function') {
     const fb = ensureFootballState();
     const act = fb && fb.active;
@@ -39497,16 +39688,30 @@ function mountExplorableLaPlaza(layer, period) {
           const nb = NEIGHBORS[nid];
           if (!nb) return;
           const sl = cSlots[idx % cSlots.length];
+          const cLine = cLines[idx % cLines.length];
+          const fanRender = champ.jerseyId
+            ? { ...nb, acc: null, outfitId: champ.jerseyId, outfitColor: champ.primary, clubId: champ.id, celebrateFlag: champ.id, emote: 'radiant' }
+            : { ...nb, clubId: champ.id, celebrateFlag: champ.id, emote: 'radiant' };
           const fEl = document.createElement('div');
-          fEl.className = 'plaza-ow-actor';
+          fEl.id = 'plaza-fan-' + nid;
+          fEl.className = 'plaza-ow-actor plaza-celebrate-jump';
+          fEl.dataset.nid = nid;
+          fEl.dataset.isFan = '1';
+          fEl.dataset.homeX = String(sl[0]);
+          fEl.dataset.homeY = String(sl[1]);
+          fEl.dataset.origLine = cLine;
+          fEl.style.setProperty('--jump-delay', (idx * 0.23).toFixed(2) + 's');
           fEl.style.left = sl[0] + 'px'; fEl.style.top = sl[1] + 'px'; fEl.style.zIndex = String(sl[1]);
-          fEl.innerHTML = `<div class="speech-bubble">${escapeHtml(cLines[idx % cLines.length])}</div><div class="world-name-tag">${escapeHtml(nb.name)}</div>${renderParaSVG({ ...nb, clubId: champ.id }, 45)}`;
+          window._plazaNpcRenderCfg[fEl.id] = fanRender;
+          fEl.innerHTML = `<div class="speech-bubble">${escapeHtml(cLine)}</div><div class="world-name-tag">${escapeHtml(nb.name)}</div><div class="plaza-svg-slot">${renderParaSVG(fanRender, 45)}</div>`;
           fEl.addEventListener('pointerdown', e => { e.stopPropagation(); openNeighborProfile(nid); });
           actors.appendChild(fEl);
         });
       }
     }
   }
+
+  if (typeof v39SyncPlazaActorsImmediate === 'function') v39SyncPlazaActorsImmediate(actors);
 
   // 7. Mascota (32px)
   if (state.pet) {
@@ -41309,7 +41514,7 @@ function openClubPickerModal(returnTo = '') {
       <span style="font-size:20px;">${c.badge}</span>
       <span style="min-width:0;flex:1;">
         <div style="font-size:11.5px;line-height:1.15;">${escapeHtml(c.name)}</div>
-        <small style="font-size:9px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${fans.length ? 'Hinchas: ' + escapeHtml(fans.join(', ')) : 'Club histórico'}</small>
+        <small style="font-size:9.5px;color:var(--muted);display:block;line-height:1.2;overflow-wrap:break-word;">${fans.length ? 'Hinchas: ' + escapeHtml(fans.join(', ')) : 'Club histórico'}</small>
       </span>
     </button>`;
   }).join('');
@@ -41719,6 +41924,7 @@ function renderLaPlazaFootballCelebration(layer, posStyle) {
   const fb = ensureFootballState();
   const act = fb.active;
   if (!act || act.phase !== 'finished' || state.day > (act.celebrationUntilDay || 0)) return;
+  if (typeof isNeighborNightRest === 'function' && isNeighborNightRest()) return;
   const champ = getClubInfo(act.championId);
   if (!champ) return;
 
@@ -41743,13 +41949,14 @@ function renderLaPlazaFootballCelebration(layer, posStyle) {
     if (!nb) return;
     const sl = celebSlots[idx % celebSlots.length];
     const el = document.createElement('div');
-    el.className = 'entity visitor';
+    el.className = 'entity visitor plaza-celebrate-jump';
+    el.style.setProperty('--jump-delay', (idx * 0.23).toFixed(2) + 's');
     Object.assign(el.style, posStyle(sl[0], sl[1]));
     el.style.zIndex = String(11 + Math.round(sl[1]) * 3);
     el.dataset.act = 'openFootballHub';
     const fanRender = champ.jerseyId
-      ? { ...nb, acc: null, outfitId: champ.jerseyId, outfitColor: champ.primary, celebrateFlag: champ.id }
-      : { ...nb, celebrateFlag: champ.id };
+      ? { ...nb, acc: null, outfitId: champ.jerseyId, outfitColor: champ.primary, celebrateFlag: champ.id, emote: 'radiant' }
+      : { ...nb, celebrateFlag: champ.id, emote: 'radiant' };
     el.innerHTML = `<div class="speech-bubble">${escapeHtml(celebLines[idx % celebLines.length])}</div>${renderParaSVG(fanRender, 42)}`;
     layer.appendChild(el);
   });
@@ -45816,11 +46023,11 @@ function renderDartsModal() {
 
     <div class="darts-score-grid">
       <div class="darts-pcard ${g.turn === 0 && !g.over ? 'active-turn' : ''}">
-        <span style="font-size:11px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.turn === 0 && !g.over ? '▶ ' : ''}${escapeHtml(g.names[0])}</span>
+        <span style="font-size:10.5px;font-weight:900;line-height:1.18;overflow-wrap:break-word;">${g.turn === 0 && !g.over ? '▶ ' : ''}${escapeHtml(g.names[0])}</span>
         <span class="darts-score-badge p1" id="darts-sc-0">${g.scores[0]}</span>
       </div>
       <div class="darts-pcard ${g.turn === 1 && !g.over ? 'active-turn' : ''}">
-        <span style="font-size:11px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.turn === 1 && !g.over ? '▶ ' : ''}${escapeHtml(g.names[1])}</span>
+        <span style="font-size:10.5px;font-weight:900;line-height:1.18;overflow-wrap:break-word;">${g.turn === 1 && !g.over ? '▶ ' : ''}${escapeHtml(g.names[1])}</span>
         <span class="darts-score-badge p2" id="darts-sc-1">${g.scores[1]}</span>
       </div>
     </div>
@@ -46766,13 +46973,13 @@ function renderSoccerModal() {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
         <div style="display:flex;align-items:center;gap:5px;min-width:0;flex:1;">
           <span style="width:8px;height:8px;border-radius:50%;background:${isTurn0?'#52d67a':'#94a3b8'};display:inline-block;flex-shrink:0;"></span>
-          <span style="font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c0.badge} ${escapeHtml(g.names[0])}</span>
+          <span style="font-size:10.5px;font-weight:900;line-height:1.18;overflow-wrap:break-word;">${c0.badge} ${escapeHtml(g.names[0])}</span>
         </div>
         <div style="font-family:'Fredoka',sans-serif;font-size:18px;font-weight:900;color:#ffe066;letter-spacing:1px;white-space:nowrap;">
           <span id="soc-sc-0">${g.scores[0]}</span> - <span id="soc-sc-1">${g.scores[1]}</span>
         </div>
         <div style="display:flex;align-items:center;gap:5px;justify-content:flex-end;min-width:0;flex:1;">
-          <span style="font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(g.names[1])} ${c1.badge}</span>
+          <span style="font-size:10.5px;font-weight:900;line-height:1.18;overflow-wrap:break-word;">${escapeHtml(g.names[1])} ${c1.badge}</span>
           <span style="background:${isTurn1?'#f5c518':'#3b9eff'};color:${isTurn1?'#1e171a':'#fffdf9'};border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:900;white-space:nowrap;">${g.over ? 'Fin' : (isTurn1 ? 'Turno rival' : 'Tu turno')}</span>
         </div>
       </div>
@@ -48001,7 +48208,7 @@ function renderBowlingCardsHtml() {
     }).join('');
     return `<div class="bowl-pcard ${isAct ? 'active-turn' : ''}">
       <div class="bowl-phead">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${pIdx===0?'🔴':'🔵'} ${escapeHtml(g.names[pIdx])}</span>
+        <span style="line-height:1.18;overflow-wrap:break-word;">${pIdx===0?'🔴':'🔵'} ${escapeHtml(g.names[pIdx])}</span>
         ${isAct ? `<span class="bowl-turn-pill">Tu turno</span>` : `<span class="bowl-score-chip">${sh.score}</span>`}
       </div>
       <div class="bowl-frames-mini">${boxes}</div>
@@ -49085,7 +49292,7 @@ function renderTejoHudHtml() {
   return `
     <div class="tejo-pcard ${!g.over && g.turn === 0 ? 'active-turn' : ''}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🩵 ${escapeHtml(g.names[0])}</span>
+        <span style="line-height:1.18;overflow-wrap:break-word;">🩵 ${escapeHtml(g.names[0])}</span>
         <span style="background:var(--butter);border:1.3px solid var(--ink);border-radius:99px;padding:0 6px;font-size:12px;font-family:Fredoka,sans-serif;">${g.scores[0]}</span>
       </div>
       <div class="tejo-discs-row">${pips(0)}</div>
@@ -49095,7 +49302,7 @@ function renderTejoHudHtml() {
     </div>
     <div class="tejo-pcard ${!g.over && g.turn === 1 ? 'active-turn' : ''}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">❤️ ${escapeHtml(g.names[1])}</span>
+        <span style="line-height:1.18;overflow-wrap:break-word;">❤️ ${escapeHtml(g.names[1])}</span>
         <span style="background:var(--butter);border:1.3px solid var(--ink);border-radius:99px;padding:0 6px;font-size:12px;font-family:Fredoka,sans-serif;">${g.scores[1]}</span>
       </div>
       <div class="tejo-discs-row">${pips(1)}</div>
@@ -50359,7 +50566,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     background: #fffdf9; color: #56392e;
     border: 2px solid #56392e; border-radius: 14px;
     padding: 4px 9px; font-size: 10.2px; font-weight: 900;
-    max-width: 170px; width: max-content; text-align: center; line-height: 1.22;
+    white-space: normal; max-width: 175px; width: max-content; text-align: center;
+    line-height: 1.25; overflow-wrap: break-word; word-wrap: break-word;
     box-shadow: 0 3px 0 rgba(86,57,46,0.2);
     animation: modalPopIn .18s cubic-bezier(.2,.9,.3,1);
   }
@@ -51666,10 +51874,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       const _rf = (state.relations && state.relations[nid]) || {};
       items = [
         { label: '💬 Charlar',    cls: 'cat-friendly', op: 'live', val: 'chat' },
-        { label: '✨ Halagar',    cls: 'cat-friendly', op: 'live', val: 'compliment' },
+        { label: '🌤️ Clima',      cls: 'cat-friendly', op: 'live', val: 'weather_talk' },
+        { label: '⭐ Gustos',     cls: 'cat-friendly', op: 'live', val: 'likes_talk' },
         { label: _rf.knownZodiac ? '🔮 Su signo' : '🔮 Preg. signo', cls: 'cat-friendly', op: 'ask_zodiac' },
         { label: _rf.knownClub ? '⚽ Su cuadro' : '⚽ Preg. cuadro', cls: 'cat-friendly', op: 'ask_club' },
-        { label: '🚶 Pasear',     cls: 'cat-friendly', op: 'walk' },
         { label: '🔓 Más...',     cls: 'cat-profile',  op: 'sub',  val: 'friendly2' }
       ];
     } else if (sub === 'friendly2') {
@@ -51804,7 +52012,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         checkHtml = `
           <div class="mp-radial-check">
             <span class="mp-radial-check-pill">🔓 ${doneCnt}/${totCnt}</span>
-            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">⬜ ${escapeHtml(nextReq.text)}</span>
+            <span style="flex:1;min-width:0;line-height:1.2;overflow-wrap:break-word;">⬜ ${escapeHtml(nextReq.text)}</span>
           </div>`;
       }
     }
@@ -51815,7 +52023,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <div class="mp-radial-header">
         <div style="flex:1;min-width:0;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <b style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(nb.name)}</b>
+            <b style="font-size:13.5px;line-height:1.18;overflow-wrap:break-word;">${escapeHtml(nb.name)}</b>
             <span class="rel-tag" style="background:${rel.bg};font-size:9.8px;">${rel.label} (${score})</span>
           </div>
           <div class="mp-radial-bar"><div class="mp-radial-bar-fill ${barCls}" style="width:${barPct}%;"></div></div>
@@ -51980,6 +52188,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       bruno:  'Todo en orden por acá, listo para un desafío cuando quieras 🏅😄',
       tomi:   '¡Buenas! Cuando quieras sale revancha de UNO o Golf 🎮😎'
     };
+    if (kind === 'weather_talk' && typeof v39GetContextualPlayerReply === 'function') {
+      return v39GetContextualPlayerReply(nid, 'weather') || chats[nid] || '¡Qué día hoy en Brisa Pastel!';
+    }
+    if (kind === 'likes_talk' && typeof v39GetContextualPlayerReply === 'function') {
+      return v39GetContextualPlayerReply(nid, 'likes') || chats[nid] || '¡Me encanta charlar de lo que nos gusta!';
+    }
+    if (Math.random() < 0.55 && typeof v39GetContextualPlayerReply === 'function') {
+      const ctxLine = v39GetContextualPlayerReply(nid, 'any');
+      if (ctxLine) return ctxLine;
+    }
     return chats[nid] || `¡Qué lindo charlar con vos, ${state.para?.name || 'Luna'}! ✨`;
   }
 
@@ -52104,7 +52322,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       bub.style.top = (npcY - 54) + 'px';
       bub.textContent = replyText;
       parent.appendChild(bub);
-      setTimeout(() => bub.remove(), 2500);
+      if (typeof v39AdjustBubbleEdges === 'function') v39AdjustBubbleEdges(bub, parent);
+      setTimeout(() => { if (bub.isConnected) bub.remove(); }, 4800);
     }
     emojis.forEach((em, idx) => {
       setTimeout(() => {
@@ -52139,11 +52358,24 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const old = document.getElementById('mp-social-diorama');
     if (old) old.remove();
 
-    const pEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? 'flirt' : (actionKey === 'compliment' ? 'happy' : 'chat'));
-    const nEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? (res.ok ? 'blush' : 'awkward') : (actionKey === 'compliment' ? 'blush' : 'happy'));
-    const animCls = actionKey === 'argue' ? 'mp-anim-argue' : (actionKey === 'flirt' || actionKey === 'compliment' ? 'mp-anim-flirt' : 'mp-anim-talk');
-    const fxIcons = actionKey === 'argue' ? ['💢', '⚡', '😤'] : (actionKey === 'flirt' ? (res.ok ? ['💕', '💖', '✨'] : ['😅', '💬']) : (actionKey === 'compliment' ? ['✨', '💛', '🌟'] : ['💬', '☕', '😄']));
-    const titleMap = { chat: '💬 Charlando', gossip: '👀 Contando chisme', compliment: '✨ Halagando', flirt: '💘 Coqueteando', argue: '💢 Discutiendo' };
+    const isLoveAct = ['flirt','hug','kiss','hold_hands','dance_rom','serenade','future_talk'].includes(actionKey);
+    const pEmote = actionKey === 'argue' ? 'argue' : (isLoveAct ? 'flirt' : (actionKey === 'compliment' ? 'happy' : 'chat'));
+    const nEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? (res.ok ? 'blush' : 'awkward') : (isLoveAct || actionKey === 'compliment' ? 'blush' : 'happy'));
+    const animCls = actionKey === 'argue' ? 'mp-anim-argue' : ((isLoveAct || actionKey === 'compliment') ? 'mp-anim-flirt' : 'mp-anim-talk');
+    const fxIcons = actionKey === 'argue' ? ['💢', '⚡', '😤']
+      : actionKey === 'kiss' ? ['💋', '💖', '✨']
+      : actionKey === 'hug' ? ['🤗', '💛', '✨']
+      : actionKey === 'flirt' ? (res.ok ? ['💕', '💖', '✨'] : ['😅', '💬'])
+      : isLoveAct ? ['💕', '✨', '💖']
+      : actionKey === 'compliment' ? ['✨', '💛', '🌟']
+      : ['💬', '☕', '😄'];
+    const titleMap = {
+      chat: '💬 Charlando', gossip: '👀 Contando chisme', compliment: '✨ Halagando',
+      flirt: '💘 Coqueteando', hug: '🤗 Abrazando', kiss: '💋 Beso',
+      hold_hands: '🤝 De la mano', dance_rom: '💃 Bailando', serenade: '💌 Dedicando tema',
+      future_talk: '🏡 Plan hogar', joke: '😂 Chiste', secret: '🤫 Secreto',
+      handshake: '🤝 Saludo', selfie: '📸 Selfie', argue: '💢 Discutiendo'
+    };
 
     const box = document.createElement('div');
     box.id = 'mp-social-diorama';
@@ -52160,7 +52392,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           ${renderIntroParaSVG({ ...nb, dir: 'left', emote: nEmote }, 74)}
         </div>
       </div>
-      <div style="background:#fffdf9;border:2px solid #56392e;border-radius:14px;padding:6px 9px;font-size:11.2px;font-weight:800;margin-top:4px;line-height:1.3;">
+      <div style="background:#fffdf9;border:2px solid #56392e;border-radius:14px;padding:6px 9px;font-size:11.2px;font-weight:800;margin-top:4px;line-height:1.25;">
         <b>${escapeHtml(nb.name)}:</b> ${escapeHtml(res.line)}
       </div>
     `;
@@ -52181,7 +52413,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         }, idx * 220);
       });
     }
-    setTimeout(() => { if (box.isConnected) box.remove(); }, 2850);
+    setTimeout(() => { if (box.isConnected) box.remove(); }, 4800);
   }
 
   function runLiveSocialScene(nid, actionKey, ctx = 'auto') {
@@ -52195,10 +52427,17 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       return;
     }
 
-    const pEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? 'flirt' : (actionKey === 'compliment' ? 'happy' : 'chat'));
-    const nEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? (res.ok ? 'blush' : 'awkward') : (actionKey === 'compliment' ? 'blush' : 'happy'));
-    const animCls = actionKey === 'argue' ? 'mp-anim-argue' : (actionKey === 'flirt' || actionKey === 'compliment' ? 'mp-anim-flirt' : 'mp-anim-talk');
-    const fxIcons = actionKey === 'argue' ? ['💢', '⚡', '😤'] : (actionKey === 'flirt' ? (res.ok ? ['💕', '💖', '✨'] : ['😅', '💬']) : (actionKey === 'compliment' ? ['✨', '💛', '🌟'] : ['💬', '☕', '😄']));
+    const isLoveAct = ['flirt','hug','kiss','hold_hands','dance_rom','serenade','future_talk'].includes(actionKey);
+    const pEmote = actionKey === 'argue' ? 'argue' : (isLoveAct ? 'flirt' : (actionKey === 'compliment' ? 'happy' : 'chat'));
+    const nEmote = actionKey === 'argue' ? 'argue' : (actionKey === 'flirt' ? (res.ok ? 'blush' : 'awkward') : (isLoveAct || actionKey === 'compliment' ? 'blush' : 'happy'));
+    const animCls = actionKey === 'argue' ? 'mp-anim-argue' : ((isLoveAct || actionKey === 'compliment') ? 'mp-anim-flirt' : 'mp-anim-talk');
+    const fxIcons = actionKey === 'argue' ? ['💢', '⚡', '😤']
+      : actionKey === 'kiss' ? ['💋', '💖', '✨']
+      : actionKey === 'hug' ? ['🤗', '💛', '✨']
+      : actionKey === 'flirt' ? (res.ok ? ['💕', '💖', '✨'] : ['😅', '💬'])
+      : isLoveAct ? ['💕', '✨', '💖']
+      : actionKey === 'compliment' ? ['✨', '💛', '🌟']
+      : ['💬', '☕', '😄'];
 
     if (_socialTimer) { clearTimeout(_socialTimer); _socialTimer = null; }
 
@@ -52218,7 +52457,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       wNpc.walkFrame = 0;
       state.para.walkFrame = 0;
 
-      window._mpSocialLock = { nid, pEmote, nEmote };
+      window._mpSocialLock = { nid, pEmote, nEmote, until: performance.now() + 2650 };
       if (typeof updateOpenWorldDom === 'function') updateOpenWorldDom();
       const pEl = document.getElementById('wplayer-actor');
       const nEl = document.getElementById('wnpc-' + nid);
@@ -52257,7 +52496,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         plazaPos.x = tpx; plazaPos.y = ny;
       }
       plazaPos.dir = side < 0 ? 'right' : 'left';
-      window._mpSocialLock = { nid, pEmote, nEmote };
+      window._mpSocialLock = { nid, pEmote, nEmote, until: performance.now() + 2650 };
       if (typeof updatePlazaDom === 'function') updatePlazaDom();
 
       const nSlot = pNpcEl.querySelector('.plaza-svg-slot');
@@ -52268,10 +52507,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
       spawnOverlayFX(pActors, (plazaPos.x + nx) / 2, (plazaPos.y + ny) / 2, fxIcons, res.badge, res.cls, res.line, nx, ny);
 
+      if (res.ok && actionKey !== 'argue') {
+        setTimeout(() => {
+          if (pPlEl) { pPlEl.classList.remove(animCls); pPlEl.classList.add('mp-anim-joy'); }
+          if (pNpcEl) { pNpcEl.classList.remove(animCls); pNpcEl.classList.add('mp-anim-joy'); }
+        }, 1450);
+      }
       _socialTimer = setTimeout(() => {
         window._mpSocialLock = null;
-        pPlEl.classList.remove(animCls);
-        pNpcEl.classList.remove(animCls);
+        pPlEl.classList.remove(animCls); pPlEl.classList.remove('mp-anim-joy');
+        pNpcEl.classList.remove(animCls); pNpcEl.classList.remove('mp-anim-joy');
         if (nSlot && origHtml) nSlot.innerHTML = origHtml;
         if (typeof updatePlazaDom === 'function') updatePlazaDom();
       }, 2550);
@@ -52296,6 +52541,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       const origPl = roomPlEl.innerHTML;
       const nSlot = roomNpcEl.querySelector('.room-npc-svg');
       const origNpc = nSlot ? nSlot.innerHTML : '';
+      window._mpSocialLock = { nid, pEmote, nEmote, until: performance.now() + 2650 };
       roomPlEl.innerHTML = renderIntroParaSVG({ ...state.para, dir: side < 0 ? 'right' : 'left', emote: pEmote }, 42);
       if (nSlot) nSlot.innerHTML = renderIntroParaSVG({ ...nb, dir: side < 0 ? 'left' : 'right', emote: nEmote }, 40);
       roomPlEl.classList.add(animCls);
@@ -52303,9 +52549,16 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
       spawnOverlayFX(rBox || roomLayer, (px + nx) / 2, (py + ny) / 2, fxIcons, res.badge, res.cls, res.line, nx, ny);
 
+      if (res.ok && actionKey !== 'argue') {
+        setTimeout(() => {
+          if (roomPlEl) { roomPlEl.classList.remove(animCls); roomPlEl.classList.add('mp-anim-joy'); }
+          if (roomNpcEl) { roomNpcEl.classList.remove(animCls); roomNpcEl.classList.add('mp-anim-joy'); }
+        }, 1450);
+      }
       _socialTimer = setTimeout(() => {
-        roomPlEl.classList.remove(animCls);
-        roomNpcEl.classList.remove(animCls);
+        window._mpSocialLock = null;
+        roomPlEl.classList.remove(animCls); roomPlEl.classList.remove('mp-anim-joy');
+        roomNpcEl.classList.remove(animCls); roomNpcEl.classList.remove('mp-anim-joy');
         roomPlEl.innerHTML = origPl;
         if (nSlot && origNpc) nSlot.innerHTML = origNpc;
       }, 2550);
@@ -52539,11 +52792,52 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 })();
 
 /* =========================================================
-   MINI PARA V.39.1 — VECINOS CON MÁS VIDA (COMPLETO)
-   (Horarios, Regreso a Casa en Barrio + La Plaza,
-    Vida Interior Autónoma Real, Animaciones Sociales y Timbre)
+   MINI PARA V.39.8 — TEXTOS COMPLETOS SIN CORTES, DIÁLOGOS CONTEXTUALES Y PLAZA VIVA,
+   REGRESO ESCALONADO E INTERIORES CON CAMINATA PASO A PASO
    ========================================================= */
 window._v39HostState = window._v39HostState || {};
+window._v39RecentLines = window._v39RecentLines || [];
+window._v39IndoorWalkRafs = window._v39IndoorWalkRafs || {};
+
+function v39PickNoRepeat(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  if (list.length === 1) return list[0];
+  const recent = window._v39RecentLines;
+  const fresh = list.filter(x => !recent.includes(x));
+  const pool = fresh.length ? fresh : list;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  recent.push(chosen);
+  while (recent.length > 4) recent.shift();
+  return chosen;
+}
+
+function v39AdjustBubbleEdges(bub, container) {
+  if (!bub || !bub.parentElement) return;
+  bub.classList.remove('edge-l', 'edge-r', 'edge-top');
+  const isLive = bub.classList.contains('mp-live-bubble');
+  const target = isLive ? bub : bub.parentElement;
+  const leftStr = target.style.left || '';
+  const topStr = target.style.top || '';
+  if (leftStr.endsWith('%')) {
+    const lv = parseFloat(leftStr);
+    if (Number.isFinite(lv)) {
+      if (lv <= 18) bub.classList.add('edge-l');
+      else if (lv >= 72) bub.classList.add('edge-r');
+    }
+    const tv = parseFloat(topStr);
+    if (Number.isFinite(tv) && tv <= 24) bub.classList.add('edge-top');
+    return;
+  }
+  const cont = container || target.offsetParent;
+  const x = parseFloat(leftStr);
+  const y = parseFloat(topStr);
+  const cw = (cont && (cont.clientWidth || parseFloat(cont.style.width))) || 900;
+  if (Number.isFinite(x)) {
+    if (x < 96) bub.classList.add('edge-l');
+    else if (x > cw - 96) bub.classList.add('edge-r');
+  }
+  if (Number.isFinite(y) && y < (isLive ? 44 : 84)) bub.classList.add('edge-top');
+}
 
 function isPartnerOrSpouse(nid) {
   if (!nid || !state || !state.romance) return false;
@@ -52555,10 +52849,29 @@ function isNeighborNightRest() {
   return h >= 23 || h < 6;
 }
 
-function isNeighborGoingHome() {
+// Horarios escalonados por vecino entre 22:05 y 22:50 (sin estampida)
+const V39_RETURN_MINUTE = {
+  dora: 8, mateo: 11, alberto: 12, silvia: 16, elio: 16, ricky: 22,
+  alma: 28, mika: 33, rocio: 38, bruno: 43, milo: 46, tomi: 49
+};
+
+function getNeighborReturnMinute(nid) {
+  if (!nid) return 30;
+  if (V39_RETURN_MINUTE[nid] !== undefined) return V39_RETURN_MINUTE[nid];
+  let hash = 0;
+  for (let i = 0; i < nid.length; i++) hash = (hash * 31 + nid.charCodeAt(i)) % 46;
+  return 5 + hash;
+}
+
+function isNeighborGoingHome(nid) {
   const h = (state && state.clock) ? state.clock.hour : 12;
   const m = (state && state.clock) ? state.clock.minute : 0;
-  return (h === 22 && m >= 30) || h >= 23 || h < 6;
+  if (h >= 23 || h < 6) return true;
+  if (h === 22) {
+    const minRet = nid ? getNeighborReturnMinute(nid) : 5;
+    return m >= minRet;
+  }
+  return false;
 }
 
 function getNeighborLiveStatus(nid) {
@@ -52568,7 +52881,7 @@ function getNeighborLiveStatus(nid) {
     if (isPartnerOrSpouse(nid)) return { icon:'💕', text:'Despierto/a para vos', cls:'', sleeping:false, goingHome:false };
     return { icon:'💤', text:'Durmiendo (23–06h)', cls:'night', sleeping:true, goingHome:true };
   }
-  if (h === 22 && m >= 30) {
+  if (h === 22 && m >= getNeighborReturnMinute(nid)) {
     return { icon:'🚶', text:'Volviendo a casa', cls:'home-go', sleeping:false, goingHome:true };
   }
   if (h >= 6 && h < 9) {
@@ -52598,20 +52911,230 @@ function getNeighborDoorCoords(nid) {
   return { x: 210, y: 140 };
 }
 
-const V39_PAIR_CHATS = {
-  'dora|silvia': ['👀 ¿Viste el look nuevo?', '👗 ¡Sí! Después venite al showroom'],
-  'elio|mika':   ['🔧 ¿Cómo estuvo el turno?', '🏭 Impecable, ahora unos mates'],
-  'bruno|tomi':  ['🎮 ¿Sale revancha de UNO?', '🏅 Cuando quieras, te gano'],
-  'alma|mateo':  ['☕ Qué lindo café hoy', '📷 La luz está hermosa para fotos'],
-  'milo|rocio':  ['🎉 ¿Venís a la juntada?', '🎸 Si ponen buena música sí']
+function v39BuildStreetPathToDoor(sx, sy, doorX, doorY) {
+  if (typeof findNearestStreetNode !== 'function' || typeof WORLD_STREET_NODES === 'undefined' || typeof WORLD_STREET_ADJ === 'undefined') {
+    return [{ x: doorX, y: doorY }];
+  }
+  const startId = findNearestStreetNode(sx, sy);
+  const endId = findNearestStreetNode(doorX, doorY);
+  if (startId === endId) return [{ x: doorX, y: doorY }];
+  const queue = [[startId]];
+  const visited = new Set([startId]);
+  let best = null;
+  while (queue.length) {
+    const path = queue.shift();
+    const cur = path[path.length - 1];
+    if (cur === endId) { best = path; break; }
+    for (const nxt of (WORLD_STREET_ADJ[cur] || [])) {
+      if (!visited.has(nxt)) {
+        visited.add(nxt);
+        queue.push([...path, nxt]);
+      }
+    }
+  }
+  const pts = (best ? best.slice(1) : []).map(id => ({ x: WORLD_STREET_NODES[id].x, y: WORLD_STREET_NODES[id].y }));
+  pts.push({ x: doorX, y: doorY });
+  return pts;
+}
+
+const V39_NPC_DISLIKES = {
+  mateo:  ['ruido excesivo', 'apurarse sin café', 'leer bajo la lluvia sin techo'],
+  mika:   ['que apuren a Sid', 'críticas al mameluco azul', 'quedarse sin comida casera'],
+  rocio:  ['que la atosiguen', 'cumbia a todo volumen', 'ningunear a The Strokes o BTS'],
+  silvia: ['no comer bien', 'salir sin abrigo', 'perderse a Pablo Echarri'],
+  elio:   ['😒🚫', '⏰🏃‍♂️', '❌🧉'],
+  tomi:   ['perder al UNO', 'lag en el arcade', 'que digan que jugar aburre'],
+  ricky:  ['malgastar sin ahorrar', 'ignorar a Bruce', 'discusiones pesadas'],
+  dora:   ['quedarse sin chismes', 'criticar la comida casera', 'cerrarle la ventana'],
+  milo:   ['aburrimiento', 'esperar demasiado'],
+  alma:   ['gritos', 'chismes crueles'],
+  bruno:  ['dramas innecesarios', 'impuntualidad']
 };
+
+const V39_WEATHER_LINES = {
+  sunny:    ['☀️ ¡Qué solazo lindo hoy!', '😄 Perfecto para salir un rato'],
+  cloudy:   ['⛅ Está nubladito, re cozy', '☕ Clima ideal para café y charla'],
+  rainy:    ['🌧️ Qué lluvia linda… dan ganas de mate', '☔ ¿Salimos con paraguas o adentro?'],
+  petals:   ['🌸 ¡Mirá todos los pétalos volando!', '✨ El pasaje parece de película'],
+  heatwave: ['🥵 Qué calor tremendo hoy…', '🧋 Sale algo bien helado urgente'],
+  stormy:   ['⛈️ Qué tormenta se armó recién', '🏠 Mejor estar bajo techo tranqui'],
+  windy:    ['🍂 Qué viento con hojas hoy', '🧥 Menos mal que salimos abrigados'],
+  snowy:    ['❄️ ¡Está nevando en Brisa Pastel!', '☕ Sale chocolate caliente ya']
+};
+
+function v39GetNpcLikes(nid) {
+  const nb = NEIGHBORS[nid] || {};
+  const pers = (typeof getNpcPers === 'function') ? getNpcPers(nid) : {};
+  return (Array.isArray(nb.likes) && nb.likes.length) ? nb.likes : (pers.likes || []);
+}
+
+function v39GetNpcDislikes(nid) {
+  const nb = NEIGHBORS[nid] || {};
+  return (Array.isArray(nb.dislikes) && nb.dislikes.length) ? nb.dislikes : (V39_NPC_DISLIKES[nid] || []);
+}
+
+function v39BuildPairDialogue(aId, bId) {
+  const pool = [];
+  const w = (state && state.weather) || 'sunny';
+  if (V39_WEATHER_LINES[w]) pool.push(V39_WEATHER_LINES[w]);
+
+  const seas = (typeof getCurrentSeason === 'function') ? getCurrentSeason() : null;
+  if (seas) {
+    if (seas.id === 'summer') pool.push(['☀️ Qué linda la plaza en verano', '🍦 ¡Posta! Sale helado doble más tarde']);
+    else if (seas.id === 'winter') pool.push(['❄️ Qué fresco está hoy en el pasaje', '🧉 Sí, aguante el mate y la estufa']);
+    else if (seas.id === 'autumn') pool.push(['🍂 Amo los colores de otoño en la cuadra', '🧁 Totalmente, clima ideal para budín']);
+    else if (seas.id === 'spring') pool.push(['🌸 Qué lindos brotes en la plaza hoy', '✨ ¡Sí! Primavera es la mejor época']);
+  }
+
+  const cA = typeof getNeighborClubInfo === 'function' ? getNeighborClubInfo(aId) : null;
+  const cB = typeof getNeighborClubInfo === 'function' ? getNeighborClubInfo(bId) : null;
+  if (cA && cB) {
+    if (cA.id === cB.id) {
+      pool.push([`${cA.badge} ¡Vamos ${cA.short} todavía!`, `🔥 ¡Obvio, aguante ${cA.short}!`]);
+    } else if (cA.rivalId === cB.id || cB.rivalId === cA.id) {
+      pool.push([`😏 ¿Cómo anda ${cB.short}, che?`, `😤 ¡No me chicanes, ${cA.short} no existe!`]);
+    } else {
+      pool.push([`⚽ ¿Lo viste jugar a ${cA.short}?`, `😄 Zafó… igual sigo firme con ${cB.short}`]);
+    }
+  }
+  const fbAct = state && state.football && state.football.active;
+  if (fbAct && fbAct.phase === 'finished' && typeof getClubInfo === 'function') {
+    const ch = getClubInfo(fbAct.championId);
+    if (ch) pool.push([`🏆 ¿Viste que salió campeón ${ch.short}?`, `${ch.badge} ¡Qué final se jugó en la Copa!`]);
+  }
+
+  if (typeof getNeighborZodiacInfo === 'function' && typeof getZodiacChemistry === 'function') {
+    const zA = getNeighborZodiacInfo(aId), zB = getNeighborZodiacInfo(bId);
+    const chem = getZodiacChemistry(zA.id, zB.id);
+    if (chem.tier === 'great' || chem.tier === 'good') {
+      pool.push([`${zA.icon} Qué buena vibra hay hoy`, `${zB.icon} Re sí, entre ${zA.name} y ${zB.name} fluye`]);
+    } else if (chem.tier === 'clash') {
+      pool.push([`${zA.icon} Ay hoy chocamos un toque…`, `${zB.icon} Jaja cosas de ${zA.name} y ${zB.name}`]);
+    }
+  }
+
+  const lA = v39GetNpcLikes(aId), dB = v39GetNpcDislikes(bId);
+  if (aId !== 'elio' && bId !== 'elio' && lA.length && dB.length) {
+    pool.push([`✨ ¡Qué lindo plan de ${lA[0]}!`, `😅 Ay yo paso, no banco ${dB[0]}`]);
+  }
+  const pairPool = V39_PAIR_CHATS[[aId, bId].sort().join('|')];
+  if (pairPool) pairPool.forEach(p => pool.push(p));
+  V39_GEN_CHATS.forEach(p => pool.push(p));
+
+  const picked = v39PickNoRepeat(pool.map(p => p.join('||'))).split('||');
+  return [
+    aId === 'elio' ? '👍😄🧉✨' : picked[0],
+    bId === 'elio' ? '👌😂🏭👍' : picked[1]
+  ];
+}
+
+function v39GetContextualPlayerReply(nid, topic) {
+  const nb = NEIGHBORS[nid];
+  if (!nb) return '¡Qué buena charla! ✨';
+  if (nid === 'elio') {
+    if (topic === 'weather') return '☀️🌧️🧉👌👍';
+    if (topic === 'likes') return '🧉🥟🏭💙👍👍';
+    if (topic === 'zodiac') return '🔮♉✨😄👍';
+    if (topic === 'club') return '💙💛⚽🔥👍';
+  }
+  const w = (state && state.weather) || 'sunny';
+  const wm = (typeof getWeatherMeta === 'function') ? getWeatherMeta(w) : { icon:'☀️', label:'Soleado' };
+  const s = (typeof getCurrentSeason === 'function') ? getCurrentSeason() : { icon:'🌸', name:'Primavera' };
+  const nbZ = (typeof getNeighborZodiacInfo === 'function') ? getNeighborZodiacInfo(nid) : null;
+  const myZ = (typeof getZodiacInfo === 'function') ? getZodiacInfo(state?.para?.zodiac) : null;
+  const cl = (typeof getNeighborClubInfo === 'function') ? getNeighborClubInfo(nid) : null;
+  const myCl = (typeof getClubInfo === 'function') ? getClubInfo(state?.para?.clubId) : null;
+  const likes = v39GetNpcLikes(nid);
+  const dislikes = v39GetNpcDislikes(nid);
+  const pool = [];
+
+  if (topic === 'weather' || topic === 'any') {
+    const wPair = V39_WEATHER_LINES[w];
+    if (wPair) pool.push(`${wPair[0]} (Acá en ${s.name} ${s.icon} está ${wm.label.toLowerCase()})`);
+  }
+  if ((topic === 'zodiac' || topic === 'any') && nbZ && myZ && typeof getZodiacChemistry === 'function') {
+    const chem = getZodiacChemistry(myZ.id, nbZ.id);
+    if (chem.tier === 'great' || chem.tier === 'good') {
+      pool.push(`${nbZ.icon} Soy ${nbZ.name} y vos ${myZ.icon} ${myZ.name}… ¡se re nota la buena química! ✨`);
+    } else if (chem.tier === 'clash') {
+      pool.push(`${nbZ.icon} Como ${nbZ.name} choco un toque con ${myZ.name}, ¡pero nos llevamos igual! 😅`);
+    } else {
+      pool.push(`${nbZ.icon} Cosas de ${nbZ.name}: hoy ando con toda la vibra astral ✨`);
+    }
+  }
+  if ((topic === 'club' || topic === 'any') && cl) {
+    if (myCl && myCl.id === cl.id) {
+      pool.push(`${cl.badge} ¡Qué lindo hablar con otro/a hincha de ${cl.short}! Aguanten los colores 🔥`);
+    } else if (myCl && (myCl.rivalId === cl.id || cl.rivalId === myCl.id)) {
+      pool.push(`😏 Todo bien con vos, pero ${myCl.short} no le gana a ${cl.badge} ${cl.short} eh!`);
+    } else {
+      pool.push(`${cl.badge} ¡Yo siempre alentando a ${cl.short} en la Copa!`);
+    }
+  }
+  if (topic === 'likes' || topic === 'any') {
+    if (likes.length && dislikes.length) {
+      pool.push(`✨ Me encanta ${likes[0]}… lo que sí no banco es ${dislikes[0]} 😅`);
+    } else if (likes.length) {
+      pool.push(`✨ ¡Dame ${likes[0]} y soy feliz!`);
+    }
+  }
+  return pool.length ? v39PickNoRepeat(pool) : '';
+}
+
+const V39_PAIR_CHATS = {
+  'dora|silvia': [
+    ['👀 ¿Viste el look nuevo de hoy?', '👗 ¡Sí! Después pasate por el showroom'],
+    ['🧁 Hice budín de limón, ¿te guardo?', '💕 ¡Obvio Dora! A Elio le encanta'],
+    ['📺 ¿Anoche viste la serie de Echarri?', '😍 ¡No me pierdo ni un capítulo!']
+  ],
+  'elio|mika': [
+    ['🔧 ¿Cómo estuvo el turno hoy?', '🏭 Impecable, ahora salen unos mates'],
+    ['🌭 ¿Ya sacaste a Sid y Polo?', '😄 Sí, Polo corrió por toda la cuadra'],
+    ['🧉 ¿Sale matecito antes de volver?', '👍🏭🧉 ¡De una, ya caliento el agua!']
+  ],
+  'bruno|tomi': [
+    ['🎮 ¿Sale revancha de UNO o Golf?', '🏅 Cuando quieras, hoy te gano'],
+    ['🏎️ ¿Viste el récord de Brisa Kart?', '😎 Ese podio dura poco, vas a ver'],
+    ['🎴 ¿Armamos mesa de Truco más tarde?', '🔥 ¡Anotado, traé las cartas!']
+  ],
+  'alma|mateo': [
+    ['☕ Qué lindo café está saliendo hoy', '📷 La luz de la plaza está hermosa para fotos'],
+    ['📖 ¿Qué libro estás leyendo ahora?', '🌙 Uno de cuentos cortos, después te lo presto'],
+    ['🌿 Qué paz hay en el pasaje hoy', '✨ Totalmente, da gusto caminar despacio']
+  ],
+  'milo|rocio': [
+    ['🎉 ¿Venís a la juntada de la plaza?', '🎸 Si ponen buena música capaz paso'],
+    ['💿 Escuchá este tema indie nuevo', '💜 Mmm zafa, igual The Strokes es mejor'],
+    ['🧋 ¿Vamos por un café helado?', '😌 Bueno dale, pero sin chismes pesados']
+  ],
+  'dora|ricky': [
+    ['🐕 ¡Qué lindo está Bruce hoy!', '🧉 ¡Gracias Dora! Vino a saludarte'],
+    ['👀 ¿Viste quién pasó por la esquina?', '😄 Vos no te perdés una sola, Dora']
+  ],
+  'alma|milo': [
+    ['📸 ¡Sácame una foto con este cielo!', '🎉 ¡Dale! Posá natural que sale épica'],
+    ['🌸 ¿Planeamos picnic en la plaza?', '✨ ¡Re sí! Yo llevo música tranqui']
+  ],
+  'mateo|ricky': [
+    ['☕ ¿Café o mate hoy, Ricky?', '🧉 Hoy gana el mate con Bruce en la plaza'],
+    ['📚 ¿Cómo vienen esos números?', '😄 Todo ordenado, ahora a disfrutar la tarde']
+  ]
+};
+
 const V39_GEN_CHATS = [
-  ['👋 ¡Hola! ¿Todo bien?', '✨ ¡Súper! Lindo día en el barrio'],
-  ['☕ ¿Vamos a Central Perk?', '💛 ¡De una, ya nos vemos ahí!'],
-  ['🌳 Qué lindo está el pasaje', '😊 ¡Mal, re tranquilo hoy!']
+  ['👋 ¡Hola! ¿Todo bien por acá?', '✨ ¡Súper! Lindo día en el barrio'],
+  ['☕ ¿Vamos un rato a Central Perk?', '💛 ¡De una, ya nos vemos ahí!'],
+  ['🌳 Qué lindo está el pasaje hoy', '😊 ¡Mal, re tranquilo para pasear!'],
+  ['🥐 ¿Probaste las medialunas de hoy?', '😋 ¡Increíbles, recién salidas del horno!'],
+  ['🎶 Qué buen clima para escuchar música', '🎧 ¡Sí! Me recarga toda la energía'],
+  ['🏡 ¿Cómo viene la decoración de tu casa?', '✨ Sumando plantitas nuevas de a poco'],
+  ['🃏 ¿Sale partida más tarde en el Café?', '🔥 ¡Obvio! Te juego cuando quieras'],
+  ['🌤️ Hoy la brisa está espectacular', '🌿 El mejor momento del día en el barrio'],
+  ['🍰 ¿Qué cocinás hoy para cenar?', '🍳 Algo rico y casero, sin apuro'],
+  ['🌙 Qué rápido pasó la tarde hoy', '✨ Totalmente, el barrio está divino']
 ];
 
-// 1. Sync World DOM visibility & bubbles + spontaneous NPC-to-NPC chats
+// 1. Sync World DOM visibility, fade en puerta, burbujas legibles (5.2s) y bordes protegidos
 (function installV39WorldDomHook() {
   if (typeof updateOpenWorldDom === 'function' && !window._v39WorldDomWrapped) {
     window._v39WorldDomWrapped = true;
@@ -52619,18 +53142,19 @@ const V39_GEN_CHATS = [
     updateOpenWorldDom = function() {
       origDom();
       if (typeof worldNPCActors === 'undefined' || !Array.isArray(worldNPCActors)) return;
-      const goingHome = isNeighborGoingHome();
       const nightRest = isNeighborNightRest();
       const now = performance.now();
+      const actorsWrap = document.getElementById('world-actors');
 
       worldNPCActors.forEach(npc => {
         const isPartner = isPartnerOrSpouse(npc.nid);
-        if (nightRest && !isPartner && !npc.goingHome && npc._everSawDay !== true) {
+        if (nightRest && !isPartner && !npc.goingHome && !npc._doorFading && npc._everSawDay !== true) {
           npc.insideHome = true;
         }
         const nEl = document.getElementById('wnpc-' + npc.nid);
         if (nEl) {
           nEl.style.display = npc.insideHome ? 'none' : 'flex';
+          nEl.classList.toggle('v39-door-fade', !!npc._doorFading);
           let bEl = nEl.querySelector('.world-npc-bub');
           if (npc.bubble && !npc.insideHome) {
             if (!bEl) {
@@ -52639,16 +53163,17 @@ const V39_GEN_CHATS = [
               nEl.appendChild(bEl);
             }
             if (bEl.textContent !== npc.bubble) bEl.textContent = npc.bubble;
+            v39AdjustBubbleEdges(bEl, actorsWrap);
           } else if (bEl) {
             bEl.remove();
           }
         }
       });
 
-      if (!goingHome && !nightRest) {
+      if (!nightRest) {
         for (let i = 0; i < worldNPCActors.length; i++) {
           const a = worldNPCActors[i];
-          if (a.insideHome || a.goingHome) continue;
+          if (a.insideHome || a.goingHome || a._doorFading) continue;
           if (a._chatUntil && now < a._chatUntil) {
             a.pauseAt = Math.max(a.pauseAt || 0, 0.25);
             continue;
@@ -52659,16 +53184,22 @@ const V39_GEN_CHATS = [
           if (a._chatCd && now < a._chatCd) continue;
           for (let j = i + 1; j < worldNPCActors.length; j++) {
             const b = worldNPCActors[j];
-            if (b.insideHome || b.goingHome || (b._chatUntil && now < b._chatUntil) || (b._chatCd && now < b._chatCd)) continue;
-            if (Math.hypot(a.x - b.x, a.y - b.y) < 48 && Math.random() < 0.018) {
-              const pairKey = [a.nid, b.nid].sort().join('|');
-              const lines = V39_PAIR_CHATS[pairKey] || V39_GEN_CHATS[Math.floor(Math.random() * V39_GEN_CHATS.length)];
-              a.bubble = lines[0]; b.bubble = lines[1];
+            if (b.insideHome || b.goingHome || b._doorFading || (b._chatUntil && now < b._chatUntil) || (b._chatCd && now < b._chatCd)) continue;
+            if (Math.hypot(a.x - b.x, a.y - b.y) < 64 && Math.random() < 0.025) {
+              const chosenPair = v39BuildPairDialogue(a.nid, b.nid);
+              a.bubble = chosenPair[0];
+              b.bubble = '';
               a.dir = (b.x >= a.x) ? 'right' : 'left';
               b.dir = (a.x >= b.x) ? 'right' : 'left';
-              a._chatUntil = now + 3600; b._chatUntil = now + 3600;
-              a._chatCd = now + 18000; b._chatCd = now + 18000;
-              a.pauseAt = 3.6; b.pauseAt = 3.6;
+              a._chatUntil = now + 5200;
+              b._chatUntil = now + 5400;
+              a._chatCd = now + 16000;
+              b._chatCd = now + 16000;
+              a.pauseAt = 5.2;
+              b.pauseAt = 5.4;
+              setTimeout(() => {
+                if (!b.insideHome && !b.goingHome && b._chatUntil) b.bubble = chosenPair[1];
+              }, 1450);
               break;
             }
           }
@@ -52678,40 +53209,321 @@ const V39_GEN_CHATS = [
   }
 })();
 
-// 2. La Plaza Night Rest & Progressive Exit (22:30+)
+// 2. La Plaza V.39.6: Vacía de noche (incl. Don Alberto, palomas y festejos), regreso escalonado, paseo autónomo y saltos
+function v39SyncPlazaActorsImmediate(actorsRoot) {
+  const actorsEl = actorsRoot || document.getElementById('plaza-ow-actors');
+  if (!actorsEl) return;
+  const nightRest = (typeof isNeighborNightRest === 'function') && isNeighborNightRest();
+
+  actorsEl.querySelectorAll('.plaza-ow-actor[data-nid]').forEach(el => {
+    const nid = el.dataset.nid;
+    if (!nid || isPartnerOrSpouse(nid)) return;
+    if (nightRest) {
+      if (el.dataset.v39Going !== '1') {
+        el.style.display = 'none';
+        el.dataset.v39Exited = '1';
+        el.dataset.v39Fading = '';
+        el.classList.remove('v39-door-fade', 'walking');
+      }
+    } else if (!isNeighborGoingHome(nid) && el.dataset.v39Exited === '1') {
+      const hx = parseFloat(el.dataset.homeX);
+      const hy = parseFloat(el.dataset.homeY);
+      if (Number.isFinite(hx) && Number.isFinite(hy)) {
+        el.style.left = hx + 'px';
+        el.style.top = hy + 'px';
+        el.style.zIndex = String(Math.round(hy));
+      }
+      const bub = el.querySelector('.speech-bubble');
+      if (bub && el.dataset.origLine) bub.textContent = el.dataset.origLine;
+      el.dataset.v39Going = '';
+      el.dataset.v39Exited = '';
+      el.dataset.v39Fading = '';
+      el.classList.remove('v39-door-fade', 'walking', 'plaza-look-flip');
+      el.style.display = 'flex';
+    }
+  });
+
+  const albEl = actorsEl.querySelector('#plaza-don-alberto');
+  const hidePigeons = nightRest || (albEl && albEl.style.display === 'none');
+  actorsEl.querySelectorAll('.plaza-pigeon-ambient').forEach(p => {
+    p.style.display = hidePigeons ? 'none' : 'block';
+  });
+  actorsEl.querySelectorAll('.plaza-confetti-spot').forEach(c => {
+    c.style.display = nightRest ? 'none' : 'block';
+  });
+}
+
 (function installV39PlazaHook() {
   if (typeof stepPlazaWorld === 'function' && !window._v39PlazaWrapped) {
     window._v39PlazaWrapped = true;
     const origPlazaStep = stepPlazaWorld;
+    let lastPlazaTs = 0;
+
     stepPlazaWorld = function(ts) {
       origPlazaStep(ts);
+      const dt = Math.min(0.05, Math.max(0.008, (ts - (lastPlazaTs || ts)) / 1000));
+      lastPlazaTs = ts;
       const actorsEl = document.getElementById('plaza-ow-actors');
       if (!actorsEl) return;
       const nightRest = isNeighborNightRest();
-      const goingHome = isNeighborGoingHome();
+      window._plazaNpcLife = window._plazaNpcLife || {};
+      const renderCfgMap = window._plazaNpcRenderCfg || {};
+
       actorsEl.querySelectorAll('.plaza-ow-actor[data-nid]').forEach(el => {
         const nid = el.dataset.nid;
-        if (!nid || isPartnerOrSpouse(nid)) return;
-        if (nightRest) {
-          el.style.display = 'none';
-        } else if (goingHome) {
+        if (!nid) return;
+        const isPartner = isPartnerOrSpouse(nid);
+        const goingHome = !isPartner && isNeighborGoingHome(nid);
+        const bub = el.querySelector('.speech-bubble');
+        if (bub) v39AdjustBubbleEdges(bub, actorsEl);
+
+        if (nightRest && !isPartner) {
+          if (el.dataset.v39Exited === '1' || el.dataset.v39Going !== '1') {
+            el.style.display = 'none';
+            el.dataset.v39Exited = '1';
+            el.dataset.v39Fading = '';
+            el.classList.remove('v39-door-fade', 'walking');
+            return;
+          }
+        }
+
+        if (goingHome) {
+          el.dataset.v39Going = '1';
+          if (el.dataset.v39Fading === '1') {
+            const rem = parseFloat(el.dataset.v39FadeRem || '0') - dt;
+            el.dataset.v39FadeRem = String(rem);
+            if (rem <= 0) {
+              el.style.display = 'none';
+              el.dataset.v39Exited = '1';
+              el.dataset.v39Fading = '0';
+              el.classList.remove('v39-door-fade', 'walking');
+            }
+            return;
+          }
           el.style.display = 'flex';
           const curX = parseFloat(el.style.left) || 450;
           const curY = parseFloat(el.style.top) || 420;
           const dx = 450 - curX, dy = 800 - curY;
           const d = Math.hypot(dx, dy);
           if (d < 22) {
-            el.style.display = 'none';
+            el.dataset.v39Fading = '1';
+            el.dataset.v39FadeRem = '0.6';
+            el.classList.remove('walking');
+            el.classList.add('v39-door-fade');
+            if (bub) bub.textContent = '🏠 Hasta mañana…';
           } else {
-            el.style.left = (curX + (dx / d) * 1.1) + 'px';
-            el.style.top = (curY + (dy / d) * 1.1) + 'px';
-            const bub = el.querySelector('.speech-bubble');
-            if (bub) bub.textContent = '🌙 Yendo a dormir…';
+            const spd = 36 * dt;
+            const nx = curX + (dx / d) * spd;
+            const ny = curY + (dy / d) * spd;
+            el.style.left = nx + 'px';
+            el.style.top = ny + 'px';
+            el.style.zIndex = String(Math.round(ny));
+            el.classList.add('walking');
+            el.classList.remove('plaza-look-flip');
+            if (bub) bub.textContent = '🌙 Volviendo a casa…';
+            const cfg = renderCfgMap[el.id];
+            if (cfg) {
+              const dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : 'down';
+              if (el.dataset.v39Dir !== dir) {
+                el.dataset.v39Dir = dir;
+                const slot = el.querySelector('.plaza-svg-slot');
+                if (slot) slot.innerHTML = renderParaSVG({ ...cfg, dir, walkFrame: 1 }, 45);
+              }
+            }
           }
-        } else {
-          el.style.display = 'flex';
+          return;
+        }
+
+        // Horario activo (o pareja disponible): restaurar posición inicial si venía de salir/dormir
+        if (el.dataset.v39Going === '1' || el.dataset.v39Exited === '1' || el.dataset.v39Fading === '1') {
+          const hx = parseFloat(el.dataset.homeX);
+          const hy = parseFloat(el.dataset.homeY);
+          if (Number.isFinite(hx) && Number.isFinite(hy)) {
+            el.style.left = hx + 'px';
+            el.style.top = hy + 'px';
+            el.style.zIndex = String(Math.round(hy));
+          }
+          if (bub && el.dataset.origLine) bub.textContent = el.dataset.origLine;
+          el.dataset.v39Going = '';
+          el.dataset.v39Exited = '';
+          el.dataset.v39Fading = '';
+          el.classList.remove('v39-door-fade', 'walking');
+          delete window._plazaNpcLife[el.id];
+        }
+        el.style.display = 'flex';
+
+        // Si está en interacción social con el jugador, pausar movimiento/salto
+        if (window._mpSocialLock && window._mpSocialLock.nid === nid) {
+          el.classList.add('v39-social-pause');
+          el.classList.remove('walking');
+          return;
+        }
+        el.classList.remove('v39-social-pause');
+
+        // Estado vivo autónomo por elemento (no colisiona aunque un fan y NPC compartan nid)
+        const key = el.id || ('pl_' + nid);
+        let life = window._plazaNpcLife[key];
+        const homeX = parseFloat(el.dataset.homeX) || parseFloat(el.style.left) || 450;
+        const homeY = parseFloat(el.dataset.homeY) || parseFloat(el.style.top) || 400;
+        if (!life) {
+          life = {
+            x: parseFloat(el.style.left) || homeX,
+            y: parseFloat(el.style.top) || homeY,
+            tx: null, ty: null,
+            dir: Math.random() < 0.5 ? 'left' : 'right',
+            waitLeft: 1.5 + Math.random() * 2.8,
+            lookLeft: 2.2 + Math.random() * 2.8
+          };
+          window._plazaNpcLife[key] = life;
+        }
+
+        // Fans festejando la Copa o vecinos en día de Festival: ¡saltan y miran emocionados!
+        if (el.classList.contains('plaza-celebrate-jump')) {
+          el.classList.remove('walking');
+          life.lookLeft -= dt;
+          if (life.lookLeft <= 0) {
+            life.lookLeft = 2.4 + Math.random() * 2.6;
+            life.dir = life.dir === 'right' ? 'left' : 'right';
+            const cfg = renderCfgMap[el.id];
+            if (cfg) {
+              const slot = el.querySelector('.plaza-svg-slot');
+              if (slot) slot.innerHTML = renderParaSVG({ ...cfg, dir: life.dir, emote: 'radiant' }, 45);
+            }
+          }
+          return;
+        }
+
+        // Don Alberto: activo junto a sus palomas mirando lados con vida
+        if (el.id === 'plaza-don-alberto') {
+          el.classList.remove('walking');
+          life.lookLeft -= dt;
+          if (life.lookLeft <= 0) {
+            life.lookLeft = 2.8 + Math.random() * 3.0;
+            life.dir = life.dir === 'right' ? 'left' : 'right';
+            el.classList.toggle('plaza-look-flip', life.dir === 'left');
+          }
+          return;
+        }
+
+        // Vecinos estacionales: caminan y pasean suavemente alrededor de su sector sin pisar agua ni muebles
+        if (el.dataset.isSeasonNpc === '1') {
+          if (life.tx === null || life.ty === null) {
+            el.classList.remove('walking');
+            life.waitLeft -= dt;
+            if (life.waitLeft <= 0) {
+              let found = null;
+              for (let tries = 0; tries < 12; tries++) {
+                const ang = Math.random() * Math.PI * 2;
+                const rad = 36 + Math.random() * 58;
+                const candX = clamp(homeX + Math.cos(ang) * rad, 58, PLAZA_W - 58);
+                const candY = clamp(homeY + Math.sin(ang) * rad, 118, PLAZA_H - 96);
+                const midX = (life.x + candX) / 2, midY = (life.y + candY) / 2;
+                if (typeof isPlazaBlocked !== 'function' || (!isPlazaBlocked(candX, candY) && !isPlazaBlocked(midX, midY))) {
+                  found = { x: candX, y: candY };
+                  break;
+                }
+              }
+              if (found) {
+                life.tx = found.x; life.ty = found.y;
+              } else {
+                life.waitLeft = 2.0 + Math.random() * 2.0;
+                life.dir = life.dir === 'right' ? 'left' : 'right';
+                const cfg = renderCfgMap[el.id];
+                if (cfg) {
+                  const slot = el.querySelector('.plaza-svg-slot');
+                  if (slot) slot.innerHTML = renderParaSVG({ ...cfg, dir: life.dir }, 45);
+                }
+              }
+            }
+          } else {
+            const dx = life.tx - life.x;
+            const dy = life.ty - life.y;
+            const dist = Math.hypot(dx, dy);
+            const strollSpd = 28;
+            if (dist < 4) {
+              life.x = life.tx; life.y = life.ty;
+              life.tx = null; life.ty = null;
+              life.waitLeft = 2.6 + Math.random() * 3.4;
+              el.classList.remove('walking');
+              const cfg = renderCfgMap[el.id];
+              if (cfg) {
+                const slot = el.querySelector('.plaza-svg-slot');
+                if (slot) slot.innerHTML = renderParaSVG({ ...cfg, dir: 'down', walkFrame: 0 }, 45);
+              }
+              el.dataset.v39Dir = 'down';
+            } else {
+              const step = Math.min(dist, strollSpd * dt);
+              const nx = life.x + (dx / dist) * step;
+              const ny = life.y + (dy / dist) * step;
+              if (typeof isPlazaBlocked === 'function' && isPlazaBlocked(nx, ny)) {
+                life.tx = null; life.ty = null;
+                life.waitLeft = 1.8 + Math.random() * 1.8;
+                el.classList.remove('walking');
+              } else {
+                life.x = nx; life.y = ny;
+                el.style.left = nx + 'px';
+                el.style.top = ny + 'px';
+                el.style.zIndex = String(Math.round(ny));
+                el.classList.add('walking');
+                const dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'down' : 'up');
+                if (el.dataset.v39Dir !== dir) {
+                  el.dataset.v39Dir = dir;
+                  life.dir = dir;
+                  const cfg = renderCfgMap[el.id];
+                  if (cfg) {
+                    const slot = el.querySelector('.plaza-svg-slot');
+                    if (slot) slot.innerHTML = renderParaSVG({ ...cfg, dir, walkFrame: 1 }, 45);
+                  }
+                }
+              }
+            }
+          }
         }
       });
+
+      const albEl = actorsEl.querySelector('#plaza-don-alberto');
+      const hidePigeons = nightRest || (albEl && albEl.style.display === 'none');
+      actorsEl.querySelectorAll('.plaza-pigeon-ambient').forEach(p => {
+        p.style.display = hidePigeons ? 'none' : 'block';
+      });
+      actorsEl.querySelectorAll('.plaza-confetti-spot').forEach(c => {
+        c.style.display = nightRest ? 'none' : 'block';
+      });
+
+      if (!nightRest && typeof v39BuildPairDialogue === 'function') {
+        const nowP = performance.now();
+        const visibleNpcs = [...actorsEl.querySelectorAll('.plaza-ow-actor[data-nid]')].filter(el => {
+          const nid = el.dataset.nid;
+          return nid && nid !== 'alberto' && el.style.display !== 'none' && el.dataset.v39Going !== '1' && !el.classList.contains('plaza-celebrate-jump');
+        });
+        for (let i = 0; i < visibleNpcs.length; i++) {
+          const elA = visibleNpcs[i];
+          const lifeA = window._plazaNpcLife[elA.id];
+          if (!lifeA || (lifeA.chatCd && nowP < lifeA.chatCd)) continue;
+          const ax = parseFloat(elA.style.left) || 0, ay = parseFloat(elA.style.top) || 0;
+          for (let j = i + 1; j < visibleNpcs.length; j++) {
+            const elB = visibleNpcs[j];
+            if (elA.dataset.nid === elB.dataset.nid) continue;
+            const lifeB = window._plazaNpcLife[elB.id];
+            if (!lifeB || (lifeB.chatCd && nowP < lifeB.chatCd)) continue;
+            const bx = parseFloat(elB.style.left) || 0, by = parseFloat(elB.style.top) || 0;
+            if (Math.hypot(ax - bx, ay - by) < 88 && Math.random() < 0.015) {
+              const pair = v39BuildPairDialogue(elA.dataset.nid, elB.dataset.nid);
+              const bubA = elA.querySelector('.speech-bubble');
+              const bubB = elB.querySelector('.speech-bubble');
+              lifeA.chatCd = nowP + 18000;
+              lifeB.chatCd = nowP + 18000;
+              if (bubA) bubA.textContent = pair[0];
+              setTimeout(() => { if (bubB && elB.isConnected && elB.style.display !== 'none') bubB.textContent = pair[1]; }, 1400);
+              setTimeout(() => {
+                if (bubA && elA.isConnected && elA.dataset.origLine && elA.dataset.v39Going !== '1') bubA.textContent = elA.dataset.origLine;
+                if (bubB && elB.isConnected && elB.dataset.origLine && elB.dataset.v39Going !== '1') bubB.textContent = elB.dataset.origLine;
+              }, 5200);
+              break;
+            }
+          }
+        }
+      }
     };
   }
 })();
@@ -52759,7 +53571,7 @@ const V39_GEN_CHATS = [
   }
 })();
 
-// 4. Connect Social Micro-Animations (bounce / love / angry) to runLiveSocialScene
+// 4. Connect Cute Social Micro-Animations (bounce / love / angry) from V.39.2 to runLiveSocialScene
 (function installV39SocialAnimHook() {
   if (typeof runLiveSocialScene === 'function' && !window._v39SocialAnimWrapped) {
     window._v39SocialAnimWrapped = true;
@@ -52768,12 +53580,14 @@ const V39_GEN_CHATS = [
       const res = origSocial(nid, actionKey, ctx);
       const cls = (actionKey === 'argue' || actionKey === 'fight')
         ? 'v39-anim-angry'
-        : ((actionKey === 'flirt' || actionKey === 'hug' || actionKey === 'kiss') ? 'v39-anim-love' : 'v39-anim-bounce');
+        : ((['flirt','hug','kiss','hold_hands','dance_rom','serenade','future_talk'].includes(actionKey)) ? 'v39-anim-love' : 'v39-anim-bounce');
       const targets = [
         document.querySelector(`.entity.visitor[data-nid="${nid}"]`),
         document.getElementById('wnpc-' + nid),
+        document.getElementById('plaza-npc-' + nid),
         document.getElementById('room-para-actor'),
-        document.getElementById('wplayer-actor')
+        document.getElementById('wplayer-actor'),
+        document.getElementById('plaza-player-actor')
       ].filter(Boolean);
       targets.forEach(el => {
         el.classList.remove('v39-anim-bounce', 'v39-anim-angry', 'v39-anim-love');
@@ -52790,56 +53604,164 @@ const V39_GEN_CHATS = [
   }
 })();
 
-// 5. Autonomous Indoor Life for Neighbors (Host + Roommate in neighbor house, Visitor in player house)
+// 5. Vida interior tranquila (10–16s por actividad) y caminata paso a paso real
 const V39_FURN_BUBBLES = {
-  sofa:'📖 Leyendo un rato', sofa_cloud:'😌 Qué cómodo está esto', sofa_chester:'📺 Mirando una serie',
-  armchair_cozy:'📖 Leyendo', lux_sofa:'📺 Maratoneando', pc:'💻 En la PC',
-  ex_mika:'🎮 Jugando a la Play', arcade:'🕹️ Rompiendo el récord',
-  kitchen:'🍳 Cocinando algo rico', ex_dora:'🧁 Horneando budín',
-  ex_mateo:'☕ Preparando café', pro_cafe:'☕ Haciendo espresso',
-  guitar:'🎸 Tocando un tema', ex_rocio:'🎶 Escuchando música',
-  art_easel:'🎨 Pintando un cuadro', rack:'👗 Probando looks', mirror:'✨ Checando el look',
-  plant:'🪴 Regando la monstera', bookshelf:'📚 Buscando un libro',
-  dining_table:'🍽️ Picando algo rico', bed:'😌 Descansando un poco'
+  sofa:          ['📖 Leyendo un capítulo tranqui', '😌 Qué cómodo está este sillón', '☕ Descansando un ratito acá'],
+  sofa_cloud:    ['😌 Este sillón nube es lo más', '📖 Aprovecho para leer un poco', '✨ Qué paz se siente en casa'],
+  sofa_chester:  ['📺 Mirando un capítulo de mi serie', '🍿 Qué buena está esta temporada', '🛋️ Un ratito de relax acá'],
+  armchair_cozy: ['📖 Leyendo junto a la lámpara', '🌿 Un momento de lectura tranquila'],
+  lux_sofa:      ['📺 Maratoneando sin apuro', '😌 Qué lujo descansar un rato'],
+  pc:            ['💻 Revisando mensajes y proyectos', '🖥️ Escribiendo unas notas en la PC'],
+  ex_mika:       ['🎮 Jugando una partida tranqui', '🕹️ Casi paso este nivel'],
+  arcade:        ['🕹️ Practicando para romper el récord', '✨ ¡Qué vicio este arcade!'],
+  kitchen:       ['🍳 Preparando algo rico', '🥘 Qué buen aroma hay en la cocina'],
+  ex_dora:       ['🧁 Horneando budín recién hecho', '🍋 Ya casi sale el budín de limón'],
+  ex_mateo:      ['☕ Preparando un café aromático', '🌿 Nada como café recién molido'],
+  pro_cafe:      ['☕ Probando un espresso nuevo', '✨ Ajustando la espuma perfecta'],
+  guitar:        ['🎸 Sacando unos acordes nuevos', '🎶 Practicando una melodía suave'],
+  ex_rocio:      ['🎶 Escuchando mi disco favorito', '💜 Qué temazo suena ahora'],
+  art_easel:     ['🎨 Retocando unas pinceladas', '🖌️ Probando colores pastel nuevos'],
+  rack:          ['👗 Armando combinaciones de outfits', '✨ Probando looks de temporada'],
+  mirror:        ['✨ Chequeando el look del día', '🪞 Hoy el peinado quedó genial'],
+  plant:         ['🪴 Regando las plantitas con mimo', '🌿 Mirá qué brote nuevo salió'],
+  bookshelf:     ['📚 Buscando qué libro leer después', '📖 Ordenando mis favoritos'],
+  dining_table:  ['🍽️ Picando algo rico tranqui', '🥐 Merendando sin apuro'],
+  bed:           ['😌 Recostado/a descansando un rato', '🌙 Recargando pilas un poquito'],
+  bed_minimal:   ['😌 Descansando un ratito tranqui', '✨ Ordenando la habitación'],
+  bed_canopy:    ['😌 Qué cómodo está el cuarto hoy', '🌸 Acomodando los almohadones']
 };
 const V39_SIT_IDS = new Set(['sofa','sofa_cloud','sofa_chester','armchair_cozy','lux_sofa','pc','ex_tomi','patio_bench']);
 
 function v39MoveIndoorActor(nid, furnList) {
   const nb = NEIGHBORS[nid];
   if (!nb || !furnList || !furnList.length) return;
+  const now = performance.now();
   const prev = window._v39HostState[nid];
-  if (prev && prev.pauseUntil && performance.now() < prev.pauseUntil) return;
+  if (prev && ((prev.pauseUntil && now < prev.pauseUntil) || prev.walking || (prev.nextMoveAt && now < prev.nextMoveAt))) return;
 
-  const pickF = furnList[Math.floor(Math.random() * furnList.length)];
   const { cols, rows } = getActiveGridDims();
-  const nx = clamp(pickF.x, 0, cols - 1);
-  const ny = clamp(pickF.y, 0, rows - 1);
-  const isSit = V39_SIT_IDS.has(pickF.id);
-  const bubble = V39_FURN_BUBBLES[pickF.id] || '✨ Dando una vuelta por casa';
-  const dir = prev ? (nx > prev.x ? 'right' : (nx < prev.x ? 'left' : 'down')) : 'down';
+  const nbLay = (typeof getNeighborHouseLayout === 'function') ? (getNeighborHouseLayout(visitingHouseId) || {}) : {};
+  const defPos = (nid === 'silvia' && nbLay.silviaPos) ? nbLay.silviaPos : ((nid === 'elio' && nbLay.elioPos) ? nbLay.elioPos : (nbLay.hostPos || { x: furnList[0].x, y: furnList[0].y }));
+  const startX = prev ? clamp(Math.round(prev.x), 0, cols - 1) : clamp(defPos.x, 0, cols - 1);
+  const startY = prev ? clamp(Math.round(prev.y), 0, rows - 1) : clamp(defPos.y, 0, rows - 1);
 
-  window._v39HostState[nid] = { x: nx, y: ny, pose: isSit ? 'sitting' : 'standing', bubble, dir, pauseUntil: 0 };
-
-  const el = document.querySelector(`.entity.visitor[data-nid="${nid}"]`);
-  if (el) {
-    el.style.transition = 'left 0.85s ease, top 0.85s ease';
-    el.style.left = ((nx + 0.5) / cols) * 100 + '%';
-    el.style.top = getRoomRowY(ny, rows) + '%';
-    let bub = el.querySelector('.speech-bubble');
-    if (!bub) {
-      bub = document.createElement('div');
-      bub.className = 'speech-bubble';
-      el.prepend(bub);
-    }
-    bub.textContent = bubble;
-    const svgBox = el.querySelector('.room-npc-svg') || el;
-    const oldSvg = svgBox.querySelector('svg');
-    if (oldSvg) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = renderParaSVG({ ...nb, dir, pose: isSit ? 'sitting' : 'standing' }, 40);
-      if (tmp.firstElementChild) oldSvg.replaceWith(tmp.firstElementChild);
-    }
+  if (!prev) {
+    window._v39HostState[nid] = {
+      x: startX, y: startY, pose: 'standing', bubble: '', dir: 'down', walkFrame: 0,
+      walking: false, pauseUntil: 0, nextMoveAt: now + 6000 + Math.random() * 3500
+    };
+    return;
   }
+
+  const candidates = furnList.filter(f => clamp(f.x, 0, cols - 1) !== startX || clamp(f.y, 0, rows - 1) !== startY);
+  const poolF = candidates.length ? candidates : furnList;
+  const pickF = poolF[Math.floor(Math.random() * poolF.length)];
+  const tx = clamp(pickF.x, 0, cols - 1);
+  const ty = clamp(pickF.y, 0, rows - 1);
+  const isSit = V39_SIT_IDS.has(pickF.id);
+  const rawBub = V39_FURN_BUBBLES[pickF.id];
+  const bubble = Array.isArray(rawBub) ? v39PickNoRepeat(rawBub) : (rawBub || '✨ Dando una vuelta por casa');
+
+  const steps = [];
+  let cx = startX, cy = startY;
+  while (cx !== tx) { cx += (tx > cx ? 1 : -1); steps.push({ x: cx, y: cy }); }
+  while (cy !== ty) { cy += (ty > cy ? 1 : -1); steps.push({ x: cx, y: cy }); }
+
+  const stayMs = 10000 + Math.random() * 6000;
+  const st = {
+    x: startX, y: startY, pose: 'standing', bubble: '', dir: prev.dir || 'down', walkFrame: 0,
+    walking: steps.length > 0, pauseUntil: 0, nextMoveAt: now + stayMs + steps.length * 1000
+  };
+  window._v39HostState[nid] = st;
+
+  const rBox = document.getElementById('room-box');
+  const getEl = () => document.querySelector(`.entity.visitor[data-nid="${nid}"]`);
+
+  const setActorVisual = (el, xVal, yVal, dir, walkFrame, pose, showBubText) => {
+    if (!el) return;
+    el.style.transition = 'none';
+    el.style.left = (xVal / cols) * 100 + '%';
+    el.style.top = getRoomRowY(yVal, rows) + '%';
+    el.classList.toggle('walking', walkFrame > 0);
+    const svgBox = el.querySelector('.room-npc-svg') || el;
+    const key = `${dir}_${walkFrame}_${pose}`;
+    if (el.dataset.v39Key !== key) {
+      el.dataset.v39Key = key;
+      const oldSvg = svgBox.querySelector('svg');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = renderParaSVG({ ...nb, dir, walkFrame, pose }, 40);
+      if (oldSvg && tmp.firstElementChild) oldSvg.replaceWith(tmp.firstElementChild);
+    }
+    let bub = el.querySelector('.speech-bubble');
+    if (showBubText) {
+      if (!bub) {
+        bub = document.createElement('div');
+        bub.className = 'speech-bubble';
+        el.prepend(bub);
+      }
+      bub.textContent = showBubText;
+      v39AdjustBubbleEdges(bub, rBox);
+    } else if (bub && walkFrame > 0) {
+      bub.remove();
+    }
+  };
+
+  if (!steps.length) {
+    st.pose = isSit ? 'sitting' : 'standing';
+    st.bubble = bubble;
+    st.walking = false;
+    st.walkFrame = 0;
+    st.nextMoveAt = now + stayMs;
+    setActorVisual(getEl(), tx, ty, 'down', 0, st.pose, bubble);
+    return;
+  }
+
+  if (window._v39IndoorWalkRafs[nid]) cancelAnimationFrame(window._v39IndoorWalkRafs[nid]);
+  let segIdx = 0;
+  let fromX = startX, fromY = startY;
+  let segStart = performance.now();
+  const STEP_MS = 920;
+
+  const tickWalk = (ts) => {
+    const el = getEl();
+    if (!el || currentTab !== 'home' || !visitingHouseId || (window._mpSocialLock && window._mpSocialLock.nid === nid)) {
+      st.walking = false;
+      st.walkFrame = 0;
+      if (el) el.classList.remove('walking');
+      delete window._v39IndoorWalkRafs[nid];
+      return;
+    }
+    const target = steps[segIdx];
+    const t = Math.min(1, (ts - segStart) / STEP_MS);
+    const curX = fromX + (target.x - fromX) * t;
+    const curY = fromY + (target.y - fromY) * t;
+    const dx = target.x - fromX;
+    const dy = target.y - fromY;
+    const dir = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    const wf = (Math.floor(ts / 180) % 2) + 1;
+    st.x = curX; st.y = curY; st.dir = dir; st.walkFrame = wf;
+    setActorVisual(el, curX, curY, dir, wf, 'standing', '');
+
+    if (t >= 1) {
+      fromX = target.x; fromY = target.y;
+      segIdx++;
+      segStart = ts;
+      if (segIdx >= steps.length) {
+        st.x = tx; st.y = ty;
+        st.dir = 'down';
+        st.walkFrame = 0;
+        st.walking = false;
+        st.pose = isSit ? 'sitting' : 'standing';
+        st.bubble = bubble;
+        st.nextMoveAt = ts + 10000 + Math.random() * 6000;
+        setActorVisual(el, tx, ty, 'down', 0, st.pose, bubble);
+        delete window._v39IndoorWalkRafs[nid];
+        return;
+      }
+    }
+    window._v39IndoorWalkRafs[nid] = requestAnimationFrame(tickWalk);
+  };
+  window._v39IndoorWalkRafs[nid] = requestAnimationFrame(tickWalk);
 }
 
 function v39TickIndoorLife() {
@@ -52852,7 +53774,7 @@ function v39TickIndoorLife() {
     const furns = nb.interiorFurn || [];
     if (visitingHouseId === 'silvia' || visitingHouseId === 'elio') {
       v39MoveIndoorActor('silvia', furns);
-      setTimeout(() => v39MoveIndoorActor('elio', furns), 900);
+      setTimeout(() => v39MoveIndoorActor('elio', furns), 1400);
     } else {
       v39MoveIndoorActor(visitingHouseId, furns);
     }
@@ -52860,34 +53782,129 @@ function v39TickIndoorLife() {
   }
 
   if (!visitingHouseId && state.visitor && NEIGHBORS[state.visitor.id]) {
-    const furns = state.furniture || [];
-    if (furns.length && Math.random() < 0.8) {
-      const pickF = furns[Math.floor(Math.random() * furns.length)];
-      const { cols, rows } = getActiveGridDims();
-      state.visitor.x = clamp(pickF.x, 0, cols - 1);
-      state.visitor.y = clamp(pickF.y, 0, rows - 1);
-      state.visitor.moodText = V39_FURN_BUBBLES[pickF.id] || '🏡 ¡Qué linda tu casa!';
-      renderEntities();
+    const now = performance.now();
+    if (!state.visitor._nextMoveAt) state.visitor._nextMoveAt = now + 10000 + Math.random() * 6000;
+    if (now >= state.visitor._nextMoveAt) {
+      state.visitor._nextMoveAt = now + 10000 + Math.random() * 6000;
+      const furns = state.furniture || [];
+      if (furns.length) {
+        const pickF = furns[Math.floor(Math.random() * furns.length)];
+        const { cols, rows } = getActiveGridDims();
+        state.visitor.x = clamp(pickF.x, 0, cols - 1);
+        state.visitor.y = clamp(pickF.y, 0, rows - 1);
+        const rawB = V39_FURN_BUBBLES[pickF.id];
+        state.visitor.moodText = Array.isArray(rawB) ? v39PickNoRepeat(rawB) : (rawB || '🏡 ¡Qué linda tu casa!');
+        renderEntities();
+      }
     }
     return;
   }
 
   const h = state.clock ? state.clock.hour : 12;
-  if (!visitingHouseId && !state.visitor && h >= 10 && h < 20 && state._lastDoorbellDay !== state.day) {
-    if (Math.random() < 0.12) {
-      const friends = Object.keys(NEIGHBORS).filter(nid => (state.relations?.[nid]?.score || 0) >= 30 && !isPartnerOrSpouse(nid));
-      if (friends.length && typeof enqueueNotification === 'function') {
-        const nid = friends[Math.floor(Math.random() * friends.length)];
+  const nowDb = performance.now();
+  if (!window._v39NextDoorbellRealMs) {
+    window._v39NextDoorbellRealMs = nowDb + 60000;
+  }
+  const hasNotifBusy = (typeof activeNotif !== 'undefined' && activeNotif) || (typeof notifQueue !== 'undefined' && Array.isArray(notifQueue) && notifQueue.length > 0);
+  const lastDbDay = Number.isFinite(state._lastDoorbellDay) ? state._lastDoorbellDay : 0;
+  const nextDbDay = Number.isFinite(state._nextDoorbellDay) ? state._nextDoorbellDay : Math.max(3, lastDbDay + 3);
+  if (
+    !visitingHouseId && !state.visitor && !hasNotifBusy &&
+    h >= 10 && h < 20 &&
+    state.day >= nextDbDay && state._lastDoorbellDay !== state.day &&
+    nowDb >= window._v39NextDoorbellRealMs
+  ) {
+    if (Math.random() < 0.008) {
+      const eligibleFriends = Object.keys(NEIGHBORS).filter(nid => {
+        if ((state.relations?.[nid]?.score || 0) < 30 || isPartnerOrSpouse(nid)) return false;
+        const stDb = (typeof getNeighborLiveStatus === 'function') ? getNeighborLiveStatus(nid) : null;
+        if (stDb && (stDb.sleeping || stDb.goingHome || stDb.cls === 'work')) return false;
+        return true;
+      });
+      if (eligibleFriends.length && typeof enqueueNotification === 'function') {
+        const recentDb = Array.isArray(state._lastDoorbellNids) ? state._lastDoorbellNids : [];
+        let poolDb = eligibleFriends.filter(id => !recentDb.includes(id));
+        if (!poolDb.length && eligibleFriends.length > 1) {
+          const veryLast = recentDb[recentDb.length - 1];
+          poolDb = eligibleFriends.filter(id => id !== veryLast);
+        }
+        if (!poolDb.length) poolDb = eligibleFriends;
+        const nid = poolDb[Math.floor(Math.random() * poolDb.length)];
         const nb = NEIGHBORS[nid];
+        const extraDay = (eligibleFriends.length === 1 && recentDb[recentDb.length - 1] === nid) ? 1 : 0;
         state._lastDoorbellDay = state.day;
-        const gifts = {
-          dora: 'Te trajo un budín tibio recién salido del horno 🍋',
-          mateo: 'Pasó con el termo a saludar y charlar un rato ☕',
-          silvia: 'Vino a chusmear tu look y traerte buena onda 👗',
-          mika: 'Salió de Aluar y pasó a saludar con Sid y Polo 🌭',
-          ricky: 'Pasó por la cuadra con Bruce a saludar 🧉🐕'
+        state._nextDoorbellDay = state.day + 3 + extraDay + Math.floor(Math.random() * 3);
+        state._lastDoorbellNids = [...recentDb.filter(x => x !== nid), nid].slice(-3);
+        window._v39NextDoorbellRealMs = nowDb + 180000;
+        saveState();
+
+        const doorbellLines = {
+          dora: [
+            'Te trajo una porción de budín tibio recién salido del horno 🍋',
+            'Pasó un segundito a contarte un chisme sano del pasaje 👀',
+            'Te acercó unas masitas caseras que le sobraron de la tarde 🧁'
+          ],
+          mateo: [
+            'Pasó con el termo a saludar y charlar un rato ☕',
+            'Vino a prestarte un libro que pensó que te iba a gustar 📖',
+            'Andaba caminando por la cuadra y frenó a tomar un café ☕🌿'
+          ],
+          silvia: [
+            'Vino a chusmear tu look y traerte buena onda 👗',
+            'Pasó a preguntarte cómo estabas y si comiste bien hoy 💕',
+            'Te trajo una recomendación nueva de serie para maratonear 📺'
+          ],
+          elio: [
+            'Pasó a dejar un saludo buena onda antes de volver a casa 👋🧉',
+            'Vino a convidarte unos mates y charlar un ratito 🏭😄',
+            'Andaba por la vereda y tocó el timbre para saludar 👍✨'
+          ],
+          mika: [
+            'Salió de Aluar y pasó a saludar con Sid y Polo 🌭',
+            'Trajo a Polo un ratito para que salude en la puerta 🎾',
+            'Pasó de vuelta del turno a contarte una receta nueva 🍳'
+          ],
+          ricky: [
+            'Pasó por la cuadra con Bruce a saludar 🧉🐕',
+            'Andaba paseando con Bruce y frenó a ver cómo estabas 🦴',
+            'Vino con el termo listo por si pinta un mate rápido 🧉'
+          ],
+          rocio: [
+            'Vino a mostrarte un disco nuevo que descubrió ayer 💿',
+            'Pasó un ratito tranquilo a saludar sin mucho ruido 🎸',
+            'Se acordó de un temazo de The Strokes y quiso compartirlo 🎶'
+          ],
+          tomi: [
+            'Pasó a desafiarte a una revancha tranquila de juegos 🎮',
+            'Andaba por el pasaje y frenó a chusmear tu compu ✨',
+            'Vino a contarte el último récord que metió en el Arcade 🕹️'
+          ],
+          milo: [
+            'Pasó llena de energía a saludar y tirar ideas de juntada 🎉',
+            'Vino a invitarte a dar una vuelta más tarde por la plaza 🧋',
+            'Andaba organizando planes y quiso ver qué onda tu día ✨'
+          ],
+          alma: [
+            'Pasó despacio a mostrarte una foto linda que sacó hoy 📷',
+            'Vino a traerte una florcita seca que encontró en la plaza 🌸',
+            'Se acercó un ratito a saludar y charlar tranquilo 💜'
+          ],
+          bruno: [
+            'Pasó después de entrenar a dejar un saludo crack 🏅',
+            'Andaba caminando por la cuadra y frenó un minuto 😄',
+            'Vino a preguntarte si pinta un partido más tarde ⛳'
+          ]
         };
-        const msg = gifts[nid] || 'Pasó por tu casa a saludarte y charlar un rato 🌸';
+        const genericDoorbell = [
+          'Pasó por tu casa a saludarte un ratito 🌸',
+          'Andaba por la cuadra y frenó a ver cómo venís hoy ✨',
+          'Vino a charlar un momento tranquilo y ponerse al día ☕',
+          'Tocó el timbre de paso para mandarte buena onda 💛'
+        ];
+        const msgPool = doorbellLines[nid] || genericDoorbell;
+        const msg = (typeof v39PickNoRepeat === 'function')
+          ? v39PickNoRepeat(msgPool)
+          : msgPool[Math.floor(Math.random() * msgPool.length)];
         enqueueNotification({
           priority: 2,
           badge: '🔔 ¡Tocaron el timbre!',
@@ -52909,7 +53926,15 @@ function v39TickIndoorLife() {
                 toast(`🚪 ¡${nb.name} entró de visita! (+4 amistad)`);
               }
             },
-            { label: '🙅 Ahora no', run: () => toast(`🔔 Le avisaste a ${nb.name} que después se ven`) }
+            {
+              label: '🙅 Ahora no',
+              run: () => {
+                state._nextDoorbellDay = Math.max(state._nextDoorbellDay || 0, state.day + 4);
+                window._v39NextDoorbellRealMs = Math.max(window._v39NextDoorbellRealMs || 0, performance.now() + 240000);
+                saveState();
+                toast(`🔔 Le avisaste a ${nb.name} que después se ven`);
+              }
+            }
           ]
         });
       }
@@ -52918,7 +53943,7 @@ function v39TickIndoorLife() {
 }
 
 if (window._v39IndoorTimer) clearInterval(window._v39IndoorTimer);
-window._v39IndoorTimer = setInterval(v39TickIndoorLife, 4200);
+window._v39IndoorTimer = setInterval(v39TickIndoorLife, 1800);
 
 
 /* =========================================================
@@ -52959,6 +53984,9 @@ function v39_2SyncNightBanners() {
       pb.textContent = msg;
     } else if (pb) {
       pb.remove();
+    }
+    if (typeof v39SyncPlazaActorsImmediate === 'function') {
+      v39SyncPlazaActorsImmediate();
     }
   }
 }
