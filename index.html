@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.40.3 — Buzón, Escenas de Esquina, Arcos y Pasaporte</title>
+<title>Mini Para V.40.6 — Veterinaria Boutique, Encargos de Silvia & Novedades</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -4463,6 +4463,118 @@
   }
   .v40f4-stamp.got .v40f4-stamp-ico { background: #fff3bd; }
 
+  /* V.40.4 — BUZÓN SVG INTEGRADO, OBJETOS PERDIDOS EN INTERIORES Y CLÍMAX JUGABLE DE HISTORIAS */
+  .v40f4-mailbox-pin {
+    position: absolute; transform: translate(-50%, -88%);
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: auto; cursor: pointer; z-index: 266;
+    transition: transform .14s ease;
+  }
+  .v40f4-mailbox-pin:active { transform: translate(-50%, -88%) scale(0.93); }
+  .v40f4-mailbox-svg-wrap {
+    position: relative; display: flex; align-items: flex-end; justify-content: center;
+    filter: drop-shadow(0 2px 2px rgba(59, 35, 44, 0.28));
+  }
+  .v40f4-mailbox-dot {
+    position: absolute; top: -4px; right: -4px; min-width: 15px; height: 15px;
+    padding: 0 3px; border-radius: 999px; background: #e8556a; color: #fffdf9;
+    border: 1.5px solid var(--ink); font-size: 9px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    animation: moodPulse 1.15s ease-in-out infinite;
+  }
+  .v40-lost-room-item {
+    position: absolute; z-index: 44 !important; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    animation: v40RoomFloat 1.15s ease-in-out infinite alternate;
+  }
+  .v40-lost-room-orb {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: radial-gradient(circle, #fffdf0 0%, #fce38a 68%, #f5b942 100%);
+    border: 2.2px solid var(--ink);
+    box-shadow: 0 0 14px 4px rgba(252, 227, 138, 0.94), 0 3px 0 rgba(89,67,54,0.28);
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+  }
+  .v40-lost-room-orb.arc-clue {
+    background: radial-gradient(circle, #fffdf9 0%, #e3c4f0 65%, #b88ce0 100%);
+    box-shadow: 0 0 14px 4px rgba(203, 164, 240, 0.94), 0 3px 0 rgba(89,67,54,0.28);
+  }
+  @keyframes v40RoomFloat {
+    0%   { transform: translateY(0px) scale(0.95); }
+    100% { transform: translateY(-5px) scale(1.06); }
+  }
+  .v40-anecdote-card {
+    background: linear-gradient(135deg, #fff8dc 0%, #fdeef5 58%, #eaf7ee 100%);
+    border: 2.2px solid var(--ink); border-radius: 16px; padding: 11px;
+    margin-bottom: 9px; text-align: center;
+    display: flex; flex-direction: column; gap: 7px;
+    white-space: normal; overflow-wrap: break-word; word-break: break-word;
+  }
+  .v40-finale-track {
+    position: relative; height: 34px; width: 100%;
+    background: #f5ebe0; border: 2.4px solid var(--ink);
+    border-radius: 999px; overflow: hidden; margin: 10px 0;
+    box-shadow: inset 0 2px 5px rgba(89,67,54,0.16);
+  }
+  .v40-finale-zone {
+    position: absolute; top: 0; bottom: 0;
+    background: linear-gradient(90deg, #98d8aa, #fce38a, #98d8aa);
+    border-left: 2px dashed var(--ink); border-right: 2px dashed var(--ink);
+  }
+  .v40-finale-pin {
+    position: absolute; top: 2px; bottom: 2px; width: 12px;
+    background: #e8556a; border: 2px solid var(--ink); border-radius: 999px;
+    transform: translateX(-50%); box-shadow: 0 0 8px rgba(232,85,106,0.65);
+  }
+
+  /* V.40.6 — VETERINARIA & PET SHOP BOUTIQUE (DISEÑO DETALLADO CON ZONAS Y MADERA CÁLIDA) */
+  .room-box.vet-clinic-mode .room-wall {
+    background-color: #d6efe5 !important;
+    background-image:
+      linear-gradient(180deg, rgba(255,253,249,0.45) 0%, rgba(185,226,199,0.18) 54%, rgba(235,204,170,0.65) 54%, rgba(214,174,132,0.75) 100%),
+      repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(139,94,60,0.13) 18px, rgba(139,94,60,0.13) 20px) !important;
+    border-bottom: 2.4px solid var(--ink) !important;
+    box-shadow: inset 0 -4px 8px rgba(92,50,66,0.12);
+  }
+  .room-box.vet-clinic-mode .room-wall::after { display: none !important; }
+  .room-box.vet-clinic-mode .room-window {
+    top: 1.4% !important; left: 37% !important; width: 26% !important; height: 14.5% !important;
+    z-index: 4;
+  }
+  .room-box.vet-clinic-mode .room-floor {
+    background-color: #ecd2b4 !important;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,248,238,0.20) 0px, rgba(255,248,238,0.20) 15px, rgba(145,98,62,0.16) 15px, rgba(145,98,62,0.16) 16.5px),
+      repeating-linear-gradient(90deg, rgba(145,98,62,0.09) 0px, rgba(145,98,62,0.09) 1.2px, transparent 1.2px, transparent 42px),
+      linear-gradient(180deg, rgba(92,50,66,0.10) 0%, rgba(255,255,255,0) 12%, rgba(92,50,66,0.06) 100%) !important;
+  }
+  .v40-silvia-card {
+    background: linear-gradient(135deg, #fde8f1 0%, #fff6df 60%, #f3e8fc 100%) !important;
+    border: 2.2px solid #c96286 !important;
+    border-left: 6px solid #d97592 !important;
+  }
+  .v40-color-chip {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    border: 1.5px solid var(--ink); vertical-align: middle; margin-right: 3px;
+  }
+  .room-box.vet-clinic-mode .entity.furniture { overflow: visible !important; }
+  .vet-banner-pill {
+    width: 100%; max-width: 422px;
+    background: linear-gradient(90deg, #dff5e4, #e1f1fa, #fde6ef);
+    color: var(--ink);
+    border: 2px solid var(--ink); border-radius: 999px;
+    padding: 4px 12px; font-size: 10.8px; font-weight: 900;
+    text-align: center; box-shadow: 0 2px 0 rgba(59,35,44,0.18);
+    margin-bottom: 2px;
+    white-space: normal; overflow-wrap: break-word;
+  }
+  .vet-patient-card {
+    background: linear-gradient(135deg, #eaf8f0 0%, #fff6df 100%);
+    border: 2px solid var(--ink); border-radius: 15px;
+    padding: 9px 10px; margin-bottom: 8px;
+    display: flex; flex-direction: column; gap: 6px;
+    white-space: normal; overflow-wrap: break-word;
+  }
+
 </style>
 </head>
 <body>
@@ -4484,7 +4596,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨📮🌙 Mini Para · V.40.3</div>
+    <div class="start-badge">✨🏥👗 Mini Para · V.40.6</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -5043,6 +5155,14 @@ const CATALOG = [
   { id:'patio_grill',   name:'Parrilla del Patio',cat:'patio', price:190, action:'cook' },
   { id:'patio_pool',    name:'Piletita Pastel',   cat:'patio', price:185, w:2, h:1, action:'patio_pool' },
   { id:'patio_speaker', name:'Parlantito Patio',  cat:'patio', price:95,  action:'patio_speaker' },
+  { id:'craft_table',   name:'Mesa de Artesanías',cat:'patio', price:85,  action:'open_craft_table' },
+  // Veterinaria & Pet Shop Brisa (exclusivo del interior visitable)
+  { id:'vet_exam_table',    name:'Camilla Consultorio',  cat:'vet_only', price:0, w:2, h:1, action:'vet_consult' },
+  { id:'vet_adoption_pen',  name:'Corralito Adopción',   cat:'vet_only', price:0, w:2, h:1, action:'vet_adopt_pen' },
+  { id:'vet_food_shelf',    name:'Góndola Alimentos',    cat:'vet_only', price:0, w:1, h:1, action:'vet_food_shop' },
+  { id:'vet_boutique_rack', name:'Juguetes y Moda Pet',  cat:'vet_only', price:0, w:1, h:1, action:'vet_boutique_shop' },
+  { id:'vet_furn_display',  name:'Muebles para Mascotas',cat:'vet_only', price:0, w:2, h:1, action:'vet_furn_shop' },
+  { id:'vet_spa_station',   name:'Spa & Peluquería',     cat:'vet_only', price:0, w:1, h:1, action:'vet_spa_bath' },
   // Exclusivos Vecinos
   { id:'ex_mateo', name:'Cafetera Mateo', cat:'exclusive', price:100, action:'coffee', unlockBy:'mateo' },
   { id:'ex_rocio', name:'CD Compact de BTS', cat:'exclusive', price:100, action:'music_bts', unlockBy:'rocio' },
@@ -8562,8 +8682,18 @@ function openCraftingModal() {
     </div>`;
   }).join('');
 
+  const hasTable = (state.furniture || []).some(f => f.id === 'craft_table') || (state.quinta?.furniture || []).some(f => f.id === 'craft_table');
+  const tableBanner = hasTable
+    ? `<div style="background:#dff5e4;border:1.8px solid var(--ink);border-radius:12px;padding:7px 9px;margin-bottom:8px;font-size:11px;font-weight:900;color:#266b3d;">
+         ✨ ¡Mesa de Artesanías física colocada! Bonus activo: <b>25% de chance de frasco doble o Calidad Oro (+25 🪙)</b>.
+       </div>`
+    : `<div style="background:#fff4d6;border:1.8px dashed var(--ink);border-radius:12px;padding:7px 9px;margin-bottom:8px;font-size:10.8px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+         <span>🪵 Colocá la <b>Mesa de Artesanías</b> física (85 🪙) en tu Casa/Patio para ganar +25% frasco doble o Calidad Oro.</span>
+         <button class="n-btn" style="background:var(--sage);white-space:nowrap;" data-act="goCraftTableDeco">🛠️ Comprar</button>
+       </div>`;
   openModal(`
     <h2>🧶 Mesa de Artesanías <button class="close-x" data-act="closeModal">×</button></h2>
+    ${tableBanner}
     <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px;">Transformá tus cosechas en productos artesanales de alto valor para vender en el Centro o entregar en Encargos:</p>
     <div style="display:flex;flex-direction:column;gap:7px;">${listHtml}</div>
     <button class="btn-full soft" style="margin-top:8px;padding:7px;font-size:11.5px;" data-act="openGarden">🌱 Volver a la Huerta</button>
@@ -8577,12 +8707,20 @@ function craftItem(crid) {
   if (!canCraft) { sfx.nope(); toast('Te faltan cosechas para esta artesanía'); return; }
   if (state.stats.energy < 8) { sfx.nope(); toast('😴 Necesitás 8 ⚡ para elaborar artesanías'); return; }
   Object.entries(cr.req).forEach(([cid, q]) => { state.crops[cid] -= q; });
-  state.crafts[cr.id] = (state.crafts[cr.id] || 0) + 1;
+  const hasTable = (state.furniture || []).some(f => f.id === 'craft_table') || (state.quinta?.furniture || []).some(f => f.id === 'craft_table');
+  let qtyMade = 1;
+  let goldBonus = 0;
+  if (hasTable && Math.random() < 0.25) {
+    if (Math.random() < 0.55) qtyMade = 2;
+    else { goldBonus = 25; addCoins(goldBonus); }
+  }
+  state.crafts[cr.id] = (state.crafts[cr.id] || 0) + qtyMade;
   state.stats.energy = clamp(state.stats.energy - 8, 0, 100);
   state.stats.fun = clamp(state.stats.fun + 10, 0, 100);
   advanceClockMinutes(30);
   sfx.happy();
-  toast(`${cr.icon} ¡Elaboraste ${cr.name}! Vendelo en el Centro o usalo en encargos.`);
+  const bonusTxt = qtyMade > 1 ? ' · ✨ ¡Mesa Física: TANDA DOBLE (×2)!' : (goldBonus > 0 ? ' · 🌟 ¡Mesa Física: Calidad Oro (+25 🪙)!' : '');
+  toast(`${cr.icon} ¡Elaboraste ${qtyMade}× ${cr.name}!${bonusTxt}`);
   markProgress('craft', cr.id);
   markProgress('garden');
   saveState(true);
@@ -10707,7 +10845,7 @@ function renderOpenWorldSection(rebuildActors=false) {
     const vp = document.getElementById('world-viewport');
     if (vp) {
       vp.addEventListener('pointerdown', e => {
-        if (e.target.closest('.open-world-dpad') || e.target.closest('.world-ctx-btn') || e.target.closest('.world-actor')) return;
+        if (e.target.closest('.open-world-dpad') || e.target.closest('.world-ctx-btn') || e.target.closest('.world-actor') || e.target.closest('[data-act]')) return;
         const rect = vp.getBoundingClientRect();
         const sc = worldCamScale || 1;
         const cx = worldCamX || 0;
@@ -13494,7 +13632,8 @@ function vetCheckupAndVaccine() {
   sfx.happy();
   toast(`💉 ¡${state.pet.name} vacunado y con 100% Salud hasta el Día ${state.pet.vaccineUntilDay}!`);
   renderHUD(); renderEntities(); saveState(true);
-  openVetShopModal();
+  if (visitingHouseId === 'vet_clinic' && typeof openVetConsultModal === 'function') openVetConsultModal();
+  else openVetShopModal();
 }
 
 function vetCurePet() {
@@ -13509,7 +13648,8 @@ function vetCurePet() {
   sfx.happy();
   toast(`🩺💚 ¡${state.pet.name} recuperó todas sus fuerzas y salud al 100%!`);
   renderHUD(); renderEntities(); saveState(true);
-  openVetShopModal();
+  if (visitingHouseId === 'vet_clinic' && typeof openVetConsultModal === 'function') openVetConsultModal();
+  else openVetShopModal();
 }
 
 function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
@@ -13731,6 +13871,72 @@ function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
       <rect x="81" y="22" width="10" height="10" rx="3" fill="#fff3dc" ${sThin}/>
       <path d="M91 24 Q95 27 91 30" fill="none" stroke="#5c3242" stroke-width="1.6"/>
       <ellipse cx="86" cy="24" rx="3.5" ry="1.3" fill="#8b5a3c"/>
+    </svg>`,
+    vet_exam_table: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 116 64">
+      <ellipse cx="58" cy="57" rx="48" ry="6" fill="rgba(59,35,44,0.18)"/>
+      <!-- Base gabinete clínico con cajones y tiradores dorados -->
+      <rect x="18" y="33" width="80" height="21" rx="6" fill="#cfe9dd" ${s}/>
+      <rect x="23" y="37" width="21" height="12" rx="3" fill="#fffdf9" ${sThin}/>
+      <line x1="30" y1="43" x2="37" y2="43" stroke="#d49b38" stroke-width="2" stroke-linecap="round"/>
+      <rect x="48" y="37" width="21" height="12" rx="3" fill="#fff8dc" ${sThin}/>
+      <line x1="55" y1="43" x2="62" y2="43" stroke="#d49b38" stroke-width="2" stroke-linecap="round"/>
+      <rect x="73" y="37" width="20" height="12" rx="3" fill="#e3f2fa" ${sThin}/>
+      <circle cx="83" cy="43" r="3" fill="#f7a8be"/>
+      <!-- Superficie acolchada de camilla -->
+      <rect x="12" y="18" width="92" height="17" rx="6" fill="#fffdf9" ${s}/>
+      <rect x="17" y="21" width="56" height="11" rx="4" fill="#9fd6b6" ${sThin}/>
+      <path d="M22 25 H68" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Escudo cruz clínica + estetoscopio + lámpara articulada -->
+      <circle cx="86" cy="26.5" r="6" fill="#f7a8be" ${sThin}/>
+      <path d="M86 23.2 V29.8 M82.7 26.5 H89.3" stroke="#fffdf9" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M24 18 L29 7 L43 10" fill="none" stroke="#7d8f9e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40 7 L49 12 L42 15 Z" fill="#fce3a1" ${sThin}/>
+      <path d="M56 18 Q63 11 70 18" fill="none" stroke="#5c3242" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="71" cy="19" r="2.6" fill="#bde0f5" ${sThin}/>
+    </svg>`,
+    vet_adoption_pen: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 116 64">
+      <ellipse cx="58" cy="57" rx="52" ry="6.5" fill="rgba(59,35,44,0.16)"/>
+      <!-- Base de corralito con manta pastel acolchada -->
+      <rect x="7" y="17" width="102" height="39" rx="11" fill="#fde3ec" ${s}/>
+      <rect x="12" y="22" width="92" height="29" rx="8" fill="#fffaf0" stroke="#e3b6c6" stroke-width="1.8"/>
+      <!-- Almohadones, platito de agua y pelotita -->
+      <ellipse cx="35" cy="40" rx="15" ry="7.5" fill="#bde0f5" ${sThin}/>
+      <ellipse cx="35" cy="39" rx="10" ry="4" fill="#eaf6ff"/>
+      <ellipse cx="80" cy="40" rx="15" ry="7.5" fill="#fce3a1" ${sThin}/>
+      <ellipse cx="80" cy="39" rx="10" ry="4" fill="#fff8d6"/>
+      <circle cx="58" cy="45" r="4.5" fill="#b9e2c7" ${sThin}/>
+      <circle cx="58" cy="34" r="3.4" fill="#f48fb1" ${sThin}/>
+      <!-- Barandas de madera redondeadas -->
+      <rect x="15" y="17" width="3.5" height="38" rx="1.5" fill="#d9a578" stroke="#5c3242" stroke-width="1"/>
+      <rect x="36" y="17" width="3.5" height="38" rx="1.5" fill="#d9a578" stroke="#5c3242" stroke-width="1"/>
+      <rect x="56" y="17" width="3.5" height="38" rx="1.5" fill="#d9a578" stroke="#5c3242" stroke-width="1"/>
+      <rect x="76" y="17" width="3.5" height="38" rx="1.5" fill="#d9a578" stroke="#5c3242" stroke-width="1"/>
+      <rect x="96" y="17" width="3.5" height="38" rx="1.5" fill="#d9a578" stroke="#5c3242" stroke-width="1"/>
+      <!-- Banderines y cartelito -->
+      <polygon points="14,17 24,17 19,24" fill="#fce3a1" stroke="#5c3242" stroke-width="1"/>
+      <polygon points="92,17 102,17 97,24" fill="#bde0f5" stroke="#5c3242" stroke-width="1"/>
+      <rect x="30" y="6" width="56" height="13" rx="6" fill="#f7a8be" ${sThin}/>
+      <text x="58" y="15" text-anchor="middle" font-size="7.5" font-weight="900" fill="#5c3242">🐾 ADOPCIÓN</text>
+    </svg>`,
+    vet_furn_display: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 116 64">
+      <ellipse cx="58" cy="57" rx="50" ry="6.5" fill="rgba(59,35,44,0.18)"/>
+      <!-- Tarima boutique de madera roble -->
+      <rect x="8" y="34" width="100" height="21" rx="7" fill="#deb080" ${s}/>
+      <rect x="12" y="37" width="92" height="5" rx="2" fill="#f5dfc4"/>
+      <!-- Cucha acolchada rosa con huella -->
+      <rect x="14" y="19" width="38" height="20" rx="8" fill="#f7a8be" ${sThin}/>
+      <ellipse cx="33" cy="29" rx="13" ry="6" fill="#fffdf9" ${sThin}/>
+      <circle cx="33" cy="29" r="3" fill="#f7a8be"/>
+      <!-- Torre rascador con pompón -->
+      <rect x="59" y="11" width="16" height="28" rx="4" fill="#cbb8e8" ${sThin}/>
+      <rect x="56" y="9" width="22" height="6" rx="2.5" fill="#fce3a1" ${sThin}/>
+      <circle cx="67" cy="24" r="4" fill="#5c3242"/>
+      <!-- Bañera pet mini -->
+      <rect x="82" y="20" width="20" height="18" rx="6" fill="#bde0f5" ${sThin}/>
+      <ellipse cx="92" cy="24" rx="7" ry="3" fill="#fffdf9"/>
+      <!-- Placa frontal -->
+      <rect x="32" y="43" width="52" height="9.5" rx="4" fill="#fffdf9" ${sThin}/>
+      <text x="58" y="49.8" text-anchor="middle" font-size="6.8" font-weight="900" fill="#5c3242">🛋️ MUEBLES PET</text>
     </svg>`,
     cp_pool_table: `<svg width="${wAttr}" height="${hAttr}" viewBox="0 0 116 112">
       <ellipse cx="58" cy="102" rx="48" ry="7" fill="rgba(35,18,28,0.34)"/>
@@ -14187,6 +14393,60 @@ function renderFurnitureSVG(id, size=32, dims=null, colorVar=0) {
     pet_bath: `<svg width="${size}" height="${size}" viewBox="0 0 48 48"><rect x="7" y="18" width="34" height="20" rx="8" fill="#a9d2eb" ${s}/><ellipse cx="24" cy="22" rx="13" ry="4.5" fill="#fffdf9" ${sThin}/><circle cx="17" cy="14" r="3" fill="#e1f1fa" ${sThin}/><circle cx="28" cy="12" r="2.2" fill="#e1f1fa" ${sThin}/></svg>`,
     cat_tower: `<svg width="${size}" height="${size}" viewBox="0 0 48 48"><rect x="10" y="34" width="28" height="7" rx="3" fill="#e8cfb2" ${s}/><line x1="20" y1="15" x2="20" y2="34" stroke="#c9966b" stroke-width="5"/><rect x="12" y="11" width="16" height="6" rx="3" fill="#f2a6b8" ${s}/><rect x="24" y="21" width="14" height="13" rx="4" fill="#cbb8e8" ${s}/><circle cx="31" cy="28" r="3.5" fill="#594336"/></svg>`,
     pet_park: wideMap.pet_park.replace(`width="${wAttr}" height="${hAttr}"`, `width="${size}" height="${size}"`),
+    craft_table: `<svg width="${size}" height="${size}" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="43" rx="18" ry="3.5" fill="rgba(89,67,54,0.2)"/>
+      <rect x="10" y="29" width="5" height="13" rx="1.5" fill="#9e6d47" ${sThin}/>
+      <rect x="33" y="29" width="5" height="13" rx="1.5" fill="#9e6d47" ${sThin}/>
+      <rect x="6" y="22" width="36" height="9" rx="3.5" fill="#deb080" ${s}/>
+      <rect x="10" y="13" width="8" height="10" rx="2.5" fill="#f7a8be" ${sThin}/>
+      <rect x="11" y="11" width="6" height="3" rx="1" fill="#fce3a1" ${sThin}/>
+      <path d="M23 22 C19 18 20 12 24 11 C28 12 29 18 25 22 Z" fill="#cbb8e8" ${sThin}/>
+      <circle cx="24" cy="13" r="2.4" fill="#9b78c7"/>
+      <path d="M31 16 H39 L37.5 22 H32.5 Z" fill="#a8d5ba" ${sThin}/>
+      <line x1="36" y1="11" x2="34" y2="17" stroke="#594336" stroke-width="2" stroke-linecap="round"/>
+      <rect x="14" y="33" width="20" height="5" rx="2" fill="#f5e3cc" ${sThin}/>
+    </svg>`,
+    vet_exam_table: wideMap.vet_exam_table.replace(`width="${wAttr}" height="${hAttr}"`, `width="${size}" height="${size}"`),
+    vet_adoption_pen: wideMap.vet_adoption_pen.replace(`width="${wAttr}" height="${hAttr}"`, `width="${size}" height="${size}"`),
+    vet_furn_display: wideMap.vet_furn_display.replace(`width="${wAttr}" height="${hAttr}"`, `width="${size}" height="${size}"`),
+    vet_food_shelf: `<svg width="${size}" height="${size}" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="44" rx="18" ry="3" fill="rgba(59,35,44,0.18)"/>
+      <rect x="6" y="6" width="36" height="37" rx="6" fill="#d9a578" ${s}/>
+      <rect x="9" y="10" width="30" height="9" rx="2.5" fill="#fff9ef" ${sThin}/>
+      <rect x="11" y="11" width="7.5" height="7.5" rx="2" fill="#fce3a1" ${sThin}/>
+      <rect x="20.5" y="11" width="7.5" height="7.5" rx="2" fill="#b9e2c7" ${sThin}/>
+      <rect x="30" y="11" width="7" height="7.5" rx="2" fill="#f7a8be" ${sThin}/>
+      <rect x="9" y="21.5" width="30" height="9" rx="2.5" fill="#fff9ef" ${sThin}/>
+      <rect x="11" y="22.5" width="11" height="7.5" rx="2" fill="#bde0f5" ${sThin}/>
+      <rect x="24" y="22.5" width="13" height="7.5" rx="2" fill="#efb08c" ${sThin}/>
+      <rect x="11" y="33" width="26" height="7" rx="3" fill="#b9e2c7" ${sThin}/>
+      <text x="24" y="38.2" text-anchor="middle" font-size="5.6" font-weight="900" fill="#3b5e4a">🍖 ALIMENTO</text>
+    </svg>`,
+    vet_boutique_rack: `<svg width="${size}" height="${size}" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="43" rx="18" ry="3" fill="rgba(59,35,44,0.18)"/>
+      <line x1="7" y1="11" x2="41" y2="11" stroke="#d49b38" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="10" y1="11" x2="10" y2="40" ${s}/>
+      <line x1="38" y1="11" x2="38" y2="40" ${s}/>
+      <rect x="7" y="36" width="34" height="5" rx="2" fill="#e6c79c" ${sThin}/>
+      <path d="M13 15 L18 11 L23 15 L23 27 H13 Z" fill="#f7a8be" ${sThin}/>
+      <path d="M25 15 L30 11 L35 15 L35 27 H25 Z" fill="#78bce8" ${sThin}/>
+      <line x1="25" y1="21" x2="35" y2="21" stroke="#fce3a1" stroke-width="2.5"/>
+      <circle cx="17" cy="33" r="3.6" fill="#fce3a1" ${sThin}/>
+      <circle cx="29" cy="33" r="3.6" fill="#cbb8e8" ${sThin}/>
+    </svg>`,
+    vet_spa_station: `<svg width="${size}" height="${size}" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="43" rx="17" ry="3.5" fill="rgba(59,35,44,0.18)"/>
+      <rect x="6" y="19" width="36" height="21" rx="9" fill="#9fd1ef" ${s}/>
+      <ellipse cx="24" cy="23" rx="14" ry="5" fill="#fffdf9" ${sThin}/>
+      <ellipse cx="24" cy="23" rx="10" ry="3.2" fill="#d9f2ff"/>
+      <circle cx="14" cy="14" r="3.8" fill="#eaf7ff" ${sThin}/>
+      <circle cx="22" cy="11" r="4.4" fill="#ffe9f1" ${sThin}/>
+      <circle cx="30" cy="14" r="3.3" fill="#fff6d4" ${sThin}/>
+      <circle cx="19" cy="21" r="2.8" fill="#fce3a1" stroke="#5c3242" stroke-width="1"/>
+      <path d="M37 19 V9 Q37 6 32 6" fill="none" stroke="#5c3242" stroke-width="2.1" stroke-linecap="round"/>
+      <rect x="11" y="31" width="26" height="6.5" rx="3" fill="#fffdf9" ${sThin}/>
+      <text x="24" y="36" text-anchor="middle" font-size="5.6" font-weight="900" fill="#345c7d">🫧 SPA PET</text>
+    </svg>`,
     art_easel: `<svg width="${size}" height="${size}" viewBox="0 0 48 48">
       <line x1="24" y1="7" x2="12" y2="43" stroke="#b87e52" stroke-width="3.2" stroke-linecap="round"/>
       <line x1="24" y1="7" x2="36" y2="43" stroke="#b87e52" stroke-width="3.2" stroke-linecap="round"/>
@@ -14427,6 +14687,66 @@ function renderRoomWallDecorSVG(hostId = null) {
       <text x="341" y="48" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fffdf9">🎱 POOL 8-BALL</text>
       <text x="341" y="63" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fce3a1">🎯 DARDOS 301</text>
       <text x="341" y="76" text-anchor="middle" font-size="7.5" font-weight="800" fill="#bde0f5">TOCÁ PARA JUGAR</text>
+    </svg>`;
+  }
+  if (hostId === 'vet_clinic') {
+    return `<svg class="room-wall-decor" viewBox="0 0 400 90" preserveAspectRatio="none">
+      <!-- Zócalo de madera cálida y moldura superior -->
+      <rect x="0" y="47" width="400" height="4" fill="#fff7ec" stroke="#5c3242" stroke-width="1.3"/>
+      <!-- Estampado sutil de huellitas en el empapelado -->
+      <circle cx="24" cy="18" r="2.2" fill="rgba(106,163,128,0.22)"/><circle cx="21" cy="14" r="1.1" fill="rgba(106,163,128,0.22)"/><circle cx="27" cy="14" r="1.1" fill="rgba(106,163,128,0.22)"/>
+      <circle cx="132" cy="24" r="2.2" fill="rgba(217,117,146,0.2)"/><circle cx="129" cy="20" r="1.1" fill="rgba(217,117,146,0.2)"/><circle cx="135" cy="20" r="1.1" fill="rgba(217,117,146,0.2)"/>
+      <circle cx="268" cy="22" r="2.2" fill="rgba(106,163,128,0.22)"/><circle cx="265" cy="18" r="1.1" fill="rgba(106,163,128,0.22)"/><circle cx="271" cy="18" r="1.1" fill="rgba(106,163,128,0.22)"/>
+      <!-- Cartel arqueado de Clínica + luces colgantes cálidas -->
+      <path d="M12 29 Q76 4 140 29 L136 36 Q76 16 16 36 Z" fill="#fffdf9" stroke="#5c3242" stroke-width="2"/>
+      <rect x="14" y="10" width="124" height="22" rx="10" fill="#5c8f73" stroke="#5c3242" stroke-width="2"/>
+      <rect x="17" y="13" width="118" height="16" rx="7" fill="#eefaf3" stroke="#9ac9ab" stroke-width="1.1"/>
+      <text x="76" y="23.8" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8.6" font-weight="900" fill="#3b5e4a">🏥 CLÍNICA BRISA 🐾</text>
+      <!-- Lámparas colgantes cálidas junto a la ventana -->
+      <line x1="154" y1="0" x2="154" y2="14" stroke="#5c3242" stroke-width="1.6"/>
+      <path d="M145 14 H163 L160 22 H148 Z" fill="#f7a8be" stroke="#5c3242" stroke-width="1.5"/>
+      <ellipse cx="154" cy="24" rx="8" ry="2.6" fill="rgba(255,230,150,0.75)"/>
+      <line x1="252" y1="0" x2="252" y2="14" stroke="#5c3242" stroke-width="1.6"/>
+      <path d="M243 14 H261 L258 22 H246 Z" fill="#fce3a1" stroke="#5c3242" stroke-width="1.5"/>
+      <ellipse cx="252" cy="24" rx="8" ry="2.6" fill="rgba(255,230,150,0.75)"/>
+      <!-- Diplomas y cartel médico de la Dra. Clara -->
+      <rect x="14" y="40" width="38" height="36" rx="5" fill="#fffdf9" stroke="#8b5a3c" stroke-width="2"/>
+      <rect x="18" y="44" width="30" height="28" rx="3" fill="#fff9eb"/>
+      <circle cx="33" cy="54" r="6" fill="#f7a8be"/><path d="M33 50.5 V57.5 M29.5 54 H36.5" stroke="#fffdf9" stroke-width="2" stroke-linecap="round"/>
+      <line x1="22" y1="65" x2="44" y2="65" stroke="#8b5a3c" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="58" y="42" width="46" height="34" rx="5" fill="#fffdf9" stroke="#8b5a3c" stroke-width="2"/>
+      <rect x="62" y="46" width="38" height="26" rx="2.5" fill="#e6f5ec"/>
+      <text x="81" y="57" text-anchor="middle" font-size="6.8" font-weight="900" fill="#3b5e4a">DRA. CLARA</text>
+      <text x="81" y="67" text-anchor="middle" font-size="6.2" font-weight="800" fill="#6aa380">🩺 M.N. 405</text>
+      <!-- Reloj redondo pastel -->
+      <circle cx="122" cy="57" r="11" fill="#fffdf9" stroke="#5c3242" stroke-width="1.9"/>
+      <circle cx="122" cy="57" r="8.5" fill="#eef7fc"/>
+      <line x1="122" y1="57" x2="122" y2="51.5" stroke="#5c3242" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="122" y1="57" x2="127" y2="59" stroke="#d97592" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Estante de botica & planta colgante -->
+      <rect x="272" y="20" width="116" height="8" rx="3" fill="#c9956b" stroke="#5c3242" stroke-width="1.8"/>
+      <rect x="278" y="8" width="11" height="12" rx="3" fill="#bde0f5" stroke="#5c3242" stroke-width="1.3"/>
+      <rect x="280" y="5" width="7" height="3.5" rx="1" fill="#fffdf9" stroke="#5c3242" stroke-width="1"/>
+      <rect x="293" y="10" width="10" height="10" rx="2.5" fill="#f7a8be" stroke="#5c3242" stroke-width="1.3"/>
+      <rect x="307" y="7" width="12" height="13" rx="3" fill="#fce3a1" stroke="#5c3242" stroke-width="1.3"/>
+      <rect x="323" y="9" width="11" height="11" rx="2.5" fill="#b9e2c7" stroke="#5c3242" stroke-width="1.3"/>
+      <!-- Macetita colgante en el estante -->
+      <path d="M352 10 H374 L371 20 H355 Z" fill="#efb08c" stroke="#5c3242" stroke-width="1.4"/>
+      <circle cx="363" cy="8" r="6" fill="#6da879" stroke="#5c3242" stroke-width="1.3"/>
+      <path d="M358 20 Q352 31 357 38 M368 20 Q375 30 370 39" fill="none" stroke="#5c9969" stroke-width="2" stroke-linecap="round"/>
+      <!-- Galería de fotos de mascotas del barrio -->
+      <rect x="274" y="38" width="112" height="42" rx="7" fill="#fffdf9" stroke="#8b5a3c" stroke-width="2"/>
+      <rect x="278" y="42" width="104" height="34" rx="4" fill="#fdf6ec"/>
+      <text x="330" y="51" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5c3242">✨ PACIENTES DEL MES ✨</text>
+      <rect x="283" y="55" width="21" height="18" rx="3" fill="#fce9dc" stroke="#5c3242" stroke-width="1.2"/>
+      <circle cx="293.5" cy="63" r="4.8" fill="#fffdf9" stroke="#5c3242" stroke-width="1"/>
+      <circle cx="292" cy="62.5" r="0.9" fill="#5c3242"/><circle cx="295" cy="62.5" r="0.9" fill="#5c3242"/>
+      <rect x="308" y="55" width="21" height="18" rx="3" fill="#dfeef9" stroke="#5c3242" stroke-width="1.2"/>
+      <ellipse cx="318.5" cy="64" rx="6" ry="3.8" fill="#b8764a" stroke="#5c3242" stroke-width="1"/>
+      <rect x="333" y="55" width="21" height="18" rx="3" fill="#fde3ec" stroke="#5c3242" stroke-width="1.2"/>
+      <circle cx="343.5" cy="64" r="4.5" fill="#f7c89c" stroke="#5c3242" stroke-width="1"/>
+      <rect x="358" y="55" width="21" height="18" rx="3" fill="#eaf7ee" stroke="#5c3242" stroke-width="1.2"/>
+      <circle cx="368.5" cy="64" r="4.5" fill="#e6cfa8" stroke="#5c3242" stroke-width="1"/>
     </svg>`;
   }
   if (hostId === 'prop_quinta') {
@@ -15412,7 +15732,7 @@ function getNeighborHouseLayout(nid) {
 }
 
 function getActiveHouseLayout(gridN) {
-  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza') return null;
+  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza' || visitingHouseId === 'vet_clinic') return null;
   if (visitingHouseId === 'prop_quinta') return getQuintaLayout();
   if (visitingHouseId) return getNeighborHouseLayout(visitingHouseId);
   return getHouseLayout(gridN || activeGridSize());
@@ -15426,7 +15746,7 @@ function hasEnlargedPatioRow() {
   // La casa del jugador ahora tiene 2 (o 3) filas REALES de patio de altura uniforme;
   // solo aplicamos peso extra a la fila única del patio de las casas vecinas.
   if (!visitingHouseId) return false;
-  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza' || visitingHouseId === 'prop_quinta') return false;
+  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza' || visitingHouseId === 'prop_quinta' || visitingHouseId === 'vet_clinic') return false;
   const lay = getNeighborHouseLayout(visitingHouseId);
   return !!(lay && lay.hasPatio);
 }
@@ -15449,7 +15769,7 @@ function getRoomSpanH(y, h, rowsOverride = null, bigPatioOverride = null) {
 }
 
 function isWallBetweenTiles(x1, y1, x2, y2, gridN, planOverride = null) {
-  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza') return false;
+  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza' || visitingHouseId === 'vet_clinic') return false;
   const lay = visitingHouseId === 'prop_quinta' ? getQuintaLayout() : (visitingHouseId ? getNeighborHouseLayout(visitingHouseId) : getHouseLayout(gridN || activeGridSize(), planOverride));
   if (!lay || !Array.isArray(lay.walls)) return false;
   if (x1 === x2 && Math.abs(y1 - y2) === 1) {
@@ -15464,7 +15784,7 @@ function isWallBetweenTiles(x1, y1, x2, y2, gridN, planOverride = null) {
 }
 
 function crossesInteriorWall(x, y, w, h, gridN, planOverride = null) {
-  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza') return false;
+  if (visitingHouseId === 'cafe_plaza' || visitingHouseId === 'cafe_plaza_f2' || visitingHouseId === 'la_plaza' || visitingHouseId === 'vet_clinic') return false;
   const n = gridN || activeGridSize();
   for (let dy = 0; dy < h; dy++) {
     for (let dx = 0; dx < w; dx++) {
@@ -15752,6 +16072,88 @@ const CAFE_PLAZA_F2_INTERIOR = [
   { id:'central_side_lamp',    x:5, y:5 }
 ];
 
+const VET_CLINIC_INTERIOR = [
+  { id:'vet_exam_table',    x:0, y:0 },
+  { id:'vet_spa_station',   x:5, y:0 },
+  { id:'vet_food_shelf',    x:4, y:2 },
+  { id:'vet_boutique_rack', x:5, y:2 },
+  { id:'vet_adoption_pen',  x:0, y:4 },
+  { id:'vet_furn_display',  x:4, y:4 }
+];
+
+const VET_DOCTOR_CLARA = {
+  id:'vet_clara', name:'Dra. Clara', role:'Veterinaria de Brisa Pastel 🩺',
+  skin:'#fde2cc', hair:'#8c583a', hairStyle:'bun',
+  outfit:'#b9e2c7', outfitColor:'#b9e2c7', glassesId:'round', hatId:'none'
+};
+
+function renderVetClinicBackdropLayerSVG() {
+  const s = `stroke="#5c3242" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  const vetPlant = (cx, cy) => `
+    <g transform="translate(${cx},${cy})">
+      <ellipse cx="0" cy="14" rx="9" ry="3" fill="rgba(92,50,66,0.2)"/>
+      <path d="M-6 4 H6 L4.5 13 H-4.5 Z" fill="#fff3e0" ${s}/>
+      <rect x="-7" y="1" width="14" height="3.5" rx="1.6" fill="#efb08c" ${s}/>
+      <circle cx="0" cy="-6" r="7" fill="#74b582" ${s}/>
+      <circle cx="-6" cy="-2" r="5" fill="#89c996" ${s}/>
+      <circle cx="6" cy="-2" r="5" fill="#5f9e6d" ${s}/>
+    </g>`;
+  return `<svg class="cp-decor-layer" viewBox="0 0 400 400" preserveAspectRatio="none">
+    <!-- Zona Consultorio Clínico (cerámico menta-crema limpio) -->
+    <rect x="4" y="74" width="180" height="84" rx="10" fill="#eef9f3" stroke="#6aa380" stroke-width="2.2"/>
+    <path d="M34 74 V158 M64 74 V158 M94 74 V158 M124 74 V158 M154 74 V158 M4 102 H184 M4 130 H184" stroke="rgba(106,163,128,0.28)" stroke-width="1.2"/>
+    <rect x="8" y="141" width="72" height="13" rx="6" fill="#d4f0e1" stroke="#6aa380" stroke-width="1.1"/>
+    <text x="44" y="150" text-anchor="middle" font-size="7.2" font-weight="900" fill="#3b5e4a">🩺 CONSULTORIO</text>
+
+    <!-- Zona Spa & Peluquería (azulejos celeste agua) -->
+    <rect x="308" y="74" width="88" height="84" rx="10" fill="#eaf6fc" stroke="#6fa8d6" stroke-width="2.2"/>
+    <path d="M336 74 V158 M364 74 V158 M308 102 H396 M308 130 H396" stroke="rgba(111,168,214,0.32)" stroke-width="1.2"/>
+    <rect x="322" y="141" width="62" height="13" rx="6" fill="#d4ecfa" stroke="#6fa8d6" stroke-width="1.1"/>
+    <text x="353" y="150" text-anchor="middle" font-size="7.2" font-weight="900" fill="#345c7d">🫧 SPA PET</text>
+
+    <!-- Mostrador de Recepción en el centro superior -->
+    <rect x="192" y="80" width="104" height="34" rx="9" fill="#d9a578" ${s}/>
+    <rect x="192" y="99" width="104" height="15" rx="5" fill="#b88255" ${s}/>
+    <rect x="197" y="84" width="94" height="11" rx="4" fill="#fff8ec" stroke="#8b5a3c" stroke-width="1.2"/>
+    <!-- Pantalla de turnos + frasco de huesitos -->
+    <rect x="206" y="72" width="22" height="14" rx="3" fill="#bde0f5" ${s}/>
+    <rect x="210" y="75" width="14" height="7" rx="1.5" fill="#fffdf9"/>
+    <rect x="262" y="72" width="15" height="14" rx="4" fill="#fff3c4" ${s}/>
+    <circle cx="269.5" cy="79" r="3" fill="#d99a6c"/>
+    <rect x="220" y="102" width="48" height="9" rx="4" fill="#fffdf9" stroke="#5c3242" stroke-width="1"/>
+    <text x="244" y="108.8" text-anchor="middle" font-size="6.4" font-weight="900" fill="#5c3242">RECEPCIÓN</text>
+
+    <!-- Alfombra circular boutique de huellita en el centro -->
+    <ellipse cx="198" cy="244" rx="76" ry="52" fill="#fce3ec" stroke="#d97592" stroke-width="2.4"/>
+    <ellipse cx="198" cy="244" rx="66" ry="44" fill="#fff7fa" stroke="#f7a8be" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <!-- Huella gigante sutil en la alfombra -->
+    <ellipse cx="198" cy="252" rx="17" ry="13" fill="rgba(247,168,190,0.45)"/>
+    <circle cx="180" cy="233" r="6" fill="rgba(247,168,190,0.45)"/>
+    <circle cx="192" cy="225" r="6.5" fill="rgba(247,168,190,0.45)"/>
+    <circle cx="206" cy="225" r="6.5" fill="rgba(247,168,190,0.45)"/>
+    <circle cx="218" cy="233" r="6" fill="rgba(247,168,190,0.45)"/>
+
+    <!-- Tapete de entrada -->
+    <rect x="136" y="348" width="128" height="42" rx="12" fill="#d9f0e2" stroke="#5c3242" stroke-width="2"/>
+    <rect x="142" y="353" width="116" height="32" rx="8" fill="#eefaf3" stroke="#6aa380" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="200" y="372" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9.5" font-weight="900" fill="#3b5e4a">🐾 PET SHOP BRISA 🐾</text>
+
+    <!-- Zona Boutique / Góndolas (tapete menta lateral derecho) -->
+    <rect x="262" y="176" width="132" height="86" rx="12" fill="rgba(255,248,225,0.62)" stroke="#d9a578" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="328" y="257" text-anchor="middle" font-size="7" font-weight="900" fill="#8b5a3c">🛍️ BOUTIQUE & ALIMENTOS</text>
+
+    <!-- Banquito de espera izquierdo -->
+    <rect x="10" y="198" width="44" height="22" rx="6" fill="#deb080" ${s}/>
+    <rect x="14" y="202" width="36" height="12" rx="4" fill="#b9e2c7" stroke="#5c3242" stroke-width="1.2"/>
+
+    <!-- Plantas decorativas en esquinas -->
+    ${vetPlant(22, 174)}
+    ${vetPlant(380, 174)}
+    ${vetPlant(24, 372)}
+    ${vetPlant(376, 372)}
+  </svg>`;
+}
+
 function renderCentralPerkF2BackdropLayerSVG() {
   return `<svg class="cp-decor-layer" viewBox="0 0 400 400" preserveAspectRatio="none">
     <rect x="96" y="106" width="208" height="162" rx="14" fill="#462840" stroke="#fce3a1" stroke-width="2.4"/>
@@ -15830,22 +16232,24 @@ function renderRoomFloor() {
   const box = document.getElementById('room-box');
   const isCafe = visitingHouseId === 'cafe_plaza';
   const isCafeF2 = visitingHouseId === 'cafe_plaza_f2';
+  const isVet = visitingHouseId === 'vet_clinic';
   const isPlaza = visitingHouseId === 'la_plaza';
   const isQuinta = visitingHouseId === 'prop_quinta';
   const qData = isQuinta ? ensureQuinta() : null;
-  const nb = (visitingHouseId && !isCafe && !isCafeF2 && !isPlaza && !isQuinta) ? NEIGHBORS[visitingHouseId] : null;
+  const nb = (visitingHouseId && !isCafe && !isCafeF2 && !isVet && !isPlaza && !isQuinta) ? NEIGHBORS[visitingHouseId] : null;
   const curSeasId = (typeof getCurrentSeason === 'function') ? getCurrentSeason().id : 'spring';
   box.classList.toggle('plaza-mode', isPlaza);
   box.classList.toggle('cafe-friends-mode', isCafe);
   box.classList.toggle('cafe-f2-mode', isCafeF2);
+  box.classList.toggle('vet-clinic-mode', isVet);
   box.classList.toggle('quinta-house', isQuinta);
   box.classList.toggle('neighbor-house', !!nb);
   box.classList.toggle('plaza-spring', isPlaza && curSeasId === 'spring');
   box.classList.toggle('plaza-summer', isPlaza && curSeasId === 'summer');
   box.classList.toggle('plaza-autumn', isPlaza && curSeasId === 'autumn');
   box.classList.toggle('plaza-winter', isPlaza && curSeasId === 'winter');
-  wall.style.backgroundColor = isPlaza ? 'transparent' : (isCafe ? '#ce7458' : (isCafeF2 ? '#523446' : (isQuinta ? qData.wallColor : (nb ? nb.interiorWall : state.wallColor))));
-  floor.style.backgroundColor = isPlaza ? '#b9e0a5' : (isCafe ? '#e3bb8a' : (isCafeF2 ? '#a67451' : (isQuinta ? qData.floorColor : (nb ? nb.interiorFloor : state.floorColor))));
+  wall.style.backgroundColor = isPlaza ? 'transparent' : (isCafe ? '#ce7458' : (isCafeF2 ? '#523446' : (isVet ? '#d4f0e5' : (isQuinta ? qData.wallColor : (nb ? nb.interiorWall : state.wallColor)))));
+  floor.style.backgroundColor = isPlaza ? '#b9e0a5' : (isCafe ? '#e3bb8a' : (isCafeF2 ? '#a67451' : (isVet ? '#f3fbf7' : (isQuinta ? qData.floorColor : (nb ? nb.interiorFloor : state.floorColor)))));
 
   // Estilos progresivos de pared superior en casa principal y Casa Quinta
   const canStyleHouse = !visitingHouseId || isQuinta;
@@ -15933,11 +16337,12 @@ function renderEntities() {
   const layer = document.getElementById('entities-layer');
   const isCafe = visitingHouseId === 'cafe_plaza';
   const isCafeF2 = visitingHouseId === 'cafe_plaza_f2';
+  const isVet = visitingHouseId === 'vet_clinic';
   const isPlaza = visitingHouseId === 'la_plaza';
   const isQuinta = visitingHouseId === 'prop_quinta';
   const homeChipSpan = document.querySelector('.v13-home-chip span');
   if (homeChipSpan) {
-    homeChipSpan.textContent = isPlaza ? 'La Plaza' : (isCafe ? 'Café' : (isQuinta ? 'Quinta' : (isCafeF2 ? '2° Piso' : 'Mi Casa')));
+    homeChipSpan.textContent = isPlaza ? 'La Plaza' : (isCafe ? 'Café' : (isVet ? 'Veterinaria' : (isQuinta ? 'Quinta' : (isCafeF2 ? '2° Piso' : 'Mi Casa'))));
   }
 
   const period = getTimePeriod();
@@ -16013,10 +16418,14 @@ function renderEntities() {
     const cp2Wrap = document.createElement('div');
     cp2Wrap.innerHTML = renderCentralPerkF2BackdropLayerSVG();
     if (cp2Wrap.firstElementChild) layer.appendChild(cp2Wrap.firstElementChild);
+  } else if (isVet) {
+    const vetWrap = document.createElement('div');
+    vetWrap.innerHTML = renderVetClinicBackdropLayerSVG();
+    if (vetWrap.firstElementChild) layer.appendChild(vetWrap.firstElementChild);
   }
 
   if (!visitingHouseId && typeof renderWallAlarmSensors === 'function') renderWallAlarmSensors(layer);
-  const furnList = isPlaza ? [] : (isCafe ? CAFE_PLAZA_INTERIOR : (isCafeF2 ? CAFE_PLAZA_F2_INTERIOR : (isQuinta ? ensureQuinta().furniture : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : state.furniture))));
+  const furnList = isPlaza ? [] : (isCafe ? CAFE_PLAZA_INTERIOR : (isCafeF2 ? CAFE_PLAZA_F2_INTERIOR : (isVet ? VET_CLINIC_INTERIOR : (isQuinta ? ensureQuinta().furniture : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : state.furniture)))));
   for (let i = 0; i < furnList.length; i++) {
     const f = furnList[i];
     if (isEditableHouse() && (f.id === 'alarm_burglar' || f.id === 'alarm_fire')) continue;
@@ -16333,6 +16742,81 @@ function renderEntities() {
       hEl.innerHTML = `<div class="speech-bubble">🎱 ¿Sale un Pool o unos Dardos? 🎯</div><div class="room-npc-svg">${renderParaSVG(hostNb, 40)}</div>`;
       layer.appendChild(hEl);
     }
+  } else if (isVet) {
+    // 1. Dra. Clara en el consultorio
+    const docEl = document.createElement('div');
+    docEl.className = 'entity visitor';
+    Object.assign(docEl.style, posStyle(2.15, 0.08));
+    docEl.dataset.act = 'vetOpenConsult';
+    const docLine = state.pet && state.pet.sick
+      ? `🩺 ¡Traeme a ${state.pet.name} ya a la camilla!`
+      : '🩺 ¡Hola! Soy Dra. Clara · ¿Chequeo o turno vet?';
+    docEl.innerHTML = `<div class="speech-bubble">${escapeHtml(docLine)}</div>${renderParaSVG(VET_DOCTOR_CLARA, 40)}`;
+    layer.appendChild(docEl);
+
+    // 2. Cachorritos vivos dentro del Corralito de Adopción
+    const pup1 = document.createElement('div');
+    pup1.className = 'entity pet';
+    Object.assign(pup1.style, posStyle(0.18, 3.85));
+    pup1.style.zIndex = '39';
+    pup1.dataset.act = 'vetOpenAdoptPen';
+    pup1.innerHTML = `<div class="speech-bubble">${state.pet ? '🐾 ¡Mimos!' : '🐾 ¡Adoptame!'}</div>${renderPetSVG({ type:'dog', breed:'poodle', dir:'right', walkFrame:0 }, 30)}`;
+    layer.appendChild(pup1);
+
+    const pup2 = document.createElement('div');
+    pup2.className = 'entity pet';
+    Object.assign(pup2.style, posStyle(1.05, 3.92));
+    pup2.style.zIndex = '39';
+    pup2.dataset.act = 'vetOpenAdoptPen';
+    pup2.innerHTML = `${renderPetSVG({ type:'cat', breed:'cat', colorVariant:'peach', dir:'left', walkFrame:0 }, 29)}`;
+    layer.appendChild(pup2);
+
+    // 3. Vecino de visita con su mascota en sala de espera (rota por día)
+    const isRickyDay = ((state.day || 1) % 2) === 0;
+    const waitNid = isRickyDay ? 'ricky' : 'mika';
+    const waitNb = NEIGHBORS[waitNid];
+    if (waitNb) {
+      const wEl = document.createElement('div');
+      wEl.className = 'entity visitor';
+      Object.assign(wEl.style, posStyle(3.05, 2.05));
+      wEl.dataset.act = 'openSimsRadial';
+      wEl.dataset.ctx = 'room';
+      wEl.dataset.nid = waitNid;
+      const wMsg = isRickyDay ? '🐕 Vine por huesitos para Bruce y chequeo 🧉' : '🌭 ¡Polo quiere llevarse toda la góndola de premios!';
+      wEl.innerHTML = `<div class="speech-bubble">${escapeHtml(wMsg)}</div><div class="room-npc-svg">${renderParaSVG(waitNb, 38)}</div>`;
+      layer.appendChild(wEl);
+
+      if (isRickyDay) {
+        const bEl = document.createElement('div');
+        bEl.className = 'entity pet';
+        Object.assign(bEl.style, posStyle(2.3, 2.3));
+        bEl.style.zIndex = '39';
+        bEl.dataset.act = 'petBruce';
+        bEl.innerHTML = `<div class="speech-bubble">¡Guau! 🦴</div>${renderBruceSVG(34)}`;
+        layer.appendChild(bEl);
+      } else {
+        const pEl = document.createElement('div');
+        pEl.className = 'entity pet';
+        Object.assign(pEl.style, posStyle(2.3, 2.3));
+        pEl.style.zIndex = '39';
+        pEl.dataset.act = 'petPolo';
+        pEl.innerHTML = `<div class="speech-bubble">Polo 🎾</div>${renderDachshundSVG('polo', 33)}`;
+        layer.appendChild(pEl);
+      }
+    }
+
+    // 4. Tu propia mascota te acompaña dentro de la Veterinaria
+    if (state.pet) {
+      const myPetEl = document.createElement('div');
+      myPetEl.className = 'entity pet';
+      Object.assign(myPetEl.style, posStyle(3.05, 4.9));
+      myPetEl.style.zIndex = '39';
+      myPetEl.dataset.act = 'petAction';
+      const spaGlow = state.pet.spaDay === state.day;
+      const myPetBub = state.pet.sick ? '🤒 ¡Quiero a la Dra. Clara!' : (spaGlow ? '🫧✨ ¡Huelo riquísimo!' : '🐾 ¡Qué linda tienda!');
+      myPetEl.innerHTML = `<div class="speech-bubble">${escapeHtml(myPetBub)}</div>${renderPetSVG(state.pet, 35)}`;
+      layer.appendChild(myPetEl);
+    }
   } else if (isQuinta) {
     if (state.pet) {
       const { cols: pCols, rows: pRows } = getActiveGridDims();
@@ -16459,6 +16943,9 @@ function renderEntities() {
   if (!visitingHouseId && typeof renderRoomEmergencyEntities === 'function') {
     renderRoomEmergencyEntities(layer, posStyle);
   }
+  if (typeof v40RenderIndoorWorldItems === 'function') {
+    v40RenderIndoorWorldItems(layer, posStyle);
+  }
 
   const paraEl = document.createElement('div');
   paraEl.id = 'room-para-actor';
@@ -16533,6 +17020,18 @@ function renderRoomActions() {
       <button class="act-btn butter" data-act="openDartsHub">🎯 Dardos</button>
       <button class="act-btn sky" data-act="openBowlingHub">🎳 Bolos</button>
       <button class="act-btn lav" data-act="enterCafe">⬇️ P. Baja</button>
+      <button class="act-btn peach" data-act="leaveHouse">🚪 Salir</button>
+    `;
+    return;
+  }
+  if (visitingHouseId === 'vet_clinic') {
+    wrap.innerHTML = `
+      <div class="vet-banner-pill">🏥 Veterinaria & Pet Shop Brisa · Tocá cada sector o usá los accesos rápidos</div>
+      <button class="act-btn sage" data-act="vetOpenConsult">🩺 Consultorio</button>
+      <button class="act-btn butter" data-act="vetOpenAdoptPen">🐶 Adopción</button>
+      <button class="act-btn" data-act="vetOpenFoodShop">🍖 Alimentos</button>
+      <button class="act-btn lav" data-act="vetOpenBoutique">🎾 Moda/Jug.</button>
+      <button class="act-btn sky" data-act="vetOpenSpa">🫧 Spa</button>
       <button class="act-btn peach" data-act="leaveHouse">🚪 Salir</button>
     `;
     return;
@@ -16760,9 +17259,11 @@ function isAreaOccupied(x, y, w=1, h=1, ignoreUid=null, gridOverride=null, listO
       ? CAFE_PLAZA_INTERIOR
       : (visitingHouseId === 'cafe_plaza_f2'
         ? CAFE_PLAZA_F2_INTERIOR
-        : (visitingHouseId === 'prop_quinta'
-          ? ensureQuinta().furniture
-          : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : state.furniture)))));
+        : (visitingHouseId === 'vet_clinic'
+          ? VET_CLINIC_INTERIOR
+          : (visitingHouseId === 'prop_quinta'
+            ? ensureQuinta().furniture
+            : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : state.furniture))))));
   for (let i = 0; i < list.length; i++) {
     const f = list[i];
     if ((f.uid || '') === ignoreUid) continue;
@@ -16843,9 +17344,11 @@ function getSolidRoomTiles(n, ignoreUid = null) {
       ? CAFE_PLAZA_INTERIOR
       : (visitingHouseId === 'cafe_plaza_f2'
         ? CAFE_PLAZA_F2_INTERIOR
-        : (visitingHouseId === 'prop_quinta'
-          ? ensureQuinta().furniture
-          : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : (state.furniture || [])))));
+        : (visitingHouseId === 'vet_clinic'
+          ? VET_CLINIC_INTERIOR
+          : (visitingHouseId === 'prop_quinta'
+            ? ensureQuinta().furniture
+            : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : (state.furniture || []))))));
   for (let i = 0; i < list.length; i++) {
     const f = list[i];
     if ((f.uid || '') === ignoreUid) continue;
@@ -16876,9 +17379,11 @@ function findRoomPath(sx, sy, gx, gy, standAdjacent = false, targetFurnUid = nul
         ? CAFE_PLAZA_INTERIOR
         : (visitingHouseId === 'cafe_plaza_f2'
           ? CAFE_PLAZA_F2_INTERIOR
-          : (visitingHouseId === 'prop_quinta'
-            ? ensureQuinta().furniture
-            : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : (state.furniture || [])))));
+          : (visitingHouseId === 'vet_clinic'
+            ? VET_CLINIC_INTERIOR
+            : (visitingHouseId === 'prop_quinta'
+              ? ensureQuinta().furniture
+              : (visitingHouseId ? (NEIGHBORS[visitingHouseId]?.interiorFurn || []) : (state.furniture || []))))));
     const fObj = targetFurnUid ? list.find(i => (i.uid || '') === targetFurnUid) : list.find(i => i.x === goalX && i.y === goalY);
     const fx = fObj ? fObj.x : goalX;
     const fy = fObj ? fObj.y : goalY;
@@ -18033,6 +18538,20 @@ function executeFurnAction(uid, fid, fx, fy) {
     openDartsHubModal();
   } else if (item.action === 'play_cp_bowling') {
     openBowlingHubModal();
+  } else if (item.action === 'open_craft_table') {
+    openCraftingModal();
+  } else if (item.action === 'vet_consult') {
+    if (typeof openVetConsultModal === 'function') openVetConsultModal();
+  } else if (item.action === 'vet_adopt_pen') {
+    if (typeof openVetAdoptionPen === 'function') openVetAdoptionPen();
+  } else if (item.action === 'vet_food_shop') {
+    if (typeof openVetSectionModal === 'function') openVetSectionModal('food');
+  } else if (item.action === 'vet_boutique_shop') {
+    if (typeof openVetSectionModal === 'function') openVetSectionModal('boutique');
+  } else if (item.action === 'vet_furn_shop') {
+    if (typeof openVetSectionModal === 'function') openVetSectionModal('furn');
+  } else if (item.action === 'vet_spa_bath') {
+    if (typeof openVetSpaModal === 'function') openVetSpaModal();
   } else if (item.action === 'central_perk_couch') {
     runRoomAction(fx, fy, '☕ Descansando en el sillón de Central Perk…', 850, ['☕', '🛋️', '💛'], () => {
       state.stats.energy = clamp(state.stats.energy + 18, 0, 100);
@@ -18279,7 +18798,7 @@ function renderDecoPanel() {
     return;
   }
   if (qNorm) {
-    const matches = CATALOG.filter(i => i.cat !== 'cafe_only' && (i.name.toLowerCase().includes(qNorm) || i.cat.toLowerCase().includes(qNorm)));
+    const matches = CATALOG.filter(i => i.cat !== 'cafe_only' && i.cat !== 'vet_only' && i.cat !== 'pets' && (i.name.toLowerCase().includes(qNorm) || i.cat.toLowerCase().includes(qNorm)));
     if (!matches.length) {
       cont.innerHTML = `<div style="font-size:11.5px;color:var(--muted);font-weight:800;text-align:center;padding:12px 6px;">🔍 Sin muebles encontrados para "${escapeHtml(decoSearchQuery)}".</div>`;
       return;
@@ -18439,6 +18958,30 @@ function renderDecoPanel() {
         </div>`;
       }).join('') + `</div>`;
     }
+  } else if (currentDecoTab === 'pets') {
+    const storedPets = (state.storedFurniture || [])
+      .map((fid, sidx) => ({ fid, sidx, item: CATALOG.find(c => c.id === fid && c.cat === 'pets') }))
+      .filter(x => x.item);
+    const storedGrid = storedPets.length
+      ? `<div style="font-size:10.8px;font-weight:900;color:#2f6c43;margin-bottom:5px;">📦 Muebles Pet guardados en tu Baúl (colocar gratis):</div>
+         <div class="shop-grid" style="margin-bottom:8px;">` + storedPets.map(({ item, sidx }) => `
+           <div class="shop-card" data-act="selectFromStorage" data-sidx="${sidx}" data-id="${item.id}">
+             ${renderFurnitureSVG(item.id, 30)}
+             <div class="shop-name">${item.name}</div>
+             <div class="shop-price" style="color:#2f6c43;">📦 Colocar gratis</div>
+           </div>`).join('') + `</div>`
+      : '';
+    cont.innerHTML = `
+      ${storedGrid}
+      <div style="background:linear-gradient(135deg,#eaf8f0,#fff6df);border:2px solid var(--ink);border-radius:14px;padding:10px;text-align:center;">
+        <div style="font-size:22px;margin-bottom:3px;">🏥🐾</div>
+        <b style="font-size:12px;">Muebles de Mascotas exclusivos en la Veterinaria</b>
+        <div style="font-size:10.8px;color:var(--muted);margin:3px 0 8px;line-height:1.35;">
+          El Comedero Doble, Cucha XXL, Bañera de Mascotas, Torre Rascador y Parque de Mascotas ahora se compran entrando a la <b>🏥 Veterinaria & Pet Shop Brisa</b> del Centro.
+        </div>
+        <button class="btn-full sage" style="padding:8px;font-size:12px;" data-act="enterVetClinic">🏥 Entrar a la Veterinaria & Pet Shop</button>
+      </div>
+    `;
   } else {
     const items = CATALOG.filter(i => i.cat === currentDecoTab);
     cont.innerHTML = `<div class="shop-grid">` + items.map(item => {
@@ -27037,8 +27580,35 @@ function openInfoModal(tab = null) {
   if (tab === 'news' || tab === 'guide') activeInfoTab = tab;
 
   const newsHtml = `
+    <div style="background:linear-gradient(135deg,#dff6e7,#fff4cc,#fde2ec,#efe4f9);border:2.2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🆕🏥👗✨ Mega Actualización V.40.6 · Veterinaria Visitable, Encargos de Silvia y Barrio Vivo</b>
+      <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;line-height:1.38;">
+        ¡La <b>🏥 Veterinaria & Pet Shop Brisa</b> ya es un lugar visitable! Además sumamos la <b>🧶 Mesa de Artesanías física</b>, <b>👗 Encargos de Estilismo de Silvia</b>, <b>📋 Tablón Vivo</b>, <b>📅 Calendario Semanal</b>, <b>🎉 Festivales en 3 Etapas</b>, <b>📬 Buzón</b>, <b>📖 Historias Jugables</b> y <b>🛂 Pasaporte</b>.
+      </div>
+    </div>
+
+    <div class="info-sec">
+      <h4>🏥🐾 Veterinaria Boutique Visitable, Mesa Física & Estilismo Silvia <span class="info-badge-new">V.40.6</span></h4>
+      <ul>
+        <li><b>🏥 Veterinaria & Pet Shop Brisa (100% visitable):</b> entrá en el Centro a una clínica boutique con consultorio, recepción, pisos de madera/cerámica y galería de pacientes. Conocé a la <b>🩺 Dra. Clara</b>, adoptá en el <b>🐶 Corralito</b>, comprá <b>🍖 Alimentos</b>, <b>🎾 Juguetes y Moda Pet</b>, <b>🛋️ Muebles Pet</b>, relajá a tu mascota en el <b>🫧 Spa & Peluquería</b> y atendé el <b>Turno Clínico diario</b>.</li>
+        <li><b>🧶 Mesa de Artesanías física:</b> comprala en <b>Decorar → 🌻 Patio (85 🪙)</b> y disfrutá un <b>25% de chance de tanda doble (×2) o Calidad Oro (+25 🪙)</b> al elaborar mermeladas, salsas, ramos o blends.</li>
+        <li><b>👗 Encargos de Estilismo de Silvia (Tablón):</b> ayudá a Silvia en desafíos reales de moda — <b>convencé a vecinos de renovar su look</b> (necesitás afinidad 40–50+ y elegir el argumento correcto) o <b>renová tus prendas con colores nuevos</b> desde el Vestidor.</li>
+        <li><b>🔧 Botones y toques corregidos:</b> se reparó el enrutador de botones de la Veterinaria, la Mesa física y los toques sobre marcadores en el mapa abierto.</li>
+      </ul>
+    </div>
+
+    <div class="info-sec">
+      <h4>📋📅🎉📮 Barrio Vivo Completo (Fases 1 a 4) <span class="info-badge-new">V.40.0–40.4</span></h4>
+      <ul>
+        <li><b>📋 Tablón de Corcho Vivo:</b> encargos por 4 gremios, regateo, contratos de 3–4 días, favores vecinales cobrables, avisos propios, misterios de detective y <b>🔎 Objetos Perdidos en CUALQUIER lugar</b> (casas, Central Perk, Veterinaria, La Plaza, Barrio y Centro) con <b>anécdotas</b> al encontrarlos.</li>
+        <li><b>📅 Calendario Semanal + ⚡ Energía del Pasaje:</b> Lunes de Rumores, Martes de Trueque y Semillas Misteriosas, Miércoles Delivery en mapa, Jueves Torneo Relámpago, Viernes Cata & Dress Code, Sábado Subasta y Domingo Cierre con bono semanal.</li>
+        <li><b>🎉 Festivales en 3 Etapas & Eventos Sorpresa:</b> preparativos, puestos jugables con <b>🎟️ Tickets</b>, Tienda Exclusiva y momentos sorpresa (Apagón Acústico, Mateada Post-Lluvia y Clásico del Barrio).</li>
+        <li><b>📬 Buzón SVG, ❗ Escenas de Esquina, 📖 Historias Jugables y 🛂 Pasaporte:</b> correo diario en tu puerta, 11 arcos de vecinos en 3 pasos jugables (pista física + minijuego + clímax en vivo) y Pasaporte con sellos y premios.</li>
+      </ul>
+    </div>
+
     <div style="background:linear-gradient(135deg,#efe4f9,#fff4cc,#fde2ec,#dff6e7);border:2px solid var(--ink);border-radius:14px;padding:9px 10px;margin-bottom:9px;">
-      <b style="font-size:13px;">🆕🌳🎳🥏⚽ Gran Actualización · Nuevo Mapa, La Plaza & Juegos Nuevos</b>
+      <b style="font-size:13px;">🌳🎳🥏⚽ Actualizaciones Anteriores · Nuevo Mapa, La Plaza & Juegos Nuevos</b>
       <div style="font-size:11px;color:var(--muted);font-weight:800;margin-top:2px;">
         ¡Llegaron las <b>modificaciones en el mapa</b>, la nueva <b>La Plaza explorable 2D</b> y los juegos de <b>🎳 Bolos</b>, <b>🥏 Tejo Argentino</b> y <b>⚽ Fútbol</b>!
       </div>
@@ -30173,6 +30743,9 @@ document.addEventListener('click', async (e) => {
         if (previewThemeId) { previewThemeId = null; applyCurrentTheme(); }
         closeModal();
       }
+      break;
+    default:
+      if (act && typeof handleV40Action === 'function') handleV40Action(act, target);
       break;
   }
 });
@@ -42800,7 +43373,16 @@ function openPetWardrobeModal(tab = currentPetWardrobeTab) {
       <button type="button" class="sub-tab-btn ${currentPetWardrobeTab==='acc'?'active':''}" data-act="setPetWardrobeTab" data-ptab="acc">🧣 Accesorios</button>
     </div>
     ${bodyHtml}
-    <button class="btn-full soft" style="margin-top:8px;padding:7px;font-size:11.5px;" data-act="petAction">🐾 Volver a Ficha de ${escapeHtml(p.name)}</button>
+    ${visitingHouseId !== 'vet_clinic'
+      ? `<div style="background:#eaf8f0;border:1.6px dashed var(--ink);border-radius:11px;padding:6px 8px;margin-top:8px;font-size:10.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+           <span>🏥 La ropa nueva se compra dentro de la Veterinaria (la que ya tenés podés cambiarla aquí).</span>
+           <button class="n-btn" style="background:var(--sage);white-space:nowrap;" data-act="enterVetClinic">🏥 Ir</button>
+         </div>`
+      : `<div style="background:#dff5e4;border:1.6px solid var(--ink);border-radius:11px;padding:5px 8px;margin-top:8px;font-size:10.5px;font-weight:900;color:#266b3d;text-align:center;">
+           ✨ Estás en la Boutique de la Veterinaria — ¡podés comprar cualquier prenda, camiseta o accesorio!
+         </div>`
+    }
+    <button class="btn-full soft" style="margin-top:7px;padding:7px;font-size:11.5px;" data-act="petAction">🐾 Volver a Ficha de ${escapeHtml(p.name)}</button>
   `);
 }
 
@@ -42810,6 +43392,11 @@ function selectPetOutfit(oid) {
   const o = PET_OUTFITS.find(x => x.id === oid);
   if (!o) return;
   if (!p.ownedOutfits.includes(o.id)) {
+    if (visitingHouseId !== 'vet_clinic') {
+      sfx.nope();
+      toast(`🏥 Para comprar "${o.name}" tenés que entrar a la Veterinaria & Pet Shop del Centro.`);
+      return;
+    }
     if (state.coins < o.price) { sfx.nope(); toast(`Faltan monedas (${o.price} 🪙)`); return; }
     state.coins -= o.price;
     p.ownedOutfits.push(o.id);
@@ -42845,6 +43432,11 @@ function selectPetAcc(aid) {
   const a = PET_ACCESSORIES.find(x => x.id === aid);
   if (!a) return;
   if (!p.ownedAccs.includes(a.id)) {
+    if (visitingHouseId !== 'vet_clinic') {
+      sfx.nope();
+      toast(`🏥 Para comprar "${a.name}" tenés que entrar a la Veterinaria & Pet Shop del Centro.`);
+      return;
+    }
     if (state.coins < a.price) { sfx.nope(); toast(`Faltan monedas (${a.price} 🪙)`); return; }
     state.coins -= a.price;
     p.ownedAccs.push(a.id);
@@ -45055,6 +45647,23 @@ function maybeShowV246UpdateNotif() {
     choices: [
       { label: '🎳 Ir a Bolos (2° Piso)', run: () => { enterCafeF2(); } },
       { label: '⚽ Ir a La Plaza', run: () => { enterLaPlaza(); } },
+      { label: '✨ ¡Genial!', run: () => {} }
+    ]
+  });
+
+  // Notificación V.40.6: Veterinaria Visitable + Mesa de Artesanías + Encargos de Silvia
+  showOnceTip('v406_vet_visitable_open', {
+    priority: 9,
+    badge: '🆕🏥 ¡Inauguración V.40.6!',
+    badgeCls: 'epic',
+    icon: '🏥',
+    actorId: 'silvia',
+    title: '¡Ya podés entrar a la Veterinaria & Pet Shop!',
+    text: '¡Inauguramos la 🏥 Veterinaria Boutique en el Centro! Ahora entrás a adoptar, comprar alimento/moda/muebles pet, usar el Spa y atender turnos con la Dra. Clara. Además llegaron la 🧶 Mesa de Artesanías física y los nuevos 👗 Encargos de Estilismo de Silvia en el Tablón.',
+    consequence: 'Novedad V.40.6 · Veterinaria Visitable & Estilismo',
+    choices: [
+      { label: '🏥 Entrar a la Veterinaria', run: () => { if (typeof enterVetClinic === 'function') enterVetClinic(); } },
+      { label: 'ℹ️ Ver Novedades', run: () => { if (typeof openInfoModal === 'function') openInfoModal('news'); } },
       { label: '✨ ¡Genial!', run: () => {} }
     ]
   });
@@ -54778,7 +55387,7 @@ function v40BuildProdQuest(isVip = false) {
   const mode = pick(isVip ? ['craft', 'dish'] : ['crop', 'craft', 'dish']);
   if (mode === 'crop') {
     const qty = isVip ? 2 : 1;
-    const reqNid = pick(['dora', 'mateo', 'silvia', 'ricky']);
+    const reqNid = pick(['dora', 'mateo', 'mika', 'ricky']);
     return {
       id: 'q_prod_c_' + Date.now() + '_' + Math.floor(Math.random() * 999),
       kind: 'prod', subType: 'crop', cropId: pickCrop.id, qty,
@@ -54791,7 +55400,7 @@ function v40BuildProdQuest(isVip = false) {
     };
   }
   if (mode === 'craft') {
-    const reqNid = pick(['mateo', 'silvia', 'dora', 'alma']);
+    const reqNid = pick(['mateo', 'alma', 'dora', 'ricky']);
     return {
       id: 'q_prod_cr_' + Date.now() + '_' + Math.floor(Math.random() * 999),
       kind: 'prod', subType: 'craft', craftId: pickCraft.id, qty: 1,
@@ -54803,7 +55412,7 @@ function v40BuildProdQuest(isVip = false) {
       accepted: false, done: false, createdDay: state.day, takenBy: ''
     };
   }
-  const reqNid = pick(['dora', 'mika', 'elio', 'ricky', 'silvia']);
+  const reqNid = pick(['dora', 'mika', 'elio', 'ricky', 'mateo']);
   return {
     id: 'q_prod_d_' + Date.now() + '_' + Math.floor(Math.random() * 999),
     kind: 'prod', subType: 'dish', recipeId: pickRec.id, recipeName: pickRec.name, recipeIcon: pickRec.icon, qty: 1,
@@ -55778,7 +56387,7 @@ function v40RenderBoardTabHtml() {
     if (!q) return false;
     if (f === 'active') return q.accepted && !q.done && !q.takenBy;
     if (f === 'prod') return q.kind === 'prod';
-    if (f === 'barrio') return ['lost', 'mystery', 'collect', 'dilemma'].includes(q.kind);
+    if (f === 'barrio') return ['lost', 'mystery', 'collect', 'dilemma', 'silvia_style'].includes(q.kind);
     if (f === 'special') return ['weather', 'challenge'].includes(q.kind) || q.vip;
     return true;
   });
@@ -55808,7 +56417,7 @@ function v40RenderBoardTabHtml() {
     const rw = Math.round(q.reward * bonusMult * (qual ? qual.mult : 1));
     const kindLabels = {
       prod: '🌱 Producción', lost: '🔎 Perdido y Encontrado', mystery: '🕵️ Misterio ???',
-      weather: '⚡ Relámpago Clima', collect: '🧺 Colecta Pasaje', challenge: '🏆 Apuesta', dilemma: '⚖️ Dilema'
+      weather: '⚡ Relámpago Clima', collect: '🧺 Colecta Pasaje', challenge: '🏆 Apuesta', dilemma: '⚖️ Dilema', silvia_style: '👗 Estilismo Silvia'
     };
 
     let bodyExtra = '';
@@ -55835,7 +56444,7 @@ function v40RenderBoardTabHtml() {
     } else {
       const quickBtns = [];
       if (q.kind === 'lost' && !q.found) {
-        quickBtns.push(`<button class="n-btn" style="background:var(--sky);" data-act="${q.loc === 'plaza' ? 'v40GoPlazaLost' : 'v40GoWorldLost'}">🗺️ Ir a ${q.loc === 'plaza' ? 'La Plaza' : 'el Barrio'}</button>`);
+        quickBtns.push(`<button class="n-btn" style="background:var(--sky);" data-act="v40GoLostSmart" data-qidx="${idx}">🗺️ Ir a ${escapeHtml(q.locBadge || (q.loc === 'plaza' ? 'La Plaza' : 'buscar'))}</button>`);
       }
       if (q.kind === 'challenge' && !stock.ok) {
         quickBtns.push(`<button class="n-btn" style="background:var(--peach);" data-act="v40PlayChallenge" data-game="${q.gameId}" data-nid="${q.nid}">🎮 Jugar ${escapeHtml(q.gameLabel)}</button>`);
@@ -59021,6 +59630,1777 @@ if (typeof stepPlazaWorld === 'function' && !window._v40f4PlazaHooked) {
     v40f4SyncWorldSocialMarkers();
   };
 }
+
+/* =========================================================
+   MINI PARA V.40.4 — OVERHAUL DE CALIDAD:
+   1) Buzón SVG ilustrado integrado al jardín de Tu Casa
+   2) Objetos Perdidos en CUALQUIER lugar (Casa de vecino, Central Perk,
+      La Plaza, Barrio o Centro) + Modal con Anécdota graciosa al encontrarlo
+   3) Historias de Vecinos 100% JUGABLES (Paso 1: búsqueda física de pista ·
+      Paso 2: minijuego/acción real verificada · Paso 3: Clímax interactivo
+      en tiempo real de 3 rondas)
+   ========================================================= */
+
+/* ---------- 1. BUZÓN SVG ILUSTRADO EN EL MAPA ---------- */
+function v40f4RenderMailboxSVG(unread) {
+  const has = unread > 0;
+  return `
+    <div class="v40f4-mailbox-svg-wrap" title="${has ? `Tenés ${unread} carta(s) nueva(s) en tu buzón` : 'Buzón de tu casa'}">
+      <svg width="26" height="30" viewBox="0 0 26 30">
+        <!-- Sombra en el suelo -->
+        <ellipse cx="13" cy="27.5" rx="7.5" ry="2.2" fill="rgba(59,35,44,0.22)"/>
+        <!-- Poste de madera -->
+        <rect x="11" y="14" width="4" height="13" rx="1.4" fill="#b8845c" stroke="#594336" stroke-width="1.6"/>
+        <!-- Cuerpo del buzón pastel -->
+        <path d="M5 10.5 C5 6.8 8 5 13 5 C18 5 21 6.8 21 10.5 L21 15.5 L5 15.5 Z" fill="${has ? '#ffe9f1' : '#e6f1fa'}" stroke="#594336" stroke-width="1.7" stroke-linejoin="round"/>
+        <!-- Tapa lateral / ranura frontal -->
+        <path d="M5 10.5 C5 7.2 7.2 5.4 9.5 5.4 C11.8 5.4 13.5 7.2 13.5 10.5 L13.5 15.5 L5 15.5 Z" fill="${has ? '#f7a8be' : '#b7d7f0'}" stroke="#594336" stroke-width="1.5"/>
+        <line x1="7" y1="10.2" x2="11.5" y2="10.2" stroke="#594336" stroke-width="1.5" stroke-linecap="round"/>
+        ${has ? `<rect x="7.4" y="8.2" width="4.4" height="3.1" rx="0.6" fill="#fffdf9" stroke="#594336" stroke-width="1" transform="rotate(-12 9.5 9.8)"/>` : ''}
+        <!-- Banderita: arriba en rojo si hay cartas, acostada si está vacío -->
+        ${has
+          ? `<line x1="17.8" y1="11" x2="17.8" y2="3.2" stroke="#594336" stroke-width="1.6" stroke-linecap="round"/>
+             <path d="M17.8 3.2 L23.5 4.6 L17.8 6.5 Z" fill="#e8556a" stroke="#594336" stroke-width="1.1" stroke-linejoin="round"/>`
+          : `<line x1="15.5" y1="11.2" x2="21.2" y2="11.2" stroke="#594336" stroke-width="1.5" stroke-linecap="round"/>
+             <rect x="19.6" y="9.8" width="2.6" height="2.6" rx="0.5" fill="#e8556a" stroke="#594336" stroke-width="1"/>`
+        }
+      </svg>
+      ${has ? `<span class="v40f4-mailbox-dot">${unread}</span>` : ''}
+    </div>
+  `;
+}
+
+/* ---------- 2. OBJETO PERDIDO EN CUALQUIER LUGAR + ANÉCDOTA ---------- */
+const V40_LOST_ITEMS_V4 = [
+  { nid:'rocio',  item:'Púa Indie Violeta',        icon:'🎸', guild:'style',   reward:125 },
+  { nid:'mateo',  item:'Cuaderno de Poemas',       icon:'📓', guild:'style',   reward:120 },
+  { nid:'silvia', item:'Llaves del Showroom',      icon:'🔑', guild:'style',   reward:130 },
+  { nid:'mika',   item:'Pelota Favorita de Polo',  icon:'🎾', guild:'botanic', reward:120 },
+  { nid:'ricky',  item:'Correa Azul de Bruce',     icon:'🐕', guild:'botanic', reward:120 },
+  { nid:'tomi',   item:'Cartucho Retro Dorado',    icon:'🎮', guild:'arcade',  reward:130 },
+  { nid:'dora',   item:'Espátula de Budín',        icon:'🧁', guild:'gastro',  reward:120 },
+  { nid:'alma',   item:'Tapa de Lente 35mm',       icon:'📷', guild:'style',   reward:125 },
+  { nid:'milo',   item:'Auricular Pastel',         icon:'🎧', guild:'arcade',  reward:125 },
+  { nid:'bruno',  item:'Silbato de Entrenamiento', icon:'🏅', guild:'arcade',  reward:125 }
+];
+
+const V40_PLAZA_LOST_SPOTS = [
+  { x:255, y:330, spot:'los cerezos del sector oeste' },
+  { x:455, y:390, spot:'la fuente central' },
+  { x:655, y:385, spot:'el césped este cerca de la canchita' },
+  { x:330, y:560, spot:'el puente del estanque' },
+  { x:590, y:565, spot:'la mesa de ajedrez de piedra' }
+];
+
+const V40_BARRIO_LOST_SPOTS = [
+  { x:368, y:318, spot:'la vereda frente a Central Perk' },
+  { x:165, y:382, spot:'la esquina cerca de lo de Silvia' },
+  { x:548, y:398, spot:'la cuadra cerca de la casa de Ricky' },
+  { x:288, y:166, spot:'el sendero de los árboles del norte' },
+  { x:342, y:560, spot:'la vereda de la cuadra de abajo' }
+];
+
+const V40_CENTER_LOST_SPOTS = [
+  { x:1195, y:190, spot:'la entrada de la Galería del Centro' },
+  { x:880,  y:190, spot:'la puerta de la Veterinaria' },
+  { x:885,  y:390, spot:'la vereda frente a la Inmobiliaria' },
+  { x:1045, y:195, spot:'al costado del Tablón del Centro' },
+  { x:812,  y:322, spot:'la bajada del puente hacia el Centro' }
+];
+
+function v40MakeLostAnecdote(ownerName, item, locType, hostName, spotName) {
+  if (locType === 'house') {
+    const lines = [
+      `¡Misterio resuelto! ${ownerName} vino de visita a tomar unos mates a la casa de ${hostName}, se puso a charlar con tanta energía que apoyó su ${item} en el piso y salió sin darse cuenta.`,
+      `Parece que Polo o Bruce pasaron corriendo por la vereda, se llevaron el ${item} de ${ownerName} creyendo que era un juguete nuevo y lo dejaron justo acá adentro de lo de ${hostName} 🐾.`,
+      `Dora contó que ${ownerName} pasó apurado/a por la casa de ${hostName} a buscar un recado y dejó caer su ${item} mientras saludaba en la puerta.`
+    ];
+    return pick(lines);
+  }
+  if (locType === 'cafe') {
+    const lines = [
+      `Nico el Barista sonrió al verlo: «¡Ah! ${ownerName} estuvo ayer charlando en el sillón de Central Perk, se tentó de la risa con un chiste y su ${item} rodó hasta acá sin que nadie lo notara ☕».`,
+      `Mientras ${ownerName} pedía un café doble y miraba el menú de Central Perk, apoyó su ${item} un segundo y se olvidó de agarrarlo al salir.`,
+      `Alguien estuvo festejando una jugada épica en Central Perk y empujó sin querer el ${item} de ${ownerName} hacia este rincón.`
+    ];
+    return pick(lines);
+  }
+  if (locType === 'plaza') {
+    const lines = [
+      `Una paloma curiosa de La Plaza intentó llevarse el ${item} de ${ownerName} brillando al sol, pero le pesó demasiado y lo soltó justo junto a ${spotName} 🐦.`,
+      `${ownerName} se sentó a descansar un ratito en La Plaza cerca de ${spotName}, miró el cielo pastel y al levantarse dejó su ${item} escondido en el pasto.`,
+      `Mientras Bruce corría en círculos por La Plaza, ${ownerName} se agachó a acariciarlo y se le deslizó el ${item} cerca de ${spotName}.`
+    ];
+    return pick(lines);
+  }
+  if (locType === 'world_center') {
+    const lines = [
+      `${ownerName} pasó mirando vidrieras por el Centro con bolsas en las dos manos y su ${item} se le cayó despacito en ${spotName} 🛍️.`,
+      `Al cruzar el puente hacia el Centro, una ráfaga de viento le movió todo a ${ownerName} y su ${item} terminó frenando en ${spotName}.`
+    ];
+    return pick(lines);
+  }
+  const lines = [
+    `${ownerName} iba caminando distraído/a saludando a los vecinos por el Barrio y dejó caer su ${item} justo en ${spotName} 🌳.`,
+    `Mientras ${ownerName} charlaba en la esquina sobre los chismes del pasaje, su ${item} se escapó del bolsillo y quedó brillando en ${spotName}.`
+  ];
+  return pick(lines);
+}
+
+function v40BuildLostQuestV4() {
+  const tpl = pick(V40_LOST_ITEMS_V4);
+  const nb = NEIGHBORS[tpl.nid];
+  const ownerName = nb ? nb.name : 'Un vecino';
+  const locType = pick(['house', 'cafe', 'plaza', 'world_hood', 'world_center']);
+
+  let loc = locType, houseId = '', lx = 368, ly = 318, gx = 2, gy = 2;
+  let hint = '', locBadge = '', spotLabel = '', anecdote = '';
+
+  if (locType === 'house') {
+    const hostPool = Object.keys(NEIGHBORS).filter(id => id !== tpl.nid && id !== 'elio' && !NEIGHBORS[id].isCustom && !(typeof isHouseInRent === 'function' && isHouseInRent(id)));
+    houseId = pick(hostPool.length ? hostPool : ['dora', 'mateo', 'silvia']);
+    const hostNb = NEIGHBORS[houseId];
+    const hostName = hostNb ? (hostNb.houseLabel || hostNb.name) : houseId;
+    const safeTiles = [[2,2],[3,2],[2,3],[3,3],[1,3],[4,2]];
+    const st = pick(safeTiles);
+    gx = st[0]; gy = st[1];
+    locBadge = `Casa de ${hostName}`;
+    spotLabel = `la casa de ${hostName}`;
+    hint = `Estuvo de visita por la casa de ${hostName} y cree que se le cayó adentro.`;
+    anecdote = v40MakeLostAnecdote(ownerName, tpl.item, 'house', hostName, spotLabel);
+  } else if (locType === 'cafe') {
+    houseId = Math.random() < 0.65 ? 'cafe_plaza' : 'cafe_plaza_f2';
+    const isF2 = houseId === 'cafe_plaza_f2';
+    const safeTiles = isF2 ? [[2,3],[3,3],[1,4],[4,4]] : [[2,2],[3,2],[2,4],[4,3]];
+    const st = pick(safeTiles);
+    gx = st[0]; gy = st[1];
+    locBadge = isF2 ? 'Central Perk 2° Piso' : 'Central Perk';
+    spotLabel = isF2 ? 'el 2° Piso de Central Perk' : 'Central Perk (Planta Baja)';
+    hint = `Pasó a tomar algo por ${spotLabel} y sospecha que quedó por ahí adentro.`;
+    anecdote = v40MakeLostAnecdote(ownerName, tpl.item, 'cafe', 'Nico', spotLabel);
+  } else if (locType === 'plaza') {
+    const sp = pick(V40_PLAZA_LOST_SPOTS);
+    lx = sp.x; ly = sp.y;
+    locBadge = 'La Plaza';
+    spotLabel = `La Plaza (${sp.spot})`;
+    hint = `Anduvo paseando por La Plaza cerca de ${sp.spot}.`;
+    anecdote = v40MakeLostAnecdote(ownerName, tpl.item, 'plaza', '', sp.spot);
+  } else if (locType === 'world_center') {
+    const sp = pick(V40_CENTER_LOST_SPOTS);
+    lx = sp.x; ly = sp.y;
+    locBadge = 'el Centro';
+    spotLabel = `el Centro (${sp.spot})`;
+    hint = `Fue a hacer trámites por el Centro cerca de ${sp.spot}.`;
+    anecdote = v40MakeLostAnecdote(ownerName, tpl.item, 'world_center', '', sp.spot);
+  } else {
+    const sp = pick(V40_BARRIO_LOST_SPOTS);
+    lx = sp.x; ly = sp.y;
+    locBadge = 'el Barrio';
+    spotLabel = `el Barrio (${sp.spot})`;
+    hint = `Lo último que recuerda fue caminar por el Barrio cerca de ${sp.spot}.`;
+    anecdote = v40MakeLostAnecdote(ownerName, tpl.item, 'world_hood', '', sp.spot);
+  }
+
+  return {
+    id: 'q_lost_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+    kind: 'lost', nid: tpl.nid, guild: tpl.guild,
+    lostItem: tpl.item, lostIcon: tpl.icon,
+    loc, houseId, lx, ly, gx, gy, locBadge, spotLabel, anecdote,
+    title: `🔎 Perdido y Encontrado: ${tpl.icon} ${tpl.item}`,
+    desc: `${ownerName} perdió su ${tpl.item}. ${hint} Aceptá para que brille ahí y devolvelo en mano.`,
+    reward: tpl.reward, xpSkill: 'vet', xpAmt: 24,
+    found: false, accepted: false, done: false, createdDay: state.day, takenBy: ''
+  };
+}
+
+function v40ShowLostAnecdoteModal(icon, itemName, ownerName, spotLabel, anecdote, footerTip) {
+  openModal(`
+    <h2>🔎✨ ¡Encontraste ${icon} ${escapeHtml(itemName)}! <button class="close-x" data-act="closeModal">×</button></h2>
+    <div class="v40-anecdote-card">
+      <div style="font-size:38px;line-height:1;">${icon}✨</div>
+      <div class="v40-badge" style="align-self:center;background:var(--butter);">📍 Hallado en ${escapeHtml(spotLabel)}</div>
+      <div style="font-size:12px;font-weight:800;line-height:1.45;color:var(--ink);">
+        ${escapeHtml(anecdote)}
+      </div>
+      <div style="font-size:10.8px;font-weight:900;color:#266b3d;background:rgba(255,253,249,0.86);border:1.5px dashed var(--ink);border-radius:10px;padding:6px 8px;">
+        ${escapeHtml(footerTip || `Devolveselo a ${ownerName} en mano (tocándolo en el barrio) o desde el Tablón del Centro.`)}
+      </div>
+    </div>
+    <button class="btn-full sage" data-act="closeModal">✨ ¡Genial! Guardarlo en la mochila</button>
+  `);
+}
+
+function v40PickupLostItemV4(qid) {
+  const b = v40EnsureBoardState();
+  const q = b.quests.find(x => x && x.id === qid && x.kind === 'lost' && !x.done);
+  if (!q || q.found) return;
+  q.found = true;
+  sfx.happy();
+  const nb = NEIGHBORS[q.nid];
+  const ownerName = nb ? nb.name : 'su dueño';
+  const spotLabel = q.spotLabel || (q.loc === 'plaza' ? 'La Plaza' : 'Brisa Pastel');
+  const anecdote = q.anecdote || v40MakeLostAnecdote(ownerName, q.lostItem, q.loc === 'plaza' ? 'plaza' : 'world_hood', '', spotLabel);
+  v40SyncLostMarkersV4();
+  renderEntities();
+  saveState(true);
+  v40ShowLostAnecdoteModal(q.lostIcon, q.lostItem, ownerName, spotLabel, anecdote);
+}
+
+function v40GoLostSmart(qidx) {
+  const b = v40EnsureBoardState();
+  const q = b.quests[qidx];
+  if (!q || q.kind !== 'lost') return;
+  closeModal();
+  if (q.loc === 'house' && q.houseId && typeof enterNeighborHouse === 'function') {
+    enterNeighborHouse(q.houseId);
+    toast(`🔎 Buscá ${q.lostIcon} ${q.lostItem} brillando adentro de esta casa.`);
+    return;
+  }
+  if (q.loc === 'cafe') {
+    if (q.houseId === 'cafe_plaza_f2' && typeof enterCafeF2 === 'function') enterCafeF2();
+    else if (typeof enterCafe === 'function') enterCafe();
+    toast(`🔎 Buscá ${q.lostIcon} ${q.lostItem} brillando adentro de Central Perk.`);
+    return;
+  }
+  if (q.loc === 'plaza' && typeof enterLaPlaza === 'function') {
+    enterLaPlaza();
+    setTimeout(v40SyncLostMarkersV4, 200);
+    toast(`🌳 Buscá ${q.lostIcon} ${q.lostItem} brillando en La Plaza.`);
+    return;
+  }
+  if (q.loc === 'world_center') {
+    if (typeof switchZone === 'function') switchZone('center');
+    if (typeof switchTab === 'function') switchTab('hood', false);
+    if (state.worldPos && state.worldPos.x < 800) { state.worldPos.x = 875; state.worldPos.y = 260; }
+    setTimeout(v40SyncLostMarkersV4, 150);
+    toast(`🏙️ Buscá ${q.lostIcon} ${q.lostItem} brillando por las calles del Centro.`);
+    return;
+  }
+  if (typeof switchZone === 'function') switchZone('hood');
+  if (typeof switchTab === 'function') switchTab('hood', false);
+  setTimeout(v40SyncLostMarkersV4, 150);
+  toast(`🏘️ Buscá ${q.lostIcon} ${q.lostItem} brillando en el Barrio abierto.`);
+}
+
+/* ---------- 3. HISTORIAS DE VECINOS REALMENTE JUGABLES (3 PASOS + CLÍMAX EN VIVO) ---------- */
+const V40F4_PLAYABLE_ARCS = {
+  mika: {
+    title: '🔧 El Comedero Automático de Sid y Polo',
+    s1: {
+      title:'Buscar la Llave Inglesa Azul',
+      desc:'Mika dejó su llave especial de Aluar en algún rincón de Central Perk mientras tomaba café post-turno. ¡Andá a buscarla!',
+      clueItem:'Llave Inglesa Azul', clueIcon:'🔧', loc:'cafe', houseId:'cafe_plaza', gx:4, gy:3, spotLabel:'Central Perk (Planta Baja)',
+      anecdote:'Mika apoyó la llave en la barra mientras le mostraba fotos de Sid y Polo a Nico, y salió volando cuando vio pasar a Elio por la ventana.'
+    },
+    s2: {
+      title:'Entrenar con Sid y Polo (Minijuego)',
+      desc:'Para calibrar el sensor de premios, completá o mejorá 1 partida en Memoria de Sid y Polo 🧠.',
+      metric:'dogs_play', gameBtn:'🧠 Jugar Memoria de Sid y Polo', gameAct:'v40ArcGame', gameId:'dogs'
+    },
+    s3: {
+      title:'Calibrar el Comedero (Desafío en Vivo)',
+      desc:'¡Momento de encender el prototipo! Frená el medidor en la zona verde 3 veces seguidas para que no dispare galletitas por toda la cocina.',
+      actionLabel:'🔧 ¡CALIBRAR!', winMsg:'¡El comedero funcionó perfecto! Polo y Sid mueven la cola felices y Mika te debe un favor.'
+    }
+  },
+  rocio: {
+    title: '🎸 ¿Me Quedo o Me Voy a Córdoba?',
+    s1: {
+      title:'Rescatar el Demo de Vinilo',
+      desc:'El demo indie de Rocío se voló por la ventana y cayó en La Plaza cerca de los cerezos. ¡Encontralo antes de que junte valijas!',
+      clueItem:'Demo Indie Violeta', clueIcon:'💿', loc:'plaza', lx:255, ly:330, spotLabel:'los cerezos de La Plaza',
+      anecdote:'Un viento fuerte entró por la pieza de Rocío mientras escuchaba The Strokes y el CD voló rodando derechito hasta el pasto de La Plaza.'
+    },
+    s2: {
+      title:'Probar Acordes en La Plaza (Minijuego)',
+      desc:'Tocá 1 ronda real de Música a la Gorra 🎸 en La Plaza para convencer a Rocío de que el barrio tiene alma rockera.',
+      metric:'busk_play', gameBtn:'🎸 Tocar Música a la Gorra', gameAct:'v40ArcGame', gameId:'busk'
+    },
+    s3: {
+      title:'Recital Acústico Secreto (Ritmo en Vivo)',
+      desc:'¡Subiste al escenario con Rocío! Clavá los 3 acordes en el momento exacto para enamorar al pasaje.',
+      actionLabel:'🎸 ¡TOCAR ACORDE!', winMsg:'¡Ovación total en el pasaje! Rocío guardó la valija y prometió no irse a Córdoba.'
+    }
+  },
+  silvia: {
+    title: '👗 La Colección Brisa Chic',
+    s1: {
+      title:'Recuperar el Boceto de Gala',
+      desc:'Silvia pasó a charlar con Dora y dejó olvidado su cuaderno de bocetos adentro de la casa de Dora. ¡Pasá a buscarlo!',
+      clueItem:'Boceto Brisa Chic', clueIcon:'📐', loc:'house', houseId:'dora', gx:2, gy:3, spotLabel:'la casa de Dora',
+      anecdote:'Silvia y Dora se engancharon hablando de la última novela de Pablo Echarri y el boceto quedó escondido debajo de una fuente de budín.'
+    },
+    s2: {
+      title:'Desfile de Estilo Real (Vestidor)',
+      desc:'Armá un look con Estilo Prolija o superior (2✨+) en tu Vestidor o probá look en el Showroom de Silvia.',
+      metric:'style_2', gameBtn:'👗 Abrir Vestidor', gameAct:'v40ArcGame', gameId:'wardrobe'
+    },
+    s3: {
+      title:'Iluminar la Pasarela (Precisión en Vivo)',
+      desc:'¡Arranca el desfile del Showroom con Elio aplaudiendo! Aciertá los 3 flashes de pasarela en el punto exacto.',
+      actionLabel:'📸 ¡FLASH DE GALA!', winMsg:'¡Desfile soñado! Silvia te abrazó emocionada (y te preguntó si comiste bien).'
+    }
+  },
+  mateo: {
+    title: '☕ El Libro de Sobremesa',
+    s1: {
+      title:'Encontrar la Hoja del Prólogo',
+      desc:'El prólogo manuscrito de Mateo se deslizó de su bolsillo junto a la fuente de La Plaza. ¡Encontralo!',
+      clueItem:'Prólogo Manuscrito', clueIcon:'📜', loc:'plaza', lx:455, ly:390, spotLabel:'la Fuente de La Plaza',
+      anecdote:'Mateo estaba corrigiendo un poema sentado en el borde de la fuente cuando una paloma se posó sobre su taza y la hoja salió volando.'
+    },
+    s2: {
+      title:'Blend Literario (Minijuego Barista)',
+      desc:'Completá 1 ronda real de Memoria Barista ☕ para crear el café oficial de la presentación del libro.',
+      metric:'barista_play', gameBtn:'☕ Jugar Memoria Barista', gameAct:'v40ArcGame', gameId:'barista'
+    },
+    s3: {
+      title:'Arte Latte de Estreno (Precisión en Vivo)',
+      desc:'¡Central Perk está lleno para la presentación! Serví 3 tazas con arte latte perfecto frenando el pulso justo en el centro.',
+      actionLabel:'☕ ¡SERVIR LATTE!', winMsg:'¡Presentación inolvidable! Mateo te dedicó la primera página de su libro.'
+    }
+  },
+  ricky: {
+    title: '🧉 El Club del Mate y Bruce',
+    s1: {
+      title:'Buscar la Bombilla de Alpaca',
+      desc:'La bombilla favorita de Ricky se cayó durante un paseo con Bruce por el Centro cerca de la Veterinaria. ¡Andá a buscarla!',
+      clueItem:'Bombilla de Alpaca', clueIcon:'🧉', loc:'world_center', lx:880, ly:190, spotLabel:'la puerta de la Veterinaria (Centro)',
+      anecdote:'Bruce vio a un gatito por la vidriera de la Veterinaria, pegó un tirón feliz y la bombilla saltó del bolso matero de Ricky.'
+    },
+    s2: {
+      title:'Desafío Criollo (Minijuego Truco o Tejo)',
+      desc:'Ganá 1 partida real de Truco Argentino 🎴 o Tejo 🥏 para inaugurar los torneos del Club del Mate.',
+      metric:'ricky_game', gameBtn:'🎴 Jugar Truco Argentino', gameAct:'v40ArcGame', gameId:'truco'
+    },
+    s3: {
+      title:'Cebar a 80°C Exactos (Precisión en Vivo)',
+      desc:'¡El secreto del mate perfecto! Frená la temperatura del agua en la franja ideal 3 veces sin hervir la yerba.',
+      actionLabel:'🧉 ¡CEBAR A 80°C!', winMsg:'¡Mate diez puntos! Ricky, Bruce y todo el pasaje brindaron en La Plaza.'
+    }
+  },
+  dora: {
+    title: '🧁 El Recetario Secreto de Dora',
+    s1: {
+      title:'Hallar la Tarjeta de la Abuela Lila',
+      desc:'Dora le prestó su receta secreta a Silvia y quedó apoyada adentro de la casa de Silvia y Elio. ¡Andá a buscarla!',
+      clueItem:'Receta Secreta de Lila', clueIcon:'🥟', loc:'house', houseId:'silvia', gx:3, gy:4, spotLabel:'la casa de Silvia y Elio',
+      anecdote:'Elio quiso anotar el secreto del repulgue usando solo emojis y dejó la tarjeta original en la mesa de la cocina.'
+    },
+    s2: {
+      title:'Manos a la Masa (Minijuego Cocina)',
+      desc:'Prepará 1 plato real en el minijuego de Cocina (Encontrar las Diferencias) 🍳 para demostrar tu ojo de chef.',
+      metric:'cook_1', gameBtn:'🍳 Abrir Recetario y Cocinar', gameAct:'v40ArcGame', gameId:'cook'
+    },
+    s3: {
+      title:'Punto Dorado del Horno (Precisión en Vivo)',
+      desc:'¡El budín maestro está en el horno! Sacalo en el instante dorado 3 veces sin que se queme.',
+      actionLabel:'🍋 ¡SACAR DEL HORNO!', winMsg:'¡Aroma glorioso en toda la cuadra! Dora te nombró co-autora oficial del recetario.'
+    }
+  },
+  tomi: {
+    title: '🎮 El Récord Imposible de Tomi',
+    s1: {
+      title:'Recuperar el Joystick Retro',
+      desc:'Tomi llevó su joystick de la suerte al 2° Piso de Central Perk y se lo olvidó junto a las mesas de juego. ¡Buscalo arriba!',
+      clueItem:'Joystick Retro Pro', clueIcon:'🕹️', loc:'cafe', houseId:'cafe_plaza_f2', gx:2, gy:3, spotLabel:'el 2° Piso de Central Perk',
+      anecdote:'Tomi festejó un tiro imposible de Pool tirando el joystick al aire y quedó escondido al costado de la pista.'
+    },
+    s2: {
+      title:'Demostrar Nivel (UNO o Patineta)',
+      desc:'Ganá 1 partida de UNO Cozy 🃏 o superá una carrera de Patineta Brisa 🛹 para que Tomi respete tus reflejos.',
+      metric:'tomi_game', gameBtn:'🃏 Jugar UNO Cozy', gameAct:'v40ArcGame', gameId:'uno'
+    },
+    s3: {
+      title:'Combo Final Arcade (Reflejos en Vivo)',
+      desc:'¡Modo Jefe Final del Arcade! Clavá 3 golpes críticos en la zona exacta para romper el récord histórico.',
+      actionLabel:'⚡ ¡COMBO CRÍTICO!', winMsg:'¡NUEVO RÉCORD DEL PASAJE! Tomi no lo podía creer y te chocó los cinco.'
+    }
+  },
+  milo: {
+    title: '🎉 La Gran Fiesta de Mila',
+    s1: {
+      title:'Encontrar el Pendrive de la Playlist',
+      desc:'El pendrive con los hits de Mila se cayó por el puente del Barrio abierto mientras iba patinando. ¡Encontralo!',
+      clueItem:'Pendrive Hits Pastel', clueIcon:'🎶', loc:'world_hood', lx:548, ly:398, spotLabel:'el Barrio abierto',
+      anecdote:'Mila iba bailando con auriculares por la esquina, saltó un charquito con estilo y el pendrive salió volando hacia el cordón.'
+    },
+    s2: {
+      title:'Calentar la Hinchada (Kart o Fútbol)',
+      desc:'Ganá 1 partida de Brisa Kart 🏎️, Fútbol en La Plaza ⚽ o Bolos 🎳 para encender el espíritu festivo.',
+      metric:'milo_game', gameBtn:'🏎️ Correr en Brisa Kart', gameAct:'v40ArcGame', gameId:'kart'
+    },
+    s3: {
+      title:'Drop de DJ en Vivo (Ritmo en Vivo)',
+      desc:'¡La plaza está repleta! Tirate 3 transiciones de DJ justo en el beat para hacer saltar a todos.',
+      actionLabel:'🎧 ¡SOLTAR EL BEAT!', winMsg:'¡Fiesta histórica en Brisa Pastel! Mila te abrazó eufórica.'
+    }
+  },
+  alma: {
+    title: '📷 La Muestra Analógica de Alma',
+    s1: {
+      title:'Rescatar el Rollo 35mm',
+      desc:'El rollo con las fotos del atardecer se le cayó a Alma cerca del puente del estanque en La Plaza. ¡Encontralo!',
+      clueItem:'Rollo Analógico 35mm', clueIcon:'🎞️', loc:'plaza', lx:330, ly:560, spotLabel:'el puente del estanque (La Plaza)',
+      anecdote:'Alma se inclinó para fotografiar un reflejo dorado en el agua y el rollo rodó suavemente hasta quedar frenado por una flor.'
+    },
+    s2: {
+      title:'Ojo Creativo (Palabra del Día o Palomas)',
+      desc:'Resolvé 1 Palabra del Día 🔤 o hacé una sesión de Palomas en La Plaza 🐦 para inspirar los títulos de la muestra.',
+      metric:'alma_game', gameBtn:'🔤 Jugar Palabra del Día', gameAct:'v40ArcGame', gameId:'wordle'
+    },
+    s3: {
+      title:'Encuadrar la Luz Dorada (Precisión en Vivo)',
+      desc:'¡Últimos segundos de luz mágica! Dispará el obturador justo cuando pasa el rayo dorado 3 veces.',
+      actionLabel:'📷 ¡DISPARAR FOTO!', winMsg:'¡Muestra soñada! Alma te regaló una postal firmada y su Favor cobrable.'
+    }
+  },
+  bruno: {
+    title: '🏅 El Desafío de Bruno',
+    s1: {
+      title:'Buscar el Cronómetro Deportivo',
+      desc:'Bruno dejó su cronómetro entrenando cerca de la Galería del Centro. ¡Encontralo y devolveselo!',
+      clueItem:'Cronómetro Pro', clueIcon:'⏱️', loc:'world_center', lx:1195, ly:190, spotLabel:'la Galería del Centro',
+      anecdote:'Bruno frenó a atarse las zapatillas haciendo abdominales en la esquina y dejó el cronómetro apoyado en el cantero.'
+    },
+    s2: {
+      title:'Prueba de Precisión (Pool o Mini Golf)',
+      desc:'Ganá 1 partida de Pool 8-Ball 🎱 o Mini Golf ⛳ para demostrarle a Bruno que tenés temple de campeonato.',
+      metric:'bruno_game', gameBtn:'⛳ Jugar Mini Golf', gameAct:'v40ArcGame', gameId:'golf'
+    },
+    s3: {
+      title:'Posta Final del Circuito (Ritmo en Vivo)',
+      desc:'¡Recta final del desafío! Acertá 3 sprints exactos en la zona verde para cruzar la meta en tiempo récord.',
+      actionLabel:'🏃 ¡SPRINT FINAL!', winMsg:'¡Dupla invencible! Bruno sonrió con su humor seco y te dio su Favor cobrable.'
+    }
+  },
+  elio: {
+    title: '🏭 El Banco Artesanal de Elio',
+    s1: {
+      title:'Recuperar el Plano con Emojis',
+      desc:'El plano de carpintería de Elio (todo dibujado con emojis) quedó en la casa de Mika entre herramientas de Aluar. ¡Andá a buscarlo!',
+      clueItem:'Plano Emoji de Elio', clueIcon:'🪵', loc:'house', houseId:'mika', gx:3, gy:2, spotLabel:'la casa de Mika',
+      anecdote:'Mika y Elio intercambiaron herramientas después del turno en Aluar y Sid se acostó arriba del plano para dormir la siesta.'
+    },
+    s2: {
+      title:'Sobremesa de Cartas (Escoba o Truco)',
+      desc:'Ganá 1 partida de Escoba del 15 🧹 o Truco Argentino 🎴 para celebrar el avance del banco con Elio.',
+      metric:'elio_game', gameBtn:'🧹 Jugar Escoba del 15', gameAct:'v40ArcGame', gameId:'escoba'
+    },
+    s3: {
+      title:'Clavar y Lijar al Milímetro (Precisión en Vivo)',
+      desc:'¡Últimos retoques del banco sorpresa para Silvia! Acertá 3 golpes prolijos de martillo en la zona verde.',
+      actionLabel:'🔨 ¡MARTILLAZO PRO!', winMsg:'Elio levantó los dos pulgares 👍👍✨ ¡Silvia se emocionó al ver el banco frente al Showroom!'
+    }
+  }
+};
+
+function v40ArcGetMetricVal(metric) {
+  const sg = state.statsGames || {};
+  if (metric === 'dogs_play') return (sg.dogsLevel || 1) + (sg.dogsBest || 0);
+  if (metric === 'busk_play') return (sg.buskBest || 0) + (sg.buskLevel || 1);
+  if (metric === 'style_2') return (typeof getPlayerStyleInfo === 'function' ? getPlayerStyleInfo().score : 0);
+  if (metric === 'barista_play') return (sg.baristaMemLevel || 1);
+  if (metric === 'ricky_game') return (sg.trucoW || 0) + (sg.tejoW || 0);
+  if (metric === 'cook_1') return (state.cookedCount || 0);
+  if (metric === 'tomi_game') return (sg.unoW || 0) + (sg.skateBest || 0);
+  if (metric === 'milo_game') return (sg.kartW || 0) + (sg.soccerW || 0) + (sg.bowlingW || 0);
+  if (metric === 'alma_game') return (sg.wordleW || 0) + (sg.pigeonBest || 0);
+  if (metric === 'bruno_game') return (sg.poolW || 0) + (sg.golfW || 0);
+  if (metric === 'elio_game') return (sg.escobaW || 0) + (sg.trucoW || 0);
+  return 0;
+}
+
+function v40ArcEnsureStepState(nid) {
+  const sv = v40f4EnsureSocialState();
+  const tpl = V40F4_PLAYABLE_ARCS[nid];
+  if (!tpl) return null;
+  if (!sv.arcs[nid] || typeof sv.arcs[nid] !== 'object') {
+    sv.arcs[nid] = { step: 0, done: false, s1Active: false, s1Found: false, s2Active: false, s2Base: 0 };
+  }
+  const st = sv.arcs[nid];
+  if (typeof st.s1Active !== 'boolean') st.s1Active = false;
+  if (typeof st.s1Found !== 'boolean') st.s1Found = false;
+  if (typeof st.s2Active !== 'boolean') st.s2Active = false;
+  if (!Number.isFinite(st.s2Base)) st.s2Base = 0;
+  return { tpl, st };
+}
+
+function v40ArcIsStep2Ready(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || !info.st.s2Active) return false;
+  const m = info.tpl.s2.metric;
+  if (m === 'style_2') return v40ArcGetMetricVal('style_2') >= 2;
+  return v40ArcGetMetricVal(m) > (info.st.s2Base || 0);
+}
+
+function v40ArcGoToClue(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info) return;
+  const c = info.tpl.s1;
+  info.st.s1Active = true;
+  saveState(true);
+  closeModal();
+  if (c.loc === 'house' && c.houseId && typeof enterNeighborHouse === 'function') {
+    enterNeighborHouse(c.houseId);
+    toast(`📖 Buscá ${c.clueIcon} ${c.clueItem} brillando en violeta adentro de esta casa.`);
+  } else if (c.loc === 'cafe') {
+    if (c.houseId === 'cafe_plaza_f2' && typeof enterCafeF2 === 'function') enterCafeF2();
+    else if (typeof enterCafe === 'function') enterCafe();
+    toast(`📖 Buscá ${c.clueIcon} ${c.clueItem} brillando en violeta en Central Perk.`);
+  } else if (c.loc === 'plaza' && typeof enterLaPlaza === 'function') {
+    enterLaPlaza();
+    setTimeout(v40SyncLostMarkersV4, 200);
+    toast(`🌳 Buscá ${c.clueIcon} ${c.clueItem} brillando en violeta en La Plaza.`);
+  } else if (c.loc === 'world_center') {
+    if (typeof switchZone === 'function') switchZone('center');
+    if (typeof switchTab === 'function') switchTab('hood', false);
+    if (state.worldPos && state.worldPos.x < 800) { state.worldPos.x = 875; state.worldPos.y = 260; }
+    setTimeout(v40SyncLostMarkersV4, 150);
+    toast(`🏙️ Buscá ${c.clueIcon} ${c.clueItem} brillando en violeta en el Centro.`);
+  } else {
+    if (typeof switchZone === 'function') switchZone('hood');
+    if (typeof switchTab === 'function') switchTab('hood', false);
+    setTimeout(v40SyncLostMarkersV4, 150);
+    toast(`🏘️ Buscá ${c.clueIcon} ${c.clueItem} brillando en violeta en el Barrio.`);
+  }
+}
+
+function v40ArcPickupClue(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.s1Found || info.st.step > 0) return;
+  info.st.s1Found = true;
+  info.st.step = 1;
+  info.st.s2Active = true;
+  info.st.s2Base = v40ArcGetMetricVal(info.tpl.s2.metric);
+  addCoins(65);
+  changeRel(nid, 7);
+  markProgress('social');
+  sfx.happy();
+  v40SyncLostMarkersV4();
+  renderEntities();
+  renderHUD();
+  saveState(true);
+  const nb = NEIGHBORS[nid];
+  v40ShowLostAnecdoteModal(
+    info.tpl.s1.clueIcon,
+    info.tpl.s1.clueItem,
+    nb ? nb.name : nid,
+    info.tpl.s1.spotLabel,
+    info.tpl.s1.anecdote,
+    `✅ ¡Paso 1 de ${nb ? nb.name : nid} completado (+65 🪙)! Ya se activó el Paso 2: ${info.tpl.s2.title}.`
+  );
+}
+
+function v40ArcLaunchStep2Game(nid, gameId) {
+  const info = v40ArcEnsureStepState(nid);
+  if (info && !info.st.s2Active) {
+    info.st.s2Active = true;
+    info.st.s2Base = v40ArcGetMetricVal(info.tpl.s2.metric);
+    saveState(true);
+  }
+  closeModal();
+  if (gameId === 'dogs' && typeof startDogMemory === 'function') startDogMemory();
+  else if (gameId === 'busk' && typeof startBuskingGame === 'function') startBuskingGame();
+  else if (gameId === 'wardrobe' && typeof openWardrobeModal === 'function') openWardrobeModal();
+  else if (gameId === 'barista' && typeof startBaristaMemory === 'function') startBaristaMemory(false);
+  else if (gameId === 'truco' && typeof openTrucoHub === 'function') openOrResumeGame('truco', () => openTrucoHub(), nid);
+  else if (gameId === 'cook' && typeof openRecipeBookModal === 'function') openRecipeBookModal();
+  else if (gameId === 'uno' && typeof startUNO === 'function') openOrResumeGame('uno', () => startUNO(nid), nid);
+  else if (gameId === 'kart' && typeof openKartHub === 'function') openOrResumeGame('kart', () => openKartHub(nid), nid);
+  else if (gameId === 'wordle' && typeof startWordle === 'function') startWordle();
+  else if (gameId === 'golf' && typeof startMiniGolf === 'function') openOrResumeGame('golf', () => startMiniGolf(nid), nid);
+  else if (gameId === 'escoba' && typeof startEscoba === 'function') openOrResumeGame('escoba', () => startEscoba(nid), nid);
+}
+
+function v40ArcClaimStep2(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.step !== 1) return;
+  if (!v40ArcIsStep2Ready(nid)) {
+    sfx.nope();
+    toast(`Todavía falta cumplir el desafío real: ${info.tpl.s2.title}`);
+    return;
+  }
+  info.st.step = 2;
+  addCoins(95);
+  changeRel(nid, 8);
+  sfx.happy();
+  toast(`🎮✅ ¡Paso 2 completado (+95 🪙)! Ya podés jugar el Clímax Final (Paso 3).`);
+  renderHUD(); saveState(true);
+  v40f4OpenArcStepModalV4(nid);
+}
+
+/* --- PASO 3: CLÍMAX INTERACTIVO EN TIEMPO REAL (3 RONDAS DE PRECISIÓN) --- */
+let v40FinaleState = null;
+let v40FinaleRaf = null;
+
+function v40StopFinaleLoop() {
+  if (v40FinaleRaf) { cancelAnimationFrame(v40FinaleRaf); v40FinaleRaf = null; }
+}
+
+function v40StartArcFinale(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.step !== 2 || info.st.done) return;
+  v40StopFinaleLoop();
+  v40FinaleState = {
+    nid,
+    round: 1,
+    hits: 0,
+    pos: 10,
+    dir: 1,
+    speed: 78,
+    zoneLeft: 36,
+    zoneWidth: 28,
+    lastTs: 0,
+    msg: 'Ronda 1/3 · ¡Tocá el botón cuando la aguja roja cruce la zona verde/dorada!'
+  };
+  v40RenderFinaleModal();
+  v40FinaleRaf = requestAnimationFrame(v40TickFinale);
+}
+
+function v40TickFinale(ts) {
+  if (!v40FinaleState || !document.getElementById('v40-finale-pin')) {
+    v40StopFinaleLoop();
+    return;
+  }
+  const st = v40FinaleState;
+  const dt = st.lastTs ? Math.min(0.05, (ts - st.lastTs) / 1000) : 0.016;
+  st.lastTs = ts;
+  st.pos += st.dir * st.speed * dt;
+  if (st.pos >= 96) { st.pos = 96; st.dir = -1; }
+  else if (st.pos <= 4) { st.pos = 4; st.dir = 1; }
+  const pin = document.getElementById('v40-finale-pin');
+  if (pin) pin.style.left = st.pos.toFixed(1) + '%';
+  v40FinaleRaf = requestAnimationFrame(v40TickFinale);
+}
+
+function v40HitArcFinale() {
+  if (!v40FinaleState) return;
+  const st = v40FinaleState;
+  const info = v40ArcEnsureStepState(st.nid);
+  if (!info) return;
+  const inZone = st.pos >= st.zoneLeft && st.pos <= (st.zoneLeft + st.zoneWidth);
+  if (inZone) {
+    st.hits += 1;
+    sfx.coin();
+    if (st.round >= 3) {
+      v40StopFinaleLoop();
+      const perfect = st.hits >= 3;
+      const rw = perfect ? 190 : 150;
+      info.st.step = 3;
+      info.st.done = true;
+      addCoins(rw);
+      changeRel(st.nid, 10);
+      state.stats.social = clamp(state.stats.social + 20, 0, 100);
+      state.stats.fun = clamp(state.stats.fun + 22, 0, 100);
+      if (typeof v40AddFavor === 'function') v40AddFavor(st.nid);
+      if (typeof v40AddKeepsake === 'function') v40AddKeepsake(`📖 Arco ${NEIGHBORS[st.nid]?.name || st.nid}`);
+      if (typeof recordLifeMemory === 'function') {
+        recordLifeMemory(['player', st.nid], {
+          dedupKey: `arc_done_${st.nid}`,
+          title: `Historia completada con ${NEIGHBORS[st.nid]?.name || st.nid}`,
+          story: `${state.para.name} superó los 3 desafíos jugables de "${info.tpl.title}" junto a ${NEIGHBORS[st.nid]?.name || st.nid}.`,
+          icon: '📖', photoKind: 'friend', category: 'social', importance: 'epic', sentiment: 'positive', toHistory: true
+        });
+      }
+      const finNid = st.nid;
+      v40FinaleState = null;
+      sfx.happy();
+      renderHUD(); saveState(true);
+      openModal(`
+        <h2>🏆✨ ¡Historia Completada! <button class="close-x" data-act="openNeighborProfile" data-nid="${finNid}">×</button></h2>
+        <div class="v40-anecdote-card">
+          <div style="display:flex;justify-content:center;">${NEIGHBORS[finNid] ? renderParaSVG(NEIGHBORS[finNid], 62) : ''}</div>
+          <div class="v40-title">${escapeHtml(info.tpl.title)}</div>
+          <div style="font-size:12px;font-weight:800;line-height:1.4;">${escapeHtml(info.tpl.s3.winMsg)}</div>
+          <div class="v40-clue-box">
+            💰 Premio: <b>+${rw} 🪙</b>${perfect ? ' (🌟 ¡3/3 Perfecto!)' : ''} · 🤝 Favor cobrable desbloqueado · 🛂 Sello de Pasaporte
+          </div>
+        </div>
+        <button class="btn-full sage" data-act="openNeighborProfile" data-nid="${finNid}">✨ Volver al perfil de ${escapeHtml(NEIGHBORS[finNid]?.name || '')}</button>
+      `);
+      return;
+    }
+    st.round += 1;
+    st.speed += 26;
+    st.zoneWidth = Math.max(17, st.zoneWidth - 5);
+    st.zoneLeft = 22 + Math.floor(Math.random() * (58 - st.zoneWidth));
+    st.msg = `✅ ¡Bien clavado! Ronda ${st.round}/3 — ahora va más rápido 🔥`;
+    v40RenderFinaleModal();
+  } else {
+    sfx.nope();
+    st.msg = `😅 ¡Casi! Fallaste el pulso en Ronda ${st.round}/3 — intentá de nuevo cuando cruce la zona verde.`;
+    const msgEl = document.getElementById('v40-finale-msg');
+    if (msgEl) msgEl.textContent = st.msg;
+  }
+}
+
+function v40RenderFinaleModal() {
+  const st = v40FinaleState;
+  if (!st) return;
+  const info = v40ArcEnsureStepState(st.nid);
+  const nb = NEIGHBORS[st.nid];
+  openModal(`
+    <h2>🎯 Clímax · ${escapeHtml(nb ? nb.name : st.nid)} <button class="close-x" data-act="v40StopFinaleClose">×</button></h2>
+    <div class="v40-step-card">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div>${nb ? renderParaSVG(nb, 52) : ''}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="v40-title">${escapeHtml(info.tpl.s3.title)}</div>
+          <div class="v40-desc">${escapeHtml(info.tpl.s3.desc)}</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;">
+        <span>Ronda ${st.round}/3</span>
+        <span class="v40-badge" style="background:var(--butter);">Aciertos: ${'⭐'.repeat(st.hits)}${'⬜'.repeat(3 - st.hits)}</span>
+      </div>
+      <div class="v40-finale-track">
+        <div class="v40-finale-zone" style="left:${st.zoneLeft}%;width:${st.zoneWidth}%;"></div>
+        <div class="v40-finale-pin" id="v40-finale-pin" style="left:${st.pos}%;"></div>
+      </div>
+      <div id="v40-finale-msg" class="v40-clue-box">${escapeHtml(st.msg)}</div>
+      <button class="btn-full peach" style="padding:12px;font-size:14px;" data-act="v40HitArcFinale">${escapeHtml(info.tpl.s3.actionLabel)}</button>
+    </div>
+  `);
+}
+
+function v40f4RenderNeighborArcCardHtmlV4(nid) {
+  const info = v40ArcEnsureStepState(nid);
+  if (!info) return '';
+  const { tpl, st } = info;
+  const stepNames = ['1. Pista en mapa', '2. Desafío real', '3. Clímax en vivo'];
+  const stepsHtml = stepNames.map((nm, i) => {
+    const cls = i < st.step ? 'done' : (i === st.step && !st.done ? 'now' : '');
+    return `<div class="v40f4-arc-step ${cls}">${i < st.step ? '✅ ' : ''}${nm}</div>`;
+  }).join('');
+  return `
+    <div class="v40f4-arc-card">
+      <div class="v40-note-top">
+        <b style="font-size:11.8px;">📖 Historia Jugable: ${escapeHtml(tpl.title)}</b>
+        <span class="v40-badge" style="background:${st.done?'#dff5e4':'var(--butter)'};">${st.done ? '🏆 3/3 Completa' : `Paso ${st.step + 1}/3`}</span>
+      </div>
+      <div class="v40f4-arc-steps">${stepsHtml}</div>
+      ${st.done
+        ? `<div style="font-size:10.5px;font-weight:900;color:#266b3d;">✨ ¡Completaste los 3 desafíos jugables y sumaste el sello al Pasaporte!</div>`
+        : `<button class="n-btn" style="background:var(--butter);padding:6px 8px;" data-act="v40f4OpenArc" data-nid="${nid}">🎯 Ver Paso ${st.step + 1}/3 (${escapeHtml(st.step === 0 ? tpl.s1.title : (st.step === 1 ? tpl.s2.title : tpl.s3.title))})</button>`
+      }
+    </div>
+  `;
+}
+
+function v40f4OpenArcStepModalV4(nid) {
+  wordleOpen = false;
+  const info = v40ArcEnsureStepState(nid);
+  if (!info || info.st.done) { toast('✅ Ya completaste toda la historia de este vecino.'); return; }
+  const { tpl, st } = info;
+  const nb = NEIGHBORS[nid];
+
+  if (st.step === 0) {
+    openModal(`
+      <h2>📖 Paso 1/3 · ${escapeHtml(nb ? nb.name : nid)} <button class="close-x" data-act="openNeighborProfile" data-nid="${nid}">↩️</button></h2>
+      <div class="v40-step-card">
+        <div class="v40-title">🔎 ${escapeHtml(tpl.s1.title)}</div>
+        <div class="v40-desc" style="color:var(--ink);">${escapeHtml(tpl.s1.desc)}</div>
+        <div class="v40-clue-box">
+          📍 Ubicación del objeto: <b>${escapeHtml(tpl.s1.spotLabel)}</b><br/>
+          Buscalo brillando en violeta (${tpl.s1.clueIcon} <b>${escapeHtml(tpl.s1.clueItem)}</b>) y tocalo para descubrir la anécdota (+65 🪙).
+        </div>
+        <button class="btn-full sage" data-act="v40ArcGoClue" data-nid="${nid}">🗺️ Activar pista e ir a ${escapeHtml(tpl.s1.spotLabel)}</button>
+      </div>
+    `);
+    return;
+  }
+
+  if (st.step === 1) {
+    if (!st.s2Active) {
+      st.s2Active = true;
+      st.s2Base = v40ArcGetMetricVal(tpl.s2.metric);
+      saveState(true);
+    }
+    const ready = v40ArcIsStep2Ready(nid);
+    openModal(`
+      <h2>📖 Paso 2/3 · ${escapeHtml(nb ? nb.name : nid)} <button class="close-x" data-act="openNeighborProfile" data-nid="${nid}">↩️</button></h2>
+      <div class="v40-step-card ${ready ? 'done' : ''}">
+        <div class="v40-title">🎮 ${escapeHtml(tpl.s2.title)}</div>
+        <div class="v40-desc" style="color:var(--ink);">${escapeHtml(tpl.s2.desc)}</div>
+        <div class="v40-clue-box">
+          Estado: <b>${ready ? '✅ ¡Desafío cumplido! Listo para avanzar al Clímax.' : '⏳ Pendiente — jugá el minijuego o cumplí el objetivo real.'}</b>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${ready
+            ? `<button class="btn-full sage" data-act="v40ArcClaimS2" data-nid="${nid}">✨ Reclamar Paso 2 (+95 🪙) y abrir Clímax</button>`
+            : `<button class="btn-full peach" data-act="v40ArcGame" data-nid="${nid}" data-game="${tpl.s2.gameId}">${escapeHtml(tpl.s2.gameBtn)}</button>`
+          }
+        </div>
+      </div>
+    `);
+    return;
+  }
+
+  // Step 2 (Paso 3/3): Playable Finale!
+  v40StartArcFinale(nid);
+}
+
+/* ---------- 4. RENDERIZADO UNIFICADO EN INTERIORES, MAPA ABIERTO Y LA PLAZA ---------- */
+function v40RenderIndoorWorldItems(layer, posStyleFn) {
+  if (!layer || !visitingHouseId || visitingHouseId === 'la_plaza') return;
+  const b = v40EnsureBoardState();
+  const activeLost = b.quests.filter(q => q && q.kind === 'lost' && q.accepted && !q.done && !q.found && (q.loc === 'house' || q.loc === 'cafe') && q.houseId === visitingHouseId);
+  activeLost.forEach(q => {
+    const el = document.createElement('div');
+    el.className = 'v40-lost-room-item';
+    Object.assign(el.style, posStyleFn(q.gx ?? 2, q.gy ?? 2));
+    el.dataset.act = 'v40PickupLost';
+    el.dataset.qid = q.id;
+    el.innerHTML = `<div class="v40-lost-room-orb">${q.lostIcon}</div><div class="v40-lost-tag">✨ ${escapeHtml(q.lostItem)}</div>`;
+    layer.appendChild(el);
+  });
+
+  // Also render active Story Arc Step 1 physical clues inside houses / Central Perk!
+  const sv = v40f4EnsureSocialState();
+  Object.keys(V40F4_PLAYABLE_ARCS).forEach(nid => {
+    const st = sv.arcs[nid];
+    const tpl = V40F4_PLAYABLE_ARCS[nid];
+    if (!st || !st.s1Active || st.s1Found || st.step !== 0) return;
+    if ((tpl.s1.loc === 'house' || tpl.s1.loc === 'cafe') && tpl.s1.houseId === visitingHouseId) {
+      const el = document.createElement('div');
+      el.className = 'v40-lost-room-item';
+      Object.assign(el.style, posStyleFn(tpl.s1.gx ?? 2, tpl.s1.gy ?? 2));
+      el.dataset.act = 'v40ArcPickupClue';
+      el.dataset.nid = nid;
+      el.innerHTML = `<div class="v40-lost-room-orb arc-clue">${tpl.s1.clueIcon}</div><div class="v40-lost-tag">📖 ${escapeHtml(tpl.s1.clueItem)}</div>`;
+      layer.appendChild(el);
+    }
+  });
+}
+
+function v40SyncLostMarkersV4() {
+  const b = v40EnsureBoardState();
+  const sv = v40f4EnsureSocialState();
+  const activeLost = b.quests.filter(q => q && q.kind === 'lost' && q.accepted && !q.done && !q.found);
+  const activeArcClues = Object.keys(V40F4_PLAYABLE_ARCS)
+    .map(nid => ({ nid, st: sv.arcs[nid], s1: V40F4_PLAYABLE_ARCS[nid].s1 }))
+    .filter(x => x.st && x.st.s1Active && !x.st.s1Found && x.st.step === 0);
+
+  const isWorldLoc = loc => loc === 'world' || loc === 'world_hood' || loc === 'world_center';
+
+  // 1. Open World (#world-actors)
+  const wActors = document.getElementById('world-actors');
+  if (wActors) {
+    wActors.querySelectorAll('.v40-lost-marker').forEach(el => {
+      const qid = el.dataset.qid;
+      const anid = el.dataset.arcnid;
+      if (qid && !activeLost.some(q => isWorldLoc(q.loc) && q.id === qid)) el.remove();
+      if (anid && !activeArcClues.some(a => isWorldLoc(a.s1.loc) && a.nid === anid)) el.remove();
+    });
+    activeLost.filter(q => isWorldLoc(q.loc)).forEach(q => {
+      if (!wActors.querySelector(`.v40-lost-marker[data-qid="${q.id}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.qid = q.id;
+        el.dataset.act = 'v40PickupLost';
+        el.style.left = q.lx + 'px';
+        el.style.top = q.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-orb">${q.lostIcon}</div><div class="v40-lost-tag">✨ ${escapeHtml(q.lostItem)}</div>`;
+        wActors.appendChild(el);
+      }
+    });
+    activeArcClues.filter(a => isWorldLoc(a.s1.loc)).forEach(a => {
+      if (!wActors.querySelector(`.v40-lost-marker[data-arcnid="${a.nid}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.arcnid = a.nid;
+        el.dataset.act = 'v40ArcPickupClue';
+        el.dataset.nid = a.nid;
+        el.style.left = a.s1.lx + 'px';
+        el.style.top = a.s1.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-room-orb arc-clue">${a.s1.clueIcon}</div><div class="v40-lost-tag">📖 ${escapeHtml(a.s1.clueItem)}</div>`;
+        wActors.appendChild(el);
+      }
+    });
+  }
+
+  // 2. La Plaza (#plaza-ow-actors)
+  const pActors = document.getElementById('plaza-ow-actors');
+  if (pActors) {
+    pActors.querySelectorAll('.v40-lost-marker').forEach(el => {
+      const qid = el.dataset.qid;
+      const anid = el.dataset.arcnid;
+      if (qid && !activeLost.some(q => q.loc === 'plaza' && q.id === qid)) el.remove();
+      if (anid && !activeArcClues.some(a => a.s1.loc === 'plaza' && a.nid === anid)) el.remove();
+    });
+    activeLost.filter(q => q.loc === 'plaza').forEach(q => {
+      if (!pActors.querySelector(`.v40-lost-marker[data-qid="${q.id}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.qid = q.id;
+        el.style.left = q.lx + 'px';
+        el.style.top = q.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-orb">${q.lostIcon}</div><div class="v40-lost-tag">✨ ${escapeHtml(q.lostItem)}</div>`;
+        el.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          v40PickupLostItemV4(q.id);
+        });
+        pActors.appendChild(el);
+      }
+    });
+    activeArcClues.filter(a => a.s1.loc === 'plaza').forEach(a => {
+      if (!pActors.querySelector(`.v40-lost-marker[data-arcnid="${a.nid}"]`)) {
+        const el = document.createElement('div');
+        el.className = 'v40-lost-marker';
+        el.dataset.arcnid = a.nid;
+        el.style.left = a.s1.lx + 'px';
+        el.style.top = a.s1.ly + 'px';
+        el.innerHTML = `<div class="v40-lost-room-orb arc-clue">${a.s1.clueIcon}</div><div class="v40-lost-tag">📖 ${escapeHtml(a.s1.clueItem)}</div>`;
+        el.addEventListener('pointerdown', e => {
+          e.stopPropagation();
+          v40ArcPickupClue(a.nid);
+        });
+        pActors.appendChild(el);
+      }
+    });
+  }
+}
+
+// Upgrade mailbox visual pin inside v40f4SyncWorldSocialMarkers
+const _origSyncSocialV40 = v40f4SyncWorldSocialMarkers;
+v40f4SyncWorldSocialMarkers = function() {
+  _origSyncSocialV40();
+  const wActors = document.getElementById('world-actors');
+  if (!wActors) return;
+  const mbEl = wActors.querySelector('.v40f4-mailbox-pin');
+  if (mbEl) {
+    const unread = v40f4GetUnreadMailCount();
+    mbEl.style.left = '148px';
+    mbEl.style.top = '264px';
+    const key = 'svg_' + unread;
+    if (mbEl.dataset.svgVer !== key) {
+      mbEl.dataset.svgVer = key;
+      mbEl.innerHTML = v40f4RenderMailboxSVG(unread);
+    }
+  }
+};
+
+// Reemplazar getters/builders anteriores con las versiones mejoradas V.40.4
+v40BuildLostQuest = v40BuildLostQuestV4;
+v40PickupLostItem = v40PickupLostItemV4;
+v40SyncLostMarkers = v40SyncLostMarkersV4;
+v40f4RenderNeighborArcCardHtml = v40f4RenderNeighborArcCardHtmlV4;
+v40f4OpenArcStepModal = v40f4OpenArcStepModalV4;
+
+// Actualizar texto de stock para objetos perdidos en cualquier ubicación
+const _origGetQuestStockV40 = v40GetQuestStockInfo;
+v40GetQuestStockInfo = function(q) {
+  if (q && q.kind === 'lost') {
+    return q.found
+      ? { ok: true, txt: `✅ ¡Ya encontraste ${q.lostIcon} ${q.lostItem}! Devolvelo en mano o acá.` }
+      : { ok: false, txt: q.accepted ? `📍 Buscalo brillando en ${q.spotLabel || q.locBadge || 'el mapa'}` : 'Aceptá para que aparezca brillando en el mapa' };
+  }
+  return _origGetQuestStockV40(q);
+};
+
+// Actualizar router de acciones V.40.4
+const _origHandleV40ActionF4 = handleV40Action;
+handleV40Action = function(act, target) {
+  if (act === 'v40GoLostSmart') { v40GoLostSmart(Number(target.dataset.qidx)); return; }
+  if (act === 'v40ArcGoClue') { v40ArcGoToClue(target.dataset.nid); return; }
+  if (act === 'v40ArcPickupClue') { v40ArcPickupClue(target.dataset.nid); return; }
+  if (act === 'v40ArcGame') { v40ArcLaunchStep2Game(target.dataset.nid, target.dataset.game); return; }
+  if (act === 'v40ArcClaimS2') { v40ArcClaimStep2(target.dataset.nid); return; }
+  if (act === 'v40HitArcFinale') { v40HitArcFinale(); return; }
+  if (act === 'v40StopFinaleClose') { v40StopFinaleLoop(); v40FinaleState = null; closeModal(); return; }
+  return _origHandleV40ActionF4(act, target);
+};
+
+/* =========================================================
+   MINI PARA V.40.5 — VETERINARIA & PET SHOP VISITABLE
+   (Entrar para adquirir todo: Adopción · Consultorio + Turno Vet ·
+    Alimentos · Juguetes & Moda · Muebles Pet · Spa & Peluquería ·
+    Objetos perdidos dentro de la clínica)
+   ========================================================= */
+const V40F5_VET_PATIENTS = [
+  { id:'bruce', name:'Bruce (de Ricky)', icon:'🐕', owner:'ricky', symptom:'Llegó corriendo de La Plaza y tiene una espinita chiquita en la pata delantera.',
+    correct:'curita', opts:[
+      { id:'curita', label:'🩹 Revisar pata, sacar espinita y poner vendaje suave' },
+      { id:'comida', label:'🍖 Darle 3 platos de comida y nada más' }
+    ]
+  },
+  { id:'polo', name:'Polo (de Mika)', icon:'🌭', owner:'mika', symptom:'Corrió tantas vueltas persiguiendo su pelota que vino deshidratado y con un poco de tos.',
+    correct:'agua', opts:[
+      { id:'agua', label:'💧 Hidratarlo, controlar latidos y darle vitamina suave' },
+      { id:'correr', label:'🎾 Tirarle la pelota otra vez en el consultorio' }
+    ]
+  },
+  { id:'sid', name:'Sid (de Mika)', icon:'🐾', owner:'mika', symptom:'El salchicha ancianito vino a su chequeo anual de articulaciones y caricias terapéuticas.',
+    correct:'masaje', opts:[
+      { id:'masaje', label:'🩺 Auscultar, vitamina articular y mimos suaves' },
+      { id:'frio', label:'❄️ Darle un baño con agua bien helada' }
+    ]
+  },
+  { id:'pelusa', name:'Pelusa (Gatita del Pasaje)', icon:'🐱', owner:'alma', symptom:'Se metió entre las lavandas del barrio y vino estornudando por el polen.',
+    correct:'gotitas', opts:[
+      { id:'gotitas', label:'💊 Limpiar naricita, gotitas antialérgicas y cepillado' },
+      { id:'ruido', label:'🔊 Tocar bocina para distraerla' }
+    ]
+  }
+];
+
+let activeVetSection = 'food';
+
+function enterVetClinic(autoToast = null) {
+  cancelRoomAction();
+  closeModal();
+  if (typeof stopWorldLoop === 'function') stopWorldLoop();
+  if (typeof stopPlazaLoop === 'function') stopPlazaLoop();
+  if (typeof stopRoomWalk === 'function') stopRoomWalk();
+  activeDate = null;
+  visitingHouseId = 'vet_clinic';
+  state.para.x = 2; state.para.y = 5; state.para.dir = 'up'; state.para.walkFrame = 0;
+  switchTab('home', false);
+  sfx.happy();
+  saveState(true);
+  toast(autoToast || '🏥🐾 ¡Entraste a la Veterinaria & Pet Shop Brisa! Tocá cada sector para adoptar, comprar, bañar o atender.');
+}
+
+function openVetAdoptionPen() {
+  if (visitingHouseId !== 'vet_clinic') {
+    enterVetClinic('🏥🐶 ¡Entraste a la Veterinaria! Tocá el Corralito de Adopción para adoptar tu mascota.');
+    return;
+  }
+  if (!state.pet) {
+    _origOpenPetModalV405();
+    return;
+  }
+  wordleOpen = false;
+  openModal(`
+    <h2>🐶 Corralito de Adopción <button class="close-x" data-act="closeModal">×</button></h2>
+    <div style="display:flex;justify-content:center;gap:14px;background:#fce9ef;border:2px solid var(--ink);border-radius:15px;padding:10px;margin-bottom:9px;">
+      ${renderPetSVG({ type:'dog', breed:'poodle', dir:'right', walkFrame:0 }, 54)}
+      ${renderPetSVG({ type:'cat', breed:'cat', colorVariant:'peach', dir:'left', walkFrame:0 }, 52)}
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin:0 0 9px;text-align:center;">
+      Ya vivís con <b>${escapeHtml(state.pet.name)}</b> 🐾, pero los cachorritos del refugio aman recibir visitas y mimos.
+    </p>
+    <button class="btn-full sage" data-act="vetPlayShelterPups">💛 Mimar y jugar con los cachorritos (+15 Div · +10 XP Vet)</button>
+  `);
+}
+
+function vetPlayShelterPups() {
+  state.stats.fun = clamp(state.stats.fun + 15, 0, 100);
+  state.stats.social = clamp(state.stats.social + 10, 0, 100);
+  if (typeof addSkillXp === 'function') addSkillXp('vet', 10, 'Refugio Veterinaria');
+  advanceClockMinutes(20);
+  sfx.happy();
+  closeModal();
+  toast('🐶💛 ¡Los cachorritos del corralito saltaron de alegría! (+15 Div · +10 XP Vet)');
+  renderHUD(); saveState(true);
+}
+
+function openVetConsultModal() {
+  if (visitingHouseId !== 'vet_clinic') { enterVetClinic(); return; }
+  wordleOpen = false;
+  const p = state.pet;
+  const shiftDoneToday = state.dailyLimits && state.dailyLimits.vetShiftDay === state.day;
+  const pat = V40F5_VET_PATIENTS[(state.day || 1) % V40F5_VET_PATIENTS.length];
+
+  const myPetHtml = !p
+    ? `<div class="vet-patient-card">
+         <b style="font-size:12px;">🐾 Dra. Clara: "¿Todavía sin mascota?"</b>
+         <div style="font-size:11px;color:var(--muted);">Pasá por el Corralito de Adopción (abajo a la izquierda) para adoptar gratis.</div>
+         <button class="btn-full butter" style="padding:7px;font-size:11.5px;" data-act="vetOpenAdoptPen">🐶 Ir al Corralito de Adopción</button>
+       </div>`
+    : `<div class="vet-patient-card">
+         <div style="display:flex;align-items:center;justify-content:space-between;gap:7px;">
+           <div style="display:flex;align-items:center;gap:7px;">
+             ${renderPetSVG(p, 44)}
+             <div>
+               <b style="font-size:12.5px;">${escapeHtml(p.name)}</b>
+               <div style="font-size:10.5px;color:var(--muted);">❤️ Salud ${Math.round(p.health ?? 100)}% ${(p.vaccineUntilDay||0)>=state.day ? `· 💉 Protegido hasta Día ${p.vaccineUntilDay}` : '· Sin vacuna activa'}</div>
+             </div>
+           </div>
+           <button class="n-btn" data-act="petAction">Ficha</button>
+         </div>
+         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+           <button class="btn-full sky" style="padding:7px;font-size:11px;" data-act="vetVaccine">💉 Chequeo + Vacuna (60 🪙)</button>
+           <button class="btn-full peach" style="padding:7px;font-size:11px;" data-act="vetCure">${p.sick ? '🩺 Curar urgencia (85 🪙)' : '🩺 Chequeo +100% (85 🪙)'}</button>
+         </div>
+       </div>`;
+
+  const shiftHtml = shiftDoneToday
+    ? `<div style="background:#dff5e4;border:1.8px solid var(--ink);border-radius:13px;padding:8px 10px;font-size:11px;font-weight:900;color:#266b3d;">
+         ✅ Ya ayudaste a la Dra. Clara atendiendo al paciente de hoy. ¡Mañana llega otro caso!
+       </div>`
+    : `<div class="vet-patient-card" style="background:linear-gradient(135deg,#eef6fe,#fdf2f7);">
+         <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;">
+           <b style="font-size:12px;">🩺 Turno Clínico: ${pat.icon} ${escapeHtml(pat.name)}</b>
+           <span class="pill" style="background:var(--butter);font-size:9.8px;">+85 🪙 · +30 XP Vet</span>
+         </div>
+         <div style="font-size:11px;color:var(--ink);line-height:1.35;">${escapeHtml(pat.symptom)}</div>
+         <div style="display:flex;flex-direction:column;gap:5px;">
+           ${pat.opts.map(o => `<button class="n-btn" style="background:#fffdf9;text-align:left;padding:7px 9px;white-space:normal;" data-act="vetTreatPatient" data-pid="${pat.id}" data-opt="${o.id}">${escapeHtml(o.label)}</button>`).join('')}
+         </div>
+       </div>`;
+
+  openModal(`
+    <h2>🩺 Consultorio · Dra. Clara <button class="close-x" data-act="closeModal">×</button></h2>
+    ${myPetHtml}
+    <div style="font-size:11.5px;font-weight:900;color:var(--muted);margin:6px 0 4px;">🏥 Práctica Veterinaria del Día</div>
+    ${shiftHtml}
+  `);
+}
+
+function vetTreatPatient(pid, optId) {
+  const pat = V40F5_VET_PATIENTS.find(x => x.id === pid);
+  if (!pat) return;
+  if (!state.dailyLimits) state.dailyLimits = { day: state.day, studioUses: 0 };
+  if (state.dailyLimits.vetShiftDay === state.day) { toast('✅ Ya atendiste al paciente de hoy.'); return; }
+  if (optId !== pat.correct) {
+    sfx.nope();
+    toast('🩺 Dra. Clara: "Mmm, mejor probemos el otro tratamiento para cuidarlo bien."');
+    return;
+  }
+  state.dailyLimits.vetShiftDay = state.day;
+  const isVetJob = state.job && state.job.id === 'vet';
+  const rw = isVetJob ? 115 : 85;
+  addCoins(rw);
+  if (typeof addSkillXp === 'function') addSkillXp('vet', 30, 'Consultorio Veterinaria');
+  if (pat.owner && NEIGHBORS[pat.owner]) changeRel(pat.owner, 4);
+  advanceClockMinutes(35);
+  markProgress('work');
+  markProgress('pet_care');
+  sfx.happy();
+  toast(`🩺✨ ¡${pat.name} quedó impecable! +${rw} 🪙${isVetJob ? ' (Bono Trabajo Vet)' : ''} · +30 XP 🐾`);
+  renderHUD(); saveState(true);
+  openVetConsultModal();
+}
+
+function openVetSpaModal() {
+  if (visitingHouseId !== 'vet_clinic') { enterVetClinic(); return; }
+  wordleOpen = false;
+  const p = state.pet;
+  if (!p) {
+    openModal(`
+      <h2>🫧 Spa & Peluquería Pet <button class="close-x" data-act="closeModal">×</button></h2>
+      <p style="font-size:11.5px;color:var(--muted);margin:0 0 9px;">Cuando adoptes una mascota en el Corralito vas a poder darle baños relajantes con perfume pastel aquí.</p>
+      <button class="btn-full butter" data-act="vetOpenAdoptPen">🐶 Ir al Corralito de Adopción</button>
+    `);
+    return;
+  }
+  const doneToday = p.spaDay === state.day;
+  openModal(`
+    <h2>🫧 Spa & Peluquería · ${escapeHtml(p.name)} <button class="close-x" data-act="closeModal">×</button></h2>
+    <div class="wardrobe-preview-stage" style="padding:8px;">
+      ${renderPetSVG(p, 84)}
+      <div style="font-size:11px;font-weight:900;margin-top:3px;">
+        🚿 Higiene: ${Math.round(p.hygiene ?? 90)}% · 💛 Cariño: ${Math.round(p.love ?? 85)}% · ❤️ Salud: ${Math.round(p.health ?? 100)}%
+      </div>
+      ${doneToday ? `<span class="pill" style="background:var(--sage);font-size:10px;">✨ Perfumado y brillante hoy</span>` : ''}
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin:0 0 8px;">
+      Baño de burbujas, secado suave y perfume de lavanda: deja <b>100% Higiene</b>, <b>100% Cariño</b> y <b>+25 Salud</b>.
+    </p>
+    <button class="btn-full sky" data-act="vetRunSpa">🫧 Hacer Baño Spa Completo (45 🪙)</button>
+    <button class="btn-full lav" style="margin-top:6px;" data-act="openPetWardrobe">👕 Cambiar look / collar en Boutique</button>
+  `);
+}
+
+function vetRunSpa() {
+  if (!state.pet) return;
+  if (state.coins < 45) { sfx.nope(); toast('Necesitás 45 🪙 para el Baño Spa.'); return; }
+  state.coins -= 45;
+  state.pet.hygiene = 100;
+  state.pet.love = 100;
+  state.pet.health = clamp((state.pet.health ?? 80) + 25, 0, 100);
+  state.pet.spaDay = state.day;
+  state.stats.fun = clamp(state.stats.fun + 16, 0, 100);
+  advanceClockMinutes(30);
+  markProgress('pet_care');
+  sfx.happy();
+  toast(`🫧✨ ¡${state.pet.name} salió brillante, suave y perfumado del Spa!`);
+  renderHUD(); renderEntities(); saveState(true);
+  openVetSpaModal();
+}
+
+function openVetSectionModal(section = 'food') {
+  if (visitingHouseId !== 'vet_clinic') { enterVetClinic(); return; }
+  wordleOpen = false;
+  activeVetSection = section || 'food';
+  if (!state.petInv) state.petInv = { dogFood:0, catFood:0, gourmetFood:0, treats:0, vitamins:0, toys:[] };
+  const inv = state.petInv;
+
+  const titles = {
+    food:     '🍖 Góndola de Alimentos y Vitaminas',
+    boutique: '🎾👕 Juguetes & Boutique Mascota',
+    furn:     '🛋️ Sector Muebles para Mascotas'
+  };
+  const kindFilter = section === 'food' ? 'consumable' : (section === 'boutique' ? 'toy' : 'furn');
+
+  const rowsHtml = PET_SHOP_ITEMS.filter(x => x.kind === kindFilter).map(it => {
+    const ownedToy = it.kind === 'toy' && (inv.toys || []).includes(it.id);
+    const ownedQty = it.kind === 'consumable'
+      ? (inv[it.invKey] || 0)
+      : (it.kind === 'furn'
+          ? (state.furniture.filter(f => f.id === it.id).length + (state.storedFurniture || []).filter(fid => fid === it.id).length)
+          : 0);
+    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--soft);border:1.6px solid var(--ink);border-radius:12px;padding:7px 8px;">
+      <div style="min-width:0;flex:1;">
+        <b style="font-size:11.5px;">${it.icon} ${escapeHtml(it.name)} ${ownedQty > 0 ? `<small>(Tenés: ${ownedQty})</small>` : ''}</b>
+        <div style="font-size:10px;color:var(--muted);">${escapeHtml(it.desc)}</div>
+      </div>
+      ${ownedToy
+        ? `<span class="pill" style="background:var(--sage);">✅ Tuyo</span>`
+        : `<button class="n-btn" style="background:var(--butter);white-space:nowrap;" data-act="buyPetSupply" data-itemid="${it.id}">${it.price} 🪙</button>`
+      }
+    </div>`;
+  }).join('');
+
+  const boutiqueExtra = section === 'boutique'
+    ? (state.pet
+        ? `<div class="vet-patient-card" style="margin-bottom:8px;">
+             <b style="font-size:12px;">👕 Boutique de Ropa, Camisetas y Accesorios</b>
+             <div style="font-size:10.8px;color:var(--muted);">Como estás dentro del Pet Shop, podés probar y comprar ropa, camisetas de fútbol y accesorios nuevos para ${escapeHtml(state.pet.name)}.</div>
+             <button class="btn-full lav" style="padding:8px;font-size:12px;" data-act="openPetWardrobe">👕 Abrir Boutique de ${escapeHtml(state.pet.name)}</button>
+           </div>`
+        : `<div class="vet-patient-card" style="margin-bottom:8px;">
+             <div style="font-size:11px;font-weight:800;">🐾 Adoptá primero una mascota en el Corralito para probarle ropa y camisetas acá.</div>
+           </div>`)
+    : '';
+
+  const furnNote = section === 'furn'
+    ? `<p style="font-size:10.8px;color:var(--muted);margin:0 0 8px;">Los muebles pet comprados aquí se colocan en tu Casa (o van a tu 📦 Baúl si no hay espacio libre).</p>`
+    : '';
+
+  openModal(`
+    <h2>${titles[section] || '🏥 Pet Shop Brisa'} <button class="close-x" data-act="closeModal">×</button></h2>
+    <div class="sub-tabs-3" style="margin-bottom:8px;">
+      <button class="sub-tab-btn ${section==='food'?'active':''}" data-act="vetOpenFoodShop">🍖 Alimentos</button>
+      <button class="sub-tab-btn ${section==='boutique'?'active':''}" data-act="vetOpenBoutique">🎾 Boutique</button>
+      <button class="sub-tab-btn ${section==='furn'?'active':''}" data-act="vetOpenFurnShop">🛋️ Muebles</button>
+    </div>
+    ${boutiqueExtra}
+    ${furnNote}
+    <div style="display:flex;flex-direction:column;gap:6px;">${rowsHtml}</div>
+  `);
+}
+
+// Wrap openVetShopModal, openPetModal, buyPetSupply, vetCheckupAndVaccine, vetCurePet to require being inside vet_clinic
+const _origOpenPetModalV405 = openPetModal;
+openPetModal = function() {
+  if (state.pet) { openPetCareModal(); return; }
+  if (visitingHouseId !== 'vet_clinic') {
+    enterVetClinic('🏥🐶 ¡Entraste a la Veterinaria! Tocá el Corralito de Adopción (abajo a la izq.) para adoptar.');
+    return;
+  }
+  _origOpenPetModalV405();
+};
+
+const _origOpenVetShopV405 = openVetShopModal;
+openVetShopModal = function(tab = 'food') {
+  if (visitingHouseId !== 'vet_clinic') {
+    enterVetClinic();
+    return;
+  }
+  if (tab === 'consult') { openVetConsultModal(); return; }
+  if (tab === 'spa') { openVetSpaModal(); return; }
+  if (tab === 'boutique' || tab === 'furn' || tab === 'food') { openVetSectionModal(tab); return; }
+  openVetSectionModal(activeVetSection || 'food');
+};
+
+const _origBuyPetSupplyV405 = buyPetSupply;
+buyPetSupply = function(itemId) {
+  if (visitingHouseId !== 'vet_clinic') { enterVetClinic(); return; }
+  const it = PET_SHOP_ITEMS.find(x => x.id === itemId);
+  if (!it) return;
+  if (it.kind === 'furn') {
+    if (state.coins < it.price) { sfx.nope(); toast(`Necesitás ${it.price} 🪙`); return; }
+    // Intentar ubicar en casa; si está llena, guardar en Baúl sin bloquear la compra
+    const dims = typeof getFurnDims === 'function' ? getFurnDims(it.id) : { w:1, h:1 };
+    const n = state.gridSize || 6;
+    let px = -1, py = -1;
+    const savedVisit = visitingHouseId;
+    visitingHouseId = null;
+    for (let ty = 0; ty < n && px < 0; ty++) {
+      for (let tx = 0; tx < n && px < 0; tx++) {
+        if (!isAreaOccupied(tx, ty, dims.w, dims.h, null, n, state.furniture)) { px = tx; py = ty; }
+      }
+    }
+    visitingHouseId = savedVisit;
+    state.coins -= it.price;
+    if (px >= 0) {
+      state.furniture.push({ uid: 'pf_' + Date.now(), id: it.id, x: px, y: py, flip: false, rotated: false });
+      toast(`${it.icon} ¡Compraste ${it.name} y se envió a tu Casa!`);
+    } else {
+      if (!Array.isArray(state.storedFurniture)) state.storedFurniture = [];
+      state.storedFurniture.push(it.id);
+      toast(`${it.icon} ¡Compraste ${it.name}! Como tu casa estaba llena, quedó guardado en tu 📦 Baúl.`);
+    }
+    sfx.coin();
+    renderHUD(); saveState(true);
+    openVetSectionModal('furn');
+    return;
+  }
+  _origBuyPetSupplyV405(itemId);
+};
+
+// Incluir la Veterinaria visitable en Objetos Perdidos (Perdido y Encontrado del Tablón)
+const _origBuildLostV405 = v40BuildLostQuest;
+v40BuildLostQuest = function() {
+  if (Math.random() < 0.22) {
+    const tpl = pick(V40_LOST_ITEMS_V4);
+    const nb = NEIGHBORS[tpl.nid];
+    const ownerName = nb ? nb.name : 'Un vecino';
+    const safeTiles = [[2,3],[3,3],[2,2],[3,4]];
+    const st = pick(safeTiles);
+    const vetAnecdotes = [
+      `La Dra. Clara se rió al encontrarlo: «¡Bruce vino al chequeo con Ricky, agarró el ${tpl.item} de ${ownerName} y lo escondió en la sala de espera! 🐕»`,
+      `Mientras ${ownerName} miraba a los cachorritos del Corralito de Adopción en la Veterinaria, se le deslizó su ${tpl.item} al piso sin darse cuenta 🐾.`,
+      `Polo salió corriendo de la estación de Spa sacudiendo burbujas y empujó el ${tpl.item} de ${ownerName} hasta este rincón de la Veterinaria 🫧.`
+    ];
+    return {
+      id: 'q_lost_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+      kind: 'lost', nid: tpl.nid, guild: tpl.guild,
+      lostItem: tpl.item, lostIcon: tpl.icon,
+      loc: 'vet', houseId: 'vet_clinic', lx: 877, ly: 168, gx: st[0], gy: st[1],
+      locBadge: 'Veterinaria Brisa', spotLabel: 'la Veterinaria & Pet Shop Brisa',
+      anecdote: pick(vetAnecdotes),
+      title: `🔎 Perdido y Encontrado: ${tpl.icon} ${tpl.item}`,
+      desc: `${ownerName} perdió su ${tpl.item}. Pasó por la Veterinaria & Pet Shop Brisa y cree que se le cayó adentro. Aceptá para verlo brillar ahí.`,
+      reward: tpl.reward, xpSkill: 'vet', xpAmt: 26,
+      found: false, accepted: false, done: false, createdDay: state.day, takenBy: ''
+    };
+  }
+  return _origBuildLostV405();
+};
+
+const _origGoLostSmartV405 = v40GoLostSmart;
+v40GoLostSmart = function(qidx) {
+  const b = v40EnsureBoardState();
+  const q = b.quests[qidx];
+  if (q && q.kind === 'lost' && q.loc === 'vet') {
+    enterVetClinic(`🔎 Buscá ${q.lostIcon} ${q.lostItem} brillando adentro de la Veterinaria.`);
+    return;
+  }
+  return _origGoLostSmartV405(qidx);
+};
+
+const _origIndoorItemsV405 = v40RenderIndoorWorldItems;
+v40RenderIndoorWorldItems = function(layer, posStyleFn) {
+  _origIndoorItemsV405(layer, posStyleFn);
+  if (!layer || visitingHouseId !== 'vet_clinic') return;
+  const b = v40EnsureBoardState();
+  b.quests.filter(q => q && q.kind === 'lost' && q.accepted && !q.done && !q.found && q.loc === 'vet' && q.houseId === 'vet_clinic').forEach(q => {
+    const el = document.createElement('div');
+    el.className = 'v40-lost-room-item';
+    Object.assign(el.style, posStyleFn(q.gx ?? 2, q.gy ?? 3));
+    el.dataset.act = 'v40PickupLost';
+    el.dataset.qid = q.id;
+    el.innerHTML = `<div class="v40-lost-room-orb">${q.lostIcon}</div><div class="v40-lost-tag">✨ ${escapeHtml(q.lostItem)}</div>`;
+    layer.appendChild(el);
+  });
+};
+
+// Rutear nuevas acciones V.40.5 en handleV40Action
+const _origHandleV40ActionF45 = handleV40Action;
+handleV40Action = function(act, target) {
+  if (act === 'enterVetClinic') { enterVetClinic(); return; }
+  if (act === 'vetOpenConsult') { openVetConsultModal(); return; }
+  if (act === 'vetOpenAdoptPen') { openVetAdoptionPen(); return; }
+  if (act === 'vetPlayShelterPups') { vetPlayShelterPups(); return; }
+  if (act === 'vetTreatPatient') { vetTreatPatient(target.dataset.pid, target.dataset.opt); return; }
+  if (act === 'vetOpenSpa') { openVetSpaModal(); return; }
+  if (act === 'vetRunSpa') { vetRunSpa(); return; }
+  if (act === 'vetOpenFoodShop') { openVetSectionModal('food'); return; }
+  if (act === 'vetOpenBoutique') { openVetSectionModal('boutique'); return; }
+  if (act === 'vetOpenFurnShop') { openVetSectionModal('furn'); return; }
+  if (act === 'goCraftTableDeco') {
+    closeModal();
+    if (visitingHouseId && visitingHouseId !== 'prop_quinta') visitingHouseId = null;
+    currentDecoTab = 'patio';
+    switchTab('home', true);
+    renderDecoPanel();
+    toast('🧶 Elegí la Mesa de Artesanías (85 🪙) y tocala para ubicarla en tu Casa o Patio.');
+    return;
+  }
+  return _origHandleV40ActionF45(act, target);
+};
+
+/* =========================================================
+   MINI PARA V.40.6 — ENCARGOS DE ESTILISMO DE SILVIA EN EL TABLÓN
+   (1. Convencer a un vecino difícil de cambiar su look con afinidad real + persuasión ·
+    2. Renovar tus prendas con un color nuevo en el Vestidor)
+   ========================================================= */
+const V40F6_SILVIA_CONVINCE_POOL = [
+  {
+    targetNid:'rocio', minRel:50, lookName:'Chaqueta Violeta Indie-Glam', newColor:'#8f5ec2',
+    intro:'Rocío está súper encaprichada con su campera de siempre y odia que le digan qué ponerse.',
+    pitches:[
+      { id:'best',  label:'🎸 «Es edición tributo a The Strokes y queda genial con tu pin de BTS»', bonus:32, okMsg:'Rocío levantó una ceja… «Bueno, si tiene onda indie me la pruebo. ¡Quedó zarpada!» 💜', failMsg:'Rocío suspiró: «Mmm casi, pero hoy no estoy de humor. Insistime cuando tengamos mejor onda».' },
+      { id:'mid',   label:'✨ «Silvia dice que está súper de moda en todo el pasaje»', bonus:4, okMsg:'«Uf… bueno, por esta vez confío en vos y Silvia» ✨', failMsg:'«¡Me importa cero la moda! Casi me tomo el micro a Córdoba» 😤' },
+      { id:'bad',   label:'📢 «¡Tu ropa vieja ya aburrió a toda la cuadra!»', bonus:-35, okMsg:'«¿Eh?! Bueno… igual me la pongo para callarte»', failMsg:'«¡Qué atrevida! Ni loca me cambio así» 😠' }
+    ]
+  },
+  {
+    targetNid:'bruno', minRel:50, lookName:'Conjunto Sport-Chic Esmeralda', newColor:'#3f8f6b',
+    intro:'Bruno es reservado y pragmático: solo cambia de ropa si le resulta cómoda y funcional.',
+    pitches:[
+      { id:'best',  label:'🏅 «Es tela respirable de alto rendimiento y tiene alta facha para torneos»', bonus:32, okMsg:'Bruno la tocó, sonrió de costado y se la puso: «Ok, esta sí juega en primera» 🏅', failMsg:'«Suena bien, pero todavía no confío tanto en el showroom. Traeme más nivel».' },
+      { id:'mid',   label:'📸 «Con esto salís espectacular en las fotos de ParaRed»', bonus:5, okMsg:'«Jajaja bueno, por vos hago la excepción» 😎', failMsg:'«Sabés que no soy de posar para fotos… paso por ahora» 🙄' },
+      { id:'bad',   label:'💅 «Es carísima y brilla con lentejuelas por todos lados»', bonus:-35, okMsg:'«Mmm… ok, solo por una apuesta»', failMsg:'«No hay chance de que entrene con eso» 😅' }
+    ]
+  },
+  {
+    targetNid:'tomi', minRel:45, lookName:'Buzo Neón Cyber-Brisa', newColor:'#4a8fe7',
+    intro:'Tomi solo quiere ropa gamer cómoda y desconfía de cualquier cosa que parezca formal.',
+    pitches:[
+      { id:'best',  label:'🎮 «Tiene bolsillo para joystick y te da aura de campeón de Arcade»', bonus:32, okMsg:'«¡EPA! Con esto clavo récord en el UNO y Pool seguro 😎⚡»', failMsg:'«Mmm me tienta, pero convenceme mejor la próxima».' },
+      { id:'mid',   label:'🧥 «Te abriga re bien para caminar hasta Central Perk»', bonus:8, okMsg:'«Bueno dale, la verdad está re cómodo» 👍', failMsg:'«Nah, prefiero mi buzo viejo por ahora».' },
+      { id:'bad',   label:'👔 «Te hace ver súper serio y formal de oficina»', bonus:-35, okMsg:'«Uf… qué tortura, pero dale»', failMsg:'«¡Jamás! Me sacás toda la onda gamer» 😬' }
+    ]
+  },
+  {
+    targetNid:'mateo', minRel:40, lookName:'Cárdigan Café-Otoño del Showroom', newColor:'#9c6644',
+    intro:'Mateo ama lo cálido y literario, pero le cuesta animarse a salir de su sweater clásico.',
+    pitches:[
+      { id:'best',  label:'☕ «Tiene el tono exacto de un espresso recién molido y huele a librería cozy»', bonus:34, okMsg:'Mateo sonrió encantado: «¡Es pura poesía textil! Me lo dejo puesto ya» ☕🌿', failMsg:'«Qué linda metáfora… dejame pensarlo un poquito más».' },
+      { id:'mid',   label:'🌟 «Silvia lo separó especialmente para vos en el Showroom»', bonus:10, okMsg:'«Qué gesto tan dulce de Silvia y tuyo, me lo pruebo» ✨', failMsg:'«Me da un poquito de timidez estrenar algo tan nuevo».' },
+      { id:'bad',   label:'🔊 «¡Es súper llamativo para ser el centro de todas las fiestas!»', bonus:-30, okMsg:'«Bueno… probaré salir de mi zona de confort»', failMsg:'«Uy no, yo prefiero un perfil bien tranquilo» 😅' }
+    ]
+  },
+  {
+    targetNid:'ricky', minRel:40, lookName:'Camisa Matera Terracota Chic', newColor:'#c97851',
+    intro:'Ricky prioriza el ahorro y la comodidad para pasear a Bruce sin arruinar la ropa.',
+    pitches:[
+      { id:'best',  label:'🧉 «Tiene excelente relación precio-calidad y no se le pegan los pelos de Bruce»', bonus:34, okMsg:'Ricky se tentó: «¡Argumento imbatible! Hasta Bruce aprobó el look 🐕🧉»', failMsg:'«Me convenciste a medias… charlemos un poco más primero».' },
+      { id:'mid',   label:'👗 «Te queda increíble con el estilo del pasaje»', bonus:10, okMsg:'«Bueno che, ¡me diste ganas de estrenarla!» 😊', failMsg:'«Por ahora sigo con mi clásico, gracias igual».' },
+      { id:'bad',   label:'💸 «Sale carísima, perfecta para derrochar monedas sin pensar»', bonus:-35, okMsg:'«Mi lado economista llora pero dale»', failMsg:'«¡Ni loco! Hay que cuidar el presupuesto del pasaje» 📊' }
+    ]
+  },
+  {
+    targetNid:'mika', minRel:40, lookName:'Campera Denim Azul Brisa', newColor:'#3d7cb8',
+    intro:'Mika está tan acostumbrada a su mameluco azul de Aluar que rara vez cambia de estilo.',
+    pitches:[
+      { id:'best',  label:'🔧 «Es resistente como tu uniforme de Aluar y perfecta para pasear a Sid y Polo»', bonus:34, okMsg:'«¡Espectacular! Práctica, fachera y a prueba de abrazos de Polo 🌭💙»', failMsg:'«Está buena, pero todavía me cuesta soltar el mameluco».' },
+      { id:'mid',   label:'✨ «Silvia armó el corte pensando en vos»', bonus:10, okMsg:'«¡Qué genia Silvia! Me la pruebo de una» 💙', failMsg:'«Después paso con más tiempo por el showroom».' },
+      { id:'bad',   label:'🎀 «Es súper delicada, no la podés manchar ni un poquito»', bonus:-32, okMsg:'«Bueno, la uso solo cuando no cocine»', failMsg:'«Con Sid, Polo y la cocina no me dura ni cinco minutos jaja» 😅' }
+    ]
+  }
+];
+
+const V40F6_SILVIA_PALETTES = [
+  { id:'violet', name:'Violeta / Lavanda Chic 💜', sample:'#a678d4', check: (h, s, l) => s >= 0.16 && h >= 245 && h <= 315 },
+  { id:'mint',   name:'Menta / Verde Salvia 🌿',   sample:'#6eb88d', check: (h, s, l) => s >= 0.14 && h >= 85 && h <= 178 },
+  { id:'sky',    name:'Celeste / Azul Cielo 💙',   sample:'#68a8de', check: (h, s, l) => s >= 0.16 && h >= 179 && h <= 244 },
+  { id:'gold',   name:'Dorado / Amarillo Pastel ✨',sample:'#f0c95c', check: (h, s, l) => s >= 0.20 && h >= 32 && h <= 84 },
+  { id:'rose',   name:'Rosa / Coral Showroom 💗',  sample:'#eb7ea3', check: (h, s, l) => s >= 0.16 && (h >= 316 || h <= 31) }
+];
+
+function v40f6HexToHsl(hex) {
+  const clean = String(hex || '#efb08c').replace('#', '').trim();
+  const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean.padEnd(6, '0').slice(0, 6);
+  const r = parseInt(full.slice(0, 2), 16) / 255;
+  const g = parseInt(full.slice(2, 4), 16) / 255;
+  const b = parseInt(full.slice(4, 6), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0, l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if (max === g) h = ((b - r) / d + 2) * 60;
+    else h = ((r - g) / d + 4) * 60;
+  }
+  return { h, s, l };
+}
+
+function v40f6CheckRecolorQuest(q) {
+  if (!q || q.kind !== 'silvia_style' || q.subType !== 'recolor') return false;
+  const pal = V40F6_SILVIA_PALETTES.find(p => p.id === q.paletteId);
+  const curCol = (state.para?.outfitColor || '#efb08c').toLowerCase();
+  const baseCol = (q.startColor || '').toLowerCase();
+  if (!curCol || curCol === baseCol) return false;
+  if (!pal) return true;
+  const { h, s, l } = v40f6HexToHsl(curCol);
+  return pal.check(h, s, l);
+}
+
+function v40BuildSilviaStyleQuest() {
+  const mode = Math.random() < 0.58 ? 'convince' : 'recolor';
+  if (mode === 'convince') {
+    const tpl = pick(V40F6_SILVIA_CONVINCE_POOL);
+    const nb = NEIGHBORS[tpl.targetNid];
+    const nbName = nb ? nb.name : tpl.targetNid;
+    return {
+      id: 'q_silvia_c_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+      kind: 'silvia_style', subType: 'convince',
+      nid: 'silvia', targetNid: tpl.targetNid, guild: 'style',
+      minRel: tpl.minRel, lookName: tpl.lookName, newColor: tpl.newColor,
+      intro: tpl.intro, pitches: tpl.pitches,
+      convinced: false, attempts: 0,
+      title: `👗 Encargo de Silvia: Convencer a ${nbName} de cambiar de look`,
+      desc: `Silvia quiere que ${nbName} estrene «${tpl.lookName}». No es fácil convencerlo/a: necesitás Afinidad ${tpl.minRel}+ con ${nbName} y elegir el argumento indicado.`,
+      reward: 175, xpSkill: 'design', xpAmt: 32,
+      accepted: false, done: false, createdDay: state.day, takenBy: ''
+    };
+  }
+  // Recolor challenge: pick a palette different from player's current color
+  const curCol = (state.para?.outfitColor || '#efb08c').toLowerCase();
+  const { h, s, l } = v40f6HexToHsl(curCol);
+  const diffPals = V40F6_SILVIA_PALETTES.filter(p => !p.check(h, s, l));
+  const pal = pick(diffPals.length ? diffPals : V40F6_SILVIA_PALETTES);
+  return {
+    id: 'q_silvia_r_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+    kind: 'silvia_style', subType: 'recolor',
+    nid: 'silvia', guild: 'style',
+    paletteId: pal.id, paletteName: pal.name, sampleColor: pal.sample,
+    startColor: curCol,
+    title: `🎨 Encargo de Silvia: Renová tus prendas en ${pal.name}`,
+    desc: `Silvia armó tendencia semanal: entrá al 👗 Vestidor y personalizá el color de tu prenda actual hacia un tono nuevo de la gama ${pal.name} (distinto al que llevabas).`,
+    reward: 135, xpSkill: 'design', xpAmt: 26,
+    accepted: false, done: false, createdDay: state.day, takenBy: ''
+  };
+}
+
+function v40OpenSilviaConvinceModal(qidx) {
+  wordleOpen = false;
+  const b = v40EnsureBoardState();
+  const q = b.quests[qidx];
+  if (!q || q.kind !== 'silvia_style' || q.subType !== 'convince' || q.done) return;
+  const nb = NEIGHBORS[q.targetNid];
+  const nbName = nb ? nb.name : q.targetNid;
+  const relScore = state.relations?.[q.targetNid]?.score || 0;
+  const hasAff = relScore >= (q.minRel || 40);
+  const sty = typeof getPlayerStyleInfo === 'function' ? getPlayerStyleInfo() : { score: 0, label: 'Casual' };
+  const previewNb = nb ? { ...nb, outfit: q.newColor, outfitColor: q.newColor } : null;
+
+  openModal(`
+    <h2>👗 Convencer a ${escapeHtml(nbName)} <button class="close-x" data-act="openQuestBoard">↩️</button></h2>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,#fde8f1,#fff6df);border:2px solid var(--ink);border-radius:16px;padding:9px;margin-bottom:8px;">
+      <div style="text-align:center;">
+        ${nb ? renderParaSVG(nb, 54) : ''}
+        <div style="font-size:9.5px;font-weight:900;">Actual</div>
+      </div>
+      <div style="font-size:20px;">➡️</div>
+      <div style="text-align:center;">
+        ${previewNb ? renderParaSVG(previewNb, 54) : ''}
+        <div style="font-size:9.5px;font-weight:900;color:#8c2d52;">Propuesta ✨</div>
+      </div>
+    </div>
+    <div class="v40-step-card">
+      <div class="v40-title">👗 Look propuesto: ${escapeHtml(q.lookName)}</div>
+      <div class="v40-desc" style="color:var(--ink);">${escapeHtml(q.intro)}</div>
+      <div class="v40-clue-box">
+        💕 Tu afinidad con ${escapeHtml(nbName)}: <b style="color:${hasAff ? '#266b3d' : '#a82434'};">${relScore}/${q.minRel}</b> ${hasAff ? '✅ Suficiente' : '🔒 Todavía no confía en tu consejo fashion'}<br/>
+        ✨ Tu Estilo actual: <b>${escapeHtml(sty.label)}</b> (suma chance al convencer)
+      </div>
+      ${!hasAff
+        ? `<div style="font-size:11px;font-weight:800;color:#8c2633;background:#fce0e3;border:1.5px solid var(--ink);border-radius:10px;padding:7px 8px;">
+             💬 ${escapeHtml(nbName)}: «Mmm, gracias por la propuesta, pero todavía no somos tan cercanos como para que me cambies el look 😅. ¡Subí tu afinidad conmigo a <b>${q.minRel}+</b> primero!»
+           </div>
+           <button class="btn-full lav" data-act="openNeighborProfile" data-nid="${q.targetNid}">👤 Ver perfil de ${escapeHtml(nbName)} para subir afinidad</button>`
+        : `<div style="font-size:11px;font-weight:900;margin-top:2px;">Elegí cómo convencer a ${escapeHtml(nbName)}:</div>
+           <div style="display:flex;flex-direction:column;gap:6px;">
+             ${(q.pitches || []).map(p => `<button class="n-btn" style="background:#fffdf9;text-align:left;padding:7px 9px;white-space:normal;" data-act="v40TrySilviaPitch" data-qidx="${qidx}" data-pid="${p.id}">${escapeHtml(p.label)}</button>`).join('')}
+           </div>`
+      }
+    </div>
+  `);
+}
+
+function v40TrySilviaPitch(qidx, pitchId) {
+  const b = v40EnsureBoardState();
+  const q = b.quests[qidx];
+  if (!q || q.kind !== 'silvia_style' || q.subType !== 'convince' || q.done || q.convinced) return;
+  const nb = NEIGHBORS[q.targetNid];
+  const nbName = nb ? nb.name : q.targetNid;
+  const relScore = state.relations?.[q.targetNid]?.score || 0;
+  if (relScore < (q.minRel || 40)) {
+    sfx.nope();
+    toast(`🔒 Necesitás Afinidad ${q.minRel}+ con ${nbName} para convencerlo/a.`);
+    return;
+  }
+  if (state.stats.energy < 6) { sfx.nope(); toast('😴 Necesitás 6 ⚡ para charlar y convencer.'); return; }
+  state.stats.energy = clamp(state.stats.energy - 6, 0, 100);
+  const pitch = (q.pitches || []).find(p => p.id === pitchId) || q.pitches[0];
+  const sty = typeof getPlayerStyleInfo === 'function' ? getPlayerStyleInfo() : { score: 0 };
+  const relExcess = Math.max(0, relScore - (q.minRel || 40));
+  const chance = clamp(42 + (pitch.bonus || 0) + sty.score * 6 + Math.round(relExcess * 0.7), 8, 95);
+  q.attempts = (q.attempts || 0) + 1;
+
+  if (Math.random() * 100 < chance) {
+    q.convinced = true;
+    if (nb) {
+      nb.outfit = q.newColor;
+      if (!state.npcOverrides) state.npcOverrides = {};
+      if (!state.npcOverrides[q.targetNid]) state.npcOverrides[q.targetNid] = {};
+      state.npcOverrides[q.targetNid].outfit = q.newColor;
+    }
+    changeRel(q.targetNid, 5);
+    state.stats.social = clamp(state.stats.social + 14, 0, 100);
+    markProgress('social');
+    sfx.happy();
+    renderHUD(); renderEntities(); saveState(true);
+    openModal(`
+      <h2>👗✨ ¡Lo convenciste! <button class="close-x" data-act="openQuestBoard">×</button></h2>
+      <div class="v40-anecdote-card">
+        <div style="display:flex;justify-content:center;">${nb ? renderParaSVG(nb, 66) : ''}</div>
+        <div class="v40-title">${escapeHtml(nbName)} estrenó «${escapeHtml(q.lookName)}»</div>
+        <div style="font-size:12px;font-weight:800;line-height:1.4;">${escapeHtml(pitch.okMsg)}</div>
+        <div class="v40-clue-box">✅ ¡Misión cumplida! Volvé al Tablón para cobrar tu premio de Silvia (+${q.reward} 🪙).</div>
+      </div>
+      <button class="btn-full sage" data-act="completeBoardQuest" data-qidx="${qidx}">✨ Cobrar premio de Silvia ahora (+${q.reward} 🪙)</button>
+    `);
+  } else {
+    sfx.nope();
+    toast(`😅 ${pitch.failMsg} (Probá otro argumento o subí tu Estilo/Afinidad)`);
+    renderHUD(); saveState(true);
+    v40OpenSilviaConvinceModal(qidx);
+  }
+}
+
+// Inject Silvia Style Quest into daily board generation, stock check, radial menu, board UI, and completion!
+const _origEnsureDailyBoardV406 = v40EnsureDailyBoard;
+v40EnsureDailyBoard = function() {
+  _origEnsureDailyBoardV406();
+  const b = v40EnsureBoardState();
+  if (!b.quests.some(q => q && q.kind === 'silvia_style' && !q.takenBy)) {
+    const sq = v40BuildSilviaStyleQuest();
+    // Insert right near the top so players see Silvia's Showroom Styling quest!
+    b.quests.splice(Math.min(1, b.quests.length), 0, sq);
+  }
+};
+ensureDailyBoard = v40EnsureDailyBoard;
+
+const _origAcceptQuestV406 = v40AcceptQuest;
+v40AcceptQuest = function(qidx, mode = 'normal') {
+  const b = v40EnsureBoardState();
+  const q = b.quests[qidx];
+  if (q && q.kind === 'silvia_style' && q.subType === 'recolor') {
+    q.startColor = (state.para?.outfitColor || '#efb08c').toLowerCase();
+  }
+  return _origAcceptQuestV406(qidx, mode);
+};
+
+const _origGetStockV406 = v40GetQuestStockInfo;
+v40GetQuestStockInfo = function(q) {
+  if (q && q.kind === 'silvia_style') {
+    if (q.subType === 'convince') {
+      const nb = NEIGHBORS[q.targetNid];
+      const rel = state.relations?.[q.targetNid]?.score || 0;
+      return q.convinced
+        ? { ok: true, txt: `✅ ¡Convenciste a ${nb ? nb.name : q.targetNid}! Listo para cobrar con Silvia.` }
+        : { ok: false, txt: `💕 Afinidad con ${nb ? nb.name : q.targetNid}: ${rel}/${q.minRel} · ${rel >= q.minRel ? '¡Ya podés proponerle el look!' : 'Subí afinidad primero'}` };
+    }
+    const ok = v40f6CheckRecolorQuest(q);
+    return ok
+      ? { ok: true, txt: `✅ ¡Nuevo color en gama ${q.paletteName} detectado! Listo para cobrar.` }
+      : { ok: false, txt: `🎨 Cambiá el color de tu prenda actual en el Vestidor a la gama ${q.paletteName}` };
+  }
+  return _origGetStockV406(q);
+};
+
+const _origRadialBoardV406 = v40GetRadialBoardAction;
+v40GetRadialBoardAction = function(nid) {
+  const b = v40EnsureBoardState();
+  const sq = b.quests.find(q => q && q.kind === 'silvia_style' && q.subType === 'convince' && q.accepted && !q.done && !q.convinced && q.targetNid === nid);
+  if (sq) {
+    return { label: '👗 Proponer look', cls: 'cat-gift', op: 'v40_board_deliver', val: sq.id };
+  }
+  return _origRadialBoardV406(nid);
+};
+
+const _origDeliverRadialV406 = v40DeliverFromRadial;
+v40DeliverFromRadial = function(nid, qid) {
+  const b = v40EnsureBoardState();
+  const idx = b.quests.findIndex(q => q && q.id === qid);
+  if (idx >= 0 && b.quests[idx]?.kind === 'silvia_style') {
+    v40OpenSilviaConvinceModal(idx);
+    return;
+  }
+  return _origDeliverRadialV406(nid, qid);
+};
+
+const _origCompleteBoardV406 = v40CompleteBoardQuest;
+v40CompleteBoardQuest = function(qidx) {
+  const b = v40EnsureBoardState();
+  const q = b.quests[qidx];
+  if (q && q.kind === 'silvia_style' && !q.done && !q.takenBy) {
+    if (!q.accepted) { v40OpenHaggleModal(qidx); return; }
+    if (q.subType === 'convince' && !q.convinced) {
+      v40OpenSilviaConvinceModal(qidx);
+      return;
+    }
+    if (q.subType === 'recolor' && !v40f6CheckRecolorQuest(q)) {
+      sfx.nope();
+      toast(`🎨 Entrá al Vestidor y elegí un color nuevo de la gama ${q.paletteName} para tu prenda.`);
+      return;
+    }
+    q.done = true;
+    b.completedTotal = (b.completedTotal || 0) + 1;
+    const ev = getTodayCalendarEvent();
+    const mult = (ev.bonus === 'board_bonus' ? 1.3 : 1) * getMoodEfficiency().mult;
+    const rw = Math.round(q.reward * mult);
+    addCoins(rw);
+    v40AddGuildRep('style', 18);
+    if (typeof addSkillXp === 'function') addSkillXp('design', q.xpAmt || 28, 'Estilismo Silvia');
+    changeRel('silvia', 6);
+    v40GrantAltReward(q);
+    const revMsg = q.subType === 'convince'
+      ? `¡Sos una genia total! Lograste que ${NEIGHBORS[q.targetNid]?.name || 'nuestro vecino'} estrene look del Showroom 👗💖`
+      : `¡AMOOO ese color nuevo que elegiste para tus prendas! Pura tendencia Brisa Pastel 🎨✨`;
+    v40AddReview('silvia', 5, revMsg);
+    v40AddKeepsake(q.subType === 'convince' ? `👗 Estilista de ${NEIGHBORS[q.targetNid]?.name || 'Brisa'}` : `🎨 Tendencia ${q.paletteName.split(' ')[0]}`);
+    markProgress('center');
+    sfx.happy();
+    toast(`👗✨ ¡Encargo de Silvia completado! +${rw} 🪙 · +18 rep Estilo · +${q.xpAmt || 28} XP Diseño`);
+    renderHUD(); renderEntities(); saveState(true);
+    openQuestBoardModal();
+    return;
+  }
+  return _origCompleteBoardV406(qidx);
+};
+completeBoardQuest = v40CompleteBoardQuest;
+
+// Enhance v40RenderBoardTabHtml to render Silvia Style card styling & quick buttons cleanly
+const _origRenderBoardTabV406 = v40RenderBoardTabHtml;
+v40RenderBoardTabHtml = function() {
+  const rawHtml = _origRenderBoardTabV406();
+  const b = v40EnsureBoardState();
+  // Inject quick action buttons for active silvia_style quests
+  let out = rawHtml.replace(/kind-silvia_style/g, 'kind-silvia_style v40-silvia-card');
+  b.quests.forEach((q, idx) => {
+    if (!q || q.kind !== 'silvia_style' || q.done || !q.accepted) return;
+    const needle = `data-act="completeBoardQuest" data-qidx="${idx}"`;
+    if (q.subType === 'convince' && !q.convinced) {
+      const nbName = NEIGHBORS[q.targetNid]?.name || q.targetNid;
+      const extraBtn = `<button class="n-btn" style="background:var(--lav);" data-act="v40OpenSilviaConvince" data-qidx="${idx}">👗 Convencer a ${escapeHtml(nbName)}</button>`;
+      out = out.replace(new RegExp(`<button[^>]*${needle}[^>]*>`), m => extraBtn + m);
+    } else if (q.subType === 'recolor' && !v40f6CheckRecolorQuest(q)) {
+      const extraBtn = `<button class="n-btn" style="background:var(--butter);" data-act="v40SilviaOpenWardrobe"><span class="v40-color-chip" style="background:${q.sampleColor};"></span>🎨 Ir al Vestidor</button>`;
+      out = out.replace(new RegExp(`<button[^>]*${needle}[^>]*>`), m => extraBtn + m);
+    }
+  });
+  return out;
+};
+
+// Also ensure 'special' & 'barrio' board filters include silvia_style nicely, and route V.40.6 actions
+const _origHandleV40ActionF56 = handleV40Action;
+handleV40Action = function(act, target) {
+  if (act === 'v40OpenSilviaConvince') { v40OpenSilviaConvinceModal(Number(target.dataset.qidx)); return; }
+  if (act === 'v40TrySilviaPitch') { v40TrySilviaPitch(Number(target.dataset.qidx), target.dataset.pid); return; }
+  if (act === 'v40SilviaOpenWardrobe') { closeModal(); if (typeof openWardrobeModal === 'function') openWardrobeModal('outfit'); return; }
+  return _origHandleV40ActionF56(act, target);
+};
+
+// Re-trigger V.40.6 Veterinaria opening notification if game is already started on load
+setTimeout(() => {
+  if (state && state.created && typeof maybeShowV246UpdateNotif === 'function') {
+    const startScr = document.getElementById('start-screen');
+    if (startScr && startScr.classList.contains('hidden')) {
+      maybeShowV246UpdateNotif();
+      if (typeof renderNextNotification === 'function') renderNextNotification();
+    }
+  }
+}, 1400);
 
 </script>
 </body>
