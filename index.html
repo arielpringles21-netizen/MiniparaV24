@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.40.42 — Caminata Natural, Arcade Armonioso & Botón Inferior</title>
+<title>Mini Para V.40.44 — Juegos Pantalla Amplia Bajo HUD, Botellas Vibrantes & Truco Argentino Real</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -6765,6 +6765,971 @@
     50%      { transform: translateX(-50%) translateY(-4px); }
   }
 
+
+  /* =========================================================
+     V.40.43 — MODERNIZACIÓN VISUAL UNIFICADA DE TODOS LOS JUEGOS
+     (Estética Acuarela & Cerámica Pastel · 0 cambios en mecánicas)
+     ========================================================= */
+  .modal-backdrop.game-modal-open:not(.kart-fullscreen-open):not(.gofish-fullscreen):not(.bw-hockey-fullscreen):not(.bw-claw-fullscreen):not(.escoba-below-hud) .modal {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255,255,255,0.92) 0%, transparent 42%),
+      radial-gradient(circle at 88% 92%, rgba(252,227,161,0.32) 0%, transparent 45%),
+      linear-gradient(180deg, #fffdf9 0%, #fff4f7 100%) !important;
+    border: 1.8px solid rgba(92,50,66,0.20) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 36px rgba(59,35,44,0.24), inset 0 1.5px 0 rgba(255,255,255,0.95) !important;
+  }
+  .modal-backdrop.game-modal-open h2 {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    letter-spacing: 0.1px;
+  }
+  .modal-backdrop.game-modal-open .close-x,
+  .modal-backdrop.game-modal-open .info-x {
+    border: 1.5px solid rgba(92,50,66,0.20);
+    box-shadow: 0 2px 6px rgba(92,50,66,0.10), inset 0 1px 0 rgba(255,255,255,0.85);
+  }
+  .modal-backdrop.game-modal-open .rival-chat-bar {
+    background: rgba(255,255,255,0.92);
+    border: 1.4px solid rgba(92,50,66,0.15);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(92,50,66,0.06), inset 0 1.5px 0 #ffffff;
+  }
+  .modal-backdrop.game-modal-open .rival-chat-ava {
+    border: 1.5px solid rgba(92,50,66,0.18);
+    border-radius: 13px;
+    box-shadow: 0 2px 6px rgba(92,50,66,0.08);
+  }
+  .modal-backdrop.game-modal-open .game-help-box {
+    background: linear-gradient(180deg, #f3faff 0%, #e8f5fc 100%);
+    border: 1.5px solid rgba(74,137,188,0.30);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(74,137,188,0.10);
+  }
+  .modal-backdrop.game-modal-open .btn-full {
+    border: 1.6px solid rgba(92,50,66,0.20);
+    border-radius: 16px;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    box-shadow: 0 4px 10px rgba(92,50,66,0.10), 0 2px 0 rgba(92,50,66,0.12), inset 0 1.5px 0 rgba(255,255,255,0.75);
+  }
+  .modal-backdrop.game-modal-open .btn-full:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 3px rgba(92,50,66,0.08);
+  }
+  .modal-backdrop.game-modal-open .n-btn {
+    border: 1.5px solid rgba(92,50,66,0.18);
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(92,50,66,0.07), inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .pass-screen-box {
+    background: linear-gradient(160deg, #ffffff 0%, var(--wish-a) 55%, var(--soft) 100%);
+    border: 1.6px solid rgba(92,50,66,0.18);
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(92,50,66,0.09), inset 0 1.5px 0 #ffffff;
+  }
+
+  /* 1. UNO COZY MODERNO + MANO VISIBLE AL ELEGIR COLOR */
+  .uno-turn-banner {
+    background: linear-gradient(135deg, #fff9db 0%, #fce3a1 100%);
+    border: 1.5px solid rgba(92,50,66,0.18);
+    border-radius: 14px;
+    padding: 6px 10px;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 11.8px; font-weight: 700; text-align: center;
+    margin-bottom: 6px;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.07);
+  }
+  .uno-scorebar {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    margin-bottom: 7px; flex-wrap: wrap;
+  }
+  .uno-score-chip {
+    flex: 1; min-width: 0;
+    background: rgba(255,255,255,0.92);
+    border: 1.3px solid rgba(92,50,66,0.14);
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 10.6px; font-weight: 800; color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06), inset 0 1px 0 #ffffff;
+    white-space: nowrap;
+  }
+  .uno-col-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.3px solid rgba(92,50,66,0.28); display: inline-block; flex-shrink: 0;
+  }
+  .uno-stage {
+    background:
+      radial-gradient(circle at 50% 35%, rgba(255,255,255,0.75) 0%, rgba(253,227,236,0.45) 60%, rgba(227,196,240,0.28) 100%);
+    border: 1.5px solid rgba(92,50,66,0.14);
+    border-radius: 22px;
+    padding: 12px 10px 10px;
+    text-align: center;
+    margin-bottom: 8px;
+    box-shadow: inset 0 2px 12px rgba(92,50,66,0.06), 0 5px 14px rgba(92,50,66,0.06);
+  }
+  .uno-msg-pill {
+    display: inline-block; margin-top: 8px;
+    background: rgba(255,255,255,0.92);
+    border: 1.3px solid rgba(92,50,66,0.14);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11.2px; font-weight: 800; color: var(--ink);
+    box-shadow: 0 2px 6px rgba(92,50,66,0.06);
+  }
+  .uno-warn-pill {
+    background: linear-gradient(135deg, #fff0f2 0%, #fce0e5 100%);
+    border: 1.5px solid rgba(181,43,58,0.35);
+    border-radius: 14px;
+    padding: 6px 10px; margin: 0 0 7px;
+    font-size: 10.8px; font-weight: 800; color: #8c202c; text-align: center;
+  }
+  .uno-wild-box {
+    background: linear-gradient(135deg, #ffffff 0%, #fff7e6 55%, #fdeef5 100%);
+    border: 1.6px solid rgba(217,117,146,0.42);
+    border-radius: 18px;
+    padding: 9px; margin: 0 0 8px;
+    box-shadow: 0 6px 16px rgba(217,117,146,0.14), inset 0 1.5px 0 #ffffff;
+  }
+  .uno-wild-title {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 12px; font-weight: 700; text-align: center;
+    color: var(--ink); margin-bottom: 7px;
+  }
+  .uno-wild-title small {
+    font-family: "Nunito", sans-serif; font-size: 10px; font-weight: 800; color: var(--muted);
+  }
+  .uno-wild-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .uno-wild-btn {
+    border: 1.6px solid rgba(92,50,66,0.22);
+    border-radius: 14px; padding: 8px 4px;
+    color: var(--ink); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-family: "Fredoka", "Nunito", sans-serif; font-size: 11.2px; font-weight: 700;
+    box-shadow: 0 4px 10px rgba(92,50,66,0.10), inset 0 1.5px 0 rgba(255,255,255,0.75);
+    transition: transform .1s ease, box-shadow .12s ease;
+  }
+  .uno-wild-btn small {
+    font-family: "Nunito", sans-serif; font-size: 9.2px; font-weight: 900;
+    background: rgba(255,255,255,0.75); border-radius: 999px; padding: 0.5px 6px;
+  }
+  .uno-wild-btn.has-cards {
+    border-color: rgba(92,50,66,0.42);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.9), 0 5px 12px rgba(92,50,66,0.16);
+  }
+  .uno-wild-btn:active { transform: translateY(1.5px) scale(0.96); box-shadow: none; }
+  .uno-wild-btn.col-R { background: linear-gradient(180deg, #fbd1de 0%, #f49eb8 100%); }
+  .uno-wild-btn.col-B { background: linear-gradient(180deg, #d7effc 0%, #9fd0ef 100%); }
+  .uno-wild-btn.col-G { background: linear-gradient(180deg, #d8f4e2 0%, #9bd6b1 100%); }
+  .uno-wild-btn.col-Y { background: linear-gradient(180deg, #fff2c4 0%, #f7d478 100%); }
+  .uno-controls-row {
+    display: flex; gap: 7px; justify-content: center; margin: 0 0 8px;
+  }
+  .uno-act-pill {
+    flex: 1; padding: 8px 10px !important; border-radius: 14px !important;
+    font-family: "Fredoka", "Nunito", sans-serif; font-size: 12px !important;
+    background: rgba(255,255,255,0.94);
+  }
+  .uno-act-pill.uno-shout-ready {
+    background: linear-gradient(135deg, #fff0a8 0%, #f7a8be 100%) !important;
+    animation: moodPulse 1.15s ease-in-out infinite;
+  }
+  .uno-hand-dock {
+    background: rgba(255,255,255,0.90);
+    border: 1.4px solid rgba(92,50,66,0.14);
+    border-radius: 20px; padding: 8px 8px 10px;
+    box-shadow: 0 5px 14px rgba(92,50,66,0.06), inset 0 1.5px 0 #ffffff;
+  }
+  .uno-hand-dock.is-preview {
+    background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,248,236,0.94) 100%);
+    border-color: rgba(217,117,146,0.32);
+  }
+  .uno-hand-lbl {
+    font-size: 10.4px; font-weight: 900; color: var(--muted);
+    text-align: center; margin-bottom: 6px;
+  }
+  .uno-hand { margin-top: 2px; gap: 7px; }
+  .uno-card {
+    width: 56px; height: 82px; border-radius: 15px;
+    border: 1.8px solid rgba(92,50,66,0.26);
+    box-shadow: 0 5px 11px rgba(92,50,66,0.14), 0 2px 0 rgba(92,50,66,0.14), inset 0 2px 0 rgba(255,255,255,0.68);
+    transition: transform .13s cubic-bezier(.2,.9,.3,1), box-shadow .14s ease, opacity .14s ease;
+    font-family: "Fredoka", "Nunito", sans-serif;
+  }
+  .uno-card.uno-top-card { width: 64px; height: 92px; margin: 0 auto; cursor: default; }
+  .uno-card::before {
+    width: 38px; height: 58px; background: rgba(255,255,255,0.62);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.85);
+  }
+  .uno-card .uno-corner {
+    position: absolute; z-index: 2; font-size: 9.5px; font-weight: 900; line-height: 1; opacity: 0.85;
+  }
+  .uno-card .uno-corner.tl { top: 4px; left: 5px; }
+  .uno-card .uno-corner.br { bottom: 4px; right: 5px; transform: rotate(180deg); }
+  .uno-card .uno-center { position: relative; z-index: 2; font-size: 20px; font-weight: 700; }
+  .uno-card.R { background: linear-gradient(155deg, #fbd1de 0%, #f29ab5 100%); }
+  .uno-card.B { background: linear-gradient(155deg, #d7effc 0%, #98cbf0 100%); }
+  .uno-card.G { background: linear-gradient(155deg, #d8f4e2 0%, #94d2ab 100%); }
+  .uno-card.Y { background: linear-gradient(155deg, #fff2c2 0%, #f6cf70 100%); }
+  .uno-card.W { background: linear-gradient(145deg, #f7b7cc 0%, #fce39a 36%, #b2e2c4 68%, #b9daf7 100%); }
+  .uno-card.playable:hover { transform: translateY(-4px); }
+  .uno-card.playable:active { transform: translateY(1px) scale(0.95); }
+  .uno-card.preview-only { cursor: default; }
+
+  /* 2. BARAJA ESPAÑOLA MODERNA (TRUCO & DESCONFÍO CON SVG PASTEL) */
+  .sp-card {
+    width: 60px; height: 86px; border-radius: 14px;
+    border: 1.7px solid rgba(92,50,66,0.24);
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8f0 100%);
+    box-shadow: 0 5px 10px rgba(45,35,30,0.16), 0 2px 0 rgba(92,50,66,0.12), inset 0 1.5px 0 #ffffff;
+    padding: 4px 5px; position: relative;
+    transition: transform .13s cubic-bezier(.2,.9,.3,1), box-shadow .14s ease, border-color .14s ease;
+  }
+  .sp-card::after {
+    content: ''; position: absolute; inset: 3px; border-radius: 10px;
+    border: 1px solid rgba(92,50,66,0.08); pointer-events: none;
+  }
+  .sp-card.sel {
+    outline: none; border-color: #d97592;
+    background: linear-gradient(180deg, #fffef6 0%, #fff0b8 100%);
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 0 0 2.5px rgba(252,227,161,0.95), 0 8px 16px rgba(45,25,35,0.22);
+  }
+  .sp-card .sp-top { font-family: "Fredoka", sans-serif; font-size: 13.5px; font-weight: 700; z-index: 1; }
+  .sp-card .sp-mid.sp-svg-art { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; z-index: 1; }
+  .sp-card .sp-mid.sp-svg-art svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1.5px 1.5px rgba(92,50,66,0.14)); }
+  .sp-card .sp-bot { font-size: 7.8px; font-weight: 900; letter-spacing: 0.3px; opacity: 0.72; z-index: 1; }
+  .sp-card.desc-hand-card { width: 52px; height: 74px; border-radius: 12px; padding: 3px 4px; }
+  .sp-card.desc-hand-card .sp-mid.sp-svg-art { width: 26px; height: 26px; }
+  .sp-card.desc-mini { width: 48px; height: 68px; border-radius: 11px; padding: 3px 4px; }
+  .sp-card.desc-mini .sp-mid.sp-svg-art { width: 24px; height: 24px; }
+  .sp-card.back {
+    background: linear-gradient(135deg, #c2e3f7 0%, #e3c4f0 100%);
+    border-color: rgba(92,50,66,0.26);
+  }
+  .truco-arena {
+    background: radial-gradient(circle at 50% 50%, #fffaf2 0%, #f5e8d8 100%);
+    border: 1.5px solid rgba(92,50,66,0.16);
+    border-radius: 20px;
+    box-shadow: inset 0 2px 10px rgba(92,50,66,0.06), 0 4px 12px rgba(92,50,66,0.07);
+  }
+  .truco-felt {
+    background: radial-gradient(circle at 50% 38%, #70b486 0%, #4e8f64 62%, #3a724d 100%);
+    border: 3px solid #9e6e4e;
+    box-shadow: inset 0 0 0 2px rgba(255,253,245,0.20), inset 0 4px 12px rgba(20,52,30,0.28), 0 4px 10px rgba(59,35,44,0.16);
+  }
+  .truco-seat-tag {
+    border: 1.2px solid rgba(92,50,66,0.18);
+    box-shadow: 0 2px 5px rgba(92,50,66,0.10);
+    padding: 1px 6px;
+  }
+
+  /* 3. ¡DESCONFÍO! ARGENTINO MODERNO */
+  .desconfio-table {
+    background: radial-gradient(circle at 50% 35%, #6eb284 0%, #4d8d63 60%, #3b724e 100%);
+    border: 2.2px solid #598768;
+    border-radius: 22px;
+    box-shadow: inset 0 0 0 3px rgba(255,253,245,0.16), inset 0 6px 18px rgba(20,52,30,0.28), 0 6px 14px rgba(92,50,66,0.10);
+  }
+  .desconfio-opp-card {
+    background: rgba(255,255,255,0.95);
+    border: 1.4px solid rgba(92,50,66,0.16);
+    border-radius: 15px;
+    box-shadow: 0 3px 8px rgba(20,50,30,0.16);
+  }
+  .desconfio-opp-card.active-turn {
+    background: linear-gradient(135deg, #ffffff 0%, #fff3c4 100%);
+    outline: 2.2px solid #fce38a;
+  }
+  .desconfio-suit-btn {
+    border: 1.5px solid rgba(92,50,66,0.18);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.94);
+    box-shadow: 0 3px 8px rgba(92,50,66,0.07), inset 0 1px 0 #ffffff;
+  }
+  .desconfio-suit-btn.active {
+    background: linear-gradient(180deg, #fff8d6 0%, #fce096 100%);
+    border-color: #d97592;
+    box-shadow: 0 0 0 2px rgba(247,168,190,0.75);
+  }
+
+  /* 4. SEA BATTLE ACUARELA OCÉANO */
+  .sea-grid {
+    background: linear-gradient(180deg, #d7effc 0%, #b8dff5 100%);
+    border: 1.8px solid rgba(74,137,188,0.34);
+    border-radius: 18px;
+    padding: 7px;
+    box-shadow: inset 0 2px 10px rgba(74,137,188,0.18), 0 5px 14px rgba(74,137,188,0.12);
+  }
+  .sea-cell {
+    border-radius: 9px;
+    border: 1.2px solid rgba(74,137,188,0.28);
+    background: rgba(255,255,255,0.88);
+    box-shadow: inset 0 1px 0 #ffffff, 0 1.5px 3px rgba(74,137,188,0.10);
+    transition: transform .1s ease, background .14s ease;
+  }
+  .sea-cell:active { transform: scale(0.93); }
+  .sea-cell.ship { background: linear-gradient(180deg, #dce8f2 0%, #b5cbe0 100%); }
+  .sea-cell.sel-ship { background: linear-gradient(180deg, #fff6d4 0%, #fce096 100%); outline: 2px solid #d97592; }
+  .sea-cell.hit { background: linear-gradient(180deg, #ffd4de 0%, #f59bb0 100%); }
+  .sea-cell.sunk { background: linear-gradient(180deg, #f7a8be 0%, #e47892 100%); }
+  .sea-ship-chip {
+    border: 1.4px solid rgba(92,50,66,0.18);
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 2px 6px rgba(92,50,66,0.07);
+  }
+  .sea-ship-chip.active {
+    background: linear-gradient(135deg, #fff8d6 0%, #fce096 100%);
+    border-color: #d97592;
+  }
+
+  /* 5. MINI GOLF PASTEL */
+  .golf-pill {
+    background: rgba(255,255,255,0.94);
+    border: 1.4px solid rgba(92,50,66,0.15);
+    border-radius: 14px; padding: 5px 8px;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06), inset 0 1px 0 #ffffff;
+  }
+  .golf-pill.turn {
+    background: linear-gradient(135deg, #ffffff 0%, #fff3c4 100%);
+    border-color: #d9a038;
+    box-shadow: 0 0 0 2px rgba(252,227,161,0.85), 0 4px 10px rgba(92,50,66,0.08);
+  }
+  .golf-canvas {
+    border: 2px solid rgba(92,50,66,0.22);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(59,35,44,0.14);
+  }
+
+  /* 6. PALABRA DEL DÍA (WORDLE) CERÁMICA PASTEL */
+  .wordle-modes .tab-btn {
+    border: 1.4px solid rgba(92,50,66,0.16);
+    background: rgba(255,255,255,0.90);
+    padding: 5px 12px;
+    box-shadow: 0 2px 6px rgba(92,50,66,0.07);
+  }
+  .wordle-modes .tab-btn.active {
+    background: linear-gradient(135deg, #fff6d4 0%, #f9c6d6 100%);
+    border-color: rgba(92,50,66,0.26);
+  }
+  .wordle-cell {
+    border: 1.6px solid rgba(92,50,66,0.18);
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+    font-family: "Fredoka", "Nunito", sans-serif;
+    box-shadow: 0 3px 7px rgba(92,50,66,0.07), inset 0 1.5px 0 #ffffff;
+  }
+  .wordle-cell.correct { background: linear-gradient(180deg, #c7ebd3 0%, #9ad6b0 100%); border-color: rgba(61,139,89,0.35); }
+  .wordle-cell.present { background: linear-gradient(180deg, #fff2c2 0%, #f7d67e 100%); border-color: rgba(199,139,28,0.35); }
+  .wordle-cell.absent  { background: linear-gradient(180deg, #ece3dc 0%, #dcd0c6 100%); color: #7a6659; }
+  .w-key {
+    border: 1.3px solid rgba(92,50,66,0.16);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #fdf2f6 100%);
+    box-shadow: 0 3px 6px rgba(92,50,66,0.08), 0 1.5px 0 rgba(92,50,66,0.10), inset 0 1px 0 #ffffff;
+  }
+  .w-key.wide { background: linear-gradient(180deg, #ffe2eb 0%, #f7b2c6 100%); }
+  .wordle-hint-box {
+    background: linear-gradient(135deg, #fffaf0 0%, #fff2c8 100%);
+    border: 1.5px solid rgba(199,139,28,0.32);
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06);
+  }
+
+  /* 7. BOTELLAS DE COLOR (BALL SORT) EFECTO CRISTAL PASTEL */
+  .ball-meta .pill {
+    background: rgba(255,255,255,0.92);
+    border: 1.3px solid rgba(92,50,66,0.15);
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06);
+  }
+  .tube {
+    border: 2px solid rgba(92,50,66,0.26);
+    border-top: none;
+    border-radius: 0 0 24px 24px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.52) 45%, rgba(245,235,242,0.68) 100%);
+    box-shadow: 0 7px 14px rgba(92,50,66,0.10), inset 3px 0 6px rgba(255,255,255,0.82), inset -2px -3px 6px rgba(92,50,66,0.07);
+  }
+  .tube.selected {
+    transform: translateY(-9px) scale(1.03);
+    background: linear-gradient(180deg, #fffdf4 0%, #fff2c8 100%);
+    border-color: #d97592;
+    box-shadow: 0 0 0 2.5px rgba(247,168,190,0.75), 0 10px 18px rgba(92,50,66,0.14);
+  }
+  .tube.complete {
+    border-color: #6aa380;
+    background: linear-gradient(180deg, #f3fcf6 0%, #d8f3e2 100%);
+    box-shadow: 0 0 0 2.2px rgba(168,213,186,0.65), 0 7px 14px rgba(61,139,89,0.14);
+  }
+  .tube-check {
+    border: 1.4px solid rgba(61,139,89,0.45);
+    box-shadow: 0 2px 5px rgba(61,139,89,0.22);
+  }
+  .ball {
+    border: 1.5px solid rgba(92,50,66,0.24);
+    box-shadow: inset -4px -4px 7px rgba(92,50,66,0.18), inset 4px 4px 6px rgba(255,255,255,0.68), 0 2px 4px rgba(92,50,66,0.14);
+  }
+
+  /* 8. SOLITARIO PASTEL MODERNO */
+  .sol-board-felt {
+    background: radial-gradient(circle at 50% 25%, #71b588 0%, #529468 62%, #3d7652 100%);
+    border: 2px solid #598768;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 2.5px rgba(255,253,245,0.16), inset 0 5px 16px rgba(20,52,30,0.24), 0 6px 14px rgba(92,50,66,0.10);
+  }
+  .sol-card {
+    border: 1.5px solid rgba(92,50,66,0.24);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8f1 100%);
+    box-shadow: 0 3px 6px rgba(25,45,32,0.20), inset 0 1px 0 #ffffff;
+  }
+  .sol-card.back {
+    background: linear-gradient(135deg, #e3c4f0 0%, #f7b7cc 100%);
+    border-color: rgba(255,255,255,0.85);
+  }
+  .sol-card.sel {
+    outline: none; border-color: #d97592;
+    box-shadow: 0 0 0 2.5px #fce38a, 0 6px 14px rgba(45,25,35,0.24);
+  }
+
+  /* 9. LUDO MODERNO */
+  .ludo-pchip {
+    background: rgba(255,255,255,0.94);
+    border: 1.5px solid rgba(92,50,66,0.16);
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06), inset 0 1px 0 #ffffff;
+  }
+  .ludo-pchip.turn {
+    background: linear-gradient(135deg, #ffffff 0%, #fff3c4 100%);
+    border-color: #d9a038; outline: none;
+    box-shadow: 0 0 0 2.2px rgba(252,227,161,0.9), 0 4px 10px rgba(92,50,66,0.10);
+  }
+  .ludo-canvas {
+    border: 2px solid rgba(92,50,66,0.22);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(59,35,44,0.12);
+  }
+  .ludo-dice-bar {
+    background: rgba(255,255,255,0.94);
+    border: 1.5px solid rgba(92,50,66,0.15);
+    border-radius: 18px;
+    box-shadow: 0 5px 14px rgba(92,50,66,0.07), inset 0 1.5px 0 #ffffff;
+  }
+  .ludo-die-box {
+    border: 1.8px solid rgba(92,50,66,0.22);
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(92,50,66,0.12), inset 0 1.5px 0 #ffffff;
+  }
+
+  /* 10. AJEDREZ, BUSCAMINAS, COCINA, BARISTA, MEMORIA & PLAZA */
+  .chess-board {
+    background: linear-gradient(135deg, #b88a68 0%, #966a4c 100%);
+    border: 2px solid rgba(92,50,66,0.26);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(59,35,44,0.16), inset 0 1.5px 0 rgba(255,255,255,0.35);
+  }
+  .chess-sq { border-radius: 5px; }
+  .chess-promo-bar {
+    background: linear-gradient(135deg, #fffdf4 0%, #fff2c4 100%);
+    border: 1.5px solid rgba(199,139,28,0.35);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(92,50,66,0.08);
+  }
+  .chess-promo-btn {
+    border: 1.4px solid rgba(92,50,66,0.18);
+    border-radius: 13px;
+    box-shadow: 0 3px 7px rgba(92,50,66,0.08);
+  }
+  .ms-grid {
+    background: linear-gradient(180deg, #fff8fb 0%, var(--soft) 100%);
+    border: 1.6px solid rgba(92,50,66,0.18);
+    border-radius: 18px;
+    box-shadow: inset 0 2px 8px rgba(92,50,66,0.06), 0 5px 14px rgba(92,50,66,0.07);
+  }
+  .ms-cell {
+    border: 1.3px solid rgba(92,50,66,0.18);
+    border-radius: 9px;
+    box-shadow: 0 2px 4px rgba(92,50,66,0.08), inset 0 1px 0 #ffffff;
+  }
+  .ms-cell.open { border-color: rgba(92,50,66,0.12); background: rgba(255,255,255,0.92); }
+  .ms-tut-box {
+    background: linear-gradient(180deg, #f3faff 0%, #e6f3fc 100%);
+    border: 1.5px solid rgba(74,137,188,0.28);
+    border-radius: 16px;
+  }
+  .cook-panel {
+    border: 1.6px solid rgba(92,50,66,0.16);
+    border-radius: 18px;
+    padding: 5px;
+    box-shadow: 0 5px 14px rgba(92,50,66,0.07), inset 0 1px 0 #ffffff;
+  }
+  .cook-panel-head {
+    border: 1.2px solid rgba(92,50,66,0.14);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fffdf9 0%, var(--soft) 100%);
+  }
+  .skill-challenge-box {
+    background: rgba(255,255,255,0.92);
+    border: 1.5px solid rgba(92,50,66,0.15);
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(92,50,66,0.07), inset 0 1.5px 0 #ffffff;
+  }
+  .barista-slot {
+    border: 1.6px dashed rgba(92,50,66,0.28);
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .barista-slot.filled {
+    border: 1.5px solid rgba(212,155,42,0.45);
+    background: linear-gradient(180deg, #fffdf4 0%, #fff2c4 100%);
+    box-shadow: 0 2px 6px rgba(92,50,66,0.07);
+  }
+  .skill-ing-btn {
+    border: 1.4px solid rgba(92,50,66,0.16);
+    border-radius: 15px;
+    background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
+    box-shadow: 0 3px 8px rgba(92,50,66,0.07), inset 0 1px 0 #ffffff;
+  }
+  .barista-timer-track { border: 1.3px solid rgba(92,50,66,0.18); }
+  .mem-card {
+    border: 1.6px solid rgba(92,50,66,0.20);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff2e8 0%, #f8d7e3 100%);
+    box-shadow: 0 4px 9px rgba(92,50,66,0.10), inset 0 1.5px 0 rgba(255,255,255,0.85);
+  }
+  .mem-card.flipped {
+    background: linear-gradient(180deg, #ffffff 0%, #fffaf6 100%);
+    box-shadow: 0 3px 8px rgba(92,50,66,0.08);
+  }
+  .mem-card.matched {
+    background: linear-gradient(180deg, #e6f9ec 0%, #c6ecd3 100%);
+    border-color: rgba(61,139,89,0.45);
+  }
+  .pigeon-stage, .fair-stage {
+    border: 1.8px solid rgba(92,50,66,0.22);
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(92,50,66,0.10);
+  }
+  .pigeon-actor, .fair-target {
+    border: 1.6px solid rgba(92,50,66,0.24);
+    box-shadow: 0 4px 10px rgba(92,50,66,0.14);
+  }
+  .busk-pad {
+    border: 1.6px solid rgba(92,50,66,0.22);
+    border-radius: 18px;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    box-shadow: 0 5px 12px rgba(92,50,66,0.12), inset 0 2px 0 rgba(255,255,255,0.65);
+  }
+  .busk-slot {
+    border: 1.5px dashed rgba(92,50,66,0.26);
+    border-radius: 11px;
+  }
+  .fountain-meter-track {
+    border: 1.8px solid rgba(74,137,188,0.34);
+    box-shadow: inset 0 2px 6px rgba(74,137,188,0.16);
+  }
+
+  /* 11. ARMONIZACIÓN DE HUDS Y MARCOS DE JUEGOS CANVAS (POOL, DARDOS, BOLOS, TEJO, FÚTBOL, ARCADE CINE) */
+  .pool-stage-row, .bowling-stage-wrap, .soccer-stage-wrap, .tejo-stage-wrap {
+    border-width: 1.8px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(59,35,44,0.18);
+  }
+  .pool-pcard, .darts-pcard, .bowl-pcard, .soccer-tcard, .tejo-pcard {
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(59,35,44,0.12);
+  }
+  .darts-chip, .darts-checkout-bar, .aim-pos-bar {
+    border: 1.4px solid rgba(92,50,66,0.18);
+    border-radius: 12px;
+  }
+  .bw-arcade-hud {
+    border: 1.6px solid rgba(252,227,138,0.75);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(35,20,56,0.22);
+  }
+  .bw-arcade-cv {
+    border: 2px solid rgba(92,50,66,0.26);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(35,20,56,0.18);
+  }
+  .bw-claw-dpad {
+    border: 1.5px solid rgba(92,50,66,0.18);
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(92,50,66,0.08);
+  }
+  .bw-claw-btn {
+    border: 1.6px solid rgba(92,50,66,0.22);
+    border-radius: 15px;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    box-shadow: 0 4px 10px rgba(92,50,66,0.12), inset 0 1.5px 0 rgba(255,255,255,0.7);
+  }
+
+
+  /* =========================================================
+     V.40.44 — PANTALLA AMPLIA BAJO HUD (.game-below-hud),
+     BOTELLAS VIBRANTES & TRUCO ARGENTINO REAL
+     ========================================================= */
+  .modal-backdrop.game-below-hud {
+    top: var(--game-top, 92px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: 4px 6px max(6px, env(safe-area-inset-bottom, 6px)) !important;
+    background: rgba(59, 35, 44, 0.16) !important;
+    align-items: stretch !important;
+  }
+  .modal-backdrop.game-below-hud .modal {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 24px 24px 18px 18px !important;
+    padding: 10px 11px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-backdrop.game-below-hud.solitaire-modal-open {
+    padding: 4px 5px max(5px, env(safe-area-inset-bottom, 5px)) !important;
+  }
+  .modal-backdrop.game-below-hud.solitaire-modal-open .modal {
+    padding: 8px 7px 10px !important;
+  }
+  .modal-backdrop.game-below-hud .sol-board-felt {
+    flex: 1 1 auto;
+  }
+  .modal-backdrop.game-below-hud .uno-stage {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 130px;
+  }
+
+  /* 2. BOTELLAS DE COLOR — COLORES VIBRANTES + BOLITAS LINDAS CON BRILLO */
+  .ball-stage-box {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.88) 0%, rgba(253,234,242,0.52) 100%);
+    border: 1.4px solid rgba(92,50,66,0.12);
+    border-radius: 20px;
+    padding: 14px 8px;
+    margin: 8px 0 10px;
+    box-shadow: inset 0 2px 10px rgba(92,50,66,0.05);
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap {
+    gap: 14px 12px;
+    margin: 6px 0;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .tube {
+    width: 50px;
+    height: 162px;
+    padding: 5px;
+    gap: 5px;
+    border: 2.4px solid var(--ink);
+    border-top: none;
+    border-radius: 4px 4px 26px 26px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.62) 55%, rgba(255,248,252,0.82) 100%);
+    box-shadow: 0 5px 12px rgba(92,50,66,0.10), inset 4px 0 6px rgba(255,255,255,0.92);
+    position: relative;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .tube::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    height: 6px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: linear-gradient(180deg, #ffffff 0%, #f5eaf0 100%);
+    pointer-events: none;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .tube.selected {
+    transform: translateY(-10px) scale(1.03);
+    background: linear-gradient(180deg, #fffef6 0%, #fff4cc 100%);
+    border-color: #d97592;
+    box-shadow: 0 0 0 3px rgba(247,168,190,0.72), 0 10px 18px rgba(92,50,66,0.16);
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .tube.selected::before {
+    border-color: #d97592;
+    background: #fff7db;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .tube.complete {
+    border-color: #4a9968;
+    background: linear-gradient(180deg, #f3fcf6 0%, #dcf7e6 100%);
+    box-shadow: 0 0 0 2.4px rgba(95,212,141,0.52), 0 6px 14px rgba(61,139,89,0.14);
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .tube.complete::before {
+    border-color: #4a9968;
+    background: #e6faee;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .tube-check {
+    top: -15px;
+    background: #5fd48d;
+    color: #fffdf9;
+    border: 1.8px solid var(--ink);
+    font-size: 10px;
+    padding: 0 6px;
+    z-index: 4;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .ball {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    position: relative;
+    background-image: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.12) 38%, rgba(0,0,0,0.08) 100%);
+    box-shadow: 0 2px 3px rgba(92,50,66,0.16);
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap .ball::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    width: 9px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.82);
+    transform: rotate(-24deg);
+    pointer-events: none;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap.compact {
+    gap: 11px 8px;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap.compact .tube {
+    width: 42px;
+    height: 138px;
+    padding: 3.5px;
+    gap: 3.5px;
+    border-radius: 4px 4px 22px 22px;
+  }
+  .modal-backdrop.game-below-hud .tubes-wrap.compact .ball {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* 3. TRUCO ARGENTINO REAL — FÓSFOROS, MINI-CARTAS SVG EN BAZAS & PANEL CLARO */
+  .truco-scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .truco-score-side {
+    background: rgba(255,255,255,0.94);
+    border: 1.4px solid rgba(92,50,66,0.16);
+    border-radius: 15px;
+    padding: 5px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06), inset 0 1px 0 #ffffff;
+    min-width: 0;
+  }
+  .truco-score-side.is-mano {
+    background: linear-gradient(135deg, #ffffff 0%, #fff7db 100%);
+    border-color: #d9a038;
+    box-shadow: 0 0 0 2px rgba(252,227,161,0.75), 0 3px 8px rgba(92,50,66,0.08);
+  }
+  .truco-score-side .tss-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .truco-score-side .tss-top span {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .truco-score-side .tss-top b {
+    font-family: "Fredoka", sans-serif; font-size: 11px; flex-shrink: 0;
+  }
+  .truco-sticks-svg { display: block; max-width: 100%; }
+  .truco-stake-pill {
+    background: linear-gradient(160deg, #fffdf9 0%, #fde6ef 100%);
+    border: 1.4px solid rgba(92,50,66,0.18);
+    border-radius: 14px;
+    padding: 5px 8px;
+    text-align: center;
+    line-height: 1.15;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06);
+  }
+  .truco-stake-pill small { display: block; font-size: 7.8px; font-weight: 900; color: var(--muted); letter-spacing: 0.4px; }
+  .truco-stake-pill b { font-family: "Fredoka", sans-serif; font-size: 10.6px; color: var(--ink); white-space: nowrap; }
+
+  .truco-arena { height: 152px; margin: 0 0 6px; flex-shrink: 0; }
+  .truco-felt { width: 204px; height: 96px; padding: 4px 6px; }
+  .truco-felt.resolving { box-shadow: 0 0 0 3px #fce38a, inset 0 4px 12px rgba(20,52,30,0.28); }
+  .truco-felt-meta {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 9px; font-weight: 900; color: #fff6df; letter-spacing: 0.2px;
+  }
+  .truco-felt-cards {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .truco-felt-empty {
+    font-size: 9.8px; font-weight: 800; color: rgba(255,253,249,0.88);
+  }
+  .truco-pause-chip {
+    background: #fff4cc; color: var(--ink);
+    border: 1.4px solid var(--ink); border-radius: 999px;
+    padding: 1px 8px; font-size: 9.2px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    animation: moodPulse 0.7s ease-in-out infinite;
+  }
+
+  /* Mini-cartas SVG para paño y bazas */
+  .truco-mini-card {
+    position: relative;
+    width: 34px; height: 46px;
+    border-radius: 8px;
+    border: 1.4px solid rgba(92,50,66,0.32);
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8f0 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    padding: 2px;
+    box-shadow: 0 3px 6px rgba(20,45,28,0.24);
+  }
+  .truco-mini-card.win-glow {
+    border-color: #f5b942;
+    background: linear-gradient(180deg, #fffef6 0%, #fff0b8 100%);
+    box-shadow: 0 0 0 2px #fce38a, 0 4px 10px rgba(20,45,28,0.28);
+    transform: translateY(-2px);
+  }
+  .truco-mini-card .tmc-who {
+    position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,253,249,0.95); color: var(--ink);
+    border: 1px solid rgba(92,50,66,0.22); border-radius: 999px;
+    padding: 0 4px; font-size: 7.2px; font-weight: 900; white-space: nowrap; line-height: 1.25;
+  }
+  .truco-mini-card .tmc-num {
+    font-family: "Fredoka", sans-serif; font-size: 11px; font-weight: 700; line-height: 1;
+  }
+  .truco-mini-card.oro .tmc-num    { color: #b87b14; }
+  .truco-mini-card.copa .tmc-num   { color: #c43c56; }
+  .truco-mini-card.espada .tmc-num { color: #2b6496; }
+  .truco-mini-card.basto .tmc-num  { color: #367848; }
+  .truco-mini-card .tmc-art { width: 19px; height: 19px; display: flex; align-items: center; justify-content: center; }
+  .truco-mini-card .tmc-art svg { width: 100%; height: 100%; display: block; }
+  .truco-mini-slot {
+    width: 34px; height: 46px; border-radius: 8px;
+    border: 1.4px dashed rgba(92,50,66,0.25);
+    background: rgba(255,253,249,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8.8px; font-weight: 900; color: var(--muted);
+  }
+
+  .truco-bazas-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 7px;
+  }
+  .truco-baza-card {
+    background: rgba(255,255,255,0.92);
+    border: 1.4px solid rgba(92,50,66,0.15);
+    border-radius: 14px; padding: 5px 4px 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.05);
+  }
+  .truco-baza-card.win-p   { background: linear-gradient(180deg, #ffffff 0%, #e4f8ea 100%); border-color: rgba(61,139,89,0.34); }
+  .truco-baza-card.win-c   { background: linear-gradient(180deg, #ffffff 0%, #fde8ec 100%); border-color: rgba(196,60,86,0.30); }
+  .truco-baza-card.win-tie { background: linear-gradient(180deg, #ffffff 0%, #fff6d6 100%); border-color: rgba(199,139,28,0.32); }
+  .truco-baza-card.live    { background: linear-gradient(180deg, #fffdf4 0%, #fff2c4 100%); border-color: #d9a038; }
+  .truco-baza-card.empty   { opacity: 0.65; border-style: dashed; }
+  .truco-baza-card .tb-head {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 0 3px; font-size: 9.2px; font-weight: 900; color: var(--ink);
+  }
+  .truco-baza-card .tb-minis { display: flex; gap: 4px; justify-content: center; align-items: center; }
+  .truco-baza-card .tb-empty-txt { font-size: 9.5px; font-weight: 800; color: var(--muted); padding: 14px 0; }
+
+  .truco-guide-banner {
+    background: linear-gradient(135deg, #ffffff 0%, #fff6e5 100%);
+    border: 1.5px solid rgba(92,50,66,0.16);
+    border-radius: 14px; padding: 6px 10px;
+    font-size: 11px; font-weight: 800; color: var(--ink); text-align: center;
+    margin-bottom: 6px; line-height: 1.32;
+    box-shadow: 0 3px 8px rgba(92,50,66,0.06);
+  }
+  .truco-envido-pill {
+    background: linear-gradient(135deg, #eef7ff 0%, #e4f8ea 100%);
+    border: 1.3px solid rgba(74,137,188,0.30);
+    border-radius: 12px; padding: 5px 8px;
+    font-size: 10.3px; font-weight: 900; color: #244b6b;
+    text-align: center; margin-bottom: 5px; line-height: 1.3;
+  }
+  .truco-partner-pill {
+    background: #dff5e6; border: 1.3px solid rgba(61,139,89,0.32);
+    border-radius: 11px; padding: 4px 8px;
+    font-size: 10.2px; font-weight: 900; text-align: center; margin-bottom: 5px;
+  }
+  .truco-hand-dock {
+    background: rgba(255,255,255,0.92);
+    border: 1.4px solid rgba(92,50,66,0.14);
+    border-radius: 18px; padding: 7px 8px 9px;
+    margin-bottom: 6px;
+    box-shadow: 0 4px 12px rgba(92,50,66,0.06), inset 0 1px 0 #ffffff;
+  }
+  .truco-controls-panel {
+    display: flex; flex-direction: column; gap: 5px; margin-top: auto;
+  }
+  .truco-btn-group {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+  }
+  .truco-btn-group.two {
+    grid-template-columns: 1.55fr 1fr;
+  }
+  .truco-ctl {
+    padding: 8px 4px !important; font-size: 10.8px !important; font-weight: 900 !important;
+    font-family: "Fredoka", "Nunito", sans-serif;
+  }
+  .truco-ctl:disabled { opacity: 0.44; cursor: default; }
+  .truco-ctl.sky    { background: linear-gradient(180deg, #eaf6ff 0%, #c6e4f8 100%); }
+  .truco-ctl.lav    { background: linear-gradient(180deg, #f6eefc 0%, #e2c9f2 100%); }
+  .truco-ctl.peach  { background: linear-gradient(180deg, #ffedf2 0%, #f9bed0 100%); }
+  .truco-ctl.butter { background: linear-gradient(180deg, #fff8dc 0%, #fce096 100%); }
+  .truco-ctl.soft   { background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%); }
+  .truco-ctl.flor-full { background: linear-gradient(135deg, #d7f5e2 0%, #fff0b8 100%); width: 100%; }
+
+  .truco-call-box {
+    background: linear-gradient(135deg, #fffdf4 0%, #fff0c4 100%);
+    border: 1.8px solid #d9a038;
+    border-radius: 18px; padding: 9px;
+    text-align: center; margin-top: auto;
+    box-shadow: 0 6px 16px rgba(217,160,56,0.20);
+  }
+  .truco-call-title {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+  }
+  .truco-call-btns {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .truco-call-btns > button { flex: 1; min-width: 92px; }
+  .truco-subraise-row {
+    display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 6px;
+  }
+  .truco-raise-chip {
+    flex: 1 1 auto; min-width: 72px; padding: 6px 6px !important;
+    font-size: 10.5px !important; font-weight: 900 !important;
+  }
+  .truco-raise-chip.sky   { background: #d6eefc; }
+  .truco-raise-chip.lav   { background: #ebd9f7; }
+  .truco-raise-chip.peach { background: #fbd2df; }
+  .truco-raise-chip.flor  { background: linear-gradient(135deg, #cef3dc, #fff0b8); }
+  .truco-envfirst-wrap {
+    margin-top: 7px; padding-top: 7px;
+    border-top: 1.4px dashed rgba(92,50,66,0.22);
+  }
+
 </style>
 </head>
 <body>
@@ -6786,7 +7751,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨🎬🕹️ Mini Para · V.40.42</div>
+    <div class="start-badge">✨🎴🧪 Mini Para · V.40.44</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -20777,7 +21742,7 @@ function renderCookDiffModal() {
     ${c.isElaborate ? `<div style="background:${(state.furniture||[]).some(f=>f.id==='alarm_fire')?'#e4f6ea':'#fff0d6'};border:1.5px solid var(--ink);border-radius:10px;padding:4px 8px;font-size:10.2px;font-weight:900;text-align:center;margin-bottom:5px;">${(state.furniture||[]).some(f=>f.id==='alarm_fire') ? '🧯 Alarma contra Incendios instalada: cocina protegida' : '🔥 Plato elaborado · Si no prestás atención a las diferencias podría prenderse fuego la cocina'}</div>` : ''}
     <p style="font-size:11.5px;text-align:center;font-weight:800;color:var(--muted);margin:3px 0 8px;">${escapeHtml(c.msg)}</p>
     <button class="btn-full soft" style="padding:7px;font-size:11.5px;" data-act="cookDiffGiveUp">🍽️ Servir así como está (sin subir nivel)</button>
-  `);
+  `, null, 'cook');
 }
 
 function tapCookDiff(stageEl, clientX, clientY) {
@@ -22828,10 +23793,10 @@ function resumePausedGame(key) {
   sfx.happy();
   if (key === 'uno' && uno && !uno.over) {
     renderUNO();
-    if (uno.turn === 'cpu' && !uno.pickingWild) unoCpuTurn();
+    if (!uno.isLocal2P && uno.turn === 'cpu' && !uno.pickingWild) unoCpuTurn();
   } else if (key === 'seabattle' && seaBattle && !seaBattle.over) {
     renderSeaBattle();
-    if (seaBattle.phase === 'battle' && seaBattle.turn === 'cpu') scheduleSeaCpu();
+    if (!seaBattle.isLocal2P && seaBattle.phase === 'battle' && seaBattle.turn === 'cpu') scheduleSeaCpu();
   } else if (key === 'golf' && golfState && !golfState.tournamentOver) {
     mountGolfCanvas();
   } else if (key === 'solitaire' && sol && !sol.won) {
@@ -22840,10 +23805,14 @@ function resumePausedGame(key) {
     renderBallSort();
   } else if (key === 'escoba' && escoba && !escoba.over) {
     renderEscoba(true);
-    if (escoba.turn === 'cpu') scheduleEscobaCpu();
+    if (!escoba.isLocal2P && escoba.turn === 'cpu') scheduleEscobaCpu();
   } else if (key === 'truco' && truco && !truco.over) {
-    renderTruco();
-    if (truco.turn !== 'player' && !truco.pendingCall) scheduleTrucoCpu();
+    if (truco.resolvingTrick && typeof trucoCommitTrick === 'function') {
+      trucoCommitTrick();
+    } else {
+      renderTruco();
+      if (!truco.isLocal2P && !truco.handOver && !truco.resolvingTrick && truco.turn !== 'player' && !truco.pendingCall) scheduleTrucoCpu();
+    }
   } else if (key === 'kart' && kart && !kart.over) {
     resumeKartRace();
   } else if (key === 'chess' && typeof chessGame !== 'undefined' && chessGame && !chessGame.over) {
@@ -22877,7 +23846,7 @@ function abandonPausedGame(key, forcedRivalId = null) {
   else if (key === 'solitaire') { if (solAutoTimer) { clearTimeout(solAutoTimer); solAutoTimer = null; } sol = null; startSolitaire(); }
   else if (key === 'ball') { bs = null; startBallSort(); }
   else if (key === 'escoba') { clearTimeout(escobaTimer); escobaTimer = null; escoba = null; startEscoba(rid); }
-  else if (key === 'truco') { clearTimeout(trucoTimer); trucoTimer = null; truco = null; startTruco(rid); }
+  else if (key === 'truco') { clearTimeout(trucoTimer); trucoTimer = null; clearTimeout(trucoTrickTimer); trucoTrickTimer = null; truco = null; startTruco(rid); }
   else if (key === 'kart') { stopKartLoop(); kart = null; openKartHub(rid); }
   else if (key === 'chess') { if (typeof stopChessBotTimer === 'function') stopChessBotTimer(); chessGame = null; openChessHubModal(rid, true); }
   else if (key === 'minesweeper') { const ff = !!(msGame && msGame.fromFurniture); msGame = null; startMinesweeper(ff); }
@@ -23141,11 +24110,13 @@ const GAME_HELP_DB = {
     ]
   },
   truco: {
-    title: '🎴 Cómo jugar Truco Argentino',
+    title: '🎴 Cómo jugar Truco Argentino Real',
     steps: [
-      '<b>Objetivo:</b> llegar a <b>15 puntos</b> ganando manos de 3 bazas (mejor de 3 cartas) y cantos.',
-      '<b>Jerarquía top:</b> <code>1⚔️</code> (Ancho de Espadas) > <code>1🌿</code> (Ancho de Bastos) > <code>7⚔️</code> > <code>7🪙</code> > <code>3</code> > <code>2</code> > <code>1🏆/1🪙</code> > <code>12</code> > <code>11</code> > <code>10</code> > <code>7🏆/7🌿</code> > <code>6..4</code>.',
-      '<b>Cantos:</b> en la 1ª baza podés cantar <b>Envido</b> (2 cartas del mismo palo suman 20 + sus números; figuras valen 0). En cualquier momento cantá <b>Truco / Retruco / Vale 4</b> o <b>Al mazo</b>.'
+      '<b>Objetivo:</b> llegar a <b>15 puntos</b> (3 cajitas de 5 fósforos) ganando manos al mejor de 3 bazas y sumando con cantos.',
+      '<b>Jerarquía completa (de mayor a menor):</b> <code>1 Espada</code> > <code>1 Basto</code> > <code>7 Espada</code> > <code>7 Oro</code> > <code>3</code> > <code>2</code> > <code>1 Copa/Oro</code> > <code>12</code> > <code>11</code> > <code>10</code> > <code>7 Copa/Basto</code> > <code>6</code> > <code>5</code> > <code>4</code>.',
+      '<b>Envido encadenable (1ª baza):</b> 2 cartas del mismo palo suman <code>20 + sus números</code> (10/11/12 valen 0). Podés subir: <b>Envido</b> (2) → <b>Envido-Envido</b> (4) → <b>Real Envido</b> (+3) → <b>Falta Envido</b>. Si te cantan Truco en 1ª, ¡el <b>Envido está primero</b>! En empate gana el <b>Mano</b>.',
+      '<b>Flor (3 del mismo palo):</b> vale <b>3 pts</b> (anula el Envido). Si ambos tienen Flor se puede jugar <b>Contraflor</b> (6 pts; si se achica suma 4).',
+      '<b>Truco / Retruco / Vale 4:</b> solo quien aceptó el último canto («tiene el quiero») puede subir al siguiente nivel. Si te vas <b>Al mazo</b> en 1ª sin Envido ni Truco, el rival suma <b>2 pts</b>.'
     ]
   },
   ball: {
@@ -23222,6 +24193,15 @@ const GAME_HELP_DB = {
       '<b>Licencia:</b> superá las 3 lecciones (Barrio, Avenida al Centro y Examen con Estacionamiento) para obtener la <b>🪪 Licencia de Conducir</b>.'
     ]
   },
+  ludo: {
+    title: '🎲 Cómo jugar Ludo Clásico',
+    steps: [
+      '<b>Salir de casa:</b> sacando <b>6 o 1</b> con el dado. Si sacás tres 6 seguidos, perdés el turno.',
+      '<b>1 ficha por casilla:</b> no se comparten casillas y para entrar a la <b>Meta</b> necesitás número exacto.',
+      '<b>Tiro extra:</b> volvés a tirar si sacás <b>6</b>, si comés una ficha rival o si metés una ficha en la Meta.',
+      '<b>Control total:</b> después de tirar el dado, tocá directamente la ficha resaltada que querés mover.'
+    ]
+  },
   chess: {
     title: '♟️ Cómo jugar Ajedrez de La Plaza',
     steps: [
@@ -23286,23 +24266,33 @@ function openModal(html, gameKey = null, wideKind = null) {
   mb.classList.toggle('bw-hockey-fullscreen', effectiveWide === 'hockey');
   mb.classList.toggle('bw-claw-fullscreen', effectiveWide === 'claw');
   mb.classList.toggle('gofish-fullscreen', effectiveWide === 'gofish');
+  const BELOW_HUD_GAMES = new Set([
+    'uno','truco','desconfio','seabattle','golf','wordle','ball','solitaire',
+    'ludo','chess','minesweeper','cook','barista','memdogs','pigeon','busk','fair','fountain'
+  ]);
   const isEscobaHud = effectiveWide === 'escoba';
+  const isGameBelowHud = BELOW_HUD_GAMES.has(effectiveWide);
   mb.classList.toggle('escoba-below-hud', isEscobaHud);
-  if (isEscobaHud) {
+  mb.classList.toggle('game-below-hud', isGameBelowHud);
+  if (isEscobaHud || isGameBelowHud) {
     const tb = document.querySelector('#app > .topbar');
     const topOff = tb ? Math.ceil(tb.offsetTop + tb.offsetHeight) : 92;
-    mb.style.setProperty('--escoba-top', topOff + 'px');
+    mb.style.setProperty('--game-top', topOff + 'px');
+    if (isEscobaHud) mb.style.setProperty('--escoba-top', topOff + 'px');
+    else mb.style.removeProperty('--escoba-top');
   } else {
+    mb.style.removeProperty('--game-top');
     mb.style.removeProperty('--escoba-top');
   }
   mb.classList.add('open');
 }
 window.addEventListener('resize', () => {
   const mb = document.getElementById('modal-backdrop');
-  if (mb && mb.classList.contains('escoba-below-hud')) {
+  if (mb && (mb.classList.contains('escoba-below-hud') || mb.classList.contains('game-below-hud'))) {
     const tb = document.querySelector('#app > .topbar');
     const topOff = tb ? Math.ceil(tb.offsetTop + tb.offsetHeight) : 92;
-    mb.style.setProperty('--escoba-top', topOff + 'px');
+    mb.style.setProperty('--game-top', topOff + 'px');
+    if (mb.classList.contains('escoba-below-hud')) mb.style.setProperty('--escoba-top', topOff + 'px');
   }
 });
 function closeModal() {
@@ -23314,6 +24304,7 @@ function closeModal() {
   seaCpuTimer = null;
   if (typeof escobaTimer !== 'undefined') { clearTimeout(escobaTimer); escobaTimer = null; }
   if (typeof trucoTimer !== 'undefined') { clearTimeout(trucoTimer); trucoTimer = null; }
+  if (typeof trucoTrickTimer !== 'undefined') { clearTimeout(trucoTrickTimer); trucoTrickTimer = null; }
   clearTimeout(cookDiffTimer);
   cookDiffTimer = null;
   cancelRoomAction();
@@ -23425,7 +24416,8 @@ function closeModal() {
   }
   activeGameModal = null;
   const mbClose = document.getElementById('modal-backdrop');
-  mbClose.classList.remove('open', 'game-modal-open', 'solitaire-modal-open', 'kart-fullscreen-open', 'bw-hockey-fullscreen', 'bw-claw-fullscreen', 'gofish-fullscreen', 'escoba-below-hud');
+  mbClose.classList.remove('open', 'game-modal-open', 'game-below-hud', 'solitaire-modal-open', 'kart-fullscreen-open', 'bw-hockey-fullscreen', 'bw-claw-fullscreen', 'gofish-fullscreen', 'escoba-below-hud');
+  mbClose.style.removeProperty('--game-top');
   mbClose.style.removeProperty('--escoba-top');
   renderDrawers();
   renderGamesView();
@@ -23577,6 +24569,7 @@ function renderUNO() {
   if (!uno) return;
   uno.paused = false;
   const names = { R:'Rosa', B:'Celeste', G:'Salvia', Y:'Manteca', W:'Comodín' };
+  const colDots = { R:'#f48fb1', B:'#88c6eb', G:'#7fc99b', Y:'#f5ce69', W:'#c9a8eb' };
 
   if (uno.isLocal2P && uno.passTo) {
     const nextName = uno.passTo === 'player' ? uno.p1Name : uno.p2Name;
@@ -23598,46 +24591,81 @@ function renderUNO() {
   const curName = isP2Turn ? uno.p2Name : uno.p1Name;
   const otherName = isP2Turn ? uno.p1Name : uno.p2Name;
   const curShout = isP2Turn ? uno.shout2 : uno.shout;
-  const canAct = uno.turn === 'player' || (uno.isLocal2P && uno.turn === 'p2');
+  const canAct = !uno.pickingWild && (uno.turn === 'player' || (uno.isLocal2P && uno.turn === 'p2'));
+
+  // Contar cuántas cartas de cada color tenés en mano para elegir bien el Comodín
+  const colCounts = { R: 0, B: 0, G: 0, Y: 0 };
+  curHand.forEach(c => { if (colCounts[c.c] !== undefined) colCounts[c.c]++; });
+
+  const renderUnoCardVisual = (c, extraCls = '', attrs = '', isPlayable = true) => {
+    const dimStyle = isPlayable ? '' : 'opacity:0.52;';
+    const badge = c.v === '★' ? '🌈' : c.v;
+    return `<div class="uno-card ${c.c} ${extraCls}" style="${dimStyle}" ${attrs}>
+      <small class="uno-corner tl">${badge}</small>
+      <span class="uno-center">${c.v}</span>
+      <small class="uno-corner br">${badge}</small>
+    </div>`;
+  };
 
   const wildPickerHtml = uno.pickingWild ? `
-    <div style="background:var(--soft);border:1.8px solid var(--ink);border-radius:14px;padding:8px;margin:6px 0;">
-      <div style="font-size:11.5px;font-weight:900;text-align:center;margin-bottom:6px;">🌈 ${escapeHtml(curName)}, elegí el nuevo color:</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-        <button class="n-btn" style="background:var(--rose);padding:8px 4px;" data-act="unoPickColor" data-col="R">Rosa</button>
-        <button class="n-btn" style="background:var(--sky);padding:8px 4px;" data-act="unoPickColor" data-col="B">Celeste</button>
-        <button class="n-btn" style="background:var(--sage);padding:8px 4px;" data-act="unoPickColor" data-col="G">Salvia</button>
-        <button class="n-btn" style="background:var(--butter);padding:8px 4px;" data-act="unoPickColor" data-col="Y">Manteca</button>
+    <div class="uno-wild-box">
+      <div class="uno-wild-title">🌈 ${escapeHtml(curName)}, elegí el nuevo color <small>(mirá tus cartas abajo)</small></div>
+      <div class="uno-wild-grid">
+        <button type="button" class="uno-wild-btn col-R ${colCounts.R > 0 ? 'has-cards' : ''}" data-act="unoPickColor" data-col="R">
+          <span>Rosa</span><small>${colCounts.R} ${colCounts.R === 1 ? 'carta' : 'cartas'}</small>
+        </button>
+        <button type="button" class="uno-wild-btn col-B ${colCounts.B > 0 ? 'has-cards' : ''}" data-act="unoPickColor" data-col="B">
+          <span>Celeste</span><small>${colCounts.B} ${colCounts.B === 1 ? 'carta' : 'cartas'}</small>
+        </button>
+        <button type="button" class="uno-wild-btn col-G ${colCounts.G > 0 ? 'has-cards' : ''}" data-act="unoPickColor" data-col="G">
+          <span>Salvia</span><small>${colCounts.G} ${colCounts.G === 1 ? 'carta' : 'cartas'}</small>
+        </button>
+        <button type="button" class="uno-wild-btn col-Y ${colCounts.Y > 0 ? 'has-cards' : ''}" data-act="unoPickColor" data-col="Y">
+          <span>Manteca</span><small>${colCounts.Y} ${colCounts.Y === 1 ? 'carta' : 'cartas'}</small>
+        </button>
       </div>
     </div>` : '';
+
+  const controlsHtml = !uno.pickingWild ? `
+    <div class="uno-controls-row">
+      <button type="button" class="n-btn uno-act-pill" data-act="unoDraw" ${!canAct ? 'disabled style="opacity:0.52;"' : ''}>🎴 Robar y pasar</button>
+      <button type="button" class="n-btn uno-act-pill ${curHand.length <= 2 ? 'uno-shout-ready' : ''}" data-act="unoShout" ${curHand.length > 2 ? 'disabled style="opacity:0.52;"' : ''}>📢 ¡UNO!${curShout ? ' ✓' : ''}</button>
+    </div>` : '';
+
+  const handHtml = curHand.map((c, i) => {
+    if (uno.pickingWild) {
+      return renderUnoCardVisual(c, 'preview-only', '', true);
+    }
+    const playable = canAct && canUno(c, uno.top);
+    return renderUnoCardVisual(c, playable ? 'playable' : 'unplayable', `data-act="unoPlay" data-idx="${i}"`, playable);
+  }).join('');
 
   openModal(`
     <h2>🃏 UNO ${uno.isLocal2P ? `(${escapeHtml(uno.p1Name)} vs ${escapeHtml(uno.p2Name)})` : `vs ${escapeHtml(uno.rival.name)}`} ${gameHdrBtns('uno')}</h2>
     ${uno.isLocal2P
-      ? `<div style="background:var(--butter);border:1.6px solid var(--ink);border-radius:11px;padding:5px 8px;font-size:11.5px;font-weight:900;text-align:center;margin-bottom:6px;">👤 Turno actual: ${escapeHtml(curName)}</div>`
+      ? `<div class="uno-turn-banner">👤 Turno actual: ${escapeHtml(curName)}</div>`
       : renderRivalBubbleHtml(uno.rival, uno.quip)
     }
-    <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-bottom:6px;">
-      <span>${escapeHtml(otherName)}: ${otherHand.length} cartas</span>
-      <span>Color: ${names[uno.top.c] || 'Comodín'}</span>
+    <div class="uno-scorebar">
+      <span class="uno-score-chip">🃏 ${escapeHtml(otherName)}: <b>${otherHand.length}</b></span>
+      <span class="uno-score-chip"><span class="uno-col-dot" style="background:${colDots[uno.top.c] || colDots.W};"></span>Color: <b>${names[uno.top.c] || 'Comodín'}</b></span>
+      <span class="uno-score-chip">✋ Vos: <b>${curHand.length}</b></span>
     </div>
-    <div style="text-align:center;margin:8px 0;">
-      <div class="uno-card ${uno.top.c}" style="margin:0 auto;"><span>${uno.top.v}</span></div>
-      <div style="font-size:12px;font-weight:800;margin-top:6px;">${escapeHtml(uno.msg)}</div>
+    <div class="uno-stage">
+      ${renderUnoCardVisual(uno.top, 'uno-top-card', '', true)}
+      <div class="uno-msg-pill">${escapeHtml(uno.msg)}</div>
     </div>
     ${curHand.length <= 2 && !curShout ? `
-    <div style="background:#fce4e6;border:1.8px solid #9e3744;border-radius:12px;padding:6px 8px;margin:5px 0;font-size:11px;font-weight:900;color:#7a2631;text-align:center;">
-      ⚠️ ¡No te olvides de tocar <b>📢 ¡UNO!</b>! Si tirás tu última carta sin decirlo, se te suman <b>+2 cartas</b>.
+    <div class="uno-warn-pill">
+      ⚠️ ¡No te olvides de tocar <b>📢 ¡UNO!</b>! Si tirás tu última carta sin decirlo, sumás <b>+2 cartas</b>.
     </div>` : ''}
-    ${wildPickerHtml || `
-    <div style="display:flex;gap:6px;justify-content:center;margin:6px 0;">
-      <button class="n-btn" data-act="unoDraw" ${!canAct?'disabled style="opacity:0.55;"':''}>🎴 Robar y pasar</button>
-      <button class="n-btn" style="background:${curHand.length<=2?'var(--butter)':'#e3ddd6'};" data-act="unoShout" ${curHand.length>2?'disabled style="opacity:0.55;"':''}>📢 ¡UNO!${curShout?' ✓':''}</button>
+    ${wildPickerHtml}
+    ${controlsHtml}
+    <div class="uno-hand-dock ${uno.pickingWild ? 'is-preview' : ''}">
+      <div class="uno-hand-lbl">${uno.pickingWild ? '👀 Tus cartas actuales (referencia para elegir color):' : `✋ Mano de ${escapeHtml(curName)} (${curHand.length}):`}</div>
+      <div class="uno-hand">${handHtml}</div>
     </div>
-    <div class="uno-hand">
-      ${curHand.map((c,i)=>`<div class="uno-card ${c.c}" style="opacity:${canAct && canUno(c,uno.top)?1:0.5}" data-act="unoPlay" data-idx="${i}"><span>${c.v}</span></div>`).join('')}
-    </div>`}
-  `, uno.over ? null : 'uno');
+  `, uno.over ? null : 'uno', 'uno');
 }
 function unoCpuTurn() {
   if (!uno || uno.isLocal2P) return;
@@ -23853,6 +24881,7 @@ function startSeaBattle(forcedRivalId = null) {
   seaCpuTimer = null;
   if (typeof escobaTimer !== 'undefined') { clearTimeout(escobaTimer); escobaTimer = null; }
   if (typeof trucoTimer !== 'undefined') { clearTimeout(trucoTimer); trucoTimer = null; }
+  if (typeof trucoTrickTimer !== 'undefined') { clearTimeout(trucoTrickTimer); trucoTrickTimer = null; }
   wordleOpen = false;
   const isLocal = !forcedRivalId && typeof isLocalTwoPlayerActive === 'function' && isLocalTwoPlayerActive();
   const r = isLocal ? getLocalP2Rival() : getRival(forcedRivalId);
@@ -24090,7 +25119,7 @@ function renderSeaBattle() {
       </div>
     </div>
     <p style="font-size:11.5px;text-align:center;font-weight:800;margin:6px 0 4px;">${escapeHtml(sb.msg)}</p>
-  `, sb.over ? null : 'seabattle');
+  `, sb.over ? null : 'seabattle', 'seabattle');
 }
 
 function checkSunkFleet(ships, shots) {
@@ -24251,6 +25280,7 @@ function finishSeaBattle(playerWon) {
   seaCpuTimer = null;
   if (typeof escobaTimer !== 'undefined') { clearTimeout(escobaTimer); escobaTimer = null; }
   if (typeof trucoTimer !== 'undefined') { clearTimeout(trucoTimer); trucoTimer = null; }
+  if (typeof trucoTrickTimer !== 'undefined') { clearTimeout(trucoTrickTimer); trucoTrickTimer = null; }
   if (!seaBattle) return;
   seaBattle.over = true;
   seaBattle.paused = false;
@@ -24482,7 +25512,7 @@ function renderWordle() {
     <div class="wordle-grid">${rowsHtml}</div>
     ${toolsBar}
     ${wordle.over ? endBtns : `<div class="wordle-kb">${kbHtml}</div>`}
-  `);
+  `, null, 'wordle');
 }
 
 function wordleTypeLetter(ch) {
@@ -24592,10 +25622,12 @@ function createSpanishDeck() {
 }
 
 function renderSpCardHtml(c, opts = {}) {
-  const cls = `sp-card ${c.suit} ${opts.sel ? 'sel' : ''}`;
+  const cls = `sp-card ${c.suit} ${opts.sel ? 'sel' : ''} ${opts.extraCls || ''}`;
   const attrs = opts.attrs || '';
-  const sub = opts.show15 ? `v:${c.val15}` : c.suit.slice(0,3).toUpperCase();
-  return `<button class="${cls}" ${attrs}><span class="sp-top">${c.n}</span><span class="sp-mid">${c.sym}</span><span class="sp-bot">${sub}</span></button>`;
+  const suitArt = (typeof ESCOBA_SUIT_SVGS !== 'undefined' && ESCOBA_SUIT_SVGS[c.suit]) ? ESCOBA_SUIT_SVGS[c.suit] : (c.sym || c.ico || '');
+  const suitName = c.suit === 'oro' ? 'ORO' : (c.suit === 'copa' ? 'COPA' : (c.suit === 'espada' ? 'ESP' : 'BAS'));
+  const sub = opts.show15 ? `v:${c.val15}` : (opts.botLabel || suitName);
+  return `<button type="button" class="${cls}" ${attrs}><span class="sp-top">${c.n}</span><span class="sp-mid sp-svg-art">${suitArt}</span><span class="sp-bot">${sub}</span></button>`;
 }
 
 /* --- ESCOBA DEL 15 --- */
@@ -25054,6 +26086,7 @@ function renderEscoba(forceRemount = false) {
 /* --- TRUCO ARGENTINO 2.0 (1v1 + TORNEO 2v2 DE A 4 + FLOR/REAL/FALTA ENVIDO + RANKING & TÍTULOS) --- */
 let truco = null;
 let trucoTimer = null;
+let trucoTrickTimer = null;
 let trucoTourney = null;
 
 const TRUCO_TITLES = [
@@ -25096,50 +26129,104 @@ function checkTrucoRankOneReward() {
   }
 }
 
+function renderTrucoMatchsticksSVG(pts) {
+  const n = clamp(Number(pts) || 0, 0, 15);
+  const drawBox = (count, ox) => {
+    const segs = [];
+    // 1: left, 2: top, 3: right, 4: bottom, 5: diagonal
+    const stick = (x1, y1, x2, y2) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d9a15b" stroke-width="2.6" stroke-linecap="round"/>` +
+      `<circle cx="${x2}" cy="${y2}" r="1.9" fill="#d94b5a"/>`;
+    if (count >= 1) segs.push(stick(ox + 3, 19, ox + 3, 5));
+    if (count >= 2) segs.push(stick(ox + 3, 4, ox + 17, 4));
+    if (count >= 3) segs.push(stick(ox + 17, 4, ox + 17, 18));
+    if (count >= 4) segs.push(stick(ox + 17, 19, ox + 3, 19));
+    if (count >= 5) segs.push(stick(ox + 4, 18, ox + 16, 5));
+    return `<rect x="${ox + 1}" y="2" width="18" height="19" rx="3" fill="rgba(92,50,66,0.06)" stroke="rgba(92,50,66,0.14)" stroke-width="1"/>${segs.join('')}`;
+  };
+  const b1 = Math.min(5, n);
+  const b2 = Math.min(5, Math.max(0, n - 5));
+  const b3 = Math.min(5, Math.max(0, n - 10));
+  return `<svg class="truco-sticks-svg" viewBox="0 0 68 23" width="68" height="23" aria-label="${n} puntos">
+    ${drawBox(b1, 1)}${drawBox(b2, 24)}${drawBox(b3, 47)}
+  </svg>`;
+}
+
+function renderTrucoMiniCardHtml(c, opts = {}) {
+  if (!c) return `<div class="truco-mini-slot">${opts.placeholder || '·'}</div>`;
+  const suitArt = (typeof ESCOBA_SUIT_SVGS !== 'undefined' && ESCOBA_SUIT_SVGS[c.suit]) ? ESCOBA_SUIT_SVGS[c.suit] : (c.sym || '');
+  const winCls = opts.winner ? ' win-glow' : (opts.dim ? ' dim-card' : '');
+  const whoTag = opts.who ? `<span class="tmc-who">${escapeHtml(opts.who)}</span>` : '';
+  return `<div class="truco-mini-card ${c.suit}${winCls}" title="${c.n} de ${c.suit}">
+    ${whoTag}
+    <span class="tmc-num">${c.n}</span>
+    <span class="tmc-art">${suitArt}</span>
+  </div>`;
+}
+
 function renderTrucoTableVisual() {
   if (!truco) return '';
   const is2v2 = truco.mode === '2v2';
   const lastT = truco.table[truco.table.length - 1];
+  const hasActiveCards = !!(truco.curP || truco.curC || truco.curPt || truco.curC2);
   const showP = truco.curP || (truco.handOver && lastT ? lastT.p : null);
   const showC = truco.curC || (truco.handOver && lastT ? lastT.c : null);
   const showPt = truco.curPt || (truco.handOver && lastT ? lastT.pt : null);
   const showC2 = truco.curC2 || (truco.handOver && lastT ? lastT.c2 : null);
 
-  const feltCards = [];
-  if (showP)  feltCards.push(`Vos:${showP.n}${showP.sym}`);
-  if (showPt) feltCards.push(`Compa:${showPt.n}${showPt.sym}`);
-  if (showC)  feltCards.push(`R1:${showC.n}${showC.sym}`);
-  if (showC2) feltCards.push(`R2:${showC2.n}${showC2.sym}`);
+  let pWin = false, cWin = false;
+  if ((truco.resolvingTrick || truco.handOver) && showP && showC) {
+    const teamP = Math.max(trucoPower(showP), showPt ? trucoPower(showPt) : -1);
+    const teamC = Math.max(trucoPower(showC), showC2 ? trucoPower(showC2) : -1);
+    if (teamP > teamC) pWin = true;
+    else if (teamC > teamP) cWin = true;
+  }
+
+  const pLbl = truco.isLocal2P ? truco.p1Name.slice(0, 6) : 'Vos';
+  const cLbl = truco.isLocal2P ? truco.p2Name.slice(0, 6) : (is2v2 ? 'R1' : truco.rival.name.slice(0, 6));
+  const feltCardsHtml = [];
+  if (showP)  feltCardsHtml.push(renderTrucoMiniCardHtml(showP,  { who: pLbl, winner: pWin && (!showPt || trucoPower(showP) >= trucoPower(showPt)) }));
+  if (showPt) feltCardsHtml.push(renderTrucoMiniCardHtml(showPt, { who: truco.partner?.name?.slice(0, 6) || 'Compa', winner: pWin && trucoPower(showPt) > trucoPower(showP) }));
+  if (showC)  feltCardsHtml.push(renderTrucoMiniCardHtml(showC,  { who: cLbl, winner: cWin && (!showC2 || trucoPower(showC) >= trucoPower(showC2)) }));
+  if (showC2) feltCardsHtml.push(renderTrucoMiniCardHtml(showC2, { who: truco.rival2?.name?.slice(0, 6) || 'R2', winner: cWin && trucoPower(showC2) > trucoPower(showC) }));
 
   const topSeat = is2v2
-    ? `<div class="truco-seat top">${renderParaSVG(truco.partner, 34, 'neutral')}<span class="truco-seat-tag" style="background:#dff3e4;">🤝 ${escapeHtml(truco.partner.name)}</span></div>`
-    : `<div class="truco-seat top">${renderParaSVG(truco.rival, 34, 'neutral')}<span class="truco-seat-tag">${escapeHtml(truco.rival.name)}</span></div>`;
+    ? `<div class="truco-seat top">${renderParaPortraitSVG(truco.partner, 32, 'neutral')}<span class="truco-seat-tag" style="background:#dff3e4;">🤝 ${escapeHtml(truco.partner.name)}</span></div>`
+    : `<div class="truco-seat top">${renderParaPortraitSVG(truco.rival, 32, 'neutral')}<span class="truco-seat-tag">${escapeHtml(truco.rival.name)}</span></div>`;
 
   const sideSeats = is2v2 ? `
-    <div class="truco-seat left">${renderParaSVG(truco.rival, 32, 'neutral')}<span class="truco-seat-tag">${escapeHtml(truco.rival.name)}</span></div>
-    <div class="truco-seat right">${renderParaSVG(truco.rival2, 32, 'neutral')}<span class="truco-seat-tag">${escapeHtml(truco.rival2.name)}</span></div>
+    <div class="truco-seat left">${renderParaPortraitSVG(truco.rival, 30, 'neutral')}<span class="truco-seat-tag">${escapeHtml(truco.rival.name)}</span></div>
+    <div class="truco-seat right">${renderParaPortraitSVG(truco.rival2, 30, 'neutral')}<span class="truco-seat-tag">${escapeHtml(truco.rival2.name)}</span></div>
   ` : '';
+
+  const manoName = truco.mano === 'player'
+    ? (truco.isLocal2P ? truco.p1Name : 'Vos')
+    : (truco.isLocal2P ? truco.p2Name : truco.rival.name);
+  const bazaNum = Math.min(3, truco.table.length + (truco.handOver ? 0 : 1));
+  const stakeNames = { 1: 'Mano simple (1 pt)', 2: 'TRUCO (2 pts)', 3: 'RETRUCO (3 pts)', 4: 'VALE 4 (4 pts)' };
 
   return `<div class="truco-arena">
     ${topSeat}
     ${sideSeats}
-    <div class="truco-felt">
-      <div style="font-size:9px;font-weight:900;color:#fff6df;letter-spacing:0.3px;">
-        ${truco.mano === 'player' ? '✋ Sos Mano' : '✋ Rival Mano'} · 🧉 Mesa de Truco
+    <div class="truco-felt ${truco.resolvingTrick ? 'resolving' : ''}">
+      <div class="truco-felt-meta">
+        <span>✋ Mano: ${escapeHtml(manoName)}</span>
+        <span>·</span>
+        <span>${truco.handOver ? 'Fin mano' : `Baza ${bazaNum}/3`}</span>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:158px;">
-        ${feltCards.length
-          ? feltCards.map(c => `<span style="background:#fffdf9;border:1.4px solid var(--ink);border-radius:6px;padding:1px 5px;font-size:9.5px;font-weight:900;color:var(--ink);">${c}</span>`).join('')
-          : '<span style="font-size:9.5px;color:rgba(255,253,249,0.85);font-weight:800;">🃏 Cartas en mesa</span>'}
+      <div class="truco-felt-cards">
+        ${feltCardsHtml.length
+          ? feltCardsHtml.join('')
+          : `<span class="truco-felt-empty">🧉 ${stakeNames[truco.trucoLevel] || 'Mesa de Truco'}</span>`}
       </div>
+      ${truco.resolvingTrick && truco.trickPauseMsg ? `<div class="truco-pause-chip">${escapeHtml(truco.trickPauseMsg)}</div>` : ''}
     </div>
     <div class="truco-seat bottom">
-      <span class="truco-seat-tag" style="background:var(--butter);">⭐ ${escapeHtml(state.para.name)}</span>
-      ${renderParaPortraitSVG(state.para, 34, 'neutral')}
+      <span class="truco-seat-tag" style="background:var(--butter);">⭐ ${escapeHtml(truco.isLocal2P ? truco.p1Name : state.para.name)}</span>
+      ${renderParaPortraitSVG(state.para, 32, 'neutral')}
     </div>
   </div>`;
 }
-
 function getTrucoTitle(wins) {
   let cur = TRUCO_TITLES[0];
   for (const t of TRUCO_TITLES) { if (wins >= t.min) cur = t; }
@@ -25247,6 +26334,7 @@ function calcFlor(hand) {
 
 function startTruco(forcedRivalId = null) {
   clearTimeout(trucoTimer); trucoTimer = null;
+  clearTimeout(trucoTrickTimer); trucoTrickTimer = null;
   wordleOpen = false;
   const r = getRival(forcedRivalId);
   trucoTourney = null;
@@ -25264,6 +26352,7 @@ function startTruco(forcedRivalId = null) {
 
 function startTrucoTourney(partnerId) {
   clearTimeout(trucoTimer); trucoTimer = null;
+  clearTimeout(trucoTrickTimer); trucoTrickTimer = null;
   wordleOpen = false;
   const partner = NEIGHBORS[partnerId] || NEIGHBORS.ricky;
   const others = Object.values(NEIGHBORS).filter(n => n.id !== partner.id).sort(() => Math.random() - 0.5);
@@ -25297,8 +26386,81 @@ function startTrucoTourneyRound() {
   trucoDealHand();
 }
 
+function trucoCalcEnvidoStakes(chain) {
+  const arr = Array.isArray(chain) && chain.length ? chain : ['envido'];
+  const last = arr[arr.length - 1];
+  const prev = arr.slice(0, -1);
+  const sumArr = a => a.reduce((acc, k) => acc + (k === 'real' ? 3 : (k === 'envido' ? 2 : 0)), 0);
+  const pPts = truco ? truco.pPts : 0;
+  const cPts = truco ? truco.cPts : 0;
+  const faltaVal = Math.max(1, 15 - Math.max(pPts, cPts));
+
+  if (last === 'falta') {
+    const prevWin = sumArr(prev);
+    const label = prevWin > 0 ? `${trucoFormatEnvidoChain(prev)} + FALTA ENVIDO` : 'FALTA ENVIDO';
+    return { label, winPts: faltaVal, rejectPts: prevWin > 0 ? prevWin : 1, allowedRaises: [] };
+  }
+  const winPts = sumArr(arr);
+  const prevWin = sumArr(prev);
+  const rejectPts = prevWin > 0 ? prevWin : 1;
+  let allowedRaises = [];
+  if (arr.length === 1 && last === 'envido') allowedRaises = ['envido', 'real', 'falta'];
+  else if (arr.length === 2 && arr[0] === 'envido' && arr[1] === 'envido') allowedRaises = ['real', 'falta'];
+  else if (last === 'real') allowedRaises = ['falta'];
+  return { label: trucoFormatEnvidoChain(arr), winPts, rejectPts, allowedRaises };
+}
+
+function trucoFormatEnvidoChain(arr) {
+  if (!arr || !arr.length) return 'ENVIDO';
+  if (arr.length === 1) return arr[0] === 'real' ? 'REAL ENVIDO' : (arr[0] === 'falta' ? 'FALTA ENVIDO' : 'ENVIDO');
+  if (arr.length === 2 && arr[0] === 'envido' && arr[1] === 'envido') return 'ENVIDO-ENVIDO';
+  if (arr.length === 2 && arr[0] === 'envido' && arr[1] === 'real') return 'ENVIDO + REAL ENVIDO';
+  if (arr.length === 3 && arr[0] === 'envido' && arr[1] === 'envido' && arr[2] === 'real') return 'ENVIDO-ENVIDO + REAL';
+  return arr.map(k => k === 'real' ? 'REAL' : (k === 'falta' ? 'FALTA' : 'ENVIDO')).join(' + ');
+}
+
+function trucoTeamEnvido(who) {
+  if (!truco) return 0;
+  if (who === 'player') {
+    const mine = calcEnvido(truco.pOrig);
+    return truco.mode === '2v2' ? Math.max(mine, calcEnvido(truco.ptOrig)) : mine;
+  }
+  const cpu1 = calcEnvido(truco.cOrig);
+  return truco.mode === '2v2' ? Math.max(cpu1, calcEnvido(truco.c2Orig)) : cpu1;
+}
+
+function trucoTeamFlor(who) {
+  if (!truco) return { has: false, pts: 0, holderName: '' };
+  if (who === 'player') {
+    const pHas = hasFlor(truco.pOrig);
+    const ptHas = truco.mode === '2v2' && hasFlor(truco.ptOrig);
+    const pF = pHas ? calcFlor(truco.pOrig) : 0;
+    const ptF = ptHas ? calcFlor(truco.ptOrig) : 0;
+    if (!pHas && !ptHas) return { has: false, pts: 0, holderName: '' };
+    return ptF > pF
+      ? { has: true, pts: ptF, holderName: truco.partner?.name || 'Compa' }
+      : { has: true, pts: pF, holderName: truco.isLocal2P ? truco.p1Name : (state.para?.name || 'Vos') };
+  }
+  const cHas = hasFlor(truco.cOrig);
+  const c2Has = truco.mode === '2v2' && hasFlor(truco.c2Orig);
+  const cF = cHas ? calcFlor(truco.cOrig) : 0;
+  const c2F = c2Has ? calcFlor(truco.c2Orig) : 0;
+  if (!cHas && !c2Has) return { has: false, pts: 0, holderName: '' };
+  return c2F > cF
+    ? { has: true, pts: c2F, holderName: truco.rival2?.name || 'Rival 2' }
+    : { has: true, pts: cF, holderName: truco.isLocal2P ? truco.p2Name : (truco.rival?.name || 'Rival') };
+}
+
+function trucoCanTeamRaiseTruco(teamKey) {
+  if (!truco || truco.trucoLevel >= 4) return false;
+  if (truco.trucoLevel === 1) return true;
+  return truco.trucoQuieroHolder === teamKey;
+}
+
 function trucoDealHand() {
   if (!truco) return;
+  clearTimeout(trucoTimer); trucoTimer = null;
+  clearTimeout(trucoTrickTimer); trucoTrickTimer = null;
   const deck = createSpanishDeck();
   const pHand = deck.splice(0, 3);
   const cHand = deck.splice(0, 3);
@@ -25319,31 +26481,37 @@ function trucoDealHand() {
   truco.curC = null;
   truco.curPt = null;
   truco.curC2 = null;
-  truco.playedInTrick = 0;
+  truco.resolvingTrick = false;
+  truco.trickPauseMsg = '';
   truco.turn = truco.mano === 'player' ? 'player' : (truco.mode === '2v2' ? 'r1' : 'cpu');
   truco.trucoLevel = 1;
+  truco.trucoQuieroHolder = null;
   truco.trucoOwner = null;
   truco.envidoDone = false;
   truco.florDone = false;
+  truco.envidoSummary = '';
+  truco.deferredTrucoCall = null;
   truco.pendingCall = null;
   truco.handOver = false;
   const ptEnv = truco.mode === '2v2' ? calcEnvido(truco.ptOrig) : 0;
   const ptBest = truco.mode === '2v2' ? Math.max(...truco.ptOrig.map(trucoPower)) : 0;
+  const ptFlor = truco.mode === '2v2' && hasFlor(truco.ptOrig);
   truco.partnerHint = truco.mode === '2v2'
-    ? (ptEnv >= 27 ? `💬 ${truco.partner.name} te hace seña: "¡Tengo ${ptEnv} de envido, cantá!"`
+    ? (ptFlor ? `💬 ${truco.partner.name} te sonríe: "¡Tengo FLOR (${calcFlor(truco.ptOrig)})!"`
+      : (ptEnv >= 27 ? `💬 ${truco.partner.name} te hace seña: "¡Tengo ${ptEnv} de envido, cantá!"`
       : (ptBest >= 12 ? `💬 ${truco.partner.name} te guiña un ojo: "¡Tengo una brava para el Truco!"`
-      : `💬 ${truco.partner.name}: "Tengo ${ptEnv} de envido, ¡vamos equipo!"`))
+      : `💬 ${truco.partner.name}: "Tengo ${ptEnv} de envido, ¡vamos equipo!"`)))
     : '';
   if (truco.isLocal2P) {
     truco.turn = truco.mano === 'player' ? 'player' : 'p2';
     truco.passTo = truco.turn;
-    truco.msg = `¡Es mano ${truco.turn === 'player' ? truco.p1Name : truco.p2Name}! Tirás primero o cantá Envido/Truco.`;
+    truco.msg = `✋ Es mano ${truco.turn === 'player' ? truco.p1Name : truco.p2Name}. Tirá tu 1ª carta o cantá Envido/Truco.`;
     renderTruco();
     return;
   }
   truco.msg = truco.turn === 'player'
-    ? '¡Sos mano! Tirás primero o cantá Envido/Truco.'
-    : `${truco.rival.name} es mano y empieza tirando...`;
+    ? `✋ ¡Sos mano! Tirá tu 1ª carta o cantá Envido (${calcEnvido(truco.pOrig)}) / Truco.`
+    : `✋ ${truco.rival.name} es mano y empieza tirando...`;
   renderTruco();
   if (truco.turn !== 'player') scheduleTrucoCpu();
 }
@@ -25355,6 +26523,9 @@ function trucoAddPoints(who, pts, reason) {
   if (truco.pPts >= 15 || truco.cPts >= 15) {
     truco.over = true;
     truco.passTo = null;
+    truco.pendingCall = null;
+    truco.deferredTrucoCall = null;
+    truco.resolvingTrick = false;
     activeGameModal = null;
     if (truco.isLocal2P) {
       const rw = addGameCoins(45);
@@ -25437,6 +26608,36 @@ function trucoTrickComplete() {
 }
 
 function trucoResolveTrick() {
+  if (!truco || !trucoTrickComplete()) return;
+  const pPow = trucoPower(truco.curP);
+  const cPow = trucoPower(truco.curC);
+  const ptPow = truco.curPt ? trucoPower(truco.curPt) : -1;
+  const c2Pow = truco.curC2 ? trucoPower(truco.curC2) : -1;
+  const teamP = Math.max(pPow, ptPow);
+  const teamC = Math.max(cPow, c2Pow);
+  const w = teamP > teamC ? 'player' : (teamC > teamP ? 'cpu' : 'tie');
+  const bazaNum = truco.table.length + 1;
+  const p1Lbl = truco.isLocal2P ? truco.p1Name : 'Vos';
+  const p2Lbl = truco.isLocal2P ? truco.p2Name : truco.rival.name;
+
+  truco.resolvingTrick = true;
+  truco.trickPauseMsg = w === 'player'
+    ? `✅ ¡${p1Lbl} ganó la ${bazaNum}ª baza!`
+    : (w === 'cpu' ? `❌ ${p2Lbl} ganó la ${bazaNum}ª baza` : `🤝 ¡Parda en la ${bazaNum}ª baza!`);
+  truco.msg = truco.trickPauseMsg;
+  renderTruco();
+
+  clearTimeout(trucoTrickTimer);
+  trucoTrickTimer = setTimeout(() => trucoCommitTrick(), 850);
+}
+
+function trucoCommitTrick() {
+  clearTimeout(trucoTrickTimer);
+  trucoTrickTimer = null;
+  if (!truco || !trucoTrickComplete()) {
+    if (truco) truco.resolvingTrick = false;
+    return;
+  }
   const pPow = trucoPower(truco.curP);
   const cPow = trucoPower(truco.curC);
   const ptPow = truco.curPt ? trucoPower(truco.curPt) : -1;
@@ -25450,6 +26651,11 @@ function trucoResolveTrick() {
 
   truco.table.push({ p: truco.curP, c: truco.curC, pt: truco.curPt, c2: truco.curC2, winner: w });
   truco.curP = null; truco.curC = null; truco.curPt = null; truco.curC2 = null;
+  truco.resolvingTrick = false;
+  truco.trickPauseMsg = '';
+  // Después de completar la 1ª baza, ya no se puede cantar Envido ni Flor
+  truco.envidoDone = true;
+  truco.florDone = true;
 
   const pW = truco.table.filter(x => x.winner === 'player').length;
   const cW = truco.table.filter(x => x.winner === 'cpu').length;
@@ -25470,11 +26676,14 @@ function trucoResolveTrick() {
   if (handWinner) {
     truco.handOver = true;
     const pts = truco.trucoLevel;
-    truco.quip = getRivalQuip(truco.rival, handWinner === 'player' ? 'bad' : 'good');
+    const p1Lbl = truco.isLocal2P ? truco.p1Name : (truco.mode === '2v2' ? 'Tu equipo' : 'Vos');
+    const p2Lbl = truco.isLocal2P ? truco.p2Name : truco.rival.name;
+    if (!truco.isLocal2P) truco.quip = getRivalQuip(truco.rival, handWinner === 'player' ? 'bad' : 'good');
     trucoAddPoints(handWinner, pts, handWinner === 'player'
-      ? `✅ ¡Ganaron la mano! (+${pts} pt${pts>1?'s':''})`
-      : `😅 Rival ganó la mano (+${pts} pt${pts>1?'s':''})`);
+      ? `✅ ¡${p1Lbl} ganó la mano! (+${pts} pt${pts > 1 ? 's' : ''})`
+      : `😅 ${p2Lbl} ganó la mano (+${pts} pt${pts > 1 ? 's' : ''})`);
     if (!truco.over) truco.mano = truco.mano === 'player' ? 'cpu' : 'player';
+    if (handWinner === 'player') sfx.happy(); else sfx.click();
     renderTruco();
     return;
   }
@@ -25484,22 +26693,22 @@ function trucoResolveTrick() {
     truco.turn = next2p;
     truco.passTo = next2p;
     truco.msg = w === 'player'
-      ? `✅ ¡${truco.p1Name} ganó la baza!`
-      : (w === 'cpu' ? `✅ ¡${truco.p2Name} ganó la baza!` : '🤝 ¡Parda! Sigue el mano.');
+      ? `✅ ¡${truco.p1Name} ganó la baza! Ahora tira primero.`
+      : (w === 'cpu' ? `✅ ¡${truco.p2Name} ganó la baza! Ahora tira primero.` : '🤝 ¡Parda! Empieza quien es mano.');
     renderTruco();
     return;
   }
   truco.turn = nextStarter;
   truco.quip = getRivalQuip(truco.rival, w === 'player' ? 'bad' : (w === 'cpu' ? 'good' : 'start'));
   truco.msg = w === 'player'
-    ? (nextStarter === 'partner' ? `✅ ¡${truco.partner.name} ganó la baza! Arranca él/ella...` : '✅ ¡Ganaron la baza! Tirás vos.')
-    : (w === 'cpu' ? `😅 Rival ganó la baza...` : '🤝 ¡Parda! Sigue el mano.');
+    ? (nextStarter === 'partner' ? `✅ ¡${truco.partner.name} ganó la baza! Arranca él/ella...` : '✅ ¡Ganaste la baza! Tirá tu próxima carta o cantá Truco.')
+    : (w === 'cpu' ? `😅 ${truco.rival.name} ganó la baza y sale tirando...` : '🤝 ¡Parda! Sale quien es mano.');
   renderTruco();
   if (truco.turn !== 'player') scheduleTrucoCpu();
 }
 
 function trucoPlayCard(idx) {
-  if (!truco || truco.over || truco.handOver || truco.pendingCall || truco.passTo) return;
+  if (!truco || truco.over || truco.handOver || truco.pendingCall || truco.passTo || truco.resolvingTrick) return;
   const isP2 = truco.isLocal2P && truco.turn === 'p2';
   if (!isP2 && truco.turn !== 'player') return;
   const hand = isP2 ? truco.cHand : truco.pHand;
@@ -25524,104 +26733,296 @@ function trucoPlayCard(idx) {
   }
 }
 
-function trucoTeamEnvido(who) {
-  if (who === 'player') {
-    const mine = calcEnvido(truco.pOrig);
-    return truco.mode === '2v2' ? Math.max(mine, calcEnvido(truco.ptOrig)) : mine;
+function trucoResumeDeferredTruco(prefixMsg = '') {
+  if (!truco || truco.over || !truco.deferredTrucoCall) return false;
+  truco.pendingCall = truco.deferredTrucoCall;
+  truco.deferredTrucoCall = null;
+  if (truco.isLocal2P) {
+    truco.passTo = truco.pendingCall.responder;
   }
-  const cpu1 = calcEnvido(truco.cOrig);
-  return truco.mode === '2v2' ? Math.max(cpu1, calcEnvido(truco.c2Orig)) : cpu1;
+  const trucoTxt = `🔥 Ahora respondé al ${truco.pendingCall.name} pendiente.`;
+  truco.msg = prefixMsg ? `${prefixMsg} · ${trucoTxt}` : trucoTxt;
+  renderTruco();
+  return true;
+}
+
+function trucoResolveEnvidoShowdown(winPts, label) {
+  const pEnv = trucoTeamEnvido('player');
+  const cEnv = trucoTeamEnvido('cpu');
+  const manoIsP = truco.mano === 'player';
+  const pWins = pEnv > cEnv || (pEnv === cEnv && manoIsP);
+  const pName = truco.isLocal2P ? truco.p1Name : (truco.mode === '2v2' ? 'Tu equipo' : 'Vos');
+  const cName = truco.isLocal2P ? truco.p2Name : truco.rival.name;
+
+  let dialogue = '';
+  if (pEnv === cEnv) {
+    dialogue = `${manoIsP ? pName : cName} (mano): "${pEnv}" · ${manoIsP ? cName : pName}: "${pEnv}" → Empate, gana el mano (+${winPts})`;
+  } else if (manoIsP) {
+    dialogue = `${pName} (mano): "${pEnv}" · ${cName}: ${pWins ? '"Son buenas"' : `"${cEnv} son mejores!"`} → ${pWins ? `+${winPts} ${pName}` : `+${winPts} ${cName}`}`;
+  } else {
+    dialogue = `${cName} (mano): "${cEnv}" · ${pName}: ${!pWins ? '"Son buenas"' : `"${pEnv} son mejores!"`} → ${pWins ? `+${winPts} ${pName}` : `+${winPts} ${cName}`}`;
+  }
+
+  truco.envidoDone = true;
+  truco.florDone = true;
+  truco.envidoSummary = `📣 ${label}: ${dialogue}`;
+  if (!truco.isLocal2P) truco.quip = getRivalQuip(truco.rival, pWins ? 'bad' : 'good');
+  trucoAddPoints(pWins ? 'player' : 'cpu', winPts, truco.envidoSummary);
+  if (pWins) sfx.happy(); else sfx.nope();
+  return truco.envidoSummary;
+}
+
+function trucoEnvidoOverTruco(kind = 'envido') {
+  if (!truco || truco.over || truco.handOver || truco.resolvingTrick) return;
+  if (!truco.pendingCall || truco.pendingCall.type !== 'truco' || truco.pendingCall.level !== 2) return;
+  if (truco.table.length > 0 || truco.envidoDone || truco.florDone) return;
+  truco.deferredTrucoCall = { ...truco.pendingCall };
+  truco.pendingCall = null;
+  if (kind === 'flor') {
+    trucoCallFlor();
+  } else {
+    trucoCallEnvido(kind, true);
+  }
 }
 
 function trucoCallFlor() {
-  if (!truco || truco.over || truco.handOver || truco.florDone || truco.table.length > 0 || truco.pendingCall) return;
-  if (!hasFlor(truco.pOrig)) { sfx.nope(); toast('Necesitás 3 cartas del mismo palo para cantar Flor'); return; }
+  if (!truco || truco.over || truco.handOver || truco.florDone || truco.table.length > 0 || truco.resolvingTrick) return;
+  // Permite cantar Flor en turno normal, sobre un Envido pendiente, o sobre Truco en 1ª ("Flor está primero")
+  if (truco.pendingCall && truco.pendingCall.type === 'truco' && truco.pendingCall.level === 2) {
+    truco.deferredTrucoCall = { ...truco.pendingCall };
+    truco.pendingCall = null;
+  } else if (truco.pendingCall && truco.pendingCall.type === 'envido') {
+    truco.pendingCall = null;
+  } else if (truco.pendingCall) {
+    return;
+  }
+
+  const activeTeam = (truco.isLocal2P && truco.turn === 'p2') ? 'cpu' : 'player';
+  const oppTeam = activeTeam === 'player' ? 'cpu' : 'player';
+  const myFl = trucoTeamFlor(activeTeam);
+  const oppFl = trucoTeamFlor(oppTeam);
+  if (!myFl.has) { sfx.nope(); toast('Necesitás 3 cartas del mismo palo para cantar Flor'); return; }
+
   truco.florDone = true;
   truco.envidoDone = true;
-  const pF = calcFlor(truco.pOrig);
-  const cHas = hasFlor(truco.cOrig);
-  if (cHas) {
-    const cF = calcFlor(truco.cOrig);
-    const pWins = pF >= cF;
-    truco.quip = getRivalQuip(truco.rival, pWins ? 'bad' : 'good');
-    trucoAddPoints(pWins ? 'player' : 'cpu', 6, `🌸 ¡Contraflor! Vos ${pF} vs ${truco.rival.name} ${cF} → ${pWins ? '+6 para vos!' : '+6 rival'}`);
-    if (pWins) sfx.happy(); else sfx.nope();
+  const pName = truco.isLocal2P ? truco.p1Name : (truco.mode === '2v2' ? 'Tu equipo' : 'Vos');
+  const cName = truco.isLocal2P ? truco.p2Name : truco.rival.name;
+
+  if (truco.isLocal2P) {
+    if (oppFl.has) {
+      const callerSeat = activeTeam === 'player' ? 'player' : 'p2';
+      const respSeat = activeTeam === 'player' ? 'p2' : 'player';
+      truco.pendingCall = {
+        type: 'contraflor', name: 'FLOR (¡También tenés Flor!)',
+        ptsWin: 6, ptsReject: 4, caller: callerSeat, responder: respSeat
+      };
+      truco.passTo = respSeat;
+      truco.msg = `🌸 ${myFl.holderName} cantó FLOR! ${oppFl.holderName} puede cantar Contraflor.`;
+      sfx.happy();
+      renderTruco();
+      return;
+    }
+    truco.envidoSummary = `🌸 ¡FLOR de ${myFl.holderName} (${myFl.pts})! +3 pts.`;
+    trucoAddPoints(activeTeam, 3, truco.envidoSummary);
+    sfx.happy();
+    if (!trucoResumeDeferredTruco(truco.envidoSummary)) renderTruco();
+    return;
+  }
+
+  // Contra CPU (1v1 o 2v2)
+  if (oppFl.has) {
+    const cpuAcceptsContra = oppFl.pts >= 28 || Math.random() < 0.55;
+    if (cpuAcceptsContra) {
+      const pWins = myFl.pts > oppFl.pts || (myFl.pts === oppFl.pts && truco.mano === 'player');
+      truco.quip = getRivalQuip(truco.rival, pWins ? 'bad' : 'good');
+      const tieNote = myFl.pts === oppFl.pts ? ' (empate, gana el mano)' : '';
+      truco.envidoSummary = `🌸 ¡CONTRAFLOR! ${pName} ${myFl.pts} vs ${cName} ${oppFl.pts}${tieNote} → ${pWins ? `+6 ${pName}!` : `+6 ${cName}`}`;
+      trucoAddPoints(pWins ? 'player' : 'cpu', 6, truco.envidoSummary);
+      if (pWins) sfx.happy(); else sfx.nope();
+    } else {
+      truco.quip = getRivalQuip(truco.rival, 'bad');
+      truco.envidoSummary = `🌸 ${cName}: "Con Flor me achico…" → +4 pts para ${pName}!`;
+      trucoAddPoints('player', 4, truco.envidoSummary);
+      sfx.coin();
+    }
   } else {
     truco.quip = getRivalQuip(truco.rival, 'bad');
-    trucoAddPoints('player', 3, `🌸 ¡FLOR (${pF})! Sumás +3 puntos.`);
+    truco.envidoSummary = `🌸 ¡FLOR de ${myFl.holderName} (${myFl.pts})! +3 pts.`;
+    trucoAddPoints('player', 3, truco.envidoSummary);
     sfx.happy();
   }
-  renderTruco();
+  if (!trucoResumeDeferredTruco(truco.envidoSummary)) {
+    renderTruco();
+    if (!truco.over && truco.turn !== 'player' && !truco.pendingCall) scheduleTrucoCpu();
+  }
 }
 
-function trucoCallEnvido(kind = 'envido') {
-  if (!truco || truco.over || truco.handOver || truco.envidoDone || truco.table.length > 0 || truco.pendingCall || truco.passTo) return;
+function trucoCallEnvido(kind = 'envido', fromTrucoOverride = false) {
+  if (!truco || truco.over || truco.handOver || truco.envidoDone || truco.florDone || truco.table.length > 0 || truco.pendingCall || truco.passTo || truco.resolvingTrick) return;
+  const chain = [kind];
+  const st = trucoCalcEnvidoStakes(chain);
+
   if (truco.isLocal2P) {
-    const isP2 = truco.turn === 'p2';
-    const label = kind === 'falta' ? 'FALTA ENVIDO' : (kind === 'real' ? 'REAL ENVIDO' : 'ENVIDO');
-    const ptsWin = kind === 'falta' ? Math.max(1, 15 - Math.max(truco.pPts, truco.cPts)) : (kind === 'real' ? 3 : 2);
-    const responder = isP2 ? 'player' : 'p2';
-    truco.pendingCall = { type: 'envido', kind, ptsWin, name: label, caller: isP2 ? 'p2' : 'player', responder };
-    truco.passTo = responder;
-    truco.msg = `📣 ${isP2 ? truco.p2Name : truco.p1Name} cantó ${label}.`;
+    const isP2 = fromTrucoOverride ? (truco.deferredTrucoCall?.responder === 'p2') : (truco.turn === 'p2');
+    const callerSeat = isP2 ? 'p2' : 'player';
+    const respSeat = isP2 ? 'player' : 'p2';
+    truco.pendingCall = {
+      type: 'envido', chain, name: st.label,
+      winPts: st.winPts, rejectPts: st.rejectPts,
+      caller: callerSeat, responder: respSeat
+    };
+    truco.passTo = respSeat;
+    truco.msg = `📣 ${isP2 ? truco.p2Name : truco.p1Name} cantó ${st.label}.`;
     sfx.click();
     renderTruco();
     return;
   }
-  truco.envidoDone = true;
-  truco.florDone = true;
-  const pEnv = trucoTeamEnvido('player');
-  const cEnv = trucoTeamEnvido('cpu');
-  const ptsWin = kind === 'falta' ? Math.max(1, 15 - Math.max(truco.pPts, truco.cPts)) : (kind === 'real' ? 3 : 2);
-  const label = kind === 'falta' ? 'FALTA ENVIDO' : (kind === 'real' ? 'REAL ENVIDO' : 'ENVIDO');
-  const minAccept = kind === 'falta' ? 29 : (kind === 'real' ? 27 : 24);
-  const cpuAccepts = cEnv >= minAccept || Math.random() < 0.28;
-  if (cpuAccepts) {
-    const pWins = pEnv > cEnv || (pEnv === cEnv && truco.mano === 'player');
-    truco.quip = getRivalQuip(truco.rival, pWins ? 'bad' : 'good');
-    trucoAddPoints(pWins ? 'player' : 'cpu', ptsWin,
-      `📣 ${label}: ¡Quiero! Tu equipo ${pEnv} vs Rival ${cEnv} → ${pWins ? `¡Ganaron +${ptsWin}!` : `Ganó rival +${ptsWin}`}`);
-    if (pWins) sfx.happy(); else sfx.nope();
-  } else {
-    truco.quip = getRivalQuip(truco.rival, 'bad');
-    trucoAddPoints('player', 1, `📣 ${truco.rival.name}: "No quiero el ${label}" (+1 pt)`);
-    sfx.coin();
+
+  trucoCpuRespondToEnvido(chain);
+}
+
+function trucoCpuRespondToEnvido(chain) {
+  const st = trucoCalcEnvidoStakes(chain);
+  const cFl = trucoTeamFlor('cpu');
+  const pFl = trucoTeamFlor('player');
+
+  // Si el rival tiene Flor, puede cantar Flor para anular el Envido!
+  if (cFl.has && !truco.florDone) {
+    truco.florDone = true;
+    truco.envidoDone = true;
+    if (pFl.has) {
+      truco.pendingCall = {
+        type: 'contraflor', name: `FLOR de ${cFl.holderName}`,
+        ptsWin: 6, ptsReject: 4, caller: 'cpu', responder: 'player'
+      };
+      truco.quip = getRivalQuip(truco.rival, 'good');
+      truco.msg = `🌸 ¡${cFl.holderName} cantó FLOR y anuló el Envido! Vos también tenés Flor (${pFl.pts}): ¿Contraflor?`;
+      sfx.click();
+      renderTruco();
+      return;
+    }
+    truco.quip = getRivalQuip(truco.rival, 'good');
+    truco.envidoSummary = `🌸 ¡${cFl.holderName} cantó FLOR (${cFl.pts}) y anuló el Envido! (+3 pts rival)`;
+    trucoAddPoints('cpu', 3, truco.envidoSummary);
+    sfx.nope();
+    if (!trucoResumeDeferredTruco(truco.envidoSummary)) {
+      renderTruco();
+      if (!truco.over && truco.turn !== 'player' && !truco.pendingCall) scheduleTrucoCpu();
+    }
+    return;
   }
-  renderTruco();
+
+  const cEnv = trucoTeamEnvido('cpu');
+  // Rival puede subir el Envido si tiene muy buen puntaje!
+  if (st.allowedRaises.length > 0 && cEnv >= 29 && Math.random() < 0.52) {
+    let nextKind = st.allowedRaises[0];
+    if (cEnv >= 32 && st.allowedRaises.includes('falta') && Math.random() < 0.45) nextKind = 'falta';
+    else if (cEnv >= 30 && st.allowedRaises.includes('real') && Math.random() < 0.55) nextKind = 'real';
+    const nextChain = [...chain, nextKind];
+    const nextSt = trucoCalcEnvidoStakes(nextChain);
+    truco.pendingCall = {
+      type: 'envido', chain: nextChain, name: nextSt.label,
+      winPts: nextSt.winPts, rejectPts: nextSt.rejectPts,
+      caller: 'cpu', responder: 'player'
+    };
+    truco.quip = getRivalQuip(truco.rival, 'good');
+    truco.msg = `📣 ¡${truco.rival.name} subió a ${nextSt.label} (${nextSt.winPts} pts)! ¿Querés?`;
+    sfx.click();
+    renderTruco();
+    return;
+  }
+
+  const last = chain[chain.length - 1];
+  const minAccept = last === 'falta' ? 29 : (last === 'real' ? 27 : (chain.length >= 2 ? 27 : 24));
+  const cpuAccepts = cEnv >= minAccept || Math.random() < 0.24;
+
+  if (cpuAccepts) {
+    const summary = trucoResolveEnvidoShowdown(st.winPts, st.label);
+    if (!trucoResumeDeferredTruco(summary)) {
+      renderTruco();
+      if (!truco.over && truco.turn !== 'player' && !truco.pendingCall) scheduleTrucoCpu();
+    }
+  } else {
+    truco.envidoDone = true;
+    truco.florDone = true;
+    truco.quip = getRivalQuip(truco.rival, 'bad');
+    truco.envidoSummary = `📣 ${truco.rival.name}: "No quiero el ${st.label}" (+${st.rejectPts} pt${st.rejectPts > 1 ? 's' : ''} para vos)`;
+    trucoAddPoints('player', st.rejectPts, truco.envidoSummary);
+    sfx.coin();
+    if (!trucoResumeDeferredTruco(truco.envidoSummary)) {
+      renderTruco();
+      if (!truco.over && truco.turn !== 'player' && !truco.pendingCall) scheduleTrucoCpu();
+    }
+  }
 }
 
 function trucoCallTruco() {
-  if (!truco || truco.over || truco.handOver || truco.pendingCall || truco.passTo) return;
+  if (!truco || truco.over || truco.handOver || truco.pendingCall || truco.passTo || truco.resolvingTrick) return;
   if (!truco.isLocal2P && truco.turn !== 'player') { toast('Esperá tu turno para cantar'); return; }
-  const caller = (truco.isLocal2P && truco.turn === 'p2') ? 'p2' : 'player';
-  if (truco.trucoLevel >= 4 || truco.trucoOwner === caller) { toast('Ya cantaste el último nivel'); return; }
-  if (truco.isLocal2P) {
-    const nextLvl = truco.trucoLevel + 1;
-    const names = { 2:'TRUCO', 3:'RETRUCO', 4:'VALE CUATRO' };
-    const responder = caller === 'player' ? 'p2' : 'player';
-    truco.pendingCall = { type: 'truco', level: nextLvl, name: names[nextLvl], caller, responder };
-    truco.passTo = responder;
-    truco.msg = `🔥 ${caller === 'player' ? truco.p1Name : truco.p2Name} cantó ${names[nextLvl]}!`;
-    sfx.click();
-    renderTruco();
+  const callerSeat = (truco.isLocal2P && truco.turn === 'p2') ? 'p2' : 'player';
+  const callerTeam = callerSeat === 'p2' ? 'cpu' : 'player';
+  if (!trucoCanTeamRaiseTruco(callerTeam)) {
+    toast(truco.trucoLevel >= 4 ? 'Ya se llegó a Vale Cuatro' : 'Solo quien aceptó el último canto («tiene el quiero») puede subir');
     return;
   }
   const nextLvl = truco.trucoLevel + 1;
   const names = { 2:'TRUCO', 3:'RETRUCO', 4:'VALE CUATRO' };
+
+  if (truco.isLocal2P) {
+    const responder = callerSeat === 'player' ? 'p2' : 'player';
+    truco.pendingCall = { type: 'truco', level: nextLvl, rejectPts: truco.trucoLevel, name: names[nextLvl], caller: callerSeat, responder };
+    truco.passTo = responder;
+    truco.msg = `🔥 ¡${callerSeat === 'player' ? truco.p1Name : truco.p2Name} cantó ${names[nextLvl]}!`;
+    sfx.click();
+    renderTruco();
+    return;
+  }
+
+  // En 1ª baza antes del Envido, el CPU puede anteponer "¡El Envido está primero!" si tiene muy buen envido
+  if (nextLvl === 2 && truco.table.length === 0 && !truco.envidoDone && !truco.florDone && trucoTeamEnvido('cpu') >= 28 && Math.random() < 0.45) {
+    truco.deferredTrucoCall = { type: 'truco', level: 2, rejectPts: 1, name: 'TRUCO', caller: 'player', responder: 'cpu', autoCpuRespond: true };
+    const eChain = [trucoTeamEnvido('cpu') >= 31 ? 'real' : 'envido'];
+    const eSt = trucoCalcEnvidoStakes(eChain);
+    truco.pendingCall = { type: 'envido', chain: eChain, name: eSt.label, winPts: eSt.winPts, rejectPts: eSt.rejectPts, caller: 'cpu', responder: 'player' };
+    truco.quip = getRivalQuip(truco.rival, 'good');
+    truco.msg = `📣 ¡${truco.rival.name}: "El ${eSt.label} está primero!" (${eSt.winPts} pts) ¿Querés?`;
+    sfx.click();
+    renderTruco();
+    return;
+  }
+
+  trucoCpuRespondToTruco(nextLvl);
+}
+
+function trucoCpuRespondToTruco(nextLvl) {
+  const names = { 2:'TRUCO', 3:'RETRUCO', 4:'VALE CUATRO' };
   const cpuBest = Math.max(...truco.cHand.map(trucoPower), truco.curC ? trucoPower(truco.curC) : 0);
-  const accepts = cpuBest >= (nextLvl === 2 ? 7 : (nextLvl === 3 ? 10 : 12)) || Math.random() < 0.3;
+  // Rival puede revirar directo si tiene cartas muy bravas!
+  if (nextLvl < 4 && cpuBest >= (nextLvl === 2 ? 12 : 13) && Math.random() < 0.35) {
+    truco.trucoLevel = nextLvl;
+    truco.trucoQuieroHolder = 'cpu';
+    const revLvl = nextLvl + 1;
+    truco.pendingCall = { type: 'truco', level: revLvl, rejectPts: nextLvl, name: names[revLvl], caller: 'cpu', responder: 'player' };
+    truco.quip = getRivalQuip(truco.rival, 'good');
+    truco.msg = `🔥 ¡${truco.rival.name} te reviró ${names[revLvl]} (${revLvl} pts)! ¿Querés?`;
+    sfx.happy();
+    renderTruco();
+    return;
+  }
+  const accepts = cpuBest >= (nextLvl === 2 ? 7 : (nextLvl === 3 ? 10 : 12)) || Math.random() < 0.28;
   if (accepts) {
     truco.trucoLevel = nextLvl;
-    truco.trucoOwner = 'player';
+    truco.trucoQuieroHolder = 'cpu';
+    truco.trucoOwner = 'cpu';
     truco.quip = getRivalQuip(truco.rival, 'good');
-    truco.msg = `📣 ¡Cantaste ${names[nextLvl]}! ${truco.rival.name}: "¡QUIERO!" (vale ${nextLvl} pts)`;
+    truco.msg = `📣 ¡Cantaste ${names[nextLvl]}! ${truco.rival.name}: "¡QUIERO!" (vale ${nextLvl} pts · el quiero lo tiene ${truco.rival.name})`;
     sfx.happy();
     renderTruco();
   } else {
     truco.handOver = true;
-    const pts = truco.trucoLevel;
+    const pts = nextLvl - 1;
     truco.quip = getRivalQuip(truco.rival, 'bad');
-    trucoAddPoints('player', pts, `📣 ${truco.rival.name}: "No quiero tu ${names[nextLvl]}" (+${pts} pt${pts>1?'s':''})`);
+    trucoAddPoints('player', pts, `📣 ${truco.rival.name}: "No quiero tu ${names[nextLvl]}" (+${pts} pt${pts > 1 ? 's' : ''})`);
     if (!truco.over) truco.mano = truco.mano === 'player' ? 'cpu' : 'player';
     sfx.coin();
     renderTruco();
@@ -25629,50 +27030,96 @@ function trucoCallTruco() {
 }
 
 function trucoFold() {
-  if (!truco || truco.over || truco.handOver || truco.passTo) return;
+  if (!truco || truco.over || truco.handOver || truco.passTo || truco.resolvingTrick) return;
   const isP2 = truco.isLocal2P && truco.turn === 'p2';
   truco.handOver = true;
   truco.pendingCall = null;
-  const pts = truco.trucoLevel;
+  truco.deferredTrucoCall = null;
+  // Regla real: irse al mazo en 1ª baza sin Truco y sin Envido/Flor jugado da 2 pts (1 mano + 1 envido)
+  const isFirstNoEnvido = truco.table.length === 0 && truco.trucoLevel === 1 && !truco.envidoDone && !truco.florDone && !(truco.curP && truco.curC);
+  const pts = isFirstNoEnvido ? 2 : truco.trucoLevel;
+  const why = isFirstNoEnvido ? ' (1 mano + 1 envido no jugado)' : '';
   if (!truco.isLocal2P) truco.quip = getRivalQuip(truco.rival, 'taunt');
-  trucoAddPoints(isP2 ? 'player' : 'cpu', pts, `🏳️ ${isP2 ? truco.p2Name : (truco.p1Name || 'Vos')} fue al mazo (+${pts} pt${pts>1?'s':''} para ${isP2 ? truco.p1Name : truco.rival.name}).`);
+  trucoAddPoints(isP2 ? 'player' : 'cpu', pts, `🏳️ ${isP2 ? truco.p2Name : (truco.p1Name || 'Vos')} fue al mazo (+${pts} pts${why} para ${isP2 ? truco.p1Name : truco.rival.name}).`);
   if (!truco.over) truco.mano = truco.mano === 'player' ? 'cpu' : 'player';
   sfx.nope();
   renderTruco();
 }
 
-function trucoRespondCall(action) {
-  if (!truco || !truco.pendingCall) return;
+function trucoRespondCall(action, extraKind = 'envido') {
+  if (!truco || !truco.pendingCall || truco.resolvingTrick) return;
   const call = truco.pendingCall;
   truco.pendingCall = null;
+
+  // --- MODO 2P LOCAL ---
   if (truco.isLocal2P) {
     const callerKey = call.caller === 'p2' ? 'cpu' : 'player';
     const respKey = call.responder === 'p2' ? 'cpu' : 'player';
     const callerName = call.caller === 'p2' ? truco.p2Name : truco.p1Name;
     const respName = call.responder === 'p2' ? truco.p2Name : truco.p1Name;
-    if (call.type === 'envido') {
-      truco.envidoDone = true; truco.florDone = true;
+
+    if (call.type === 'contraflor') {
+      const pFl = trucoTeamFlor('player');
+      const cFl = trucoTeamFlor('cpu');
       if (action === 'accept') {
-        const pEnv = calcEnvido(truco.pOrig);
-        const cEnv = calcEnvido(truco.cOrig);
-        const pWins = pEnv > cEnv || (pEnv === cEnv && truco.mano === 'player');
-        trucoAddPoints(pWins ? 'player' : 'cpu', call.ptsWin || 2, `📣 ${call.name}: ${truco.p1Name} ${pEnv} vs ${truco.p2Name} ${cEnv} → ¡Ganó ${pWins ? truco.p1Name : truco.p2Name} (+${call.ptsWin || 2})!`);
+        const pWins = pFl.pts > cFl.pts || (pFl.pts === cFl.pts && truco.mano === 'player');
+        truco.envidoSummary = `🌸 ¡CONTRAFLOR! ${truco.p1Name} ${pFl.pts} vs ${truco.p2Name} ${cFl.pts} → +6 ${pWins ? truco.p1Name : truco.p2Name}!`;
+        trucoAddPoints(pWins ? 'player' : 'cpu', 6, truco.envidoSummary);
         sfx.happy();
       } else {
-        trucoAddPoints(callerKey, 1, `📣 ${respName} dijo "No quiero" al ${call.name} (+1 para ${callerName}).`);
+        truco.envidoSummary = `🌸 ${respName}: "Con Flor me achico" (+4 para ${callerName}).`;
+        trucoAddPoints(callerKey, 4, truco.envidoSummary);
         sfx.click();
       }
-      if (!truco.over) truco.passTo = truco.turn;
-      renderTruco();
+      if (!trucoResumeDeferredTruco(truco.envidoSummary)) {
+        if (!truco.over) truco.passTo = truco.turn;
+        renderTruco();
+      }
       return;
     }
+
+    if (call.type === 'envido') {
+      if (action === 'raise_envido') {
+        const nextChain = [...(call.chain || ['envido']), extraKind];
+        const nextSt = trucoCalcEnvidoStakes(nextChain);
+        truco.pendingCall = {
+          type: 'envido', chain: nextChain, name: nextSt.label,
+          winPts: nextSt.winPts, rejectPts: nextSt.rejectPts,
+          caller: call.responder, responder: call.caller
+        };
+        truco.passTo = call.caller;
+        truco.msg = `📣 ¡${respName} subió a ${nextSt.label} (${nextSt.winPts} pts)!`;
+        sfx.click();
+        renderTruco();
+        return;
+      }
+      if (action === 'accept') {
+        const summary = trucoResolveEnvidoShowdown(call.winPts || 2, call.name);
+        if (!trucoResumeDeferredTruco(summary)) {
+          if (!truco.over) truco.passTo = truco.turn;
+          renderTruco();
+        }
+      } else {
+        truco.envidoDone = true; truco.florDone = true;
+        const rPts = call.rejectPts || 1;
+        truco.envidoSummary = `📣 ${respName} dijo "No quiero" al ${call.name} (+${rPts} para ${callerName}).`;
+        trucoAddPoints(callerKey, rPts, truco.envidoSummary);
+        sfx.click();
+        if (!trucoResumeDeferredTruco(truco.envidoSummary)) {
+          if (!truco.over) truco.passTo = truco.turn;
+          renderTruco();
+        }
+      }
+      return;
+    }
+
     if (call.type === 'truco') {
       if (action === 'revirar' && call.level < 4) {
         truco.trucoLevel = call.level;
-        truco.trucoOwner = call.responder;
+        truco.trucoQuieroHolder = respKey;
         const nextLvl = call.level + 1;
         const names = { 3:'RETRUCO', 4:'VALE CUATRO' };
-        truco.pendingCall = { type:'truco', level: nextLvl, name: names[nextLvl], caller: call.responder, responder: call.caller };
+        truco.pendingCall = { type:'truco', level: nextLvl, rejectPts: call.level, name: names[nextLvl], caller: call.responder, responder: call.caller };
         truco.passTo = call.caller;
         truco.msg = `🔥 ¡${respName} reviró ${names[nextLvl]}!`;
         sfx.happy();
@@ -25681,13 +27128,14 @@ function trucoRespondCall(action) {
       }
       if (action === 'accept') {
         truco.trucoLevel = call.level;
-        truco.trucoOwner = call.caller;
-        truco.msg = `🔥 ${respName}: "¡QUIERO el ${call.name}!" (vale ${call.level} pts)`;
+        truco.trucoQuieroHolder = respKey;
+        truco.trucoOwner = respKey;
+        truco.msg = `🔥 ${respName}: "¡QUIERO el ${call.name}!" (vale ${call.level} pts · el quiero lo tiene ${respName})`;
         truco.passTo = truco.turn;
         sfx.happy();
       } else {
         truco.handOver = true;
-        const pts = truco.trucoLevel;
+        const pts = call.rejectPts || truco.trucoLevel;
         trucoAddPoints(callerKey, pts, `📣 ${respName} dijo "No quiero" al ${call.name} (+${pts} para ${callerName}).`);
         if (!truco.over) truco.mano = truco.mano === 'player' ? 'cpu' : 'player';
         sfx.click();
@@ -25696,59 +27144,97 @@ function trucoRespondCall(action) {
       return;
     }
   }
-  if (call.type === 'envido') {
-    truco.envidoDone = true; truco.florDone = true;
+
+  // --- MODO VS CPU (1v1 o 2v2) ---
+  if (call.type === 'contraflor') {
+    const pFl = trucoTeamFlor('player');
+    const cFl = trucoTeamFlor('cpu');
     if (action === 'accept') {
-      const pEnv = trucoTeamEnvido('player');
-      const cEnv = trucoTeamEnvido('cpu');
-      const pWins = pEnv > cEnv || (pEnv === cEnv && truco.mano === 'player');
+      const pWins = pFl.pts > cFl.pts || (pFl.pts === cFl.pts && truco.mano === 'player');
       truco.quip = getRivalQuip(truco.rival, pWins ? 'bad' : 'good');
-      trucoAddPoints(pWins ? 'player' : 'cpu', 2,
-        `📣 Envido: Tu equipo ${pEnv} vs Rival ${cEnv} → ${pWins ? '¡Ganaron +2!' : 'Ganó rival +2'}`);
+      truco.envidoSummary = `🌸 ¡CONTRAFLOR! Vos ${pFl.pts} vs ${truco.rival.name} ${cFl.pts} → ${pWins ? '+6 para vos!' : '+6 rival'}`;
+      trucoAddPoints(pWins ? 'player' : 'cpu', 6, truco.envidoSummary);
       if (pWins) sfx.happy(); else sfx.nope();
     } else {
       truco.quip = getRivalQuip(truco.rival, 'taunt');
-      trucoAddPoints('cpu', 1, `Dijiste "No quiero" al Envido (+1 pt para rival)`);
+      truco.envidoSummary = `🌸 Dijiste "Con Flor me achico" (+4 pts para ${truco.rival.name}).`;
+      trucoAddPoints('cpu', 4, truco.envidoSummary);
       sfx.nope();
     }
-    renderTruco();
-    if (!truco.over && truco.turn !== 'player') scheduleTrucoCpu();
+    if (truco.deferredTrucoCall && truco.deferredTrucoCall.autoCpuRespond && !truco.over) {
+      const lvl = truco.deferredTrucoCall.level;
+      truco.deferredTrucoCall = null;
+      trucoCpuRespondToTruco(lvl);
+      return;
+    }
+    if (!trucoResumeDeferredTruco(truco.envidoSummary)) {
+      renderTruco();
+      if (!truco.over && truco.turn !== 'player') scheduleTrucoCpu();
+    }
     return;
   }
+
+  if (call.type === 'envido') {
+    if (action === 'raise_envido') {
+      const nextChain = [...(call.chain || ['envido']), extraKind];
+      trucoCpuRespondToEnvido(nextChain);
+      return;
+    }
+    if (action === 'accept') {
+      const summary = trucoResolveEnvidoShowdown(call.winPts || 2, call.name);
+      if (truco.deferredTrucoCall && truco.deferredTrucoCall.autoCpuRespond && !truco.over) {
+        const lvl = truco.deferredTrucoCall.level;
+        truco.deferredTrucoCall = null;
+        trucoCpuRespondToTruco(lvl);
+        return;
+      }
+      if (!trucoResumeDeferredTruco(summary)) {
+        renderTruco();
+        if (!truco.over && truco.turn !== 'player') scheduleTrucoCpu();
+      }
+    } else {
+      truco.envidoDone = true; truco.florDone = true;
+      const rPts = call.rejectPts || 1;
+      truco.quip = getRivalQuip(truco.rival, 'taunt');
+      truco.envidoSummary = `📣 Dijiste "No quiero" al ${call.name} (+${rPts} pt${rPts > 1 ? 's' : ''} para ${truco.rival.name})`;
+      trucoAddPoints('cpu', rPts, truco.envidoSummary);
+      sfx.nope();
+      if (truco.deferredTrucoCall && truco.deferredTrucoCall.autoCpuRespond && !truco.over) {
+        const lvl = truco.deferredTrucoCall.level;
+        truco.deferredTrucoCall = null;
+        trucoCpuRespondToTruco(lvl);
+        return;
+      }
+      if (!trucoResumeDeferredTruco(truco.envidoSummary)) {
+        renderTruco();
+        if (!truco.over && truco.turn !== 'player') scheduleTrucoCpu();
+      }
+    }
+    return;
+  }
+
   if (call.type === 'truco') {
     if (action === 'revirar' && call.level < 4) {
+      truco.trucoLevel = call.level;
+      truco.trucoQuieroHolder = 'player';
       const revLvl = call.level + 1;
-      const names = { 3:'RETRUCO', 4:'VALE CUATRO' };
-      const cpuBest = Math.max(...truco.cHand.map(trucoPower), truco.curC ? trucoPower(truco.curC) : 0);
-      if (cpuBest >= 10 || Math.random() < 0.35) {
-        truco.trucoLevel = revLvl;
-        truco.trucoOwner = 'player';
-        truco.msg = `🔥 ¡Reviraste ${names[revLvl]} y ${truco.rival.name} dijo QUIERO! (vale ${revLvl} pts)`;
-        sfx.happy();
-        renderTruco();
-        if (truco.turn !== 'player') scheduleTrucoCpu();
-      } else {
-        truco.handOver = true;
-        truco.quip = getRivalQuip(truco.rival, 'bad');
-        trucoAddPoints('player', call.level, `🔥 ¡Reviraste ${names[revLvl]} y no quiso! (+${call.level} pts para vos)`);
-        if (!truco.over) truco.mano = truco.mano === 'player' ? 'cpu' : 'player';
-        sfx.coin();
-        renderTruco();
-      }
+      trucoCpuRespondToTruco(revLvl);
+      if (!truco.over && !truco.handOver && !truco.pendingCall && truco.turn !== 'player') scheduleTrucoCpu();
       return;
     }
     if (action === 'accept') {
       truco.trucoLevel = call.level;
-      truco.trucoOwner = 'cpu';
-      truco.msg = `🔥 ¡Aceptaste el ${call.name}! Ahora vale ${call.level} pts.`;
+      truco.trucoQuieroHolder = 'player';
+      truco.trucoOwner = 'player';
+      truco.msg = `🔥 ¡Aceptaste el ${call.name}! Ahora vale ${call.level} pts (vos tenés el quiero).`;
       sfx.happy();
       renderTruco();
       if (truco.turn !== 'player') scheduleTrucoCpu();
     } else {
       truco.handOver = true;
-      const pts = truco.trucoLevel;
+      const pts = call.rejectPts || truco.trucoLevel;
       truco.quip = getRivalQuip(truco.rival, 'taunt');
-      trucoAddPoints('cpu', pts, `No quisiste el ${call.name}. Rival suma +${pts} pt${pts>1?'s':''}.`);
+      trucoAddPoints('cpu', pts, `No quisiste el ${call.name}. ${truco.rival.name} suma +${pts} pt${pts > 1 ? 's' : ''}.`);
       if (!truco.over) truco.mano = truco.mano === 'player' ? 'cpu' : 'player';
       sfx.nope();
       renderTruco();
@@ -25759,26 +27245,55 @@ function trucoRespondCall(action) {
 function scheduleTrucoCpu() {
   clearTimeout(trucoTimer);
   trucoTimer = setTimeout(() => {
-    if (!truco || truco.over || truco.handOver || truco.paused || truco.turn === 'player' || truco.pendingCall) return;
+    if (!truco || truco.over || truco.handOver || truco.paused || truco.resolvingTrick || truco.turn === 'player' || truco.pendingCall) return;
     const seat = truco.turn;
 
-    // Rival calls Envido / Truco on r1 or cpu turn
-    if ((seat === 'cpu' || seat === 'r1') && !truco.envidoDone && truco.table.length === 0 && !truco.curC && trucoTeamEnvido('cpu') >= 26 && Math.random() < 0.55) {
-      truco.pendingCall = { type:'envido', name:'ENVIDO' };
-      truco.quip = getRivalQuip(truco.rival, 'good');
-      truco.msg = `📣 ¡${truco.rival.name} cantó ENVIDO! ¿Querés?`;
-      sfx.click();
-      renderTruco();
-      return;
+    // Rival canta Flor / Envido en 1ª baza
+    if ((seat === 'cpu' || seat === 'r1') && truco.table.length === 0 && !truco.curC) {
+      const cFl = trucoTeamFlor('cpu');
+      if (cFl.has && !truco.florDone) {
+        truco.florDone = true;
+        truco.envidoDone = true;
+        const pFl = trucoTeamFlor('player');
+        if (pFl.has) {
+          truco.pendingCall = { type: 'contraflor', name: `FLOR de ${cFl.holderName}`, ptsWin: 6, ptsReject: 4, caller: 'cpu', responder: 'player' };
+          truco.quip = getRivalQuip(truco.rival, 'good');
+          truco.msg = `🌸 ¡${cFl.holderName} cantó FLOR! Vos también tenés Flor (${pFl.pts}): ¿Contraflor?`;
+          sfx.click();
+          renderTruco();
+          return;
+        }
+        truco.quip = getRivalQuip(truco.rival, 'good');
+        truco.envidoSummary = `🌸 ¡${cFl.holderName} cantó FLOR (${cFl.pts})! (+3 pts rival)`;
+        trucoAddPoints('cpu', 3, truco.envidoSummary);
+        sfx.nope();
+        renderTruco();
+        if (!truco.over) scheduleTrucoCpu();
+        return;
+      }
+      if (!truco.envidoDone && !truco.florDone && trucoTeamEnvido('cpu') >= 26 && Math.random() < 0.55) {
+        const openKind = trucoTeamEnvido('cpu') >= 31 && Math.random() < 0.4 ? 'real' : 'envido';
+        const chain = [openKind];
+        const st = trucoCalcEnvidoStakes(chain);
+        truco.pendingCall = { type: 'envido', chain, name: st.label, winPts: st.winPts, rejectPts: st.rejectPts, caller: 'cpu', responder: 'player' };
+        truco.quip = getRivalQuip(truco.rival, 'good');
+        truco.msg = `📣 ¡${truco.rival.name} cantó ${st.label} (${st.winPts} pts)! ¿Querés?`;
+        sfx.click();
+        renderTruco();
+        return;
+      }
     }
-    if ((seat === 'cpu' || seat === 'r1') && truco.trucoLevel < 4 && truco.trucoOwner !== 'cpu' && truco.cHand.length) {
+
+    // Rival canta Truco / Retruco / Vale 4 solo si tiene derecho ("el quiero" o mano simple)
+    if ((seat === 'cpu' || seat === 'r1') && trucoCanTeamRaiseTruco('cpu') && truco.cHand.length) {
       const bestCpu = Math.max(...truco.cHand.map(trucoPower));
-      if (bestCpu >= 10 && Math.random() < 0.3) {
+      const minPow = truco.trucoLevel === 1 ? 10 : (truco.trucoLevel === 2 ? 11 : 12);
+      if (bestCpu >= minPow && Math.random() < 0.30) {
         const nextLvl = truco.trucoLevel + 1;
         const names = { 2:'TRUCO', 3:'RETRUCO', 4:'VALE CUATRO' };
-        truco.pendingCall = { type:'truco', level: nextLvl, name: names[nextLvl] };
+        truco.pendingCall = { type: 'truco', level: nextLvl, rejectPts: truco.trucoLevel, name: names[nextLvl], caller: 'cpu', responder: 'player' };
         truco.quip = getRivalQuip(truco.rival, 'good');
-        truco.msg = `📣 ¡${truco.rival.name} cantó ${names[nextLvl]}! ¿Querés?`;
+        truco.msg = `🔥 ¡${truco.rival.name} cantó ${names[nextLvl]} (${nextLvl} pts)! ¿Querés?`;
         sfx.click();
         renderTruco();
         return;
@@ -25833,11 +27348,11 @@ function scheduleTrucoCpu() {
       const cardTxt = card ? `${card.n} de ${card.suit}` : '';
       truco.msg = truco.turn === 'player'
         ? `${whoName} tiró ${cardTxt}. ¡Tu turno!`
-        : `${whoName} tiró ${cardTxt}. Turno siguiente...`;
+        : `${whoName} tiró ${cardTxt}...`;
       renderTruco();
       if (truco.turn !== 'player') scheduleTrucoCpu();
     }
-  }, 540);
+  }, 620);
 }
 
 function renderTruco() {
@@ -25853,103 +27368,207 @@ function renderTruco() {
         <div style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">${escapeHtml(truco.msg)}</div>
         <button class="btn-full sage" data-act="trucoRevealPass">👀 ¡Soy ${escapeHtml(nextName)}, ver mis cartas!</button>
       </div>
-    `, 'truco');
+    `, 'truco', 'truco');
     return;
   }
+
   const activeSeat = (truco.isLocal2P && truco.pendingCall) ? truco.pendingCall.responder : ((truco.isLocal2P && truco.turn === 'p2') ? 'p2' : 'player');
   const isP2View = truco.isLocal2P && activeSeat === 'p2';
+  const activeTeam = isP2View ? 'cpu' : 'player';
   const myHand = isP2View ? truco.cHand : truco.pHand;
   const myOrig = isP2View ? truco.cOrig : truco.pOrig;
   const myCurCard = isP2View ? truco.curC : truco.curP;
-  const curName = isP2View ? truco.p2Name : (truco.p1Name || 'Vos');
-  const nextTrucoLabel = truco.trucoLevel === 1 ? '🔥 Truco' : (truco.trucoLevel === 2 ? '🔥 Retruco' : '🔥 Vale 4');
-  const canEnvido = !truco.over && !truco.handOver && !truco.envidoDone && truco.table.length === 0 && !myCurCard && !truco.pendingCall;
-  const canFlor = canEnvido && !truco.florDone && hasFlor(myOrig);
-  const canTruco = !truco.over && !truco.handOver && !truco.pendingCall && truco.trucoLevel < 4 && truco.trucoOwner !== activeSeat;
+  const curName = isP2View ? truco.p2Name : (truco.p1Name || state.para?.name || 'Vos');
+  const myTurnNow = !truco.over && !truco.handOver && !truco.resolvingTrick && !truco.pendingCall && (truco.isLocal2P ? true : truco.turn === 'player');
 
-  const tricksHtml = [0,1,2].map(i => {
+  const nextTrucoLabel = truco.trucoLevel === 1 ? '🔥 Truco (2)' : (truco.trucoLevel === 2 ? '🔥 Retruco (3)' : '🔥 Vale 4 (4)');
+  const canEnvido = myTurnNow && !truco.envidoDone && !truco.florDone && truco.table.length === 0 && !myCurCard;
+  const myFlObj = trucoTeamFlor(activeTeam);
+  const canFlor = canEnvido && myFlObj.has;
+  const canTruco = myTurnNow && trucoCanTeamRaiseTruco(activeTeam);
+  const faltaVal = Math.max(1, 15 - Math.max(truco.pPts, truco.cPts));
+  const myEnvVal = truco.mode === '2v2' ? trucoTeamEnvido('player') : calcEnvido(myOrig);
+
+  // 3 Bazas claras con mini-cartas SVG
+  const tricksHtml = [0, 1, 2].map(i => {
     const t = truco.table[i];
     if (t) {
       const ico = t.winner === 'player' ? '✅' : (t.winner === 'cpu' ? '❌' : '🤝');
-      const extra2v2 = truco.mode === '2v2' ? `<br/><small>Compa:${t.pt?t.pt.n+t.pt.sym:'-'} · R2:${t.c2?t.c2.n+t.c2.sym:'-'}</small>` : '';
-      return `<div style="background:#fffdf9;border:1.5px solid var(--ink);border-radius:10px;padding:4px;text-align:center;font-size:10px;font-weight:900;">
-        Baza ${i+1} ${ico}<br/>Vos: ${t.p.n}${t.p.sym} · R1: ${t.c.n}${t.c.sym}${extra2v2}
+      const winCls = t.winner === 'player' ? 'win-p' : (t.winner === 'cpu' ? 'win-c' : 'win-tie');
+      return `<div class="truco-baza-card ${winCls}">
+        <div class="tb-head"><span>${i + 1}ª Baza</span><span>${ico}</span></div>
+        <div class="tb-minis">
+          ${renderTrucoMiniCardHtml(t.p, { winner: t.winner === 'player' })}
+          ${renderTrucoMiniCardHtml(t.c, { winner: t.winner === 'cpu' })}
+        </div>
       </div>`;
     }
     if (i === truco.table.length && (truco.curP || truco.curC)) {
-      return `<div style="background:#fff4d6;border:1.5px solid var(--ink);border-radius:10px;padding:4px;text-align:center;font-size:10px;font-weight:900;">
-        En juego<br/>Vos: ${truco.curP ? truco.curP.n + truco.curP.sym : '…'}<br/>R1: ${truco.curC ? truco.curC.n + truco.curC.sym : '…'}
+      return `<div class="truco-baza-card live">
+        <div class="tb-head"><span>${i + 1}ª Baza</span><span>⚡</span></div>
+        <div class="tb-minis">
+          ${renderTrucoMiniCardHtml(truco.curP, { placeholder: 'Vos' })}
+          ${renderTrucoMiniCardHtml(truco.curC, { placeholder: 'Riv' })}
+        </div>
       </div>`;
     }
-    return `<div style="background:rgba(255,253,249,0.5);border:1.5px dashed var(--ink);border-radius:10px;padding:4px;text-align:center;font-size:10px;color:var(--muted);font-weight:800;">Baza ${i+1}<br/>—</div>`;
+    return `<div class="truco-baza-card empty">
+      <div class="tb-head"><span>${i + 1}ª Baza</span><span>—</span></div>
+      <div class="tb-empty-txt">Pendiente</div>
+    </div>`;
   }).join('');
 
   const handHtml = myHand.map((c, i) => renderSpCardHtml(c, {
-    attrs: `data-act="trucoPlay" data-idx="${i}"`
+    attrs: `data-act="trucoPlay" data-idx="${i}" ${!myTurnNow ? 'disabled style="opacity:0.62;"' : ''}`
   })).join('');
 
   let actionArea = '';
   if (truco.over) {
     if (truco.mode === '2v2' && trucoTourney && truco.pPts >= 15 && trucoTourney.round < 3) {
-      actionArea = `<button class="btn-full sage" style="margin-top:8px;" data-act="trucoTourneyNext">🏆 Avanzar a ${trucoTourney.rounds[trucoTourney.round].name}</button>`;
+      actionArea = `<button class="btn-full sage" style="margin-top:6px;" data-act="trucoTourneyNext">🏆 Avanzar a ${trucoTourney.rounds[trucoTourney.round].name}</button>`;
     } else {
-      actionArea = `<div style="display:flex;gap:6px;margin-top:8px;">
+      actionArea = `<div style="display:flex;gap:6px;margin-top:6px;">
         <button class="btn-full sage" data-act="openTrucoHub">🎴 Menú Truco</button>
         <button class="btn-full sky" data-act="openTrucoRanking">📊 Ranking</button>
       </div>`;
     }
   } else if (truco.handOver) {
-    actionArea = `<button class="btn-full butter" style="margin-top:8px;" data-act="trucoNextHand">🎴 Repartir siguiente mano</button>`;
+    actionArea = `<button class="btn-full butter" style="margin-top:6px;" data-act="trucoNextHand">🎴 Repartir siguiente mano</button>`;
   } else if (truco.pendingCall) {
-    const revBtn = (truco.pendingCall.type === 'truco' && truco.pendingCall.level < 4)
-      ? `<button class="btn-full butter" style="padding:7px;font-size:11.5px;" data-act="trucoRevirar">🔥 ${truco.pendingCall.level===2?'¡Quiero Retruco!':'¡Quiero Vale 4!'}</button>` : '';
-    actionArea = `
-      <div style="background:#fff4d6;border:2px solid var(--ink);border-radius:13px;padding:8px;margin-top:6px;text-align:center;">
-        <div style="font-size:12px;font-weight:900;margin-bottom:6px;">📣 ${escapeHtml(truco.isLocal2P ? (truco.pendingCall.caller === 'p2' ? truco.p2Name : truco.p1Name) : truco.rival.name)} cantó ${truco.pendingCall.name}</div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <button class="btn-full sage" style="flex:1;padding:7px;font-size:11.5px;" data-act="trucoAccept">✅ ¡QUIERO!</button>
-          ${revBtn}
-          <button class="btn-full soft" style="flex:1;padding:7px;font-size:11.5px;" data-act="trucoReject">❌ No quiero</button>
-        </div>
-      </div>`;
+    const call = truco.pendingCall;
+    const callerLabel = truco.isLocal2P
+      ? (call.caller === 'p2' ? truco.p2Name : truco.p1Name)
+      : truco.rival.name;
+
+    if (call.type === 'contraflor') {
+      actionArea = `
+        <div class="truco-call-box">
+          <div class="truco-call-title">🌸 ${escapeHtml(callerLabel)} cantó <b>${escapeHtml(call.name)}</b> (tu Flor: ${myFlObj.pts})</div>
+          <div class="truco-call-btns">
+            <button class="btn-full sage" style="padding:8px;font-size:11.5px;" data-act="trucoAccept">🌸 ¡CONTRAFLOR! (6 pts)</button>
+            <button class="btn-full soft" style="padding:8px;font-size:11.5px;" data-act="trucoReject">🙈 Me achico (+4 rival)</button>
+          </div>
+        </div>`;
+    } else if (call.type === 'envido') {
+      const st = trucoCalcEnvidoStakes(call.chain || ['envido']);
+      const raiseBtns = st.allowedRaises.map(rk => {
+        const nextSt = trucoCalcEnvidoStakes([...(call.chain || ['envido']), rk]);
+        const lbl = rk === 'envido' ? `Envido (${nextSt.winPts})` : (rk === 'real' ? `Real (${nextSt.winPts})` : `Falta (${nextSt.winPts})`);
+        const cls = rk === 'falta' ? 'peach' : (rk === 'real' ? 'lav' : 'sky');
+        return `<button class="n-btn truco-raise-chip ${cls}" data-act="trucoRaiseEnvido" data-kind="${rk}">⬆️ ${lbl}</button>`;
+      }).join('');
+      const florCounterBtn = (myFlObj.has && !truco.florDone)
+        ? `<button class="n-btn truco-raise-chip flor" data-act="trucoFlor">🌸 ¡FLOR (${myFlObj.pts})!</button>`
+        : '';
+      actionArea = `
+        <div class="truco-call-box">
+          <div class="truco-call-title">📣 ${escapeHtml(callerLabel)} cantó <b>${escapeHtml(call.name)}</b> · En juego: <b>${st.winPts} pts</b> (No quiero: ${st.rejectPts})</div>
+          <div style="font-size:10.4px;font-weight:800;color:var(--muted);margin-bottom:5px;">Tu puntaje de Envido: <b>${myEnvVal}</b></div>
+          <div class="truco-call-btns">
+            <button class="btn-full sage" style="padding:8px;font-size:11.5px;" data-act="trucoAccept">✅ ¡QUIERO! (${st.winPts} pts)</button>
+            <button class="btn-full soft" style="padding:8px;font-size:11.5px;" data-act="trucoReject">❌ No quiero (+${st.rejectPts})</button>
+          </div>
+          ${(raiseBtns || florCounterBtn) ? `<div class="truco-subraise-row">${raiseBtns}${florCounterBtn}</div>` : ''}
+        </div>`;
+    } else {
+      // Pending Truco / Retruco / Vale Cuatro
+      const revBtn = call.level < 4
+        ? `<button class="btn-full butter" style="padding:8px;font-size:11.5px;" data-act="trucoRevirar">🔥 ${call.level === 2 ? '¡Quiero Retruco! (3)' : '¡Quiero Vale 4! (4)'}</button>`
+        : '';
+      const canEnvFirst = call.level === 2 && truco.table.length === 0 && !truco.envidoDone && !truco.florDone;
+      const envFirstRow = canEnvFirst ? `
+        <div class="truco-envfirst-wrap">
+          <div style="font-size:10px;font-weight:900;color:var(--ink);margin-bottom:4px;">📣 ¡El Envido está primero! (tenés ${myEnvVal}):</div>
+          <div class="truco-subraise-row">
+            <button class="n-btn truco-raise-chip sky" data-act="trucoEnvidoFirst" data-kind="envido">Envido (2)</button>
+            <button class="n-btn truco-raise-chip lav" data-act="trucoEnvidoFirst" data-kind="real">Real (3)</button>
+            <button class="n-btn truco-raise-chip peach" data-act="trucoEnvidoFirst" data-kind="falta">Falta (${faltaVal})</button>
+            ${myFlObj.has ? `<button class="n-btn truco-raise-chip flor" data-act="trucoEnvidoFirst" data-kind="flor">🌸 Flor (${myFlObj.pts})</button>` : ''}
+          </div>
+        </div>` : '';
+      actionArea = `
+        <div class="truco-call-box">
+          <div class="truco-call-title">🔥 ${escapeHtml(callerLabel)} cantó <b>${escapeHtml(call.name)}</b> (vale ${call.level} pts · No quiero: ${call.rejectPts || call.level - 1})</div>
+          <div class="truco-call-btns">
+            <button class="btn-full sage" style="padding:8px;font-size:11.5px;" data-act="trucoAccept">✅ ¡QUIERO!</button>
+            ${revBtn}
+            <button class="btn-full soft" style="padding:8px;font-size:11.5px;" data-act="trucoReject">❌ No quiero</button>
+          </div>
+          ${envFirstRow}
+        </div>`;
+    }
   } else {
+    // 2 grupos limpios: Fila 1 Envido/Flor · Fila 2 Truco/Al mazo
+    const foldPts = (truco.table.length === 0 && truco.trucoLevel === 1 && !truco.envidoDone && !truco.florDone && !(truco.curP && truco.curC)) ? 2 : truco.trucoLevel;
     actionArea = `
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:7px;">
-        <button class="n-btn" style="background:var(--sky);padding:6px 3px;font-size:10.5px;${!canEnvido?'opacity:0.45;':''}" data-act="trucoEnvido" ${!canEnvido?'disabled':''}>Envido (${calcEnvido(myOrig)})</button>
-        <button class="n-btn" style="background:var(--lav);padding:6px 3px;font-size:10.5px;${!canEnvido?'opacity:0.45;':''}" data-act="trucoRealEnvido" ${!canEnvido?'disabled':''}>Real Envido</button>
-        <button class="n-btn" style="background:var(--rose);padding:6px 3px;font-size:10.5px;${!canEnvido?'opacity:0.45;':''}" data-act="trucoFaltaEnvido" ${!canEnvido?'disabled':''}>Falta Envido</button>
-        ${canFlor ? `<button class="n-btn" style="grid-column:span 3;background:#d9f3e0;padding:6px;font-size:11px;" data-act="trucoFlor">🌸 ¡Cantar FLOR (${calcFlor(myOrig)})!</button>` : ''}
-        <button class="n-btn" style="grid-column:span 2;background:var(--butter);padding:7px 4px;${!canTruco?'opacity:0.45;':''}" data-act="trucoRaise" ${!canTruco?'disabled':''}>${nextTrucoLabel}</button>
-        <button class="n-btn" style="background:var(--soft);padding:7px 4px;" data-act="trucoFold">🏳️ Al mazo</button>
+      <div class="truco-controls-panel">
+        <div class="truco-btn-group">
+          <button class="n-btn truco-ctl sky" data-act="trucoEnvido" ${!canEnvido ? 'disabled' : ''}>Envido (${myEnvVal})</button>
+          <button class="n-btn truco-ctl lav" data-act="trucoRealEnvido" ${!canEnvido ? 'disabled' : ''}>Real (3)</button>
+          <button class="n-btn truco-ctl peach" data-act="trucoFaltaEnvido" ${!canEnvido ? 'disabled' : ''}>Falta (${faltaVal})</button>
+        </div>
+        ${canFlor ? `<button class="n-btn truco-ctl flor-full" data-act="trucoFlor">🌸 ¡Cantar FLOR (${myFlObj.pts} pts · vale +3)!</button>` : ''}
+        <div class="truco-btn-group two">
+          <button class="n-btn truco-ctl butter" data-act="trucoRaise" ${!canTruco ? 'disabled' : ''}>${nextTrucoLabel}</button>
+          <button class="n-btn truco-ctl soft" data-act="trucoFold" ${!myTurnNow ? 'disabled' : ''}>🏳️ Al mazo (-${foldPts})</button>
+        </div>
       </div>`;
   }
 
   const hdrTitle = truco.mode === '2v2'
     ? `🏆 ${truco.tourneyRoundName} (2v2)`
-    : `🎴 Truco vs ${escapeHtml(truco.rival.name)}`;
-  const teamLabels = truco.mode === '2v2'
-    ? `<span>Vos + ${escapeHtml(truco.partner.name)}: <b>${truco.pPts}/15</b></span><span>${escapeHtml(truco.rival.name)} + ${escapeHtml(truco.rival2.name)}: <b>${truco.cPts}/15</b></span>`
-    : `<span>Vos: <b>${truco.pPts}/15</b></span><span>Apuesta: ${truco.trucoLevel} pt${truco.trucoLevel>1?'s':''}</span><span>${escapeHtml(truco.rival.name)}: <b>${truco.cPts}/15</b></span>`;
+    : (truco.isLocal2P ? `🎴 Truco 2P Local` : `🎴 Truco vs ${escapeHtml(truco.rival.name)}`);
+  const leftTeamLbl = truco.mode === '2v2'
+    ? `Vos + ${truco.partner.name}`
+    : (truco.isLocal2P ? truco.p1Name : (state.para?.name || 'Vos'));
+  const rightTeamLbl = truco.mode === '2v2'
+    ? `${truco.rival.name} + ${truco.rival2.name}`
+    : (truco.isLocal2P ? truco.p2Name : truco.rival.name);
+  const stakeChip = truco.trucoLevel === 1 ? '1 pt' : (truco.trucoLevel === 2 ? 'Truco · 2 pts' : (truco.trucoLevel === 3 ? 'Retruco · 3 pts' : 'Vale 4 · 4 pts'));
+  const stepPrompt = truco.over
+    ? truco.msg
+    : truco.resolvingTrick
+    ? truco.trickPauseMsg
+    : truco.pendingCall
+    ? truco.msg
+    : truco.handOver
+    ? truco.msg
+    : (myTurnNow ? `👉 ${truco.msg}` : `⏳ ${truco.msg}`);
 
   openModal(`
     <h2>${hdrTitle} ${gameHdrBtns('truco')}</h2>
-    ${renderTrucoTableVisual()}
-    ${truco.isLocal2P ? `<div style="background:var(--butter);border:1.6px solid var(--ink);border-radius:10px;padding:4px 8px;font-size:11px;font-weight:900;text-align:center;margin-bottom:5px;">👤 Cartas de ${escapeHtml(curName)}</div>` : renderRivalBubbleHtml(truco.rival, truco.quip)}
-    <div style="display:flex;justify-content:space-between;font-size:10.8px;font-weight:900;background:var(--soft);border:1.5px solid var(--ink);border-radius:10px;padding:5px 8px;margin-bottom:5px;gap:4px;">
-      ${teamLabels}
+    <div class="truco-scoreboard">
+      <div class="truco-score-side ${truco.mano === 'player' ? 'is-mano' : ''}">
+        <div class="tss-top"><span>${truco.mano === 'player' ? '✋ ' : ''}${escapeHtml(leftTeamLbl)}</span><b>${truco.pPts}/15</b></div>
+        ${renderTrucoMatchsticksSVG(truco.pPts)}
+      </div>
+      <div class="truco-stake-pill">
+        <small>MANO</small>
+        <b>${stakeChip}</b>
+      </div>
+      <div class="truco-score-side ${truco.mano !== 'player' ? 'is-mano' : ''}">
+        <div class="tss-top"><span>${truco.mano !== 'player' ? '✋ ' : ''}${escapeHtml(rightTeamLbl)}</span><b>${truco.cPts}/15</b></div>
+        ${renderTrucoMatchsticksSVG(truco.cPts)}
+      </div>
     </div>
-    ${truco.partnerHint ? `<div style="background:#dff3e4;border:1.5px solid var(--ink);border-radius:10px;padding:4px 8px;font-size:10.5px;font-weight:900;text-align:center;margin-bottom:5px;">${escapeHtml(truco.partnerHint)}</div>` : ''}
-    <div style="font-size:11.5px;font-weight:800;text-align:center;margin-bottom:5px;">${escapeHtml(truco.msg)}</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px;">${tricksHtml}</div>
-    ${!truco.over && !truco.handOver ? `<div style="font-size:10.5px;font-weight:900;text-align:center;">Tus cartas (tocá para tirar):</div><div class="sp-hand">${handHtml}</div>` : ''}
+    ${renderTrucoTableVisual()}
+    ${truco.isLocal2P ? '' : renderRivalBubbleHtml(truco.rival, truco.quip)}
+    ${truco.partnerHint ? `<div class="truco-partner-pill">${escapeHtml(truco.partnerHint)}</div>` : ''}
+    ${truco.envidoSummary ? `<div class="truco-envido-pill">${escapeHtml(truco.envidoSummary)}</div>` : ''}
+    <div class="truco-guide-banner">${escapeHtml(stepPrompt)}</div>
+    <div class="truco-bazas-grid">${tricksHtml}</div>
+    ${!truco.over && !truco.handOver ? `
+      <div class="truco-hand-dock">
+        <div style="font-size:10.3px;font-weight:900;color:var(--muted);text-align:center;margin-bottom:4px;">✋ Cartas de ${escapeHtml(curName)} ${myTurnNow ? '· tocá una carta para tirar' : ''}</div>
+        <div class="sp-hand" style="margin:0;">${handHtml}</div>
+      </div>` : ''}
     ${actionArea}
-  `, 'truco');
+  `, truco.over ? null : 'truco', 'truco');
 }
-
 /* --- BOTELLAS DE COLORES POR NIVELES PROGRESIVOS --- */
 const BALL_PALETTE = [
-  '#f2a6b8','#a9d2eb','#a8d5ba','#f6d887',
-  '#cbb8e8','#efb08c','#d9927a','#79b8b4'
+  '#ff7aa2','#5bc4f0','#5fd48d','#ffd452',
+  '#b78bfa','#ff9f5a','#ff6b6b','#42cfc4'
 ];
 let bs = null;
 
@@ -26005,20 +27624,22 @@ function renderBallSort() {
       <span class="pill" style="background:var(--butter);">+${bs.reward} 🪙</span>
     </div>
     <p style="font-size:11px;color:var(--muted);text-align:center;margin:0;">Agrupá los 4 colores iguales en cada botella (2 vacías de apoyo).</p>
-    <div class="tubes-wrap ${compact}">
-      ${bs.tubes.map((t, ti) => {
-        const done = isTubeComplete(t);
-        return `<div class="tube ${bs.sel===ti?'selected':''} ${done?'complete':''}" data-act="tapTube" data-idx="${ti}">
-          ${done ? '<span class="tube-check">✓</span>' : ''}
-          ${t.map(c => `<div class="ball" style="background:${c}"></div>`).join('')}
-        </div>`;
-      }).join('')}
+    <div class="ball-stage-box">
+      <div class="tubes-wrap ${compact}">
+        ${bs.tubes.map((t, ti) => {
+          const done = isTubeComplete(t);
+          return `<div class="tube ${bs.sel===ti?'selected':''} ${done?'complete':''}" data-act="tapTube" data-idx="${ti}">
+            ${done ? '<span class="tube-check">✓</span>' : ''}
+            ${t.map(c => `<div class="ball" style="--bcol:${c};background:${c};"></div>`).join('')}
+          </div>`;
+        }).join('')}
+      </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;">
       <button class="btn-full soft" data-act="ballUndo" ${bs.history.length===0?'style="opacity:0.55;"':''}>↩️ Deshacer (${bs.history.length})</button>
       <button class="btn-full soft" data-act="ballRestart">🔄 Reiniciar nivel</button>
     </div>
-  `, bs.won ? null : 'ball');
+  `, bs.won ? null : 'ball', 'ball');
 }
 
 function tapTube(idx) {
@@ -26674,7 +28295,7 @@ function mountGolfCanvas() {
            <button class="btn-full butter" style="padding:7px;font-size:11.5px;" data-act="abandonPausedGame" data-game="golf">🔄 Elegir 3/6</button>`
       }
     </div>
-  `, g.tournamentOver ? null : 'golf');
+  `, g.tournamentOver ? null : 'golf', 'golf');
 
   const cv = document.getElementById('golf-cv');
   if (!cv) return;
@@ -27913,7 +29534,7 @@ function renderDogMemory() {
            <button class="btn-full butter" style="flex:1;padding:7px;font-size:11.5px;" data-act="restartDogMem">🔁 Reiniciar Nivel ${g.level}</button>
          </div>`
     }
-  `);
+  `, null, 'memdogs');
 }
 
 function flipDogMem(idx) {
@@ -30740,8 +32361,26 @@ function openInfoModal(tab = null) {
   if (tab === 'news' || tab === 'guide') activeInfoTab = tab;
 
   const newsHtml = `
+    <div style="background:linear-gradient(135deg,#e3f7eb,#fff3d1,#fde2ec);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🆕🎴🧪 Actualización V.40.44 · Juegos Pantalla Amplia Bajo HUD, Botellas Vibrantes &amp; Truco Real</b>
+      <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
+        • <b>📱 Todos los juegos amplios debajo del HUD:</b> UNO, Truco, ¡Desconfío!, Sea Battle, Mini Golf, Palabra del Día, Botellas, Solitario, Ludo, Ajedrez, Buscaminas, Cocina, Barista, Memoria y La Plaza ahora aprovechan todo el espacio debajo de tu perfil y necesidades sin tapar nunca la barra superior.<br/>
+        • <b>🧪 Botellas de Color más lindas y vibrantes:</b> paleta de 8 colores súper alegres, pelotitas luminosas con brillo especular limpio y botellitas con boquilla de vidrio bien espaciadas.<br/>
+        • <b>🎴 Truco Argentino Real y clarísimo:</b> Envido encadenable (<i>Envido → Envido-Envido → Real → Falta</i>), <b>«El Envido está primero»</b> sobre Truco en 1ª, Flor/Contraflor con empate para el Mano, dueño real del «quiero» para Retruco/Vale 4, Al mazo real (+2 pts en 1ª sin envido), pausa visual de 850 ms por baza, marcador con fósforos y mini-cartas SVG.
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#fde2ec,#fff3d1,#e3f2fd);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🃏✨ Actualización V.40.43 · Modernización Visual de Juegos &amp; UNO Comodín Mejorado</b>
+      <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
+        • <b>🎨 Estética moderna unificada en todos los juegos:</b> <b>UNO Cozy</b>, <b>Truco</b>, <b>¡Desconfío!</b>, <b>Sea Battle</b>, <b>Mini Golf</b>, <b>Palabra del Día</b>, <b>Botellas de Color</b>, <b>Solitario</b>, <b>Ludo</b>, <b>Ajedrez</b>, <b>Buscaminas</b>, <b>Cocina</b>, <b>Barista</b>, <b>Memoria</b>, minijuegos de <b>La Plaza</b> y HUDs de juegos Canvas ahora lucen la paleta Acuarela &amp; Cerámica Pastel (con cartas SVG pastel en Truco y ¡Desconfío!) manteniendo exactamente las mismas mecánicas.<br/>
+        • <b>🌈 UNO Cozy — Mano visible al elegir color:</b> cuando tirás un Comodín (★), ahora seguís viendo todas tus cartas abajo y cada color te indica cuántas cartas tenés de ese palo para elegir sin equivocarte.<br/>
+        • <b>🛠️ Correcciones de bugs:</b> Truco terminado ya no queda marcado como pausado, Ludo suma botón de ayuda <b>i</b>, reanudación de partidas 2P protegida contra turnos fantasma de CPU y retratos siempre de frente.
+      </div>
+    </div>
+
     <div style="background:linear-gradient(135deg,#dff5e4,#fff3d1,#fde2ec);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
-      <b style="font-size:13.2px;">🆕🚶✨ Actualización V.40.42 · Caminata Natural, Arcade Armonioso &amp; Botón Inferior</b>
+      <b style="font-size:13.2px;">🚶✨ Actualización V.40.42 · Caminata Natural, Arcade Armonioso &amp; Botón Inferior</b>
       <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
         • <b>🚶 Velocidad de caminata más natural:</b> se ajustó el ritmo del personaje en interiores, Barrio/Centro y La Plaza (y la animación de pasos) para que camine suave y acogedor en vez de correr demasiado rápido.<br/>
         • <b>🕹️ Salón Arcade rediseñado con simetría 2 | 2 | 2:</b> pasillo central continuo desde la Alfombra Roja hasta el Arcade, con <b>Ludo</b> y <b>Air Hockey</b> a la izquierda, <b>Basket</b>, <b>Garra de Peluches</b> y <b>Rincón Lounge + Rockola</b> a la derecha, todo espaciado y armonioso.<br/>
@@ -31892,6 +33531,7 @@ function resetNewGame(keepMemoriesArchive = true) {
   seaCpuTimer = null;
   if (typeof escobaTimer !== 'undefined') { clearTimeout(escobaTimer); escobaTimer = null; }
   if (typeof trucoTimer !== 'undefined') { clearTimeout(trucoTimer); trucoTimer = null; }
+  if (typeof trucoTrickTimer !== 'undefined') { clearTimeout(trucoTrickTimer); trucoTrickTimer = null; }
   cookDiff = null;
   uno = null;
   seaBattle = null;
@@ -34100,6 +35740,8 @@ document.addEventListener('click', async (e) => {
     case 'trucoEnvido': trucoCallEnvido('envido'); break;
     case 'trucoRealEnvido': trucoCallEnvido('real'); break;
     case 'trucoFaltaEnvido': trucoCallEnvido('falta'); break;
+    case 'trucoRaiseEnvido': trucoRespondCall('raise_envido', target.dataset.kind || 'envido'); break;
+    case 'trucoEnvidoFirst': trucoEnvidoOverTruco(target.dataset.kind || 'envido'); break;
     case 'trucoFlor': trucoCallFlor(); break;
     case 'trucoRaise': trucoCallTruco(); break;
     case 'trucoFold': trucoFold(); break;
@@ -36908,6 +38550,7 @@ function setTwoPlayerMode(mode) {
 
 function startTruco2PLocal() {
   clearTimeout(trucoTimer); trucoTimer = null;
+  clearTimeout(trucoTrickTimer); trucoTrickTimer = null;
   wordleOpen = false;
   const r = getLocalP2Rival();
   trucoTourney = null;
@@ -37897,7 +39540,7 @@ function renderMinesweeper() {
       <button class="btn-full ${g.won?'sage':'butter'}" data-act="msRestart">${g.won ? `🚀 Nivel ${state.statsGames.minesweeperLevel}` : '🔁 Nuevo Tablero'}</button>
       <button class="btn-full soft" data-act="openSkills">📊 Habilidades</button>
     </div>
-  `, g.over ? null : 'minesweeper');
+  `, g.over ? null : 'minesweeper', 'minesweeper');
 
   const gridEl = document.getElementById('ms-grid-el');
   if (gridEl) {
@@ -45516,7 +47159,7 @@ function openFountainGameModal() {
     <div id="fountain-btn-wrap">
       <button type="button" class="btn-full butter" id="fountain-throw-btn" style="padding:11px;font-size:13.5px;" data-act="fountainThrow">🪙 ¡LANZAR MONEDA (-10 🪙)!</button>
     </div>
-  `);
+  `, null, 'fountain');
   fountainTimer = setInterval(() => {
     if (!fountainGame || fountainGame.thrown || !modalOpen) { stopFountainGameLoop(); return; }
     fountainGame.pos += fountainGame.dir * fountainGame.speed;
@@ -45686,7 +47329,7 @@ function renderPigeonModal() {
     <div class="pigeon-time-track"><div class="pigeon-time-fill" id="pig-time-fill" style="width:100%;"></div></div>
     <div class="pigeon-stage" id="pigeon-stage"></div>
     <div id="pig-log" style="background:var(--soft);border:1.8px solid var(--ink);border-radius:11px;padding:6px 8px;font-size:11px;font-weight:800;text-align:center;">${escapeHtml(g.log)}</div>
-  `);
+  `, null, 'pigeon');
   updatePigeonStageDOM();
 }
 
@@ -46228,7 +47871,7 @@ function renderChessModal() {
     : g.thinking ? `🤔 ${escapeHtml(g.rivalName)} está pensando…`
     : (g.turn === 'w' ? `⬜ Turno de ${escapeHtml(state.para.name)} (Blancas)` : `⬛ Turno de ${escapeHtml(g.rivalName)} (Negras)`);
   const rivalAva = g.mode === 'alberto' ? renderDonAlbertoSVG(34)
-    : (g.mode === 'neighbor' && NEIGHBORS[g.rivalId] ? renderParaSVG(NEIGHBORS[g.rivalId], 34, 'neutral') : '<span style="font-size:20px;">👥</span>');
+    : (g.mode === 'neighbor' && NEIGHBORS[g.rivalId] ? renderParaPortraitSVG(NEIGHBORS[g.rivalId], 34, 'neutral') : '<span style="font-size:20px;">👥</span>');
 
   openModal(`
     <h2>♟️ Ajedrez ${sz}×${sz} · La Plaza ${gameHdrBtns('chess')}</h2>
@@ -46250,7 +47893,7 @@ function renderChessModal() {
       <button class="btn-full lav" style="padding:7px 4px;font-size:11px;" data-act="chessBackHub">⚙️ Modo</button>
       <button class="btn-full butter" style="padding:7px 4px;font-size:11px;" data-act="startChessGame">🔄 Reiniciar</button>
     </div>
-  `, g.over ? null : 'chess');
+  `, g.over ? null : 'chess', 'chess');
 }
 
 function tapChessSquare(r, c) {
@@ -46782,7 +48425,7 @@ function renderFairTargetModal() {
     </div>
     <div id="fair-log" style="background:var(--soft);border:1.8px solid var(--ink);border-radius:11px;padding:6px 8px;font-size:11.5px;font-weight:800;text-align:center;margin-bottom:8px;">${escapeHtml(g.log)}</div>
     <button type="button" class="btn-full peach" id="fair-shoot-btn" style="padding:12px;font-size:14px;" data-act="fairShoot">🔫 ¡DISPARAR CORCHO!</button>
-  `);
+  `, null, 'fair');
 }
 
 function shootFairTarget() {
@@ -48072,7 +49715,7 @@ function renderBaristaMemory() {
       Cafetería Nv.${state.skills?.barista || 1}/10 (${getSkillXp('barista')}/100 XP) · Curva progresiva
     </div>
     ${body}
-  `);
+  `, null, 'barista');
 }
 
 /* --- 3) MÚSICA A LA GORRA EN LA PLAZA CON NIVELES, RONDAS & FEEDBACK VISUAL CLARO --- */
@@ -48219,7 +49862,7 @@ function renderBuskModal() {
       <span style="font-size:10.3px;color:var(--muted);font-weight:800;">Superá todas las rondas para subir de Nivel 🎩🪙</span>
       <button type="button" id="btn-busk-replay" class="n-btn" style="background:var(--butter);white-space:nowrap;display:${(!buskGame.replayUsed && !buskGame.playing)?'inline-flex':'none'};" data-act="buskReplay">🔊 Repetir (1)</button>
     </div>
-  `);
+  `, null, 'busk');
   renderBuskStripDOM();
 }
 
@@ -48643,7 +50286,7 @@ function renderDesconfio() {
   const oppsHtml = opps.map((op, i) => {
     const isAct = g.turnIdx === (i + 1) && !g.over;
     return `<div class="desconfio-opp-card ${isAct ? 'active-turn' : ''}">
-      <div style="flex-shrink:0;">${op.nb ? renderParaSVG(op.nb, 30) : '👤'}</div>
+      <div style="flex-shrink:0;">${op.nb ? renderParaPortraitSVG(op.nb, 30, 'neutral') : '👤'}</div>
       <div style="min-width:0;flex:1;">
         <div>${escapeHtml(op.name)}</div>
         <div style="font-size:10px;color:var(--muted);">🃏 ${op.hand.length} cartas</div>
@@ -48652,9 +50295,7 @@ function renderDesconfio() {
   }).join('');
 
   const baseCardHtml = g.baseCard
-    ? `<div class="sp-card ${g.baseCard.suit}" style="width:44px;height:62px;cursor:default;">
-         <span class="sp-top">${g.baseCard.n}</span><span class="sp-mid" style="font-size:16px;">${g.baseCard.ico}</span><span class="sp-bot">BASE</span>
-       </div>`
+    ? renderSpCardHtml(g.baseCard, { extraCls: 'desc-mini', attrs: 'style="cursor:default;"', botLabel: 'BASE' })
     : '';
   const pileBackCount = Math.max(0, g.pile.length - (g.baseCard ? 1 : 0));
   const pileHtml = `
@@ -48674,9 +50315,7 @@ function renderDesconfio() {
     <div style="background:${g.revealBox.liar ? '#fde0e4' : '#dff3e4'};color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px 8px;margin:6px 0;text-align:center;">
       <div style="font-size:11px;font-weight:900;margin-bottom:4px;">${escapeHtml(g.revealBox.text)}</div>
       <div class="sp-hand" style="margin:2px 0;">
-        <div class="sp-card ${g.revealBox.card.suit}" style="width:46px;height:64px;cursor:default;">
-          <span class="sp-top">${g.revealBox.card.n}</span><span class="sp-mid" style="font-size:17px;">${g.revealBox.card.ico}</span><span class="sp-bot">${g.revealBox.card.suit}</span>
-        </div>
+        ${renderSpCardHtml(g.revealBox.card, { extraCls: 'desc-mini', attrs: 'style="cursor:default;"' })}
       </div>
     </div>` : '';
 
@@ -48697,13 +50336,15 @@ function renderDesconfio() {
 
   const handHtml = me.hand.map((c, idx) => {
     const sel = g.selectedIdx === idx;
-    return `<button type="button" class="sp-card ${c.suit} ${sel ? 'sel' : ''}" style="width:45px;height:64px;" data-act="desconfioToggleCard" data-idx="${idx}" ${!myTurn?'disabled':''}>
-      <span class="sp-top">${c.n}</span><span class="sp-mid" style="font-size:16px;">${c.ico}</span><span class="sp-bot">${c.suit}</span>
-    </button>`;
+    return renderSpCardHtml(c, {
+      sel,
+      extraCls: 'desc-hand-card',
+      attrs: `data-act="desconfioToggleCard" data-idx="${idx}" ${!myTurn ? 'disabled' : ''}`
+    });
   }).join('');
 
   openModal(`
-    <h2>🃏💼 ¡Desconfío! Argentino <span class="modal-hdr-btns"><button class="info-x" data-act="toggleGameHelp" data-game="desconfio">i</button><button class="close-x" data-act="closeModal">×</button></span></h2>
+    <h2>🃏💼 ¡Desconfío! Argentino ${gameHdrBtns('desconfio')}</h2>
     <div id="game-help-slot-desconfio"></div>
     <div class="desconfio-table">
       <div class="desconfio-opps">${oppsHtml}</div>
@@ -48730,7 +50371,7 @@ function renderDesconfio() {
         <button class="btn-full soft" data-act="closeModal">Cerrar</button>
       </div>
     `}
-  `, g.over ? null : 'desconfio');
+  `, g.over ? null : 'desconfio', 'desconfio');
 }
 
 /* --- 5) ATRIL DE DIBUJO LIBRE (CANVAS) + ENCARGOS DE DISEÑO + ROBÓTICA + MI GALERÍA --- */
@@ -71057,7 +72698,7 @@ function openLudoHub(forcedRivalId = null) {
   const premCelebs = (inCinema && v40bwIsPremiereDay()) ? v40bwGetTodayPremiereCelebs() : [];
   const vipCeleb = premCelebs.length ? CINE_ARG_CELEBS[premCelebs[0]] : null;
   openModal(`
-    <h2>🎲 Ludo <button class="close-x" data-act="closeModal">×</button></h2>
+    <h2>🎲 Ludo ${gameHdrBtns('ludo')}</h2>
     <div class="bw-hero" style="text-align:center;">
       ${!isLocal && rival?.id === 'rocio' ? `<div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:2px;">${renderParaSVG({ ...CINE_STAFF_ROCIO, dir:'down', pose:'standing' }, 48)}<div style="text-align:left;font-size:10.3px;font-weight:800;color:#52293a;"><b>🎟️ Rocío (Empleada de Cine):</b><br/>«¡En mi descanso sale un Ludo! Si me comés una ficha me voy a Córdoba eh 🙄🎲»</div></div>` : ''}
       <b style="font-size:12.6px;">${inCinema ? '🎬 Mesa de Ludo · Cine Madriguera' : '🎲 Mesa de Ludo · Reglas Clásicas'} · Victorias: ${state.statsGames?.ludoW || 0} 🏆</b>
@@ -71291,7 +72932,7 @@ function mountLudoModal() {
   stopLudoLoop();
   const modeTag = g.isCeleb ? '🌟 VIP Cine' : (g.is2v2 ? '🤝 2v2' : (g.mode === '4p' ? 'Mesa de 4' : (g.isLocal ? '2P Local' : '1v1')));
   openModal(`
-    <h2>🎲 Ludo · ${modeTag} <button class="close-x" data-act="closeModal">×</button></h2>
+    <h2>🎲 Ludo · ${modeTag} ${gameHdrBtns('ludo')}</h2>
     <div class="ludo-players-bar" id="ludo-pbar"></div>
     <canvas id="ludo-cv" class="ludo-canvas" width="630" height="630"></canvas>
     <div id="ludo-pick-strip" style="display:none;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:6px;"></div>
@@ -71307,7 +72948,7 @@ function mountLudoModal() {
       <button class="n-btn" style="padding:7px;background:var(--soft);" data-act="abandonPausedGame" data-game="ludo">🔄 Nueva partida</button>
       <button class="n-btn" style="padding:7px;background:var(--lav);" data-act="closeModal">⏸️ Pausar</button>
     </div>
-  `, g.over ? null : 'ludo');
+  `, g.over ? null : 'ludo', 'ludo');
 
   const cv = document.getElementById('ludo-cv');
   if (cv) {
