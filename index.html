@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.40.44 — Juegos Pantalla Amplia Bajo HUD, Botellas Vibrantes & Truco Argentino Real</title>
+<title>Mini Para V.40.45 — Corrección de Bugs en Truco 2P/2v2, Timers & Listeners</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -7648,7 +7648,12 @@
     width: 100%; display: flex; justify-content: space-between; align-items: center;
     padding: 0 3px; font-size: 9.2px; font-weight: 900; color: var(--ink);
   }
-  .truco-baza-card .tb-minis { display: flex; gap: 4px; justify-content: center; align-items: center; }
+  .truco-baza-card .tb-minis { display: flex; gap: 4px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .truco-baza-card.is-2v2 .tb-minis { display: grid; grid-template-columns: repeat(2, auto); gap: 3px; }
+  .truco-baza-card.is-2v2 .truco-mini-card,
+  .truco-baza-card.is-2v2 .truco-mini-slot { width: 28px; height: 36px; border-radius: 7px; }
+  .truco-baza-card.is-2v2 .truco-mini-card .tmc-num { font-size: 9.5px; }
+  .truco-baza-card.is-2v2 .truco-mini-card .tmc-art { width: 15px; height: 15px; }
   .truco-baza-card .tb-empty-txt { font-size: 9.5px; font-weight: 800; color: var(--muted); padding: 14px 0; }
 
   .truco-guide-banner {
@@ -7751,7 +7756,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨🎴🧪 Mini Para · V.40.44</div>
+    <div class="start-badge">✨🛠️🎴 Mini Para · V.40.45</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -24255,6 +24260,10 @@ function openModal(html, gameKey = null, wideKind = null) {
   if (typeof bwHoopsCleanup === 'function') { bwHoopsCleanup(); bwHoopsCleanup = null; }
   if (typeof bwClawCleanup === 'function') { bwClawCleanup(); bwClawCleanup = null; }
   if (typeof bowlingListenersCleanup === 'function') { bowlingListenersCleanup(); bowlingListenersCleanup = null; }
+  if (typeof poolListenersCleanup === 'function') { poolListenersCleanup(); poolListenersCleanup = null; }
+  if (typeof dartsListenersCleanup === 'function') { dartsListenersCleanup(); dartsListenersCleanup = null; }
+  if (typeof soccerListenersCleanup === 'function') { soccerListenersCleanup(); soccerListenersCleanup = null; }
+  if (typeof tejoListenersCleanup === 'function') { tejoListenersCleanup(); tejoListenersCleanup = null; }
   if (typeof v40StopFinaleLoop === 'function') v40StopFinaleLoop();
   const mb = document.getElementById('modal-backdrop');
   document.getElementById('modal-box').innerHTML = html;
@@ -26235,6 +26244,9 @@ function getTrucoTitle(wins) {
 
 function openTrucoHub() {
   wordleOpen = false;
+  clearTimeout(trucoTimer); trucoTimer = null;
+  clearTimeout(trucoTrickTimer); trucoTrickTimer = null;
+  if (truco && !truco.over) truco.paused = true;
   const rk = ensureTrucoRank();
   const title = getTrucoTitle(rk.wins || 0);
   const nextTitle = TRUCO_TITLES.find(t => t.min > (rk.wins || 0));
@@ -26267,6 +26279,9 @@ function openTrucoHub() {
 
 function openTrucoRanking() {
   wordleOpen = false;
+  clearTimeout(trucoTimer); trucoTimer = null;
+  clearTimeout(trucoTrickTimer); trucoTrickTimer = null;
+  if (truco && !truco.over) truco.paused = true;
   const rk = ensureTrucoRank();
   const rows = [
     { name: `⭐ ${state.para.name} (Vos)`, wins: rk.wins || 0, isMe: true },
@@ -26735,8 +26750,13 @@ function trucoPlayCard(idx) {
 
 function trucoResumeDeferredTruco(prefixMsg = '') {
   if (!truco || truco.over || !truco.deferredTrucoCall) return false;
-  truco.pendingCall = truco.deferredTrucoCall;
+  const def = truco.deferredTrucoCall;
   truco.deferredTrucoCall = null;
+  if (def.autoCpuRespond && !truco.isLocal2P) {
+    trucoCpuRespondToTruco(def.level || 2);
+    return true;
+  }
+  truco.pendingCall = def;
   if (truco.isLocal2P) {
     truco.passTo = truco.pendingCall.responder;
   }
@@ -26787,21 +26807,26 @@ function trucoEnvidoOverTruco(kind = 'envido') {
 
 function trucoCallFlor() {
   if (!truco || truco.over || truco.handOver || truco.florDone || truco.table.length > 0 || truco.resolvingTrick) return;
+  if (truco.pendingCall && !(truco.pendingCall.type === 'envido' || (truco.pendingCall.type === 'truco' && truco.pendingCall.level === 2))) {
+    return;
+  }
+  // En 2P Local, si responde a un canto (Envido o Truco en 1ª), quien canta Flor es el responder del canto
+  const respSeat2P = truco.isLocal2P
+    ? (truco.pendingCall?.responder || (truco.deferredTrucoCall && !truco.deferredTrucoCall.autoCpuRespond ? truco.deferredTrucoCall.responder : null) || truco.turn)
+    : 'player';
+  const activeTeam = (truco.isLocal2P && respSeat2P === 'p2') ? 'cpu' : 'player';
+  const oppTeam = activeTeam === 'player' ? 'cpu' : 'player';
+  const myFl = trucoTeamFlor(activeTeam);
+  const oppFl = trucoTeamFlor(oppTeam);
+  if (!myFl.has) { sfx.nope(); toast('Necesitás 3 cartas del mismo palo para cantar Flor'); return; }
+
   // Permite cantar Flor en turno normal, sobre un Envido pendiente, o sobre Truco en 1ª ("Flor está primero")
   if (truco.pendingCall && truco.pendingCall.type === 'truco' && truco.pendingCall.level === 2) {
     truco.deferredTrucoCall = { ...truco.pendingCall };
     truco.pendingCall = null;
   } else if (truco.pendingCall && truco.pendingCall.type === 'envido') {
     truco.pendingCall = null;
-  } else if (truco.pendingCall) {
-    return;
   }
-
-  const activeTeam = (truco.isLocal2P && truco.turn === 'p2') ? 'cpu' : 'player';
-  const oppTeam = activeTeam === 'player' ? 'cpu' : 'player';
-  const myFl = trucoTeamFlor(activeTeam);
-  const oppFl = trucoTeamFlor(oppTeam);
-  if (!myFl.has) { sfx.nope(); toast('Necesitás 3 cartas del mismo palo para cantar Flor'); return; }
 
   truco.florDone = true;
   truco.envidoDone = true;
@@ -27389,27 +27414,36 @@ function renderTruco() {
   const faltaVal = Math.max(1, 15 - Math.max(truco.pPts, truco.cPts));
   const myEnvVal = truco.mode === '2v2' ? trucoTeamEnvido('player') : calcEnvido(myOrig);
 
-  // 3 Bazas claras con mini-cartas SVG
+  // 3 Bazas claras con mini-cartas SVG (2 cartas en 1v1 · 4 cartas en 2v2)
+  const is2v2Mode = truco.mode === '2v2';
   const tricksHtml = [0, 1, 2].map(i => {
     const t = truco.table[i];
     if (t) {
       const ico = t.winner === 'player' ? '✅' : (t.winner === 'cpu' ? '❌' : '🤝');
       const winCls = t.winner === 'player' ? 'win-p' : (t.winner === 'cpu' ? 'win-c' : 'win-tie');
-      return `<div class="truco-baza-card ${winCls}">
+      const minisHtml = is2v2Mode
+        ? `${renderTrucoMiniCardHtml(t.p, { winner: t.winner === 'player' && (!t.pt || trucoPower(t.p) >= trucoPower(t.pt)) })}
+           ${renderTrucoMiniCardHtml(t.pt, { winner: t.winner === 'player' && t.pt && trucoPower(t.pt) > trucoPower(t.p) })}
+           ${renderTrucoMiniCardHtml(t.c, { winner: t.winner === 'cpu' && (!t.c2 || trucoPower(t.c) >= trucoPower(t.c2)) })}
+           ${renderTrucoMiniCardHtml(t.c2, { winner: t.winner === 'cpu' && t.c2 && trucoPower(t.c2) > trucoPower(t.c) })}`
+        : `${renderTrucoMiniCardHtml(t.p, { winner: t.winner === 'player' })}
+           ${renderTrucoMiniCardHtml(t.c, { winner: t.winner === 'cpu' })}`;
+      return `<div class="truco-baza-card ${winCls} ${is2v2Mode ? 'is-2v2' : ''}">
         <div class="tb-head"><span>${i + 1}ª Baza</span><span>${ico}</span></div>
-        <div class="tb-minis">
-          ${renderTrucoMiniCardHtml(t.p, { winner: t.winner === 'player' })}
-          ${renderTrucoMiniCardHtml(t.c, { winner: t.winner === 'cpu' })}
-        </div>
+        <div class="tb-minis">${minisHtml}</div>
       </div>`;
     }
-    if (i === truco.table.length && (truco.curP || truco.curC)) {
-      return `<div class="truco-baza-card live">
+    if (i === truco.table.length && (truco.curP || truco.curC || truco.curPt || truco.curC2)) {
+      const liveMinis = is2v2Mode
+        ? `${renderTrucoMiniCardHtml(truco.curP, { placeholder: 'Vos' })}
+           ${renderTrucoMiniCardHtml(truco.curPt, { placeholder: 'Cmp' })}
+           ${renderTrucoMiniCardHtml(truco.curC, { placeholder: 'R1' })}
+           ${renderTrucoMiniCardHtml(truco.curC2, { placeholder: 'R2' })}`
+        : `${renderTrucoMiniCardHtml(truco.curP, { placeholder: 'Vos' })}
+           ${renderTrucoMiniCardHtml(truco.curC, { placeholder: 'Riv' })}`;
+      return `<div class="truco-baza-card live ${is2v2Mode ? 'is-2v2' : ''}">
         <div class="tb-head"><span>${i + 1}ª Baza</span><span>⚡</span></div>
-        <div class="tb-minis">
-          ${renderTrucoMiniCardHtml(truco.curP, { placeholder: 'Vos' })}
-          ${renderTrucoMiniCardHtml(truco.curC, { placeholder: 'Riv' })}
-        </div>
+        <div class="tb-minis">${liveMinis}</div>
       </div>`;
     }
     return `<div class="truco-baza-card empty">
@@ -32361,8 +32395,17 @@ function openInfoModal(tab = null) {
   if (tab === 'news' || tab === 'guide') activeInfoTab = tab;
 
   const newsHtml = `
+    <div style="background:linear-gradient(135deg,#eef6ff,#e3f7eb,#fff3d1);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🆕🛠️✨ Actualización V.40.45 · Estabilidad, Truco 2P/2v2 &amp; Limpieza de Timers</b>
+      <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
+        • <b>🌸 Truco 2P Local y «Envido está primero»:</b> corregida la detección de quién canta Flor en 2P al responder un canto y la reanudación automática de la respuesta de la CPU cuando se antepone Envido/Flor sobre un Truco.<br/>
+        • <b>🎴 Bazas de Torneo 2v2 completas:</b> las tarjetas de las 3 bazas ahora muestran las <b>4 cartas</b> de la mesa (vos, compañero y ambos rivales).<br/>
+        • <b>🧹 Limpieza total de timers y listeners:</b> al cambiar entre <i>Vs. Vecino / 2P Local</i>, abrir menú/ranking de Truco o reemplazar modales de <i>Pool, Dardos, Fútbol y Tejo</i> ya no quedan temporizadores ni eventos pendientes.
+      </div>
+    </div>
+
     <div style="background:linear-gradient(135deg,#e3f7eb,#fff3d1,#fde2ec);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
-      <b style="font-size:13.2px;">🆕🎴🧪 Actualización V.40.44 · Juegos Pantalla Amplia Bajo HUD, Botellas Vibrantes &amp; Truco Real</b>
+      <b style="font-size:13.2px;">🎴🧪 Actualización V.40.44 · Juegos Pantalla Amplia Bajo HUD, Botellas Vibrantes &amp; Truco Real</b>
       <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
         • <b>📱 Todos los juegos amplios debajo del HUD:</b> UNO, Truco, ¡Desconfío!, Sea Battle, Mini Golf, Palabra del Día, Botellas, Solitario, Ludo, Ajedrez, Buscaminas, Cocina, Barista, Memoria y La Plaza ahora aprovechan todo el espacio debajo de tu perfil y necesidades sin tapar nunca la barra superior.<br/>
         • <b>🧪 Botellas de Color más lindas y vibrantes:</b> paleta de 8 colores súper alegres, pelotitas luminosas con brillo especular limpio y botellitas con boquilla de vidrio bien espaciadas.<br/>
@@ -38543,8 +38586,18 @@ function setTwoPlayerMode(mode) {
   if (bLoc) bLoc.classList.toggle('active', twoPlayerMode === 'local');
   if (botWrap) botWrap.style.display = twoPlayerMode === 'bot' ? 'block' : 'none';
   if (p2Wrap) p2Wrap.style.display = twoPlayerMode === 'local' ? 'block' : 'none';
-  // Limpiar pausas previas para no mezclar partida Bot con partida 2P
+  // Limpiar timers y pausas previas para no mezclar partida Bot con partida 2P
+  clearTimeout(unoTimer); unoTimer = null;
+  clearTimeout(seaCpuTimer); seaCpuTimer = null;
+  if (typeof escobaTimer !== 'undefined') { clearTimeout(escobaTimer); escobaTimer = null; }
+  if (typeof trucoTimer !== 'undefined') { clearTimeout(trucoTimer); trucoTimer = null; }
+  if (typeof trucoTrickTimer !== 'undefined') { clearTimeout(trucoTrickTimer); trucoTrickTimer = null; }
+  if (typeof stopGolfLoop === 'function') stopGolfLoop();
+  if (typeof stopGoFishTimer === 'function') stopGoFishTimer();
+  if (typeof stopLudoLoop === 'function') stopLudoLoop();
   uno = null; seaBattle = null; escoba = null; truco = null; golfState = null;
+  if (typeof goFishGame !== 'undefined') goFishGame = null;
+  if (typeof ludoGame !== 'undefined') ludoGame = null;
   renderGamesView();
 }
 
