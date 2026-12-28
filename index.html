@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-<title>Mini Para V.40.46 — Vestidor Renovado: 12 Vestidos Únicos, 8 Outfits & 33 Peinados</title>
+<title>Mini Para V.40.48 — Vida en Pareja 2.0, Correcciones de Citas, Aniversarios & Vestidor de Pareja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -7753,6 +7753,151 @@
   }
   .outfit-thumb-box svg { display: block; width: 56px; height: 62px; }
 
+
+  /* =========================================================
+     V.40.47 — PAREJA RADIAL, CREADOR COMPLETO, VESTIDOR HIJOS & CITAS 3 LUGARES
+     ========================================================= */
+  .mp-radial-spouse-quest {
+    margin-top: 5px;
+    background: linear-gradient(135deg, #fff5d6 0%, #fde8f1 100%);
+    border: 1.5px solid rgba(92,50,66,0.28);
+    border-radius: 11px;
+    padding: 4px 7px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 10.2px; font-weight: 800; color: var(--ink);
+  }
+  .mp-radial-spouse-quest.is-done {
+    background: linear-gradient(135deg, #e3f7ea 0%, #fffaf0 100%);
+    border-color: rgba(61,139,89,0.38);
+  }
+  .mp-sq-badge {
+    background: #fffdf9; border: 1.2px solid rgba(92,50,66,0.22);
+    border-radius: 999px; padding: 1px 6px; font-size: 9.2px; font-weight: 900;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .mp-sq-warn {
+    background: #fff0b8; color: #7a5209; border: 1.2px solid #d49b2a;
+    border-radius: 999px; padding: 1px 6px; font-size: 8.8px; font-weight: 900;
+    white-space: nowrap;
+  }
+  .mp-sq-warn.danger {
+    background: #fce0e3; color: #9c1f2e; border-color: #d64550;
+    animation: moodPulse 1.1s ease-in-out infinite;
+  }
+
+  .outfit-filter-row.six {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .child-tabs.five {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+  }
+  .child-tabs.five .child-tab-btn {
+    padding: 5px 1px; font-size: 9.2px;
+  }
+
+  /* Selector de Plan de Cita (3 lugares) */
+  .date-venue-card {
+    width: 100%; text-align: left;
+    background: linear-gradient(135deg, #ffffff 0%, #fff6fa 100%);
+    border: 1.8px solid rgba(92,50,66,0.22);
+    border-radius: 18px; padding: 10px 11px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; color: var(--ink);
+    box-shadow: 0 5px 14px rgba(92,50,66,0.08), inset 0 1.5px 0 #ffffff;
+    transition: transform .1s ease, border-color .14s ease;
+  }
+  .date-venue-card:active { transform: scale(0.97); }
+  .date-venue-card.is-dim { opacity: 0.62; }
+  .date-venue-card .dvc-ico {
+    width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(145deg, #fff3cc 0%, #fde2ec 100%);
+    border: 1.4px solid rgba(92,50,66,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .date-venue-card .dvc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .date-venue-card .dvc-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .date-venue-card .dvc-top b { font-family: "Fredoka", sans-serif; font-size: 12.8px; }
+  .date-venue-card small { font-size: 10.6px; font-weight: 700; color: var(--muted); line-height: 1.32; }
+
+  /* Ambientación viva y HUD moderno de Cita Romántica */
+  .date-ambiance-layer {
+    position: absolute; inset: 0; pointer-events: none; z-index: 19;
+  }
+  .plaza-date-blanket {
+    position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+  }
+  .date-scene-hud {
+    position: absolute; left: 7px; right: 7px; bottom: 6px; z-index: 46;
+    background: linear-gradient(180deg, rgba(255,253,249,0.97) 0%, rgba(253,242,247,0.97) 100%);
+    border: 1.8px solid rgba(92,50,66,0.26);
+    border-radius: 20px; padding: 9px 10px;
+    box-shadow: 0 8px 22px rgba(59,35,44,0.22), inset 0 1.5px 0 #ffffff;
+    max-height: 58%; overflow-y: auto;
+    pointer-events: auto;
+  }
+  .date-scene-hud.plaza-date-hud { z-index: 48; }
+  .dsh-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 5px;
+  }
+  .dsh-venue {
+    font-family: "Fredoka", "Nunito", sans-serif; font-size: 11.6px; font-weight: 700; color: var(--ink);
+  }
+  .dsh-chem-pill {
+    background: linear-gradient(135deg, #fde2ec 0%, #fff0b8 100%);
+    border: 1.2px solid rgba(92,50,66,0.20); border-radius: 999px;
+    padding: 2px 8px; font-size: 9.6px; font-weight: 900; color: var(--ink); white-space: nowrap;
+  }
+  .dsh-chem-pill.ok  { background: #d6f3e0; color: #225c36; }
+  .dsh-chem-pill.bad { background: #fce0e3; color: #8c202c; }
+  .dsh-meter-track {
+    height: 7px; background: rgba(92,50,66,0.10); border-radius: 999px; overflow: hidden; margin-bottom: 6px;
+  }
+  .dsh-meter-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #f48fb1, #fce38a, #7cd49b);
+    transition: width .35s ease;
+  }
+  .dsh-dialogue {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.92); border: 1.2px solid rgba(92,50,66,0.14);
+    border-radius: 14px; padding: 5px 8px; margin-bottom: 6px;
+  }
+  .dsh-ava {
+    width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+    background: var(--soft); border: 1.3px solid rgba(92,50,66,0.18);
+    display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+  }
+  .dsh-bub {
+    flex: 1; min-width: 0; font-size: 10.6px; font-weight: 800; color: var(--ink); line-height: 1.3;
+  }
+  .dsh-prompt {
+    font-size: 10.6px; font-weight: 800; color: var(--muted); margin-bottom: 5px; line-height: 1.3;
+  }
+  .dsh-choices { display: flex; flex-direction: column; gap: 4px; }
+  .dsh-opt {
+    text-align: left !important; padding: 6.5px 9px !important;
+    font-size: 10.8px !important; background: #ffffff !important;
+    border-radius: 12px !important;
+  }
+
+
+  /* V.40.48 — VIDA EN PAREJA 2.0 & CORRECCIONES DE CITAS */
+  .mp-radial-btn.is-quest-match {
+    background: linear-gradient(135deg, #fff5c4 0%, #fde1ed 100%) !important;
+    border-color: #c78b1c !important;
+    box-shadow: 0 0 0 2.5px rgba(252,227,138,0.9), 0 4px 12px rgba(199,139,28,0.34) !important;
+  }
+  .mp-sq-badge.bond-love   { background: #fde2ec; color: #8c2046; border-color: #d97592; }
+  .mp-sq-badge.bond-ok     { background: #fff3c4; color: #6e4e10; }
+  .mp-sq-badge.bond-dist   { background: #f8e4d4; color: #7a461c; }
+  .mp-sq-badge.bond-crisis { background: #fce0e3; color: #9c1f2e; border-color: #d64550; }
+  #room-date-hud {
+    position: absolute; left: 7px; right: 7px; bottom: 7px; z-index: 49;
+  }
+
 </style>
 </head>
 <body>
@@ -7774,7 +7919,7 @@
 
   <!-- START SCREEN -->
   <div id="start-screen">
-    <div class="start-badge">✨👗✂️ Mini Para · V.40.46</div>
+    <div class="start-badge">✨💖💍 Mini Para · V.40.48</div>
     <h1 class="start-title">Mini Para</h1>
     <div class="start-sub">Tu casita cozy, vecinos y vida en el pasaje</div>
     <div class="start-art">
@@ -8306,6 +8451,28 @@ const WARDROBE_ITEMS = [
   { id:'jersey_estudiantes',   name:'Camiseta Estudiantes LP', price:115, color:'#c81d25', icon:'🔴', style:2, cat:'football', clubId:'estudiantes' },
   { id:'jersey_velez',         name:'Camiseta Vélez Sarsfield',price:110, color:'#fffdf9', icon:'🛡️', style:2, cat:'football', clubId:'velez' }
 ];
+
+const KID_WARDROBE_ITEMS = [
+  { id:'kid_overalls',      name:'Jardinero Arcoíris',    color:'#8bb5d9', icon:'🌈', stage:'kid' },
+  { id:'kid_pinafore',      name:'Vestidito Volados',     color:'#f7b2c6', icon:'🎀', stage:'kid' },
+  { id:'kid_dino_tee',      name:'Remera Dino & Short',   color:'#8fd4a4', icon:'🦕', stage:'kid' },
+  { id:'kid_ears_hoodie',   name:'Buzo Osito Cozy',       color:'#e6ba8c', icon:'🧸', stage:'kid' },
+  { id:'kid_tutu_party',    name:'Vestido Tul Estrellas', color:'#d7b8f2', icon:'⭐', stage:'kid' },
+  { id:'kid_sport_mini',    name:'Conjunto Recreo Sport', color:'#7bc8db', icon:'👟', stage:'kid' },
+  { id:'kid_rain_duck',     name:'Pilotito Patito',       color:'#ffd866', icon:'🐥', stage:'kid' },
+  { id:'kid_pajama_clouds', name:'Pijama Nubecitas',      color:'#b8daf5', icon:'☁️', stage:'kid' }
+];
+
+const TEEN_WARDROBE_EXTRA = [
+  { id:'teen_oversize_hoodie', name:'Hoodie Oversize Urbano', color:'#9e8ed9', icon:'🎧', group:'teen', isNew:true },
+  { id:'teen_skater_flannel',  name:'Escocesa Skater',        color:'#d96b78', icon:'🛹', group:'teen', isNew:true },
+  { id:'teen_y2k_cargo',       name:'Top & Cargo Y2K',        color:'#f49eb8', icon:'🦋', group:'teen', isNew:true },
+  { id:'teen_varsity_skirt',   name:'Varsity & Pollera',      color:'#6e94c9', icon:'🏈', group:'teen', isNew:true },
+  { id:'teen_grunge_knit',     name:'Sweater Rayado Indie',   color:'#5c5266', icon:'🎸', group:'teen', isNew:true },
+  { id:'teen_coquette_cardigan',name:'Cárdigan Lazos Teen',   color:'#f7bfd2', icon:'🎀', group:'teen', isNew:true },
+  { id:'teen_aesthetic_dress', name:'Vestido Babydoll Stars', color:'#c4a4ed', icon:'✨', group:'dress', teenNew:true, isNew:true }
+];
+
 const GLASSES_ITEMS = [
   { id:'none',       name:'Sin anteojos',         price:0,   icon:'👀', style:0 },
   { id:'round',      name:'Lentes Redondos Cozy', price:65,  icon:'👓', style:1 },
@@ -14952,72 +15119,421 @@ function talkToBarista() {
   renderHUD(); saveState();
 }
 
-function startDateModal(nid) {
+const DATE_VENUES = {
+  cafe: {
+    id: 'cafe', name: 'Central Perk (Café)', short: '☕ Central Perk', cost: 45, energy: 14,
+    houseId: 'cafe_plaza', icon: '☕',
+    desc: 'Mesa íntima con velita encendida, café de especialidad humeante y charla de sobremesa con Nico.',
+    hostName: 'Nico'
+  },
+  cinema: {
+    id: 'cinema', name: 'Cine Madriguera', short: '🎬 Cine Madriguera', cost: 55, energy: 15,
+    houseId: 'bw_lot_cinema', icon: '🎬',
+    desc: 'Función especial con pochoclos compartidos, luces tenues de sala clásica y charla al salir.',
+    hostName: 'Rocío'
+  },
+  plaza: {
+    id: 'plaza', name: 'La Plaza (Picnic)', short: '🌳 Picnic en La Plaza', cost: 35, energy: 12,
+    houseId: 'la_plaza', icon: '🌳',
+    desc: 'Mantita de picnic pastel bajo faroles cálidos, canasta rica, brisa suave y estrellas.',
+    hostName: 'Brisa'
+  }
+};
+
+function getDateVenueRounds(venueId, nid) {
+  const nb = NEIGHBORS[nid] || { name: 'Tu cita' };
+  const prof = getNeighborDateWalkProfile(nid);
+  if (venueId === 'cafe' && prof && Array.isArray(prof.dateRounds) && prof.dateRounds.length >= 3) {
+    return prof.dateRounds;
+  }
+  if (venueId === 'cinema') {
+    const lovesDrama = ['silvia','rocio','alma'].includes(nid);
+    const lovesAction = ['tomi','bruno','mika'].includes(nid);
+    return [
+      {
+        prompt: `🎟️ Están frente a la cartelera retro de Cine Madriguera. ¿Qué peli eligen con ${nb.name}?`,
+        choices: [
+          {
+            label: '💕 Comedia romántica clásica bajo las estrellas',
+            pts: lovesDrama ? 7 : 5, mood: 'flirt',
+            you: '¿Vemos la comedia romántica en Sala 1? Prometo compartir pochoclos 💕',
+            partner: lovesDrama ? '¡Ayyy sí! ¡Me leíste la mente, amo ese clásico! 😍🎬' : '¡Dale! Con vos hasta una romántica se disfruta el doble 😊💕',
+            host: '🎟️ ¡Dos entradas fila VIP listas! Disfruten la función ✨'
+          },
+          {
+            label: '🍿 Aventura & comedia argenta retro con pochoclo dulce',
+            pts: lovesAction ? 7 : 5, mood: 'radiant',
+            you: '¡Entremos a la de aventura con balde gigante de pochoclo dulce! 🍿',
+            partner: lovesAction ? '¡SÍ! ¡Esa quería ver hace semanas, sos crack! 🔥🍿' : '¡Me re copa el plan! Vamos antes de que apaguen las luces 😄🎬',
+            host: '🍿 ¡Marchando balde gigante recién salido!'
+          },
+          {
+            label: '📱 Mirar el celu mientras elegís cualquiera al azar',
+            pts: -3, mood: 'awkward',
+            you: 'Entremos a cualquiera, dejame responder un mensaje primero…',
+            partner: 'Mmm… pensé que veníamos a desconectar un rato 😅',
+            host: 'Ejem… la función ya casi empieza 🎟️'
+          }
+        ]
+      },
+      {
+        prompt: '📽️ Se apagan las luces, el proyector ilumina la sala y sus manos se rozan en el balde de pochoclos…',
+        choices: [
+          {
+            label: '🤝 Tomarle la mano suavemente y sonreírle en la oscuridad',
+            pts: 7, mood: 'blush',
+            you: 'Qué lindo momento… no cambio esta noche por nada 💖',
+            partner: 'Ay… me hiciste sonrojar hasta con la luz apagada 😳💕',
+            host: '✨ (La sala suspira con la escena más linda de la peli)'
+          },
+          {
+            label: '😂 Susurrar un comentario gracioso sobre el protagonista',
+            pts: 5, mood: 'radiant',
+            you: 'Mirá la cara del actor, actúa igual que Tomi perdiendo al UNO 😂',
+            partner: '¡Shhh que me tentás y nos van a retar! Jajaja 🤣💕',
+            host: '🤫 Risitas cómplices en la fila VIP'
+          },
+          {
+            label: '🗣️ Contar en voz alta el final de la película',
+            pts: -4, mood: 'awkward',
+            you: 'Al final el mayordomo era el culpable, ya la vi…',
+            partner: '¡Nooo! ¿Cómo me vas a spoilear así? 😭🙈',
+            host: '👀 ¡Shhh en la sala por favor!'
+          }
+        ]
+      },
+      {
+        prompt: '🌟 Salen al hall art-decó de Cine Madriguera bajo las luces doradas. ¿Cómo cerrás la cita?',
+        choices: [
+          {
+            label: '📸 Sacarse una foto abrazados frente a la marquesina retro',
+            pts: 6, mood: 'radiant',
+            you: '¡Foto recuerdo de nuestra noche de cine! ✨📸',
+            partner: '¡Salimos hermosos! Quiero repetir este plan mil veces 💖🎬',
+            host: '📸 ¡Qué pareja de película en la alfombra roja!'
+          },
+          {
+            label: '🌙 Caminar despacio comentando su escena favorita',
+            pts: 6, mood: 'flirt',
+            you: 'Lo mejor de la peli fue verla al lado tuyo 🌙💕',
+            partner: 'Sos un amor… la pasé increíble hoy con vos 🥹✨',
+            host: '🎬 ¡Vuelvan pronto a Cine Madriguera!'
+          },
+          {
+            label: '⌚ Decir que se hizo tarde y salir apurado/a',
+            pts: -2, mood: 'awkward',
+            you: 'Bueno, ya es tarde, nos vemos otro día…',
+            partner: 'Oh… justo quería seguir charlando un ratito más 😔',
+            host: 'Buenas noches…'
+          }
+        ]
+      }
+    ];
+  }
+  const lovesMate = ['ricky','mateo','dora','elio'].includes(nid);
+  return [
+    {
+      prompt: `🧺 Extendieron la mantita pastel en La Plaza bajo los faroles. ¿Qué sacás primero de la canasta?`,
+      choices: [
+        {
+          label: '🧉 Mate calentito y medialunas caseras recién hechas',
+          pts: lovesMate ? 7 : 5, mood: 'radiant',
+          you: 'Traje mate listo y medialunas tibias para nosotros dos 🧉🥐',
+          partner: lovesMate ? '¡NOOO, mate y medialunas en la plaza! ¡Te amo! 😍🧉' : '¡Qué detallazo! Huelen increíble 💕🥐',
+          host: '🌿 La brisa suave trae aroma a flores'
+        },
+        {
+          label: '🍓 Limonada con menta, frutillas y playlist indie bajita',
+          pts: lovesMate ? 5 : 7, mood: 'flirt',
+          you: 'Limonada fresca, frutillas y tu música favorita de fondo 🍓🎶',
+          partner: '¡Parece sacado de una peli! Qué magia armaste hoy ✨💖',
+          host: '🎶 Melodía acústica bajo los árboles'
+        },
+        {
+          label: '😅 Admitir que te olvidaste la canasta en casa',
+          pts: -2, mood: 'awkward',
+          you: 'Uy… creo que dejé la comida arriba de la mesa 😅',
+          partner: 'Jajaja bueno… por suerte al menos trajiste la mantita 😂',
+          host: '🐦 Una paloma mira confundida la manta vacía'
+        }
+      ]
+    },
+    {
+      prompt: '✨ Empiezan a encenderse los farolitos cálidos y aparecen luciérnagas cerca de la fuente…',
+      choices: [
+        {
+          label: '💫 Pedir un deseo juntos mirando el reflejo en la fuente',
+          pts: 7, mood: 'blush',
+          you: 'Mi deseo ya se cumplió estando acá con vos 💫💕',
+          partner: 'Me derretís… nunca me sentí tan bien en una cita 🥹💖',
+          host: '✨ Luciérnagas brillando alrededor de la manta'
+        },
+        {
+          label: '🌸 Regalarle una florcita de la plaza y hacerle un elogio',
+          pts: 6, mood: 'flirt',
+          you: 'Esta flor combina con tu sonrisa de hoy 🌸✨',
+          partner: '¡Ay, me la guardo para siempre! Qué dulce sos 💕🌸',
+          host: '🌸 Pétalos suaves cayendo con la brisa'
+        },
+        {
+          label: '🦟 Quejarte todo el tiempo del pasto y el viento',
+          pts: -4, mood: 'awkward',
+          you: 'Uf, qué incómodo el pasto, me quiero volver…',
+          partner: 'Qué pena, con lo linda que estaba la tarde en La Plaza 😕',
+          host: '🍃 El viento sopla un poquito más frío'
+        }
+      ]
+    },
+    {
+      prompt: '🌙 El cielo de Barrio Brisa Pastel se llena de colores suaves. ¿Cómo cerrás este picnic?',
+      choices: [
+        {
+          label: '🤗 Recostarse juntos a mirar las estrellas y charlar de sus sueños',
+          pts: 7, mood: 'radiant',
+          you: 'Me encanta imaginar todo lo que vamos a vivir juntos ✨🌙',
+          partner: 'Esta fue la cita más linda del barrio… gracias por tanto 💖',
+          host: '⭐ Noche mágica en La Plaza'
+        },
+        {
+          label: '💃 Bailar lento un temita suave junto a los farolitos',
+          pts: 6, mood: 'flirt',
+          you: '¿Me concedés un baile antes de volver a casa? 💃✨',
+          partner: '¡Obvio que sí! No me importa si nos miran los vecinos 💕🎶',
+          host: '🎵 Dos corazones bailando bajo el farol'
+        },
+        {
+          label: '🏃 Juntar todo a las apuradas sin despedirse bien',
+          pts: -2, mood: 'awkward',
+          you: 'Bueno, levantemos rápido que se hace de noche.',
+          partner: 'Qué apuro… podría haber terminado mucho más lindo 😅',
+          host: '🌙 La Plaza queda en silencio'
+        }
+      ]
+    }
+  ];
+}
+
+function openDateVenuePicker(nid) {
   const nb = NEIGHBORS[nid];
   if (!nb) return;
   if (typeof isRomanticEligible === 'function' && !isRomanticEligible(nid)) {
     sfx.nope(); toast(`💛 ${nb.name} no participa en citas románticas (solo amistad).`); return;
   }
-  if (!state.romance || (state.romance.datingId !== nid && state.romance.marriedTo !== nid)) return;
-  if (state.stats.energy < 14) { sfx.nope(); toast('😴 Descansá un poco antes de salir de cita (14 ⚡)'); return; }
-  if (state.coins < 45) { sfx.nope(); toast('Necesitás 45 🪙 para los gastos de la cita'); return; }
+  if (!state.romance || (state.romance.datingId !== nid && state.romance.marriedTo !== nid)) {
+    const rel = typeof getRelInfo === 'function' ? getRelInfo(nid) : null;
+    if (!rel || (state.relations[nid]?.score || 0) < 30) {
+      sfx.nope(); toast(`💛 Necesitás ser al menos Amigo/a (30+) o Pareja para salir de cita.`); return;
+    }
+  }
+  wordleOpen = false;
+  const hasFreeVoucher = !!(state.romance && state.romance.freeDateVoucher && state.romance.marriedTo === nid);
+  const venueCards = Object.values(DATE_VENUES).map(v => {
+    const effCost = hasFreeVoucher ? 0 : v.cost;
+    const canAfford = state.coins >= effCost && state.stats.energy >= v.energy;
+    return `<button type="button" class="date-venue-card ${!canAfford ? 'is-dim' : ''}" data-act="chooseDateVenue" data-nid="${nid}" data-venue="${v.id}">
+      <div class="dvc-ico">${v.icon}</div>
+      <div class="dvc-body">
+        <div class="dvc-top">
+          <b>${v.name}</b>
+          <span class="pill" style="background:${hasFreeVoucher ? 'var(--sage)' : (canAfford ? 'var(--butter)' : '#fadada')};font-size:9.8px;">${hasFreeVoucher ? '🎁 Gratis Aniv.' : `${effCost} 🪙`} · -${v.energy}⚡</span>
+        </div>
+        <small>${v.desc}</small>
+      </div>
+    </button>`;
+  }).join('');
+  openModal(`
+    <h2>🥂 Elegí el Plan de Cita <button class="close-x" data-act="closeModal">×</button></h2>
+    <div style="display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#fdeef5,#fff6df);border:1.6px solid rgba(92,50,66,0.18);border-radius:16px;padding:8px 10px;margin-bottom:9px;">
+      <div style="width:46px;height:46px;border-radius:13px;background:#fffdf9;border:1.5px solid rgba(92,50,66,0.2);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;">${renderParaPortraitSVG(nb, 44, 'flirt')}</div>
+      <div style="flex:1;min-width:0;">
+        <b style="font-size:13px;">Cita romántica con ${escapeHtml(nb.name)} 💕</b>
+        <div style="font-size:10.8px;font-weight:800;color:var(--muted);">Elegí dónde querés vivir esta cita ambientada:</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">${venueCards}</div>
+  `);
+}
+
+function startDateModal(nid, venueId = null) {
+  const nb = NEIGHBORS[nid];
+  if (!nb) return;
+  if (typeof isRomanticEligible === 'function' && !isRomanticEligible(nid)) {
+    sfx.nope(); toast(`💛 ${nb.name} no participa en citas románticas (solo amistad).`); return;
+  }
+  if (!venueId) {
+    openDateVenuePicker(nid);
+    return;
+  }
+  const v = DATE_VENUES[venueId] || DATE_VENUES.cafe;
+  const useVoucher = !!(state.romance && state.romance.freeDateVoucher && state.romance.marriedTo === nid);
+  const effCost = useVoucher ? 0 : v.cost;
+  if (state.stats.energy < v.energy) { sfx.nope(); toast(`😴 Descansá un poco antes de salir de cita (${v.energy} ⚡)`); return; }
+  if (state.coins < effCost) { sfx.nope(); toast(`Necesitás ${effCost} 🪙 para la cita en ${v.name}`); return; }
   wordleOpen = false;
   cancelRoomAction();
   closeModal();
-  state.coins = Math.max(0, state.coins - 45);
-  state.stats.energy = clamp(state.stats.energy - 14, 0, 100);
+  if (useVoucher) state.romance.freeDateVoucher = false;
+  state.coins = Math.max(0, state.coins - effCost);
+  state.stats.energy = clamp(state.stats.energy - v.energy, 0, 100);
   const _pickD = (arr) => (typeof v39PickNoRepeat === 'function' ? v39PickNoRepeat(arr) : arr[0]);
+
+  const introByVenue = {
+    cafe: {
+      para: [`¡Qué lindo venir al Café con vos, ${nb.name}! ☕💕`, `Tenía muchas ganas de esta sobremesa, ${nb.name} ✨`],
+      part: ['¡La velita en la mesa está divina! ¿Qué pedimos? ☕', '¡Me encanta venir a Central Perk con vos! 💕🥐'],
+      host: ['¡Mesa reservada con velita lista! ¿Qué les preparo? ☕✨', '¡Bienvenidos! Hoy el café salió soñado 🥐💛']
+    },
+    cinema: {
+      para: [`¡Noche de cine con vos, ${nb.name}! 🎬💕`, `¡Qué ganas de compartir pochoclos en Cine Madriguera! 🍿✨`],
+      part: ['¡Este cine retro es tan romántico! ¿Qué peli vemos? 🎬😍', '¡Amo venir al cine con vos! Elegí la que quieras 💕🍿'],
+      host: ['🎟️ ¡Bienvenidos a Cine Madriguera! Fila VIP reservada ✨']
+    },
+    plaza: {
+      para: [`¡Qué hermoso picnic armamos en La Plaza, ${nb.name}! 🌳💕`, `¡Mirar los farolitos con vos es el mejor plan! ✨🧺`],
+      part: ['¡La mantita quedó soñada! Qué lindo atardecer 🌳💖', '¡Me encanta este rincón de La Plaza para nosotros dos! 🧺✨'],
+      host: ['✨ Brisa tibia y farolitos encendiéndose en La Plaza']
+    }
+  };
+  const iv = introByVenue[v.id] || introByVenue.cafe;
+
   activeDate = {
     nid,
+    venue: v.id,
     step: 0,
     score: 0,
-    paraLine: _pickD([
-      `¡Qué lindo salir con vos, ${nb.name}! 💕`,
-      `Tenía muchas ganas de esta cita, ${nb.name} ✨`,
-      `Qué lindo plan venir al Café juntos, ${nb.name} ☕💗`
-    ]),
-    partnerLine: _pickD([
-      '¡El Café está divino hoy! ¿Qué pedimos? ☕',
-      'Qué linda mesa nos tocó… ¿qué tenés ganas de tomar? 💕',
-      '¡Me encanta venir acá con vos! Miremos la carta ✨🥐'
-    ]),
-    baristaLine: _pickD([
-      '¡Mesa reservada lista! ¿Qué van a tomar? ☕🥐',
-      '¡Bienvenidos a Central Perk! Hoy el café salió espectacular ☕✨',
-      '¡Qué linda pareja! Díganme qué les preparo hoy 🥐💛'
-    ])
+    partnerMood: 'flirt',
+    paraLine: _pickD(iv.para),
+    partnerLine: _pickD(iv.part),
+    baristaLine: _pickD(iv.host)
   };
-  visitingHouseId = 'cafe_plaza';
-  state.para.x = 2; state.para.y = 3;
+  visitingHouseId = v.houseId;
+  if (v.id === 'cafe') {
+    state.para.x = 2.0; state.para.y = 1.1;
+    state.para.pose = 'sitting'; state.para.poseHouseId = 'cafe_plaza';
+  } else if (v.id === 'cinema') {
+    state.para.x = 2.1; state.para.y = 2.3;
+    clearParaPose();
+  } else if (v.id === 'plaza') {
+    clearParaPose();
+    if (typeof plazaPos !== 'undefined' && plazaPos) {
+      plazaPos.x = 268; plazaPos.y = 524; plazaPos.dir = 'right';
+      plazaTapTarget = null;
+      plazaCamX = null; plazaCamY = null;
+    }
+  }
   sfx.happy();
   switchTab('home', false);
   renderHUD(); saveState(true);
-  toast(`🥂 ¡Llegaron al Café de la Plaza con ${nb.name}! (-45 🪙)`);
+  toast(`${v.icon} ¡Llegaron a ${v.name} con ${nb.name}! ${useVoucher ? '(🎁 Gratis por Aniversario)' : `(-${effCost} 🪙)`}`);
+}
+
+
+function syncIndoorDateHudOverlay() {
+  const shell = document.getElementById('room-viewport-shell');
+  const old = document.getElementById('room-date-hud');
+  const isIndoorDate = !!(
+    typeof activeDate !== 'undefined' && activeDate && NEIGHBORS[activeDate.nid] &&
+    ((visitingHouseId === 'cafe_plaza' && (activeDate.venue || 'cafe') === 'cafe') ||
+     (visitingHouseId === 'bw_lot_cinema' && activeDate.venue === 'cinema'))
+  );
+  if (!shell || !isIndoorDate) {
+    if (old) old.remove();
+    return;
+  }
+  let hud = old;
+  if (!hud) {
+    hud = document.createElement('div');
+    hud.id = 'room-date-hud';
+    hud.className = 'date-scene-hud';
+    hud.addEventListener('pointerdown', e => e.stopPropagation());
+    shell.appendChild(hud);
+  }
+  hud.innerHTML = buildActiveDateHudHtml();
+}
+
+function buildActiveDateHudHtml() {
+  if (!activeDate || !NEIGHBORS[activeDate.nid]) return '';
+  const partner = NEIGHBORS[activeDate.nid];
+  const v = DATE_VENUES[activeDate.venue || 'cafe'] || DATE_VENUES.cafe;
+  const rounds = getDateVenueRounds(v.id, partner.id);
+  const roundIdx = activeDate.step || 0;
+  const chemPct = clamp(Math.round(((activeDate.score + 6) / 26) * 100), 8, 100);
+  const chemLabel = activeDate.score >= 13 ? '💖 Química mágica' : (activeDate.score >= 6 ? '💕 Gran conexión' : (activeDate.score < 0 ? '😬 Momento tenso' : '✨ Conociéndose…'));
+  const moodNow = activeDate.partnerMood || 'flirt';
+
+  if (roundIdx < 3) {
+    const rd = rounds[roundIdx];
+    return `
+      <div class="dsh-top">
+        <span class="dsh-venue">${v.short} · ${roundIdx + 1}/3</span>
+        <span class="dsh-chem-pill">${chemLabel}</span>
+      </div>
+      <div class="dsh-meter-track"><div class="dsh-meter-fill" style="width:${chemPct}%;"></div></div>
+      <div class="dsh-dialogue">
+        <div class="dsh-ava">${renderParaPortraitSVG(partner, 42, moodNow)}</div>
+        <div class="dsh-bub">
+          <b>${escapeHtml(partner.name)}:</b> "${escapeHtml(activeDate.partnerLine || '¡Qué linda cita!')}"
+        </div>
+      </div>
+      <div class="dsh-prompt">${escapeHtml(rd.prompt)}</div>
+      <div class="dsh-choices">
+        ${rd.choices.map((ch, idx) => `<button type="button" class="n-btn dsh-opt" data-act="pickCafeDateChoice" data-cidx="${idx}">${escapeHtml(ch.label)}</button>`).join('')}
+      </div>
+    `;
+  }
+  const success = activeDate.score >= 8;
+  return `
+    <div class="dsh-top">
+      <span class="dsh-venue">${success ? '💖 ¡Cita Inolvidable!' : '😅 Cita Complicada'} · ${v.short}</span>
+      <span class="dsh-chem-pill ${success ? 'ok' : 'bad'}">Química ${activeDate.score} pts</span>
+    </div>
+    <div class="dsh-meter-track"><div class="dsh-meter-fill" style="width:${chemPct}%;"></div></div>
+    <div class="dsh-dialogue">
+      <div class="dsh-ava">${renderParaPortraitSVG(partner, 42, success ? 'radiant' : 'awkward')}</div>
+      <div class="dsh-bub">
+        ${success
+          ? `¡A <b>${escapeHtml(partner.name)}</b> le encantó la cita en ${escapeHtml(v.name)}! Sumaron recuerdos y química 💕`
+          : `Parece que hoy no terminaron de conectar en ${escapeHtml(v.name)}…`}
+      </div>
+    </div>
+    ${(() => {
+      const rNow = state.relations && state.relations[partner.id];
+      const canProposeHere = success && state.romance && state.romance.datingId === partner.id && !state.romance.marriedTo && state.romance.hasRing && rNow && ((rNow.dates || 0) + 1) >= 3 && (rNow.score || 0) >= 85;
+      return canProposeHere
+        ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+             <button type="button" class="btn-full butter" style="padding:8px;font-size:11.3px;" data-act="finishDateAndPropose" data-nid="${partner.id}">💍 ¡Proponer acá!</button>
+             <button type="button" class="btn-full sage" style="padding:8px;font-size:11.3px;" data-act="finishCafeDate">✨ Terminar Cita</button>
+           </div>`
+        : `<button type="button" class="btn-full ${success ? 'sage' : 'peach'}" style="padding:8px;font-size:12px;" data-act="finishCafeDate">${success ? '✨ Guardar Recuerdo & Terminar Cita' : '🚪 Terminar Cita'}</button>`;
+    })()}
+  `;
 }
 
 function pickCafeDateChoice(cidx) {
   if (!activeDate || activeDate.step >= 3) return;
   const nb = NEIGHBORS[activeDate.nid];
   if (!nb) return;
-  const prof = getNeighborDateWalkProfile(activeDate.nid);
-  const rd = prof.dateRounds[activeDate.step];
+  const venueId = activeDate.venue || 'cafe';
+  const rounds = getDateVenueRounds(venueId, activeDate.nid);
+  const rd = rounds[activeDate.step];
   const ch = rd && rd.choices[cidx];
   if (!ch) return;
   activeDate.score += ch.pts;
   activeDate.paraLine = ch.you;
   activeDate.partnerLine = ch.partner;
-  if (activeDate.step === 0 && ch.barista) activeDate.baristaLine = ch.barista;
-  else activeDate.baristaLine = ch.pts >= 5 ? '¡Qué buena onda esta mesa! ☕💖' : 'Ejem… les traigo más agua 😅';
+  activeDate.partnerMood = ch.mood || (ch.pts >= 6 ? 'radiant' : (ch.pts >= 3 ? 'flirt' : 'awkward'));
+  if (ch.host || ch.barista) activeDate.baristaLine = ch.host || ch.barista;
+  else activeDate.baristaLine = ch.pts >= 5 ? '¡Qué química hermosa tienen! 💖✨' : 'Ejem… momento incómodo 😅';
   activeDate.step++;
   if (ch.pts >= 5) {
     sfx.happy();
-    spawnRoomParticles(3, 2, ['💖', '✨']);
+    if (venueId !== 'plaza') spawnRoomParticles(3, 2, ['💖', '✨', '💕']);
   } else if (ch.pts < 0) {
     sfx.nope();
-    spawnRoomParticles(3, 2, ['💢', '😅']);
+    if (venueId !== 'plaza') spawnRoomParticles(3, 2, ['💢', '😅']);
   } else {
     sfx.click();
-    spawnRoomParticles(3, 2, ['☕', '💬']);
+    if (venueId !== 'plaza') spawnRoomParticles(3, 2, ['✨', '💬']);
   }
   advanceClockMinutes(25);
   renderEntities();
@@ -15026,10 +15542,12 @@ function pickCafeDateChoice(cidx) {
 
 function finishCafeDate() {
   if (!activeDate) return;
-  const { nid, score } = activeDate;
+  const { nid, score, venue } = activeDate;
+  const v = DATE_VENUES[venue || 'cafe'] || DATE_VENUES.cafe;
   const nb = NEIGHBORS[nid];
   const r = state.relations[nid];
   activeDate = null;
+  clearParaPose();
   if (!nb || !r) { visitingHouseId = null; renderEntities(); return; }
   const success = score >= 8;
   const festBonus = getTodayCalendarEvent().bonus === 'festival' ? 6 : 0;
@@ -15046,25 +15564,24 @@ function finishCafeDate() {
     if (typeof completeSpouseQuestIfMatch === 'function') completeSpouseQuestIfMatch(nid, 'date');
     if (typeof recordLifeMemory === 'function') {
       recordLifeMemory(['player', nid], {
-        dedupKey: r.dates === 1 ? `first_date_${nid}` : `date_${nid}_${state.day}`,
-        title: r.dates === 1 ? `Tuvo su primera cita con ${nb.name}` : `Cita romántica con ${nb.name}`,
-        story: `${state.para.name} y ${nb.name} compartieron una cita inolvidable en el Café de la Plaza atendidos por Nico.`,
-        icon: '🥂', photoKind: 'date', category: 'love', importance: r.dates === 1 ? 'major' : 'normal', sentiment: 'positive',
+        dedupKey: r.dates === 1 ? `first_date_${nid}` : `date_${nid}_${v.id}_${state.day}`,
+        title: r.dates === 1 ? `Primera cita en ${v.name} con ${nb.name}` : `Cita romántica en ${v.name} con ${nb.name}`,
+        story: `${state.para.name} y ${nb.name} vivieron una cita inolvidable en ${v.name} ${v.icon}💕.`,
+        icon: v.icon, photoKind: 'date', category: 'love', importance: r.dates === 1 ? 'major' : 'normal', sentiment: 'positive',
         toHistory: r.dates === 1, notifyBadge: r.dates === 1 ? '¡Primera cita!' : null
       });
     }
     sfx.happy();
-    toast(`🥂💖 ¡Cita exitosa con ${nb.name}! (+${gain} afinidad${sty.isFashion?' ✨ Bonus Look':''} · Cita #${r.dates})`);
+    toast(`${v.icon}💖 ¡Cita exitosa en ${v.name} con ${nb.name}! (+${gain} afinidad${sty.isFashion ? ' ✨ Bonus Look' : ''} · Cita #${r.dates})`);
   } else {
     state.stats.fun = clamp(state.stats.fun + 8, 0, 100);
     state.stats.social = clamp(state.stats.social + 8, 0, 100);
     changeRel(nid, -4, false);
     sfx.nope();
-    toast(`😅 La cita con ${nb.name} no salió bien (-4 afinidad). Probá elegir cosas acordes a su personalidad.`);
+    toast(`😅 La cita en ${v.name} con ${nb.name} no salió tan bien (-4 afinidad).`);
   }
   markProgress('social');
-  renderHUD(); renderHood(); saveState(true);
-  openNeighborProfile(nid);
+  renderHUD(); renderEntities(); renderHood(); saveState(true);
 }
 
 function pickDateOption(qual) {
@@ -15072,7 +15589,6 @@ function pickDateOption(qual) {
   activeDate.score = qual === 'great' ? 14 : 9;
   finishCafeDate();
 }
-
 function proposeMarriage(nid) {
   const nb = NEIGHBORS[nid];
   const r = state.relations[nid];
@@ -20236,17 +20752,16 @@ function renderEntities() {
     if (state.romance && state.romance.marriedTo && state.romance.movedIn && NEIGHBORS[state.romance.marriedTo]) {
       if (typeof ensureDailySpouseQuest === 'function') ensureDailySpouseQuest();
       const sp = NEIGHBORS[state.romance.marriedTo];
-      const sq = state.spouseQuest || {};
-      const spBubble = (sq.neglectDays || 0) >= 2
-        ? '💔 Tenemos que hablar serio...'
-        : (sq.neglectDays || 0) === 1
-        ? '🥺 Te extraño, pasemos tiempo juntos'
-        : (!sq.done ? '💕 ¡Tengo una misión de pareja hoy!' : '🏡❤️ ¡Qué lindo vivir juntos!');
+      const spRt = typeof getSpouseHomeRoutine === 'function'
+        ? getSpouseHomeRoutine(sp)
+        : { x: clamp(activeGridSize() - 2, 1, 6), y: 2, pose: 'standing', dir: 'down', bubble: '🏡❤️ ¡Qué lindo vivir juntos!' };
       const spEl = document.createElement('div');
-      spEl.className = 'entity visitor';
-      Object.assign(spEl.style, posStyle(clamp(activeGridSize() - 2, 1, 6), 2));
-      spEl.dataset.act = 'openSpouseHub';
-      spEl.innerHTML = `<div class="speech-bubble">${escapeHtml(spBubble)}</div>${renderParaSVG(sp, 39)}`;
+      spEl.className = 'entity visitor' + (spRt.pose && spRt.pose !== 'standing' ? ' pose-' + spRt.pose : '');
+      Object.assign(spEl.style, posStyle(spRt.x, spRt.y));
+      spEl.dataset.act = 'openSimsRadial';
+      spEl.dataset.nid = sp.id;
+      spEl.dataset.ctx = 'room';
+      spEl.innerHTML = `<div class="speech-bubble">${escapeHtml(spRt.bubble)}</div><div class="room-npc-svg">${renderParaSVG({ ...sp, pose: spRt.pose, dir: spRt.dir }, 39)}</div>`;
       layer.appendChild(spEl);
       if (sp.id === 'ricky') {
         const bruceSp = document.createElement('div');
@@ -20409,49 +20924,36 @@ function renderEntities() {
     baristaEl.innerHTML = `<div class="speech-bubble">${escapeHtml(bLine)}</div>${renderParaSVG(CAFE_BARISTA, 40)}`;
     layer.appendChild(baristaEl);
 
-    if (activeDate && NEIGHBORS[activeDate.nid]) {
-      /* La mesa ratona de Central Perk ya está delante del sillón naranja */
+    if (activeDate && (activeDate.venue || 'cafe') === 'cafe' && NEIGHBORS[activeDate.nid]) {
+      const amb = document.createElement('div');
+      amb.className = 'date-ambiance-layer cafe-amb';
+      amb.innerHTML = `<svg viewBox="0 0 360 360" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+        <path d="M18 52 Q180 86 342 52" fill="none" stroke="#8b5a3c" stroke-width="1.8" opacity="0.65"/>
+        <g fill="#ffe89c" opacity="0.92">
+          <circle cx="58" cy="63" r="4.2"/><circle cx="118" cy="72" r="4.5"/><circle cx="180" cy="75" r="4.8"/>
+          <circle cx="242" cy="72" r="4.5"/><circle cx="302" cy="63" r="4.2"/>
+        </g>
+        <g transform="translate(158, 126)">
+          <ellipse cx="22" cy="24" rx="22" ry="7" fill="rgba(255,224,138,0.28)"/>
+          <rect x="19" y="13" width="6" height="10" rx="2" fill="#fffdf9" stroke="#5c3242" stroke-width="1.2"/>
+          <path d="M22 6 Q25 11 22 13 Q19 11 22 6 Z" fill="#ffb84d"/>
+          <circle cx="22" cy="9" r="7" fill="rgba(255,212,102,0.34)"/>
+          <rect x="4" y="17" width="9" height="7" rx="2" fill="#f7a8be" stroke="#5c3242" stroke-width="1.1"/>
+          <rect x="31" y="17" width="9" height="7" rx="2" fill="#bde0f5" stroke="#5c3242" stroke-width="1.1"/>
+        </g>
+      </svg>`;
+      layer.appendChild(amb);
 
       const partner = NEIGHBORS[activeDate.nid];
       const partEl = document.createElement('div');
-      partEl.className = 'entity visitor';
-      Object.assign(partEl.style, posStyle(3.15, 1.1));
+      partEl.className = 'entity visitor pose-sitting';
+      Object.assign(partEl.style, posStyle(3.12, 1.1));
       partEl.dataset.act = 'openNeighborProfile';
       partEl.dataset.nid = partner.id;
-      partEl.innerHTML = `<div class="speech-bubble">${escapeHtml(activeDate.partnerLine || '¡Qué linda cita! 💕')}</div>${renderParaSVG(partner, 40)}`;
+      partEl.innerHTML = `<div class="speech-bubble">${escapeHtml(activeDate.partnerLine || '¡Qué linda cita! 💕')}</div>${renderParaSVG({ ...partner, pose: 'sitting', dir: 'down' }, 41, activeDate.partnerMood || 'flirt')}`;
       layer.appendChild(partEl);
 
-      const hud = document.createElement('div');
-      hud.className = 'cafe-date-hud';
-      const prof = getNeighborDateWalkProfile(partner.id);
-      const roundIdx = activeDate.step || 0;
-      const chemLabel = activeDate.score >= 12 ? '💖 Química increíble' : (activeDate.score >= 4 ? '💕 Buena charla' : (activeDate.score < 0 ? '😬 Momento incómodo' : '☕ Charlando…'));
-      if (roundIdx < 3) {
-        const rd = prof.dateRounds[roundIdx];
-        hud.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-            <span style="font-size:11px;font-weight:900;">🥂 Cita con ${escapeHtml(partner.name)} · Ronda ${roundIdx + 1}/3</span>
-            <span class="pill" style="background:var(--pink);font-size:9.5px;">${chemLabel}</span>
-          </div>
-          <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:5px;">${escapeHtml(rd.prompt)}</div>
-          <div style="display:flex;flex-direction:column;gap:4px;">
-            ${rd.choices.map((ch, idx) => `<button class="n-btn" style="text-align:left;padding:5px 8px;font-size:10.8px;background:#fffdf9;" data-act="pickCafeDateChoice" data-cidx="${idx}">${escapeHtml(ch.label)}</button>`).join('')}
-          </div>
-        `;
-      } else {
-        const success = activeDate.score >= 8;
-        hud.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-            <span style="font-size:11.5px;font-weight:900;">${success ? '💖 ¡Cita Inolvidable!' : '😅 Cita Complicada'}</span>
-            <span class="pill" style="background:${success?'var(--sage)':'#fadada'};font-size:10px;">Química: ${activeDate.score} pts</span>
-          </div>
-          <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">
-            ${success ? `¡A ${escapeHtml(partner.name)} le encantó tu compañía y sumaron química para su historia 💕!` : `Parece que las elecciones no encajaron con la personalidad de ${escapeHtml(partner.name)}…`}
-          </div>
-          <button class="btn-full ${success ? 'sage' : 'peach'}" style="padding:7px;font-size:11.5px;" data-act="finishCafeDate">${success ? '✨ Terminar Cita (+Afinidad)' : '🚪 Terminar Cita'}</button>
-        `;
-      }
-      layer.appendChild(hud);
+      /* HUD de cita montado de forma fija en #room-viewport-shell vía syncIndoorDateHudOverlay() */
     } else if (typeof v4011GetCafeDailyCustomer === 'function') {
       const custNid = v4011GetCafeDailyCustomer();
       const custNb = custNid ? NEIGHBORS[custNid] : null;
@@ -20567,6 +21069,39 @@ function renderEntities() {
     }
   } else if (isBwLot && typeof v40bwMountLotActors === 'function') {
     v40bwMountLotActors(layer, visitingHouseId, posStyle);
+    if (visitingHouseId === 'bw_lot_cinema' && activeDate && activeDate.venue === 'cinema' && NEIGHBORS[activeDate.nid]) {
+      const amb = document.createElement('div');
+      amb.className = 'date-ambiance-layer cinema-amb';
+      amb.innerHTML = `<svg viewBox="0 0 360 520" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+        <defs>
+          <linearGradient id="cineBeamG" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#ffeaa8" stop-opacity="0.40"/>
+            <stop offset="100%" stop-color="#c79ef0" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="360" height="520" fill="rgba(42,20,58,0.22)"/>
+        <polygon points="180,28 52,250 308,250" fill="url(#cineBeamG)"/>
+        <g transform="translate(154, 152)">
+          <path d="M8 10 H28 L25 27 H11 Z" fill="#fffdf9" stroke="#5c3242" stroke-width="1.3"/>
+          <line x1="14" y1="10" x2="15" y2="27" stroke="#d94b5a" stroke-width="2.4"/>
+          <line x1="22" y1="10" x2="21" y2="27" stroke="#d94b5a" stroke-width="2.4"/>
+          <circle cx="12" cy="9" r="3.4" fill="#fff3b0"/><circle cx="18" cy="7" r="3.8" fill="#ffe680"/><circle cx="24" cy="9" r="3.4" fill="#fff3b0"/>
+        </g>
+      </svg>`;
+      layer.appendChild(amb);
+
+      const partner = NEIGHBORS[activeDate.nid];
+      const partEl = document.createElement('div');
+      partEl.className = 'entity visitor';
+      Object.assign(partEl.style, posStyle(3.15, 2.3));
+      partEl.dataset.act = 'openNeighborProfile';
+      partEl.dataset.nid = partner.id;
+      partEl.innerHTML = `<div class="speech-bubble">${escapeHtml(activeDate.partnerLine || '¡Amo esta peli! 🎬💕')}</div>${renderParaSVG({ ...partner, dir: 'down' }, 41, activeDate.partnerMood || 'flirt')}`;
+      layer.appendChild(partEl);
+
+      const rBoxCine = document.getElementById('room-box');
+      if (rBoxCine) rBoxCine.scrollTop = 0;
+    }
   } else if (isQuinta) {
     if (state.pet) {
       const { cols: pCols, rows: pRows } = getActiveGridDims();
@@ -20589,8 +21124,10 @@ function renderEntities() {
       const spEl = document.createElement('div');
       spEl.className = 'entity visitor';
       Object.assign(spEl.style, posStyle(4, 3));
-      spEl.dataset.act = 'openSpouseHub';
-      spEl.innerHTML = `<div class="speech-bubble">🏡✨ ¡Qué paz en nuestra Quinta!</div>${renderParaSVG(sp, 39)}`;
+      spEl.dataset.act = 'openSimsRadial';
+      spEl.dataset.nid = sp.id;
+      spEl.dataset.ctx = 'room';
+      spEl.innerHTML = `<div class="speech-bubble">🏡✨ ¡Qué paz en nuestra Quinta!</div><div class="room-npc-svg">${renderParaSVG(sp, 39)}</div>`;
       layer.appendChild(spEl);
     }
     if (state.family && state.family.child && !(typeof isChildAtSchool === 'function' && isChildAtSchool())) {
@@ -20725,13 +21262,15 @@ function renderEntities() {
   }
   const activePose = (!isFirePanic && !isBurglarAlert && state.para.pose && state.para.pose !== 'standing') ? state.para.pose : '';
   paraEl.className = 'entity character' + ((state.para.walkFrame || 0) > 0 ? ' walking' : '') + ((isFirePanic || isBurglarAlert) ? ' panic-shake' : '') + (activePose ? ' pose-' + activePose : '');
-  const px = (isCafe && activeDate) ? 2.0 : state.para.x;
-  const py = (isCafe && activeDate) ? 1.1 : state.para.y;
+  const inCafeDate = !!(isCafe && activeDate && (activeDate.venue || 'cafe') === 'cafe');
+  const inCineDate = !!(visitingHouseId === 'bw_lot_cinema' && activeDate && activeDate.venue === 'cinema');
+  const px = inCafeDate ? 2.0 : (inCineDate ? 2.1 : state.para.x);
+  const py = inCafeDate ? 1.1 : (inCineDate ? 2.3 : state.para.y);
   Object.assign(paraEl.style, posStyle(px, py));
   const pregNow = state.family && state.family.pregnancy && state.family.pregnancy.active ? state.family.pregnancy : null;
   const lowNeedMsg = isFirePanic ? '😱 ¡Ay, ayuda, ayuda, ayuda!'
     : isBurglarAlert ? '😨 ¡Entró Brian el ladrón!'
-    : (isCafe && activeDate && activeDate.paraLine) ? activeDate.paraLine
+    : ((inCafeDate || inCineDate) && activeDate.paraLine) ? activeDate.paraLine
     : (pregNow && pregNow.stage >= 3) ? '👶✨ ¡Ya llegó el bebé!'
     : (pregNow && pregNow.stage === 1 && pregNow.nauseaRelievedDay !== state.day) ? '🤢 ¡Qué náuseas! (Embarazo Día 1)'
     : (pregNow && pregNow.stage === 2) ? '🤰 ¡Ya se nota la pancita! (Día 2)'
@@ -20758,7 +21297,9 @@ function renderEntities() {
     }
   });
 
+  if (typeof syncIndoorDateHudOverlay === 'function') syncIndoorDateHudOverlay();
   renderRoomActions();
+  if (typeof v40bwSyncCinemaArcadePill === 'function') v40bwSyncCinemaArcadePill();
   if (typeof syncStageViewportSizes === 'function') requestAnimationFrame(syncStageViewportSizes);
 }
 
@@ -22151,13 +22692,19 @@ function executeFurnAction(uid, fid, fx, fy) {
   const eff = getMoodEfficiency();
 
   if (item.action === 'sleep') {
-    runRoomAction(fx, fy, '💤 Descansando…', 900, ['💤', '🌙'], () => {
+    const sleepWithSpouse = !visitingHouseId && !!(state.romance && state.romance.marriedTo && state.romance.movedIn);
+    runRoomAction(fx, fy, sleepWithSpouse ? '💤💕 Durmiendo abrazados…' : '💤 Descansando…', 900, sleepWithSpouse ? ['💤', '💕', '🌙'] : ['💤', '🌙'], () => {
       const zWater = (typeof getZodiacInfo === 'function' && getZodiacInfo(state.para?.zodiac)?.element === 'water') ? 1.15 : 1;
       const zAstEn = (typeof isDailyAstralBoostActive === 'function' && isDailyAstralBoostActive('energy')) ? 1.15 : 1;
-      const gain = Math.round((state.para.trait === 'dormilon' ? 45 : 35) * zWater * zAstEn);
+      const spMult = sleepWithSpouse ? 1.15 : 1;
+      const gain = Math.round((state.para.trait === 'dormilon' ? 45 : 35) * zWater * zAstEn * spMult);
       state.stats.energy = clamp(state.stats.energy + gain, 0, 100);
+      if (sleepWithSpouse) {
+        state.stats.social = clamp(state.stats.social + 8, 0, 100);
+        state.stats.fun = clamp(state.stats.fun + 6, 0, 100);
+      }
       advanceClockMinutes(240);
-      spawnFloater(fx, fy, `💤 +${gain} Energía`); sfx.happy();
+      spawnFloater(fx, fy, sleepWithSpouse ? `💤💕 +${gain} Energía (En pareja)` : `💤 +${gain} Energía`); sfx.happy();
       if (state.health && state.health.sick) {
         state.health.criticalZeroTicks = Math.max(0, (state.health.criticalZeroTicks || 0) - 25);
         checkNaturalCure();
@@ -29897,10 +30444,26 @@ function openCreatorModal() {
     { id:'all', name:'✨ Todos' }, { id:'masc', name:'🧑 Masc' },
     { id:'fem', name:'👩 Fem' }, { id:'unisex', name:'🌈 Unisex' }
   ];
+  const curOutfitObj = WARDROBE_ITEMS.find(w => w.id === (p.outfitId || 'casual')) || WARDROBE_ITEMS[0];
+  const crOutfitFilters = [
+    { id:'all', name:'✨ Todos' },
+    { id:'dress', name:'👗 Vestidos' },
+    { id:'casual', name:'👕 Casual' },
+    { id:'gala', name:'👑 Gala/Chic' },
+    { id:'weather', name:'🧥 Clima' },
+    { id:'football', name:'⚽ Fútbol' }
+  ];
+  const crFilteredOutfits = currentOutfitFilter === 'all' ? WARDROBE_ITEMS.filter(w => w.cat !== 'football')
+    : currentOutfitFilter === 'football' ? WARDROBE_ITEMS.filter(w => w.cat === 'football')
+    : currentOutfitFilter === 'dress' ? WARDROBE_ITEMS.filter(w => w.group === 'dress')
+    : currentOutfitFilter === 'casual' ? WARDROBE_ITEMS.filter(w => w.group === 'casual')
+    : currentOutfitFilter === 'gala' ? WARDROBE_ITEMS.filter(w => w.group === 'gala' || w.luxury)
+    : WARDROBE_ITEMS.filter(w => w.group === 'weather' || !!w.thermal);
   openModal(`
     <h2>✨ Creá tu Mini Para</h2>
     <div class="wardrobe-preview-stage">
-      <div id="creator-live-preview">${renderParaPortraitSVG(p, 86, 'neutral')}</div>
+      <div id="creator-live-preview">${renderParaSVG({ ...p, dir:'down', pose:'standing' }, 96, 'neutral')}</div>
+      <div style="font-size:10.5px;font-weight:900;color:var(--muted);">👗 ${escapeHtml(curOutfitObj.name)}</div>
     </div>
     <div class="field"><label>Nombre</label><input type="text" id="cr-name" value="${escapeHtml(p.name)}" maxlength="16"/></div>
     <div class="field"><label>Pronombres / Género (para títulos y textos)</label>
@@ -29933,14 +30496,28 @@ function openCreatorModal() {
         </div>
       </div>
     </div>
-    <div class="field"><label>👕 Color de prenda inicial</label>
+    <div class="field"><label>👗 Elegí tu Look inicial (${WARDROBE_ITEMS.length} looks disponibles · gratis al crear)</label>
+      <div class="outfit-filter-row six">
+        ${crOutfitFilters.map(f => `<button type="button" class="hair-filter-btn ${currentOutfitFilter===f.id?'active':''}" data-act="setOutfitFilter" data-ctx="creator" data-ofilt="${f.id}">${f.name}</button>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:208px;overflow-y:auto;padding:2px;margin-bottom:7px;">${crFilteredOutfits.map(w => {
+        const sel = (p.outfitId || 'casual') === w.id;
+        const th = (typeof renderOutfitPreviewSVG === 'function') ? renderOutfitPreviewSVG(p, w.id, 52) : `<span style="font-size:20px;">${w.icon}</span>`;
+        return `<button type="button" class="n-btn" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 3px;border-radius:12px;${sel?'background:var(--butter);outline:2px solid #56392e;':'background:#fffdf9;'}" data-act="crOutfit" data-val="${w.id}">
+          <span class="outfit-thumb-box" style="width:52px;height:56px;">${th}</span>
+          <span style="font-size:8.9px;line-height:1.1;text-align:center;">${w.name}</span>
+        </button>`;
+      }).join('')}</div>
       <div class="color-wheel-card" style="margin-bottom:0;">
         <label class="color-wheel-ring" title="Rueda de color de ropa">
-          <input type="color" value="${p.outfitColor || '#efb08c'}" data-colwheel="outfit" data-ctx="creator"/>
+          <input type="color" value="${p.outfitColor || curOutfitObj.color || '#efb08c'}" data-colwheel="outfit" data-ctx="creator"/>
         </label>
         <div style="flex:1;min-width:0;">
-          <div style="font-size:10.5px;font-weight:900;margin-bottom:4px;">Elegí cualquier color para tu look:</div>
-          <div class="swatch-row" style="margin-bottom:0;gap:5px;">${['#efb08c','#f2a6b8','#a8d5ba','#a9d2eb','#cbb8e8','#f6d887','#4c5c78'].map(c=>`<div class="swatch" style="width:22px;height:22px;background:${c};${p.outfitColor===c?'outline:2.2px solid #e09145;':''}" data-act="crOutfitCol" data-val="${c}"></div>`).join('')}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+            <span style="font-size:10.5px;font-weight:900;">🎨 Color de tu look:</span>
+            <button type="button" class="n-btn" style="padding:1px 6px;font-size:9.5px;" data-act="crResetOutfitCol">↺ Original</button>
+          </div>
+          <div class="swatch-row" style="margin-bottom:0;gap:5px;">${['#efb08c','#f2a6b8','#a8d5ba','#a9d2eb','#cbb8e8','#f6d887','#4c5c78','#fffdf9'].map(c=>`<div class="swatch" style="width:22px;height:22px;background:${c};${p.outfitColor===c?'outline:2.2px solid #e09145;':''}" data-act="crOutfitCol" data-val="${c}"></div>`).join('')}</div>
         </div>
       </div>
     </div>
@@ -30173,7 +30750,7 @@ const SPOUSE_QUEST_POOL = [
   { kind:'hug',   label:'Darse un abrazo y beso cariñoso en casa 💕',          reward:40 },
   { kind:'chat',  label:'Tomar unos mates y charlar juntos en casa 🧉',         reward:40 },
   { kind:'cook',  label:'Convidarle un plato rico de tu alacena 🍽️',            reward:55 },
-  { kind:'date',  label:'Salir de cita romántica al Café Plaza 🥂',             reward:65 },
+  { kind:'date',  label:'Salir de cita romántica (Café, Cine o La Plaza) 🥂',   reward:65 },
   { kind:'movie', label:'Ver una peli o serie abrazados en el sillón 🎬',       reward:45 },
   { kind:'photo', label:'Sacarse una selfie juntos y subirla a ParaRed 📸',     reward:50 },
   { kind:'clean', label:'Ordenar y dejar la casa impecable juntos 🧹',          reward:45 },
@@ -30181,6 +30758,305 @@ const SPOUSE_QUEST_POOL = [
   { kind:'game',  label:'Jugar una partida juntos en la Sala de Juegos 🎴',     reward:60 },
   { kind:'gift',  label:'Sorprenderlo/a con un regalo desde su ficha 🎁',       reward:60 }
 ];
+
+
+function getSpouseHomeRoutine(sp) {
+  const hr = (state.clock && Number.isFinite(state.clock.hour)) ? state.clock.hour : 12;
+  const g = activeGridSize();
+  const furn = Array.isArray(state.furniture) ? state.furniture : [];
+  const findFurn = (acts) => furn.find(f => {
+    const it = CATALOG.find(c => c.id === f.id);
+    return it && acts.includes(it.action);
+  });
+  const sq = state.spouseQuest || {};
+  const neg = sq.neglectDays || 0;
+  const ch = state.family && state.family.child;
+  const atSch = typeof isChildAtSchool === 'function' && isChildAtSchool();
+
+  const defaultPos = { x: clamp(g - 2, 1, g - 1), y: 2 };
+  let x = defaultPos.x, y = defaultPos.y, pose = 'standing', dir = 'down';
+  let bubble = neg >= 2
+    ? '💔 Tenemos que hablar serio...'
+    : neg === 1
+    ? '🥺 Te extraño, pasemos tiempo juntos'
+    : (!sq.done ? '💕 ¡Tengo una misión de pareja hoy!' : '🏡❤️ ¡Qué lindo vivir juntos!');
+
+  if (hr >= 22 || hr < 7) {
+    const bed = findFurn(['sleep']);
+    if (bed) {
+      x = clamp(bed.x + 0.62, 0, g - 1);
+      y = clamp(bed.y, 0, g - 1);
+      pose = 'sleeping';
+      if (neg === 0) bubble = sq.done ? '💤💕 Qué lindo dormir juntitos…' : '🌙 Vení a descansar conmigo 💕';
+    }
+  } else if (hr >= 7 && hr < 11) {
+    const kit = findFurn(['cook', 'coffee', 'dine', 'mate']);
+    if (kit) {
+      x = clamp(kit.x, 0, g - 1);
+      y = clamp(kit.y + 1, 0, g - 1);
+      if (neg === 0 && sq.done) bubble = '☕🥐 ¡Preparé desayuno y mates para los dos!';
+    }
+  } else if (hr >= 11 && hr < 17) {
+    if (ch && !atSch) {
+      x = clamp((Number.isFinite(ch.x) ? ch.x : 1) + 1, 0, g - 1);
+      y = clamp(Number.isFinite(ch.y) ? ch.y : 2, 0, g - 1);
+      if (neg === 0 && sq.done) {
+        bubble = ch.stage === 'baby'
+          ? `👶💕 ¡${ch.name} se portó re bien hoy!`
+          : `🎒💖 ¡Qué orgullo lo bien que va ${ch.name}!`;
+      }
+    } else {
+      const sofa = findFurn(['relax', 'lux_sofa']);
+      if (sofa) {
+        x = clamp(sofa.x + 0.55, 0, g - 1);
+        y = clamp(sofa.y, 0, g - 1);
+        pose = 'sitting';
+        if (neg === 0 && sq.done) bubble = '📖☕ Qué linda tarde tranqui en casa';
+      }
+    }
+  } else {
+    const sofa = findFurn(['relax', 'lux_sofa', 'lux_tv']);
+    if (sofa) {
+      x = clamp(sofa.x + 0.55, 0, g - 1);
+      y = clamp(sofa.y, 0, g - 1);
+      pose = 'sitting';
+      if (neg === 0 && sq.done) bubble = '🎬💕 ¿Vemos una peli o salimos de cita?';
+    }
+  }
+  return { x, y, pose, dir, bubble };
+}
+
+function getCoupleBondStatus() {
+  const sq = state.spouseQuest || {};
+  const neg = sq.neglectDays || 0;
+  const streak = (state.romance && state.romance.happyStreak) || 0;
+  if (neg >= 2) return { label: '💔 En crisis', cls: 'crisis', desc: 'Usá Reconciliarse o cumplí la misión hoy' };
+  if (neg === 1) return { label: '🥺 Distantes', cls: 'dist', desc: 'Un gesto lindo hoy los vuelve a acercar' };
+  if (streak >= 2) return { label: `💖 Enamorados (${streak}🔥)`, cls: 'love', desc: 'Matrimonio radiante y unido' };
+  return { label: '💛 Estables', cls: 'ok', desc: '¡Buena sintonía en casa!' };
+}
+
+function openSpouseReconcileModal(nid) {
+  const sp = NEIGHBORS[nid];
+  if (!sp || !state.romance || state.romance.marriedTo !== nid) return;
+  openModal(`
+    <h2>💞 Charla & Reconciliación <button class="close-x" data-act="closeModal">×</button></h2>
+    <div style="display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fdeef5,#fff5d6);border:1.8px solid var(--ink);border-radius:16px;padding:10px;margin-bottom:10px;">
+      <div style="width:54px;height:54px;border-radius:14px;background:#fffdf9;border:1.6px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;">${renderParaPortraitSVG(sp, 50, 'sad')}</div>
+      <div style="flex:1;min-width:0;font-size:11.5px;font-weight:800;line-height:1.35;">
+        <b>${escapeHtml(sp.name)}:</b> "Últimamente sentí que estuvimos un poco desconectados… ¿podemos frenar un minuto y charlar?"
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;">
+      <button type="button" class="btn-full sage" data-act="doSpouseReconcile" data-nid="${nid}" data-kind="heart">🤗 "Tenés razón, te amo y quiero cuidar lo nuestro"</button>
+      <button type="button" class="btn-full butter" data-act="doSpouseReconcile" data-nid="${nid}" data-kind="gift">💐 Pedir perdón con flores y desayuno sorpresa (-30 🪙)</button>
+    </div>
+  `);
+}
+
+function doSpouseReconcile(nid, kind) {
+  const sp = NEIGHBORS[nid];
+  if (!sp || !state.romance || state.romance.marriedTo !== nid) return;
+  if (kind === 'gift') {
+    if (state.coins < 30) { sfx.nope(); toast('Necesitás 30 🪙 para las flores sorpresa'); return; }
+    state.coins -= 30;
+  }
+  const sq = ensureDailySpouseQuest();
+  if (sq) sq.neglectDays = 0;
+  state.romance.happyStreak = Math.max(1, (state.romance.happyStreak || 0));
+  changeRel(nid, kind === 'gift' ? 14 : 9, true, true);
+  state.stats.social = clamp(state.stats.social + 22, 0, 100);
+  state.stats.fun = clamp(state.stats.fun + 16, 0, 100);
+  advanceClockMinutes(25);
+  closeModal();
+  sfx.happy();
+  toast(`💞✨ ¡Se reconciliaron con ${sp.name}! El amor vuelve a brillar en casa.`);
+  if (typeof spawnRoomParticles === 'function') spawnRoomParticles(3, 2, ['💞', '💖', '✨']);
+  renderHUD(); renderEntities(); saveState(true);
+}
+
+function startPartnerSleepover(nid) {
+  const nb = NEIGHBORS[nid];
+  if (!nb) return;
+  if (!state.romance || state.romance.datingId !== nid) {
+    sfx.nope(); toast('Primero tienen que ser pareja (novios) 💕'); return;
+  }
+  if (state.romance.lastSleepoverDay === state.day) {
+    sfx.nope(); toast(`🌙 ${nb.name} ya se quedó a dormir hoy.`); return;
+  }
+  state.romance.lastSleepoverDay = state.day;
+  state.visitor = { id: nid, x: 2, y: 2, untilHour: 11 };
+  visitingHouseId = null;
+  state.stats.energy = clamp(state.stats.energy + 25, 0, 100);
+  state.stats.social = clamp(state.stats.social + 24, 0, 100);
+  state.stats.fun = clamp(state.stats.fun + 18, 0, 100);
+  changeRel(nid, 8, true);
+  advanceClockMinutes(90);
+  sfx.happy();
+  switchTab('home', false);
+  renderHUD(); renderEntities(); saveState(true);
+  if (typeof spawnRoomParticles === 'function') spawnRoomParticles(2, 2, ['🌙', '💕', '✨']);
+  toast(`🌙💕 ¡${nb.name} se quedó a pasar la noche en tu casa! (+25⚡, +8 afinidad)`);
+}
+
+function openProposalSceneModal(nid) {
+  const nb = NEIGHBORS[nid];
+  const r = state.relations && state.relations[nid];
+  if (!nb || !r || nb.marriedTo) return;
+  if (typeof isRomanticEligible === 'function' && !isRomanticEligible(nid)) {
+    sfx.nope(); toast(`💛 Con ${nb.name} solo están habilitadas las relaciones de amistad.`); return;
+  }
+  const bills = getPendingBillsCount();
+  if (state.romance.datingId !== nid) { sfx.nope(); toast('Primero tienen que ser pareja 💕'); return; }
+  if ((r.dates || 0) < 3) { sfx.nope(); toast(`Necesitás completar al menos 3 citas (${r.dates||0}/3)`); return; }
+  if (!state.romance.hasRing) { sfx.nope(); toast('Comprá el 💍 Anillo de Compromiso en la Galería del Centro (450 🪙)'); return; }
+  if (r.score < 90) { sfx.nope(); toast(`Necesitás 90+ de afinidad (actual: ${r.score})`); return; }
+  if (bills.overdue > 0) { sfx.nope(); toast('Pagá primero tus facturas vencidas antes de casarte 📄'); return; }
+
+  const vName = (activeDate && DATE_VENUES[activeDate.venue]) ? DATE_VENUES[activeDate.venue].name : 'Barrio Brisa Pastel';
+  openModal(`
+    <h2>💍 Propuesta de Matrimonio <button class="close-x" data-act="closeModal">×</button></h2>
+    <div style="background:linear-gradient(145deg,#fff5d6,#fde4ef,#efe4fa);border:2px solid #c78b1c;border-radius:18px;padding:12px;text-align:center;margin-bottom:10px;">
+      <div style="font-size:10.5px;font-weight:900;color:#7a5209;margin-bottom:6px;">✨ Momento inolvidable en ${escapeHtml(vName)} ✨</div>
+      <div style="display:flex;justify-content:center;align-items:flex-end;gap:14px;margin-bottom:8px;">
+        ${renderParaSVG({ ...state.para, dir:'right', pose:'standing' }, 64, 'flirt')}
+        <div style="font-size:28px;animation:moodPulse 1s infinite;">💍</div>
+        ${renderParaSVG({ ...nb, dir:'left', pose:'standing' }, 64, 'blush')}
+      </div>
+      <div style="font-size:11.8px;font-weight:800;color:var(--ink);line-height:1.35;">
+        Sacás la cajita de terciopelo con el anillo brillante… ¿Qué le decís a <b>${escapeHtml(nb.name)}</b>?
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <button type="button" class="btn-full sage" data-act="confirmProposal" data-nid="${nid}" data-line="rom">💖 "Desde que llegué a Brisa Pastel cambiaste mi vida. ¿Te casás conmigo?"</button>
+      <button type="button" class="btn-full butter" data-act="confirmProposal" data-nid="${nid}" data-line="cozy">🏡 "Quiero compartir mates, pelis y cada amanecer con vos. ¿Aceptás?"</button>
+      <button type="button" class="btn-full lav" data-act="confirmProposal" data-nid="${nid}" data-line="fun">✨ "Sos mi persona favorita en todo el pasaje… ¡casémonos ya!"</button>
+    </div>
+  `);
+}
+
+function openSpouseWardrobeModal(nid, sub = null) {
+  const sp = NEIGHBORS[nid];
+  if (!sp) return;
+  if (!state.romance) state.romance = {};
+  if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+  const look = state.romance.spouseLooks[nid] || {};
+  const curSub = sub || window._spouseWardSub || 'outfit';
+  window._spouseWardSub = curSub;
+  const curFilt = window._spouseOutfitFilter || 'all';
+
+  const allLooks = [...WARDROBE_ITEMS.filter(w => w.cat !== 'football'), ...TEEN_WARDROBE_EXTRA];
+  const filtered = curFilt === 'all' ? allLooks
+    : curFilt === 'dress' ? allLooks.filter(w => w.group === 'dress')
+    : curFilt === 'casual' ? allLooks.filter(w => w.group === 'casual' || w.group === 'teen')
+    : curFilt === 'gala' ? allLooks.filter(w => w.group === 'gala' || w.luxury)
+    : allLooks.filter(w => w.group === 'weather' || !!w.thermal);
+
+  const previewBase = { ...sp, dir: 'down', pose: 'standing' };
+  let inner = '';
+  if (curSub === 'outfit') {
+    inner = `
+      <div class="color-wheel-card" style="margin-bottom:7px;">
+        <label class="color-wheel-ring" title="Color libre para la ropa de ${escapeHtml(sp.name)}">
+          <input type="color" value="${look.outfitColor || '#f2a6b8'}" data-colwheel="spouse_outfit" data-nid="${nid}"/>
+        </label>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+            <span style="font-size:10.3px;font-weight:900;">🎨 Color del look:</span>
+            <button type="button" class="n-btn" style="padding:1px 6px;font-size:9.3px;" data-act="resetSpouseLook" data-nid="${nid}">↺ Look original</button>
+          </div>
+          <div class="swatch-row" style="margin-bottom:0;gap:5px;">
+            ${['#efb08c','#f2a6b8','#a8d5ba','#a9d2eb','#cbb8e8','#f6d887','#4c5c78','#fffdf9'].map(c => `<div class="swatch" style="width:21px;height:21px;background:${c};" data-act="selectSpouseOutfitColor" data-nid="${nid}" data-color="${c}"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="outfit-filter-row">
+        ${[
+          { id:'all', name:'✨ Todos' },
+          { id:'dress', name:'👗 Vestidos' },
+          { id:'casual', name:'👕 Casual' },
+          { id:'gala', name:'👑 Gala' },
+          { id:'weather', name:'🧥 Clima' }
+        ].map(f => `<button type="button" class="hair-filter-btn ${curFilt===f.id?'active':''}" data-act="spouseOutfitFilter" data-nid="${nid}" data-ofilt="${f.id}">${f.name}</button>`).join('')}
+      </div>
+      <div class="shop-grid" style="max-height:225px;overflow-y:auto;padding:2px;">
+        ${filtered.map(w => {
+          const eq = look.outfitId === w.id;
+          const th = (typeof renderOutfitPreviewSVG === 'function')
+            ? renderOutfitPreviewSVG({ skin: sp.skin, hairColor: look.hairColor || sp.hair, hairStyle: look.hairStyle || sp.hairStyle, gender: sp.gender }, w.id, 52)
+            : `<span style="font-size:20px;">${w.icon}</span>`;
+          return `<div class="shop-card" style="padding:5px 4px;${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectSpouseOutfit" data-nid="${nid}" data-id="${w.id}">
+            <div class="outfit-thumb-box" style="width:52px;height:56px;">${th}</div>
+            <div class="shop-name">${w.name}</div>
+            <div class="shop-price">${eq ? '✅ Puesto' : '👆 Probar'}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  } else if (curSub === 'hair') {
+    inner = `
+      <div class="color-wheel-card" style="margin-bottom:7px;">
+        <label class="color-wheel-ring" title="Color de pelo de ${escapeHtml(sp.name)}">
+          <input type="color" value="${look.hairColor || sp.hair || '#594336'}" data-colwheel="spouse_hair" data-nid="${nid}"/>
+        </label>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:10.3px;font-weight:900;margin-bottom:4px;">🎨 Color de pelo:</div>
+          <div class="swatch-row" style="margin-bottom:0;gap:5px;">
+            ${HAIR_COLORS.map(c => `<div class="swatch" style="width:21px;height:21px;background:${c};" data-act="selectSpouseHairColor" data-nid="${nid}" data-color="${c}"></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="shop-grid" style="max-height:225px;overflow-y:auto;padding:2px;">
+        ${HAIRSTYLES.map(h => {
+          const eq = (look.hairStyle || sp.hairStyle) === h.id;
+          const th = (typeof renderHairPreviewSVG === 'function')
+            ? renderHairPreviewSVG({ skin: sp.skin, hairColor: look.hairColor || sp.hair, gender: sp.gender }, h.id, 46)
+            : '💇';
+          return `<div class="shop-card" style="padding:5px 4px;${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectSpouseHair" data-nid="${nid}" data-id="${h.id}">
+            <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,#fff9f2,#fdebf1);border:1.4px solid #56392e;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:2px;">${th}</div>
+            <div class="shop-name">${h.name}</div>
+            <div class="shop-price">${eq ? '✅ Puesto' : '👆 Usar'}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  } else {
+    inner = `
+      <div style="font-size:10.8px;font-weight:900;color:var(--muted);margin-bottom:5px;">👓 Anteojos:</div>
+      <div class="shop-grid" style="margin-bottom:8px;">
+        ${GLASSES_ITEMS.map(g => {
+          const eq = (look.glassesId !== undefined ? look.glassesId : (sp.glassesId || 'none')) === g.id;
+          return `<div class="shop-card" style="${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectSpouseGlasses" data-nid="${nid}" data-id="${g.id}">
+            <div style="font-size:21px;">${g.icon}</div><div class="shop-name">${g.name}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="font-size:10.8px;font-weight:900;color:var(--muted);margin-bottom:5px;">🎀 Accesorios:</div>
+      <div class="shop-grid">
+        ${ACCESSORY_ITEMS.map(a => {
+          const eq = (look.hatId !== undefined ? look.hatId : (sp.hatId || 'none')) === a.id;
+          return `<div class="shop-card" style="${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectSpouseAcc" data-nid="${nid}" data-id="${a.id}">
+            <div style="font-size:21px;">${a.icon}</div><div class="shop-name">${a.name}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  openModal(`
+    <h2>👗 Look de ${escapeHtml(sp.name)} <button class="close-x" data-act="closeModal">×</button></h2>
+    <div class="wardrobe-hero-bar" style="padding:7px 9px;margin-bottom:7px;">
+      <div class="wardrobe-hero-ava" id="spouse-wardrobe-live-preview" style="width:82px;height:88px;">${renderParaSVG(previewBase, 84, 'happy')}</div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;">
+        <b style="font-size:12.5px;">✨ Cambiá el estilo de tu pareja</b>
+        <div style="font-size:10px;font-weight:800;color:var(--muted);">¡Se aplica en casa, en las citas y en todo el barrio!</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
+          <button type="button" class="hair-filter-btn ${curSub==='outfit'?'active':''}" data-act="spouseWardSub" data-nid="${nid}" data-csub="outfit">👗 Ropa</button>
+          <button type="button" class="hair-filter-btn ${curSub==='hair'?'active':''}" data-act="spouseWardSub" data-nid="${nid}" data-csub="hair">✂️ Pelo</button>
+          <button type="button" class="hair-filter-btn ${curSub==='extras'?'active':''}" data-act="spouseWardSub" data-nid="${nid}" data-csub="extras">🎀 Extras</button>
+        </div>
+      </div>
+    </div>
+    ${inner}
+  `);
+}
 
 function ensureDailySpouseQuest() {
   if (!state.romance || !state.romance.marriedTo || !state.romance.movedIn) return null;
@@ -30207,11 +31083,19 @@ function spouseExtraAction(kind) {
   const sp = NEIGHBORS[nid];
   if (!sp) return;
   if (kind === 'movie') {
+    const sofa = (state.furniture || []).find(f => {
+      const it = CATALOG.find(c => c.id === f.id);
+      return it && (it.action === 'relax' || it.action === 'lux_sofa');
+    });
+    if (sofa && !visitingHouseId) {
+      state.para.x = sofa.x; state.para.y = sofa.y;
+      state.para.pose = 'sitting'; state.para.poseHouseId = 'home';
+    }
     state.stats.fun = clamp(state.stats.fun + 22, 0, 100);
     state.stats.social = clamp(state.stats.social + 16, 0, 100);
     advanceClockMinutes(40);
     sfx.happy();
-    toast(`🎬💕 ¡Vieron una peli abrazados con ${sp.name}!`);
+    toast(`🎬🍿💕 ¡Vieron una peli abrazados en el sillón con ${sp.name}!`);
     completeSpouseQuestIfMatch(nid, 'movie');
   } else if (kind === 'photo') {
     state.parared.posts.unshift({
@@ -30237,7 +31121,7 @@ function spouseExtraAction(kind) {
     completeSpouseQuestIfMatch(nid, 'clean');
   }
   renderHUD(); renderEntities(); saveState(true);
-  openSpouseHubModal();
+  if (typeof spawnRoomParticles === 'function') spawnRoomParticles(clamp(activeGridSize() - 2, 1, 6), 2, kind === 'movie' ? ['🎬', '💕'] : (kind === 'photo' ? ['📸', '✨'] : ['🧹', '✨']));
 }
 
 function completeSpouseQuestIfMatch(nid, kind) {
@@ -30246,6 +31130,7 @@ function completeSpouseQuestIfMatch(nid, kind) {
   if (!sq || sq.done || sq.kind !== kind) return false;
   sq.done = true;
   sq.neglectDays = 0;
+  if (state.romance) state.romance.happyStreak = (state.romance.happyStreak || 0) + 1;
   addCoins(sq.reward || 40);
   state.stats.fun = clamp(state.stats.fun + 16, 0, 100);
   state.stats.social = clamp(state.stats.social + 20, 0, 100);
@@ -30272,11 +31157,64 @@ function handleDailySpouseRollover(prevDay) {
       } else if (state.spouseQuest.neglectDays === 2) {
         toast(`🚨 ¡Crisis matrimonial! ${sp.name} advirtió que si hoy tampoco cumplís su misión de pareja, te pedirá el divorcio 💔`);
       } else {
-        toast(`💔 ${sp.name} te notó distante ayer… cumplí hoy su misión diaria de pareja para mantener el amor.`);
+        toast(`💔 ${sp.name} te notó distante ayer… usá 💞 Reconciliarse o cumplí hoy su misión de pareja.`);
       }
+      state.romance.happyStreak = 0;
     } else {
       state.spouseQuest.neglectDays = 0;
     }
+  }
+
+  // Aniversario semanal de casados (cada 7 días)
+  const daysMarried = Math.max(0, (state.day || 1) - (state.romance.marriedDay || 1));
+  if (daysMarried > 0 && daysMarried % 7 === 0 && state.romance.lastAnnivDay !== state.day) {
+    state.romance.lastAnnivDay = state.day;
+    state.romance.freeDateVoucher = true;
+    const annivNum = Math.floor(daysMarried / 7);
+    state.coins += 120;
+    state.stats.fun = clamp(state.stats.fun + 25, 0, 100);
+    state.stats.social = clamp(state.stats.social + 25, 0, 100);
+    state.parared.posts.unshift({
+      id: 'anniv_' + Date.now(), isNews: false, author: `💍 ${state.para.name} & ${sp.name}`, tag: `Aniversario #${annivNum}`,
+      time: `${WEEK_DAYS[state.clock.dayOfWeek]} ${formatTimeStr()}`,
+      text: `🥂✨ ¡Feliz Aniversario #${annivNum} de casados con ${sp.name}! Gracias por cada día juntos en Brisa Pastel 💖`,
+      likes: 42, liked: true,
+      comments: [{ who: 'Silvia', text: '¡Felices bodas corazones! Que sigan así de enamorados 💕🥂' }]
+    });
+    if (typeof recordLifeMemory === 'function') {
+      recordLifeMemory(['player', spId], {
+        dedupKey: `anniv_${spId}_${annivNum}`,
+        title: `Aniversario #${annivNum} con ${sp.name}`,
+        story: `Celebraron ${daysMarried} días de matrimonio con brindis, regalo y vale de cita romántica gratis 🥂💍.`,
+        icon: '🥂', photoKind: 'date', category: 'love', importance: 'epic', sentiment: 'positive',
+        toHistory: true, notifyBadge: `🥂 ¡Aniversario #${annivNum}!`
+      });
+    }
+    toast(`🥂💖 ¡Feliz Aniversario #${annivNum} con ${sp.name}! +120 🪙 y 1 Cita Gratis de regalo ✨`);
+  }
+
+  // Crianza compartida: tu pareja ayuda con el bebé/hijo en casa
+  const ch = state.family && state.family.child;
+  if (ch && (state.spouseQuest.neglectDays || 0) === 0) {
+    if (ch.stage === 'baby' && ch.playedDay !== state.day) {
+      ch.playedDay = state.day;
+      ch.mood = clamp((ch.mood || 85) + 12, 0, 100);
+    } else if (ch.stage !== 'baby') {
+      ch.mood = clamp((ch.mood || 85) + 10, 0, 100);
+    }
+  }
+
+  // Mensaje espontáneo de pareja en ParaChat
+  if (state.romance.lastChatPingDay !== state.day && state.chats && Array.isArray(state.chats[spId])) {
+    state.romance.lastChatPingDay = state.day;
+    const childNote = ch ? ` ¡${ch.name} estuvo re dulce hoy!` : '';
+    const pingPool = [
+      `Buen día mi amor 💕 ¿Hoy pintan mates en casa o vamos al Cine Madriguera a la noche? 🎬${childNote}`,
+      `¡Holaaa! Pasé a dejarte un besito por chat 😘 ¿Qué cocinamos hoy? 🥐${childNote}`,
+      `Estaba pensando en hacer un picnic en La Plaza cuando termines tus cosas 🌳🧺💕${childNote}`,
+      `¡Qué lindo compartir casa con vos! Cuando vuelvas hacemos algo juntos 🏡💖${childNote}`
+    ];
+    state.chats[spId].push({ from: spId, text: pick(pingPool) });
   }
 
   if (state.romance.lastSpouseGiftDay !== state.day) {
@@ -30356,7 +31294,7 @@ function spouseQuickInteract(kind) {
       : `🧉💬 ¡Linda ronda de mates y charla con ${sp.name}!`);
   }
   renderHUD(); renderEntities(); saveState(true);
-  openSpouseHubModal();
+  if (typeof spawnRoomParticles === 'function') spawnRoomParticles(clamp(activeGridSize() - 2, 1, 6), 2, kind === 'hug' ? ['💕', '💋', '✨'] : ['🧉', '💛', '✨']);
 }
 
 function openSpouseHubModal() {
@@ -30496,6 +31434,15 @@ function ensureChildV11Fields(ch) {
   }
   if (typeof ch.teenBirthdayCelebrated !== 'boolean') {
     ch.teenBirthdayCelebrated = ch.stage === 'teen';
+  }
+  if (!ch.gender) ch.gender = 'f';
+  if (!ch.glassesId) ch.glassesId = 'none';
+  if (!ch.hatId) ch.hatId = 'none';
+  if (!ch.outfitCustomColors || typeof ch.outfitCustomColors !== 'object') ch.outfitCustomColors = {};
+  if (!ch.outfitId) {
+    ch.outfitId = ch.stage === 'teen'
+      ? (ch.gender === 'm' ? 'teen_oversize_hoodie' : 'teen_coquette_cardigan')
+      : (ch.gender === 'm' ? 'kid_overalls' : 'kid_pinafore');
   }
   return ch;
 }
@@ -30869,6 +31816,136 @@ function openChildModal(tab = null) {
              🎂 Podrás festejar su cumpleaños cuando cumpla 2 días (${ch.ageDays || 0}/2 días).
            </div>`
       }`;
+  } else if (activeChildTab === 'wardrobe') {
+    const cSub = window._childWardSub || 'outfit';
+    const cFilt = window._childOutfitFilter || 'all';
+    const allTeenOutfits = [...TEEN_WARDROBE_EXTRA, ...WARDROBE_ITEMS.filter(w => w.cat !== 'football')];
+    const previewBase = {
+      skin: ch.skin || '#fde2cc',
+      hairColor: ch.hairColor || ch.hair || '#594336',
+      hairStyle: ch.hairStyle || 'bob',
+      gender: ch.gender || 'f',
+      dir: 'down'
+    };
+    const subBtns = [
+      { id:'outfit', lbl:'👗 Ropa' },
+      { id:'hair',   lbl:'✂️ Pelo' },
+      { id:'glasses',lbl:'👓 Lentes' },
+      { id:'acc',    lbl:'🎀 Extras' }
+    ];
+    let innerWard = '';
+    if (cSub === 'outfit') {
+      const list = isKid
+        ? KID_WARDROBE_ITEMS
+        : (cFilt === 'all' ? allTeenOutfits
+          : cFilt === 'teen' ? TEEN_WARDROBE_EXTRA
+          : cFilt === 'dress' ? allTeenOutfits.filter(w => w.group === 'dress')
+          : cFilt === 'casual' ? allTeenOutfits.filter(w => w.group === 'casual')
+          : allTeenOutfits.filter(w => w.group === 'gala' || w.luxury));
+      const curItem = [...KID_WARDROBE_ITEMS, ...allTeenOutfits].find(x => x.id === ch.outfitId) || list[0];
+      const teenFilterRow = isTeen ? `
+        <div class="outfit-filter-row">
+          ${[
+            { id:'all', name:'✨ Todos' },
+            { id:'teen', name:'🎧 Teen' },
+            { id:'dress', name:'👗 Vestidos' },
+            { id:'casual', name:'👕 Casual' },
+            { id:'gala', name:'👑 Gala' }
+          ].map(f => `<button type="button" class="hair-filter-btn ${cFilt===f.id?'active':''}" data-act="childOutfitFilter" data-ofilt="${f.id}">${f.name}</button>`).join('')}
+        </div>` : `<div style="font-size:10.5px;font-weight:900;color:var(--muted);margin-bottom:5px;">🧸 Ropa Infantil (${KID_WARDROBE_ITEMS.length} looks · ¡al pasar a Adolescente desbloquea ${allTeenOutfits.length} looks!)</div>`;
+      innerWard = `
+        <div class="color-wheel-card" style="margin-bottom:7px;">
+          <label class="color-wheel-ring" title="Color libre para la ropa de ${escapeHtml(ch.name)}">
+            <input type="color" value="${ch.outfitColor || (curItem && curItem.color) || '#f2a6b8'}" data-colwheel="child_outfit"/>
+          </label>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;">
+              <span style="font-size:10.3px;font-weight:900;">🎨 Color de "${escapeHtml(curItem ? curItem.name : 'Ropa')}":</span>
+              <button type="button" class="n-btn" style="padding:1px 6px;font-size:9.3px;" data-act="resetChildOutfitColor">↺ Original</button>
+            </div>
+            <div class="swatch-row" style="margin-bottom:0;gap:5px;">
+              ${['#f7b2c6','#8bb5d9','#8fd4a4','#ffd866','#c79ef0','#efb08c','#4c5266','#fffdf9'].map(c => `<div class="swatch" style="width:21px;height:21px;background:${c};${ch.outfitColor===c?'outline:2.2px solid #e09145;':''}" data-act="selectChildOutfitColor" data-color="${c}"></div>`).join('')}
+            </div>
+          </div>
+        </div>
+        ${teenFilterRow}
+        <div class="shop-grid" style="max-height:225px;overflow-y:auto;padding:2px;">
+          ${list.map(w => {
+            const eq = ch.outfitId === w.id;
+            const thumb = (typeof renderOutfitPreviewSVG === 'function')
+              ? renderOutfitPreviewSVG(previewBase, w.id, 52)
+              : `<span style="font-size:20px;">${w.icon}</span>`;
+            return `<div class="shop-card" style="padding:5px 4px;${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectChildOutfit" data-id="${w.id}">
+              <div class="outfit-thumb-box" style="width:52px;height:56px;">${thumb}</div>
+              <div class="shop-name">${w.name}${w.isNew ? ' ✨' : ''}</div>
+              <div class="shop-price">${eq ? '✅ Puesto' : '👆 Vestir'}</div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    } else if (cSub === 'hair') {
+      innerWard = `
+        <div class="color-wheel-card" style="margin-bottom:7px;">
+          <label class="color-wheel-ring" title="Color de pelo de ${escapeHtml(ch.name)}">
+            <input type="color" value="${ch.hairColor || '#594336'}" data-colwheel="child_hair"/>
+          </label>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:10.3px;font-weight:900;margin-bottom:4px;">🎨 Color de pelo:</div>
+            <div class="swatch-row" style="margin-bottom:0;gap:5px;">
+              ${HAIR_COLORS.map(c => `<div class="swatch" style="width:21px;height:21px;background:${c};${ch.hairColor===c?'outline:2.2px solid #e09145;':''}" data-act="selectChildHairColor" data-color="${c}"></div>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="shop-grid" style="max-height:225px;overflow-y:auto;padding:2px;">
+          ${HAIRSTYLES.map(h => {
+            const eq = (ch.hairStyle || 'bob') === h.id;
+            const thumb = (typeof renderHairPreviewSVG === 'function')
+              ? renderHairPreviewSVG(previewBase, h.id, 46)
+              : `<span style="font-size:18px;">💇</span>`;
+            return `<div class="shop-card" style="padding:5px 4px;${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectChildHair" data-id="${h.id}">
+              <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,#fff9f2,#fdebf1);border:1.4px solid #56392e;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:2px;">${thumb}</div>
+              <div class="shop-name">${h.name}</div>
+              <div class="shop-price">${eq ? '✅ Puesto' : '👆 Usar'}</div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    } else if (cSub === 'glasses') {
+      innerWard = `<div class="shop-grid">
+        ${GLASSES_ITEMS.map(g => {
+          const eq = (ch.glassesId || 'none') === g.id;
+          return `<div class="shop-card" style="${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectChildGlasses" data-id="${g.id}">
+            <div style="font-size:22px;">${g.icon}</div>
+            <div class="shop-name">${g.name}</div>
+            <div class="shop-price">${eq ? '✅ Puesto' : '👆 Poner'}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    } else {
+      innerWard = `<div class="shop-grid">
+        ${ACCESSORY_ITEMS.map(a => {
+          const eq = (ch.hatId || 'none') === a.id;
+          return `<div class="shop-card" style="${eq?'background:#e6f5ea;outline:2.2px solid #594336;':''}" data-act="selectChildAcc" data-id="${a.id}">
+            <div style="font-size:22px;">${a.icon}</div>
+            <div class="shop-name">${a.name}</div>
+            <div class="shop-price">${eq ? '✅ Puesto' : '👆 Poner'}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+    tabBody = `
+      <div class="wardrobe-hero-bar" style="padding:7px 9px;margin-bottom:7px;">
+        <div class="wardrobe-hero-ava" id="child-wardrobe-live-preview" style="width:80px;height:86px;">${renderChildSVG(ch, 84)}</div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
+          <b style="font-size:12px;">✨ Vestidor de ${escapeHtml(ch.name)}</b>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="n-btn" style="flex:1;font-size:10px;${ch.gender==='f'?'background:var(--butter);':''}" data-act="selectChildGender" data-val="f">👧 Hija</button>
+            <button type="button" class="n-btn" style="flex:1;font-size:10px;${ch.gender==='m'?'background:var(--butter);':''}" data-act="selectChildGender" data-val="m">👦 Hijo</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;">
+            ${subBtns.map(b => `<button type="button" class="hair-filter-btn ${cSub===b.id?'active':''}" style="font-size:9px;padding:3px 1px;" data-act="childWardSub" data-csub="${b.id}">${b.lbl}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+      ${innerWard}`;
   } else if (activeChildTab === 'main') {
     const pct = Math.round((primaryDone / BDAY_PRIMARY_GOAL) * 100);
     const visSf = ch.visitingFriend && ch.visitingFriend.day === state.day ? getSchoolFriend(ch.visitingFriend.id) : null;
@@ -31098,8 +32175,9 @@ function openChildModal(tab = null) {
     </div>
 
     ${!isBaby ? `
-      <div class="child-tabs">
+      <div class="child-tabs five">
         <button class="child-tab-btn ${activeChildTab==='main'?'active':''}" data-act="childTab" data-ctab="main">🏠 Casa</button>
+        <button class="child-tab-btn ${activeChildTab==='wardrobe'?'active':''}" data-act="childTab" data-ctab="wardrobe">👗 Ropa</button>
         <button class="child-tab-btn ${activeChildTab==='friends'?'active':''}" data-act="childTab" data-ctab="friends">👯 Amigos</button>
         <button class="child-tab-btn ${activeChildTab==='school'?'active':''}" data-act="childTab" data-ctab="school">🏫 Escuela</button>
         <button class="child-tab-btn ${activeChildTab==='love'?'active':''}" data-act="childTab" data-ctab="love">💘 Amor</button>
@@ -31195,8 +32273,18 @@ function launchChildBirthdayParty() {
 
   const nextStage = isBaby ? 'kid' : 'teen';
   ch.stage = nextStage;
-  if (nextStage === 'kid') ch.grades = 90;
-  if (nextStage === 'teen') ch.teenBirthdayCelebrated = true;
+  if (nextStage === 'kid') {
+    ch.grades = 90;
+    ch.outfitId = ch.gender === 'm' ? 'kid_overalls' : 'kid_pinafore';
+    const kw = KID_WARDROBE_ITEMS.find(x => x.id === ch.outfitId);
+    if (kw) ch.outfitColor = kw.color;
+  }
+  if (nextStage === 'teen') {
+    ch.teenBirthdayCelebrated = true;
+    ch.outfitId = ch.gender === 'm' ? 'teen_oversize_hoodie' : 'teen_coquette_cardigan';
+    const tw = TEEN_WARDROBE_EXTRA.find(x => x.id === ch.outfitId);
+    if (tw) ch.outfitColor = tw.color;
+  }
 
   const guests = [...bdayInviteSelection].filter(id => NEIGHBORS[id]);
   state.family.party = {
@@ -32466,8 +33554,28 @@ function openInfoModal(tab = null) {
   if (tab === 'news' || tab === 'guide') activeInfoTab = tab;
 
   const newsHtml = `
+    <div style="background:linear-gradient(135deg,#fde2ec,#fff3d1,#efe4fa);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">🆕💖💍 Actualización V.40.48 · Vida en Pareja 2.0 &amp; Correcciones de Citas</b>
+      <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
+        • <b>🛠️ Citas 100% pulidas:</b> corregida la ubicación y postura sentada de tu personaje en el <b>Picnic de La Plaza</b> (ocultando el D-Pad durante la cita), fijado el HUD de <b>Cine Madriguera</b> y <b>Central Perk</b> sin taparse con la píldora de Arcade, y arregladas las expresiones faciales en vivo de tu cónyuge en casa.<br/>
+        • <b>🏡 Pareja viva en casa:</b> tu cónyuge ahora cambia de lugar según el horario (cocina a la mañana, sillón o cuidando a tu hijo/a a la tarde, y durmiendo en la cama a la noche), con bonus <b>+15% energía al dormir juntos</b> y ver pelis sentados juntos en el sillón.<br/>
+        • <b>⭐ Anillo Inteligente, Reconciliación &amp; Su Look:</b> la acción que cumple la misión diaria brilla con <b>⭐</b>, las charlas/besos del menú radial también la completan, sumamos <b>Termómetro de Pareja</b>, botón <b>💞 Reconciliarse</b> y <b>👗 Su Look</b> para vestir y peinar a tu pareja.<br/>
+        • <b>🥂 Noviazgo, Propuesta &amp; Aniversarios:</b> tus novios/as ahora pueden <b>🌙 Quedarse a dormir</b>, tenés <b>escena romántica de propuesta</b> (incluso al cerrar tu 3ª cita), <b>Aniversarios cada 7 días</b> (+120 🪙 y 1 Cita Gratis), mensajitos espontáneos en ParaChat y crianza compartida.
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#fde2ec,#fff3d1,#dff5e4);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
+      <b style="font-size:13.2px;">💍🎬 Actualización V.40.47 · Pareja Radial, Creador Completo, Vestidor Hijos &amp; Citas en 3 Lugares</b>
+      <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
+        • <b>💍 Pareja en menú circular + misión arriba:</b> al tocar a tu pareja en casa ahora se abre el <b>anillo circular</b> con la <b>💌 Misión de Pareja</b> compacta arriba de la barra de afinidad y el submenú <b>🏡 Pareja</b> (abrazar, mates, convidar, peli, selfie, ordenar, cita y familia), sin el recuadro gigante.<br/>
+        • <b>✨ Creador con todos los looks del juego:</b> al crear tu Mini Para podés ver y probarte los <b>41 vestidos y outfits</b> con filtros y color libre, y empezar tu historia gratis con el look que elegiste.<br/>
+        • <b>👶🎧 Vestidor para hijos/as (niños y adolescentes):</b> nueva pestaña <b>👗 Ropa</b> en la ficha de tu hijo/a con <b>8 prendas infantiles</b> (jardinero arcoíris, vestidito volados, remera dino, buzo osito, vestido tul, sport, pilotito y pijama) y para <b>adolescentes</b> toda la ropa del juego + <b>7 looks teen nuevos</b>, más peinados, lentes y extras.<br/>
+        • <b>🥂 Citas en 3 escenarios ambientados:</b> ahora elegís entre <b>☕ Central Perk</b> (velita y lucecitas), <b>🎬 Cine Madriguera</b> (haz de proyector y pochoclos compartidos) o <b>🌳 Picnic en La Plaza</b> (mantita, canasta y farolitos), con HUD moderno, barra de química, retrato reactivo y 3 rondas únicas por lugar.
+      </div>
+    </div>
+
     <div style="background:linear-gradient(135deg,#fde2ec,#f3e8fc,#fff3d1);border:2.2px solid #7c2940;border-radius:15px;padding:10px;margin-bottom:9px;">
-      <b style="font-size:13.2px;">🆕👗✂️ Actualización V.40.46 · Vestidor Renovado: 12 Vestidos Únicos, 8 Outfits &amp; 33 Peinados</b>
+      <b style="font-size:13.2px;">👗✂️ Actualización V.40.46 · Vestidor Renovado: 12 Vestidos Únicos, 8 Outfits &amp; 33 Peinados</b>
       <div style="font-size:11px;color:#59382b;font-weight:800;margin-top:3px;line-height:1.38;">
         • <b>👗 Fin a los vestidos iguales (+7 vestidos nuevos):</b> los 5 vestidos anteriores ahora tienen siluetas, escotes y mangas únicas (<i>Midi Escote Corazón, Slip Dress Satinado, Terciopelo Off-Shoulder, Gala Dorada V-Neck y Alfombra Roja Asimétrico</i>), y se sumaron <b>Cottagecore, Coquette Moño, Solero Floral, Vestido Blazer, Vestido Sweater, Boho Largo y Mini Y2K Halter</b>.<br/>
         • <b>👕 Outfits diferenciados (+8 nuevos):</b> Cárdigan, Bomber, Trench, Piloto, Puffer, Esmoquin y Verano ahora se ven totalmente distintos entre sí; además llegaron <b>Preppy College, Cargo Streetwear, Conjunto Lino, Total Denim, Deportivo Chic, Cuero Indie, Pijama Estrellitas y Kimono Artístico</b>.<br/>
@@ -35264,8 +36372,124 @@ document.addEventListener('click', async (e) => {
     case 'visitProperty': visitProperty(target.dataset.pid); break;
     case 'proposeDating': proposeDating(target.dataset.nid); break;
     case 'startDate': startDateModal(target.dataset.nid); break;
+    case 'chooseDateVenue': startDateModal(target.dataset.nid, target.dataset.venue || 'cafe'); break;
     case 'pickDateOpt': pickDateOption(target.dataset.qual); break;
-    case 'proposeMarriage': proposeMarriage(target.dataset.nid); break;
+    case 'proposeMarriage':
+      if (typeof openProposalSceneModal === 'function') openProposalSceneModal(target.dataset.nid);
+      else proposeMarriage(target.dataset.nid);
+      break;
+    case 'confirmProposal':
+      closeModal();
+      proposeMarriage(target.dataset.nid);
+      break;
+    case 'finishDateAndPropose': {
+      const pnid = target.dataset.nid;
+      finishCafeDate();
+      if (typeof openProposalSceneModal === 'function') openProposalSceneModal(pnid);
+      break;
+    }
+    case 'doSpouseReconcile':
+      if (typeof doSpouseReconcile === 'function') doSpouseReconcile(target.dataset.nid, target.dataset.kind || 'heart');
+      break;
+    case 'spouseWardSub':
+      if (typeof openSpouseWardrobeModal === 'function') openSpouseWardrobeModal(target.dataset.nid, target.dataset.csub || 'outfit');
+      break;
+    case 'spouseOutfitFilter':
+      window._spouseOutfitFilter = target.dataset.ofilt || 'all';
+      sfx.click();
+      if (typeof openSpouseWardrobeModal === 'function') openSpouseWardrobeModal(target.dataset.nid, 'outfit');
+      break;
+    case 'selectSpouseOutfit': {
+      const snid = target.dataset.nid;
+      const oid = target.dataset.id;
+      const allS = [...WARDROBE_ITEMS, ...TEEN_WARDROBE_EXTRA];
+      const found = allS.find(x => x.id === oid);
+      if (snid && found) {
+        if (!state.romance) state.romance = {};
+        if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+        if (!state.romance.spouseLooks[snid]) state.romance.spouseLooks[snid] = {};
+        const sl = state.romance.spouseLooks[snid];
+        sl.outfitId = found.id;
+        sl.outfitColor = (sl.outfitCustomColors && sl.outfitCustomColors[found.id]) || found.color;
+        sfx.happy();
+        renderEntities(); renderHood(); saveState(true);
+        openSpouseWardrobeModal(snid, 'outfit');
+      }
+      break;
+    }
+    case 'selectSpouseOutfitColor': {
+      const snid = target.dataset.nid;
+      if (snid) {
+        if (!state.romance) state.romance = {};
+        if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+        if (!state.romance.spouseLooks[snid]) state.romance.spouseLooks[snid] = {};
+        const sl = state.romance.spouseLooks[snid];
+        sl.outfitColor = target.dataset.color;
+        if (!sl.outfitCustomColors) sl.outfitCustomColors = {};
+        if (sl.outfitId) sl.outfitCustomColors[sl.outfitId] = target.dataset.color;
+        sfx.click(); renderEntities(); saveState(true);
+        openSpouseWardrobeModal(snid, 'outfit');
+      }
+      break;
+    }
+    case 'selectSpouseHair': {
+      const snid = target.dataset.nid;
+      if (snid) {
+        if (!state.romance) state.romance = {};
+        if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+        if (!state.romance.spouseLooks[snid]) state.romance.spouseLooks[snid] = {};
+        state.romance.spouseLooks[snid].hairStyle = target.dataset.id;
+        sfx.click(); renderEntities(); renderHood(); saveState(true);
+        openSpouseWardrobeModal(snid, 'hair');
+      }
+      break;
+    }
+    case 'selectSpouseHairColor': {
+      const snid = target.dataset.nid;
+      if (snid) {
+        if (!state.romance) state.romance = {};
+        if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+        if (!state.romance.spouseLooks[snid]) state.romance.spouseLooks[snid] = {};
+        state.romance.spouseLooks[snid].hairColor = target.dataset.color;
+        sfx.click(); renderEntities(); renderHood(); saveState(true);
+        openSpouseWardrobeModal(snid, 'hair');
+      }
+      break;
+    }
+    case 'selectSpouseGlasses': {
+      const snid = target.dataset.nid;
+      if (snid) {
+        if (!state.romance) state.romance = {};
+        if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+        if (!state.romance.spouseLooks[snid]) state.romance.spouseLooks[snid] = {};
+        state.romance.spouseLooks[snid].glassesId = target.dataset.id || 'none';
+        sfx.click(); renderEntities(); renderHood(); saveState(true);
+        openSpouseWardrobeModal(snid, 'extras');
+      }
+      break;
+    }
+    case 'selectSpouseAcc': {
+      const snid = target.dataset.nid;
+      if (snid) {
+        if (!state.romance) state.romance = {};
+        if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+        if (!state.romance.spouseLooks[snid]) state.romance.spouseLooks[snid] = {};
+        state.romance.spouseLooks[snid].hatId = target.dataset.id || 'none';
+        sfx.click(); renderEntities(); renderHood(); saveState(true);
+        openSpouseWardrobeModal(snid, 'extras');
+      }
+      break;
+    }
+    case 'resetSpouseLook': {
+      const snid = target.dataset.nid;
+      if (snid && state.romance && state.romance.spouseLooks) {
+        delete state.romance.spouseLooks[snid];
+        sfx.click(); toast('↺ Look original restaurado');
+        renderEntities(); renderHood(); saveState(true);
+        openSpouseWardrobeModal(snid, 'outfit');
+      }
+      break;
+    }
     case 'moveInSpouse': moveInSpouse(target.dataset.nid); break;
     case 'openNeeds': openNeedsModal(); break;
     case 'claimNeedsBonus':
@@ -35401,7 +36625,14 @@ document.addEventListener('click', async (e) => {
     case 'openInfo': openInfoModal(target.dataset.tab || 'news'); break;
     case 'openTutorial': openTutorialModal(Number(target.dataset.step || 0)); break;
     case 'closeTutorial': state.tutorialSeen = true; saveState(true); closeModal(); break;
-    case 'openSpouseHub': openSpouseHubModal(); break;
+    case 'openSpouseHub':
+      if (state.romance && state.romance.marriedTo && state.romance.movedIn && typeof openSimsRadialMenu === 'function') {
+        closeModal();
+        openSimsRadialMenu(state.romance.marriedTo, 'room');
+      } else {
+        openSpouseHubModal();
+      }
+      break;
     case 'spouseHug': spouseQuickInteract('hug'); break;
     case 'spouseChat': spouseQuickInteract('chat'); break;
     case 'confirmDivorce': {
@@ -35426,6 +36657,78 @@ document.addEventListener('click', async (e) => {
     case 'finishBirth': finishBirth(); break;
     case 'openChildModal': openChildModal(); break;
     case 'childTab': openChildModal(target.dataset.ctab || 'main'); break;
+    case 'childWardSub':
+      window._childWardSub = target.dataset.csub || 'outfit';
+      sfx.click();
+      openChildModal('wardrobe');
+      break;
+    case 'childOutfitFilter':
+      window._childOutfitFilter = target.dataset.ofilt || 'all';
+      sfx.click();
+      openChildModal('wardrobe');
+      break;
+    case 'selectChildGender': {
+      const ch = state.family && state.family.child;
+      if (ch) { ch.gender = target.dataset.val === 'm' ? 'm' : 'f'; sfx.click(); renderEntities(); saveState(); openChildModal('wardrobe'); }
+      break;
+    }
+    case 'selectChildOutfit': {
+      const ch = state.family && state.family.child;
+      if (ch) {
+        const oid = target.dataset.id;
+        const allC = [...KID_WARDROBE_ITEMS, ...TEEN_WARDROBE_EXTRA, ...WARDROBE_ITEMS];
+        const found = allC.find(x => x.id === oid);
+        if (found) {
+          ch.outfitId = found.id;
+          ch.outfitColor = (ch.outfitCustomColors && ch.outfitCustomColors[found.id]) || found.color;
+          ch.wearUniform = false;
+          sfx.happy();
+          renderEntities(); saveState(true); openChildModal('wardrobe');
+        }
+      }
+      break;
+    }
+    case 'selectChildOutfitColor': {
+      const ch = state.family && state.family.child;
+      if (ch) {
+        ch.outfitColor = target.dataset.color;
+        if (!ch.outfitCustomColors) ch.outfitCustomColors = {};
+        if (ch.outfitId) ch.outfitCustomColors[ch.outfitId] = target.dataset.color;
+        sfx.click(); renderEntities(); saveState(true); openChildModal('wardrobe');
+      }
+      break;
+    }
+    case 'resetChildOutfitColor': {
+      const ch = state.family && state.family.child;
+      if (ch) {
+        const allC = [...KID_WARDROBE_ITEMS, ...TEEN_WARDROBE_EXTRA, ...WARDROBE_ITEMS];
+        const found = allC.find(x => x.id === ch.outfitId);
+        if (ch.outfitCustomColors && ch.outfitId) delete ch.outfitCustomColors[ch.outfitId];
+        if (found) ch.outfitColor = found.color;
+        sfx.click(); renderEntities(); saveState(true); openChildModal('wardrobe');
+      }
+      break;
+    }
+    case 'selectChildHair': {
+      const ch = state.family && state.family.child;
+      if (ch) { ch.hairStyle = target.dataset.id; sfx.click(); renderEntities(); saveState(true); openChildModal('wardrobe'); }
+      break;
+    }
+    case 'selectChildHairColor': {
+      const ch = state.family && state.family.child;
+      if (ch) { ch.hairColor = target.dataset.color; sfx.click(); renderEntities(); saveState(true); openChildModal('wardrobe'); }
+      break;
+    }
+    case 'selectChildGlasses': {
+      const ch = state.family && state.family.child;
+      if (ch) { ch.glassesId = target.dataset.id || 'none'; sfx.click(); renderEntities(); saveState(true); openChildModal('wardrobe'); }
+      break;
+    }
+    case 'selectChildAcc': {
+      const ch = state.family && state.family.child;
+      if (ch) { ch.hatId = target.dataset.id || 'none'; sfx.click(); renderEntities(); saveState(true); openChildModal('wardrobe'); }
+      break;
+    }
     case 'childCare': childCareAction(target.dataset.ckind || 'play'); break;
     case 'celebrateChildBirthday':
     case 'openChildBirthdayParty': openChildBirthdayPartyModal(); break;
@@ -35530,10 +36833,31 @@ document.addEventListener('click', async (e) => {
       if (target.dataset.ctx === 'creator') { syncCreatorDraft(); openCreatorModal(); }
       else openWardrobeModal('hair');
       break;
+    case 'crOutfit': {
+      syncCreatorDraft();
+      const cw = WARDROBE_ITEMS.find(x => x.id === target.dataset.val);
+      if (cw) {
+        state.para.outfitId = cw.id;
+        state.para.outfitColor = (state.para.outfitCustomColors && state.para.outfitCustomColors[cw.id]) || cw.color;
+        sfx.click();
+      }
+      openCreatorModal();
+      break;
+    }
+    case 'crResetOutfitCol': {
+      syncCreatorDraft();
+      const defC = WARDROBE_ITEMS.find(x => x.id === (state.para.outfitId || 'casual')) || WARDROBE_ITEMS[0];
+      if (state.para.outfitCustomColors) delete state.para.outfitCustomColors[defC.id];
+      state.para.outfitColor = defC.color;
+      sfx.click();
+      openCreatorModal();
+      break;
+    }
     case 'setOutfitFilter':
       currentOutfitFilter = target.dataset.ofilt || 'all';
       sfx.click();
-      openWardrobeModal('outfit');
+      if (target.dataset.ctx === 'creator') { syncCreatorDraft(); openCreatorModal(); }
+      else openWardrobeModal('outfit');
       break;
     case 'selectOutfitColor':
       state.para.outfitColor = target.dataset.color;
@@ -35569,6 +36893,9 @@ document.addEventListener('click', async (e) => {
       if (crZ && typeof getZodiacInfo === 'function') state.para.zodiac = getZodiacInfo(crZ).id;
       state.para.zodiacMissingPrompted = true;
       if (typeof zodiacPromptedInSession !== 'undefined') zodiacPromptedInSession = true;
+      const chosenOid = state.para.outfitId || 'casual';
+      if (!Array.isArray(state.ownedOutfits)) state.ownedOutfits = ['casual'];
+      if (!state.ownedOutfits.includes(chosenOid)) state.ownedOutfits.push(chosenOid);
       const gl = document.getElementById('cr-glasses')?.value;
       if (gl && GLASSES_ITEMS.some(g => g.id === gl)) {
         state.para.glassesId = gl;
@@ -37848,11 +39175,42 @@ document.addEventListener('input', (e) => {
       renderEntities();
       saveState();
       return;
+    } else if ((mode === 'child_outfit' || mode === 'child_hair') && state.family && state.family.child) {
+      const ch = state.family.child;
+      if (mode === 'child_hair') {
+        ch.hairColor = val;
+      } else {
+        ch.outfitColor = val;
+        if (!ch.outfitCustomColors) ch.outfitCustomColors = {};
+        if (ch.outfitId) ch.outfitCustomColors[ch.outfitId] = val;
+      }
+      const chp = document.getElementById('child-wardrobe-live-preview');
+      if (chp) chp.innerHTML = renderChildSVG(ch, 88);
+      renderEntities();
+      saveState();
+      return;
+    } else if ((mode === 'spouse_outfit' || mode === 'spouse_hair') && el.dataset.nid) {
+      const snid = el.dataset.nid;
+      if (!state.romance) state.romance = {};
+      if (!state.romance.spouseLooks) state.romance.spouseLooks = {};
+      if (!state.romance.spouseLooks[snid]) state.romance.spouseLooks[snid] = {};
+      const sl = state.romance.spouseLooks[snid];
+      if (mode === 'spouse_hair') sl.hairColor = val;
+      else {
+        sl.outfitColor = val;
+        if (!sl.outfitCustomColors) sl.outfitCustomColors = {};
+        if (sl.outfitId) sl.outfitCustomColors[sl.outfitId] = val;
+      }
+      const spPrev = document.getElementById('spouse-wardrobe-live-preview');
+      if (spPrev && NEIGHBORS[snid]) spPrev.innerHTML = renderParaSVG({ ...NEIGHBORS[snid], dir:'down', pose:'standing' }, 84, 'happy');
+      renderEntities();
+      saveState();
+      return;
     }
     const wp = document.getElementById('wardrobe-live-preview');
     if (wp) wp.innerHTML = renderParaPortraitSVG(state.para, 94, 'neutral');
     const cp = document.getElementById('creator-live-preview');
-    if (cp) cp.innerHTML = renderParaPortraitSVG(state.para, 86, 'neutral');
+    if (cp) cp.innerHTML = renderParaSVG({ ...state.para, dir:'down', pose:'standing' }, 96, 'neutral');
     renderHUD(); renderEntities();
     saveState();
     return;
@@ -46576,12 +47934,14 @@ function updatePlazaDom() {
     pEl.style.top = plazaPos.y + 'px';
     pEl.style.zIndex = String(Math.round(plazaPos.y) + 2);
     pEl.classList.toggle('walking', (state.para.walkFrame || 0) > 0);
-    const pEmote = (window._mpSocialLock && window._mpSocialLock.pEmote) || '';
-    const pKey = `${plazaPos.dir}_${state.para.hairStyle}_${state.para.hairColor}_${state.para.outfitId||'casual'}_${state.para.outfitColor}_${state.para.glassesId||'none'}_${state.para.hatId||'none'}_${pEmote}`;
+    const inPlazaPicnic = !!(typeof activeDate !== 'undefined' && activeDate && activeDate.venue === 'plaza');
+    const pPose = inPlazaPicnic ? 'sitting' : 'standing';
+    const pEmote = (window._mpSocialLock && window._mpSocialLock.pEmote) || (inPlazaPicnic ? 'flirt' : '');
+    const pKey = `${plazaPos.dir}_${pPose}_${state.para.hairStyle}_${state.para.hairColor}_${state.para.outfitId||'casual'}_${state.para.outfitColor}_${state.para.glassesId||'none'}_${state.para.hatId||'none'}_${pEmote}`;
     if (pEl.dataset.svgKey !== pKey) {
       pEl.dataset.svgKey = pKey;
       const slot = pEl.querySelector('.plaza-svg-slot');
-      if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: plazaPos.dir, walkFrame: state.para.walkFrame, emote: pEmote || undefined, pose: 'standing' }, 46);
+      if (slot) slot.innerHTML = renderParaSVG({ ...state.para, dir: inPlazaPicnic ? 'down' : plazaPos.dir, walkFrame: inPlazaPicnic ? 0 : state.para.walkFrame, emote: pEmote || undefined, pose: pPose }, 46);
     }
   }
 
@@ -46627,7 +47987,9 @@ function updatePlazaDom() {
   plazaNearInteract = best;
   const ctxBtn = document.getElementById('plaza-ctx-btn');
   if (ctxBtn) {
-    if (best) {
+    if (typeof activeDate !== 'undefined' && activeDate && activeDate.venue === 'plaza') {
+      ctxBtn.style.display = 'none';
+    } else if (best) {
       ctxBtn.style.display = 'inline-flex';
       ctxBtn.textContent = `✨ ${best.label}`;
     } else {
@@ -46767,8 +48129,88 @@ function refreshExplorableLaPlaza(period) {
     }
   });
   if (typeof v39SyncPlazaActorsImmediate === 'function') v39SyncPlazaActorsImmediate();
+  if (typeof syncPlazaDateOverlay === 'function') syncPlazaDateOverlay();
   updatePlazaDom();
   ensurePlazaLoop();
+}
+
+function syncPlazaDateOverlay() {
+  const vp = document.getElementById('plaza-ow-viewport');
+  const actors = document.getElementById('plaza-ow-actors');
+  if (!vp || !actors) return;
+  const oldBlanket = document.getElementById('plaza-date-blanket');
+  const oldPartner = document.getElementById('plaza-date-partner');
+  const oldHud = document.getElementById('plaza-date-hud');
+  const isPlazaDate = !!(typeof activeDate !== 'undefined' && activeDate && activeDate.venue === 'plaza' && NEIGHBORS[activeDate.nid]);
+  const dpadEl = document.getElementById('plaza-dpad');
+  const ctxEl = document.getElementById('plaza-ctx-btn');
+  if (!isPlazaDate) {
+    if (oldBlanket) oldBlanket.remove();
+    if (oldPartner) oldPartner.remove();
+    if (oldHud) oldHud.remove();
+    if (dpadEl) dpadEl.style.display = '';
+    const plClean = document.getElementById('plaza-player-actor');
+    if (plClean) {
+      const oldPb = plClean.querySelector('.speech-bubble.plaza-date-bub');
+      if (oldPb) oldPb.remove();
+    }
+    return;
+  }
+  if (dpadEl) dpadEl.style.display = 'none';
+  if (ctxEl) ctxEl.style.display = 'none';
+  const partner = NEIGHBORS[activeDate.nid];
+  if (typeof plazaPos !== 'undefined' && plazaPos) {
+    plazaPos.x = 268; plazaPos.y = 524; plazaPos.dir = 'right';
+    plazaTapTarget = null;
+  }
+  let blanket = oldBlanket;
+  if (!blanket) {
+    blanket = document.createElement('div');
+    blanket.id = 'plaza-date-blanket';
+    blanket.className = 'plaza-date-blanket';
+    blanket.style.left = '296px';
+    blanket.style.top = '532px';
+    blanket.style.zIndex = '505';
+    blanket.innerHTML = `<svg width="132" height="74" viewBox="0 0 132 74">
+      <rect x="8" y="14" width="116" height="52" rx="12" fill="#fde3ec" stroke="#5c3242" stroke-width="2.2"/>
+      <path d="M8 31 H124 M8 48 H124 M36 14 V66 M66 14 V66 M96 14 V66" stroke="#f7a8be" stroke-width="3" opacity="0.55"/>
+      <rect x="52" y="25" width="28" height="18" rx="6" fill="#d9a578" stroke="#5c3242" stroke-width="1.8"/>
+      <path d="M56 25 Q66 16 76 25" fill="none" stroke="#8b5a3c" stroke-width="2.2"/>
+      <circle cx="38" cy="50" r="5" fill="#fffdf9" stroke="#5c3242" stroke-width="1.4"/>
+      <circle cx="94" cy="50" r="5" fill="#fffdf9" stroke="#5c3242" stroke-width="1.4"/>
+      <circle cx="22" cy="22" r="3.5" fill="#ffe89c"/><circle cx="110" cy="22" r="3.5" fill="#ffe89c"/>
+      <circle cx="66" cy="11" r="2.6" fill="#ffe89c"/>
+    </svg>`;
+    actors.appendChild(blanket);
+  }
+  let partEl = oldPartner;
+  if (!partEl) {
+    partEl = document.createElement('div');
+    partEl.id = 'plaza-date-partner';
+    partEl.className = 'plaza-ow-actor';
+    partEl.style.left = '328px';
+    partEl.style.top = '524px';
+    partEl.style.zIndex = '530';
+    actors.appendChild(partEl);
+  }
+  partEl.innerHTML = `<div class="speech-bubble">${escapeHtml(activeDate.partnerLine || '¡Hermoso picnic! 🧺💕')}</div><div class="plaza-svg-slot">${renderParaSVG({ ...partner, pose: 'sitting', dir: 'down' }, 44, activeDate.partnerMood || 'flirt')}</div>`;
+
+  const plEl = document.getElementById('plaza-player-actor');
+  if (plEl && activeDate.paraLine) {
+    let pb = plEl.querySelector('.speech-bubble.plaza-date-bub');
+    if (!pb) { pb = document.createElement('div'); pb.className = 'speech-bubble plaza-date-bub'; plEl.prepend(pb); }
+    pb.textContent = activeDate.paraLine;
+  }
+
+  let hud = oldHud;
+  if (!hud) {
+    hud = document.createElement('div');
+    hud.id = 'plaza-date-hud';
+    hud.className = 'date-scene-hud plaza-date-hud';
+    hud.addEventListener('pointerdown', e => e.stopPropagation());
+    vp.appendChild(hud);
+  }
+  hud.innerHTML = buildActiveDateHudHtml();
 }
 
 function mountExplorableLaPlaza(layer, period) {
@@ -47043,7 +48485,9 @@ function mountExplorableLaPlaza(layer, period) {
 
   layer.appendChild(vp);
   drawExplorablePlazaCanvas(cv, s.id, period, true);
+  if (typeof syncPlazaDateOverlay === 'function') syncPlazaDateOverlay();
   requestAnimationFrame(() => {
+    if (typeof syncPlazaDateOverlay === 'function') syncPlazaDateOverlay();
     updatePlazaDom();
     ensurePlazaLoop();
   });
@@ -58139,10 +59583,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (p.outfitCustomColors && p.outfitCustomColors[oid]) return p.outfitCustomColors[oid];
     if (p.outfitColor) return p.outfitColor;
     if (p.outfit && String(p.outfit).startsWith('#')) return p.outfit;
-    if (typeof WARDROBE_ITEMS !== 'undefined') {
-      const it = WARDROBE_ITEMS.find(w => w.id === oid);
-      if (it && it.color) return it.color;
-    }
+    const allWard = [
+      ...(typeof WARDROBE_ITEMS !== 'undefined' ? WARDROBE_ITEMS : []),
+      ...(typeof KID_WARDROBE_ITEMS !== 'undefined' ? KID_WARDROBE_ITEMS : []),
+      ...(typeof TEEN_WARDROBE_EXTRA !== 'undefined' ? TEEN_WARDROBE_EXTRA : [])
+    ];
+    const it = allWard.find(w => w.id === oid);
+    if (it && it.color) return it.color;
     return '#f2b1ba';
   }
 
@@ -58688,19 +60135,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     const DRESS_IDS = new Set([
       'gala', 'designer_silk', 'velvet_couture', 'gala_gold', 'bw_red_carpet',
       'dress_cottage', 'dress_coquette', 'dress_sun', 'dress_blazer',
-      'dress_sweater', 'dress_boho', 'dress_y2k_mini'
+      'dress_sweater', 'dress_boho', 'dress_y2k_mini',
+      'kid_pinafore', 'kid_tutu_party', 'teen_aesthetic_dress'
     ]);
     const isDress = !isSwim && DRESS_IDS.has(oid);
-    const isSkirt = !isSwim && (oid === 'y2k' || (oid === 'outfit_preppy' && !isMasc));
-    const isAluar = !isSwim && !isJersey && acc === 'aluar';
+    const isSkirt = !isSwim && (oid === 'y2k' || (oid === 'outfit_preppy' && !isMasc) || (oid === 'teen_varsity_skirt' && !isMasc) || (oid === 'teen_coquette_cardigan' && !isMasc));
+    const hasCustomSpouse = !!p._customSpouseLook;
+    const isAluar = !isSwim && !isJersey && !hasCustomSpouse && acc === 'aluar';
     const isSanta = !isSwim && oid === 'santa_suit';
     const isOveralls = !isSwim && oid === 'botanic';
-    const isCinemaStaff = !isSwim && !isJersey && (oid === 'cinema_staff' || acc === 'cinema_staff');
-    const isApron = !isSwim && !isJersey && !isCinemaStaff && p.id !== 'dora' && (oid === 'cafe' || acc === 'apron');
+    const isCinemaStaff = !isSwim && !isJersey && !hasCustomSpouse && (oid === 'cinema_staff' || acc === 'cinema_staff');
+    const isApron = !isSwim && !isJersey && !isCinemaStaff && p.id !== 'dora' && (oid === 'cafe' || (!hasCustomSpouse && acc === 'apron'));
     const isPoncho = !isSwim && oid === 'autumn_knit';
-    const isShorts = isSwim || oid === 'summer_fresh';
+    const isShorts = isSwim || oid === 'summer_fresh' || oid === 'kid_dino_tee';
     const isKimono = !isSwim && oid === 'outfit_kimono_art';
-    const isNeighborCustom = !isPlayer && !isSwim && !isJersey && !isAluar && !isCinemaStaff && ['milo','ricky','rocio','silvia','dora','alma'].includes(p.id);
+    const isNeighborCustom = !isPlayer && !hasCustomSpouse && !isSwim && !isJersey && !isAluar && !isCinemaStaff && ['milo','ricky','rocio','silvia','dora','alma'].includes(p.id);
 
     // Calzado y pantalones/piernas específicos por cada outfit
     let pantColor = isMasc ? '#5d6b7a' : '#6b707d';
@@ -58735,6 +60184,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     else if (oid === 'outfit_rock_leather') { pantColor = '#2d2833'; shoeColor = '#282026'; shoeTrim = '#a89eb0'; tallBoots = true; }
     else if (oid === 'outfit_pajama_cozy') { pantColor = color; shoeColor = '#f7c2d2'; shoeTrim = '#fffdf9'; }
     else if (oid === 'outfit_kimono_art') { pantColor = '#4d414e'; shoeColor = '#8c5a44'; shoeTrim = '#fce3a1'; }
+    else if (oid === 'kid_overalls') { pantColor = color; shoeColor = '#fffdf9'; shoeTrim = '#ff7aa2'; }
+    else if (oid === 'kid_pinafore' || oid === 'kid_tutu_party') { shoeColor = '#fffdf9'; shoeTrim = color; }
+    else if (oid === 'kid_dino_tee') { pantColor = '#6b8cad'; shoeColor = '#fffdf9'; shoeTrim = '#ffd452'; }
+    else if (oid === 'kid_ears_hoodie') { pantColor = '#6b707d'; shoeColor = '#fffdf9'; shoeTrim = '#d99b6c'; }
+    else if (oid === 'kid_sport_mini') { pantColor = mpShade(color, -18); shoeColor = '#fffdf9'; shoeTrim = '#ff9f5a'; }
+    else if (oid === 'kid_rain_duck') { pantColor = '#5e7da0'; shoeColor = '#ffd866'; shoeTrim = '#d98c2b'; tallBoots = true; }
+    else if (oid === 'kid_pajama_clouds') { pantColor = color; shoeColor = '#fff3c4'; shoeTrim = '#f7a8be'; }
+    else if (oid === 'teen_oversize_hoodie') { pantColor = '#484d5c'; shoeColor = '#fffdf9'; shoeTrim = '#b78bfa'; }
+    else if (oid === 'teen_skater_flannel') { pantColor = '#5d7491'; shoeColor = '#352e38'; shoeTrim = '#fffdf9'; }
+    else if (oid === 'teen_y2k_cargo') { pantColor = '#7d8772'; shoeColor = '#fffdf9'; shoeTrim = '#f49eb8'; }
+    else if (oid === 'teen_varsity_skirt') { pantColor = '#3d4558'; shoeColor = '#fffdf9'; shoeTrim = color; }
+    else if (oid === 'teen_grunge_knit') { pantColor = '#2e2a36'; shoeColor = '#261e24'; shoeTrim = '#a99db5'; tallBoots = true; }
+    else if (oid === 'teen_coquette_cardigan') { pantColor = '#6f85a6'; shoeColor = '#fff6f9'; shoeTrim = '#f48fb1'; }
+    else if (oid === 'teen_aesthetic_dress') { shoeColor = '#fffdf9'; shoeTrim = '#b78bfa'; }
     else if (isJersey) { pantColor = '#2d3748'; shoeColor = '#fffdf9'; shoeTrim = color; }
     else if (p.id === 'mateo')  { pantColor = '#665b53'; shoeColor = '#6f4e37'; shoeTrim = '#e8d8c3'; }
     else if (p.id === 'bruno')  { pantColor = '#6d8aa6'; shoeColor = '#fffdf9'; shoeTrim = '#e08c67'; }
@@ -58775,9 +60238,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       : (oid === 'gala' || oid === 'designer_silk' || oid === 'dress_sun' || oid === 'dress_y2k_mini' || oid === 'gala_gold') ? 'none'
       : (oid === 'bw_red_carpet') ? 'one_shoulder'
       : (oid === 'velvet_couture') ? 'off_shoulder'
-      : (oid === 'dress_cottage' || oid === 'dress_coquette') ? 'puff'
+      : (oid === 'dress_cottage' || oid === 'dress_coquette' || oid === 'kid_pinafore' || oid === 'kid_tutu_party' || oid === 'teen_aesthetic_dress') ? 'puff'
       : (oid === 'dress_boho' || isKimono) ? 'bell'
-      : (oid === 'summer_fresh' || oid === 'y2k' || oid === 'cafe' || isJersey || isCinemaStaff || oid === 'outfit_linen_chic') ? 'short'
+      : (oid === 'summer_fresh' || oid === 'y2k' || oid === 'cafe' || isJersey || isCinemaStaff || oid === 'outfit_linen_chic' || oid === 'kid_dino_tee' || oid === 'kid_overalls' || oid === 'teen_y2k_cargo') ? 'short'
       : 'long';
 
     const sleeveColor = sleeveMode === 'none' ? skin
@@ -58860,6 +60323,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     else if (oid === 'dress_sweater')   torsoPath = 'M42 68 Q60 64.5 78 68 L83 105 Q60 109 37 105 Z';
     else if (oid === 'dress_boho')      torsoPath = 'M43 70 Q60 67 77 70 L90 111 Q60 116 30 111 Z';
     else if (oid === 'dress_y2k_mini')  torsoPath = 'M51 67 H69 L75 76 L72 86 L82 102 Q60 106 38 102 L48 86 L45 76 Z';
+    else if (oid === 'kid_pinafore')    torsoPath = 'M43 70 Q60 67 77 70 L87 104 Q60 109 33 104 Z';
+    else if (oid === 'kid_tutu_party')  torsoPath = 'M44 71 Q60 68 76 71 L90 103 Q60 110 30 103 Z';
+    else if (oid === 'teen_aesthetic_dress') torsoPath = 'M43 71 Q60 68 77 71 L87 103 Q60 108 33 103 Z';
     else if (isPoncho)                  torsoPath = 'M40 69 Q60 65 80 69 L88 94 Q60 104 32 94 Z';
     else if (oid === 'silvia_trench' && !isNeighborCustom) torsoPath = 'M40 69 Q60 65.5 80 69 L85 104 Q60 108 35 104 Z';
     else if (isKimono)                  torsoPath = 'M40 69 Q60 65.5 80 69 L86 103 Q60 107 34 103 Z';
@@ -59174,6 +60640,117 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
                 <rect x="39" y="84" width="42" height="5.5" rx="2" fill="#fce3a1" stroke="${ink}" stroke-width="1.25"/>
                 <path d="M56 89 L53 97 M64 89 L67 97" stroke="#f48fb1" stroke-width="2.4" stroke-linecap="round"/>
                 <circle cx="60" cy="86.8" r="2.6" fill="#f48fb1" stroke="${ink}" stroke-width="1"/>`;
+    } else if (oid === 'kid_overalls') {
+      // Jardinero Arcoíris infantil con remera rayada + estrellita
+      detail = `<path d="M43 70 Q60 66 77 70 L78 79 L42 79 Z" fill="#fffdf9" stroke="${ink}" stroke-width="${(sw*0.8).toFixed(2)}"/>
+                <path d="M43 73 H77 M43 76.5 H77" stroke="#f7a8be" stroke-width="1.5" opacity="0.8"/>
+                <rect x="47.5" y="68" width="5.5" height="13" rx="1.6" fill="${color}" stroke="${ink}" stroke-width="1.4"/>
+                <rect x="67" y="68" width="5.5" height="13" rx="1.6" fill="${color}" stroke="${ink}" stroke-width="1.4"/>
+                <path d="M51 89 Q60 80 69 89" fill="none" stroke="#ff7aa2" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M53.5 89 Q60 83 66.5 89" fill="none" stroke="#ffd452" stroke-width="2" stroke-linecap="round"/>
+                <path d="M56 89 Q60 86 64 89" fill="none" stroke="#5fd48d" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="50.2" cy="79.5" r="1.8" fill="#ffd452" stroke="${ink}" stroke-width="1"/>
+                <circle cx="69.7" cy="79.5" r="1.8" fill="#ffd452" stroke="${ink}" stroke-width="1"/>`;
+    } else if (oid === 'kid_pinafore') {
+      // Vestidito Volados infantil: cuellito babero blanco + moñito + volado inferior
+      detail = `<path d="M48 68 Q54 76 60 72 Q66 76 72 68 L69 75 Q60 79 51 75 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M60 77 L54 74 L54.5 79.5 Z M60 77 L66 74 L65.5 79.5 Z" fill="#fce3a1" stroke="${ink}" stroke-width="1"/>
+                <circle cx="60" cy="77" r="1.9" fill="#f48fb1" stroke="${ink}" stroke-width="0.9"/>
+                <path d="M34 101 Q41 106 48 101 Q55 106 60 101 Q66 106 72 101 Q79 106 86 101" fill="none" stroke="#fffdf9" stroke-width="2.6" stroke-linecap="round"/>`;
+    } else if (oid === 'kid_dino_tee') {
+      // Remera Dino infantil divertida con cuellito contraste y parche dino
+      detail = `<path d="M51 68 Q60 74 69 68" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="60" cy="83" r="6.8" fill="#fffdf9" stroke="${ink}" stroke-width="1.2"/>
+                <path d="M56 85 Q58 79 62 80 Q65 81 64 85 Q61 87 56 85 Z" fill="#5fd48d" stroke="${ink}" stroke-width="1"/>
+                <circle cx="62" cy="82" r="0.9" fill="${ink}"/>`;
+    } else if (oid === 'kid_ears_hoodie') {
+      // Buzo Osito infantil con carita tierna y bolsillo
+      detail = `<path d="M47 68 Q60 75 73 68" fill="none" stroke="${dark}" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="54.5" cy="77.5" r="2.2" fill="${dark}" stroke="${ink}" stroke-width="1"/>
+                <circle cx="65.5" cy="77.5" r="2.2" fill="${dark}" stroke="${ink}" stroke-width="1"/>
+                <circle cx="60" cy="82" r="5.5" fill="#fff3e0" stroke="${ink}" stroke-width="1.2"/>
+                <circle cx="58" cy="81.2" r="1" fill="${ink}"/><circle cx="62" cy="81.2" r="1" fill="${ink}"/>
+                <ellipse cx="60" cy="83.4" rx="1.6" ry="1.1" fill="#8c583a"/>
+                <path d="M50 91 H70 L68 97 H52 Z" fill="${dark}" opacity="0.25" stroke="${ink}" stroke-width="1.15"/>`;
+    } else if (oid === 'kid_tutu_party') {
+      // Vestido Tul Estrellas festivo
+      detail = `<path d="M44 83 Q60 88 76 83" fill="none" stroke="#ffd866" stroke-width="3" stroke-linecap="round"/>
+                <path d="M32 95 Q46 101 60 95 Q74 101 88 95" fill="none" stroke="#fffdf9" stroke-width="2.2" opacity="0.82"/>
+                <path d="M31 102 Q45 108 60 102 Q75 108 89 102" fill="none" stroke="#fffdf9" stroke-width="2.4" opacity="0.9"/>
+                <g fill="#fff5b8"><circle cx="48" cy="91" r="1.6"/><circle cx="60" cy="77" r="2"/><circle cx="72" cy="92" r="1.6"/><circle cx="54" cy="99" r="1.4"/><circle cx="68" cy="99" r="1.4"/></g>`;
+    } else if (oid === 'kid_sport_mini') {
+      // Conjunto Recreo Sport bicolor
+      detail = `<path d="M42 79 H78 L79 86 H41 Z" fill="#fffdf9" opacity="0.94"/>
+                <path d="M42 83 H78" stroke="#ff9f5a" stroke-width="2.4"/>
+                <path d="M51 68 Q60 73 69 68" fill="none" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/>`;
+    } else if (oid === 'kid_rain_duck') {
+      // Pilotito Patito con capuchita y botones
+      detail = `<path d="M45 67 Q60 74 75 67 Q71 75 60 74 Q49 75 45 67 Z" fill="${dark}" stroke="${ink}" stroke-width="1.35"/>
+                <line x1="60" y1="74" x2="60" y2="100" stroke="${ink}" stroke-width="1.4"/>
+                <circle cx="56" cy="81" r="1.6" fill="#ff9f5a" stroke="${ink}" stroke-width="0.9"/>
+                <circle cx="56" cy="89" r="1.6" fill="#ff9f5a" stroke="${ink}" stroke-width="0.9"/>
+                <circle cx="69" cy="83" r="3.4" fill="#fffdf9" stroke="${ink}" stroke-width="1"/>
+                <circle cx="71.5" cy="83" r="1.3" fill="#ff9f5a"/>`;
+    } else if (oid === 'kid_pajama_clouds') {
+      // Pijama Nubecitas tierno
+      detail = `<path d="M51 68 Q60 74 69 68" fill="none" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round"/>
+                <g fill="#fffdf9" opacity="0.92">
+                  <circle cx="49" cy="81" r="2.8"/><circle cx="52" cy="80" r="3.2"/><circle cx="55" cy="81.2" r="2.6"/>
+                  <circle cx="67" cy="88" r="2.6"/><circle cx="70" cy="87" r="3.1"/><circle cx="73" cy="88.2" r="2.5"/>
+                </g>`;
+    } else if (oid === 'teen_oversize_hoodie') {
+      // Hoodie Oversize Urbano con estampado gráfico y cordones
+      detail = `<path d="M45 68 Q60 76 75 68" fill="none" stroke="${dark}" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M54 71 L53.5 82 M66 71 L66.5 82" stroke="#fffdf9" stroke-width="2" stroke-linecap="round"/>
+                <rect x="48.5" y="77.5" width="23" height="9" rx="3" fill="#fffdf9" opacity="0.9" stroke="${ink}" stroke-width="1.15"/>
+                <path d="M52 82 H68" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M48 89 H72 L70 97 H50 Z" fill="${dark}" opacity="0.28" stroke="${ink}" stroke-width="1.2"/>`;
+    } else if (oid === 'teen_skater_flannel') {
+      // Camisa Escocesa Skater abierta sobre remera blanca
+      detail = `<path d="M51 68 L69 68 L67 99 L53 99 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.3"/>
+                <path d="M42 75 H51 M69 75 H78 M41 83 H52 M68 83 H79 M40 91 H52 M68 91 H80" stroke="#2c2230" stroke-width="1.5" opacity="0.55"/>
+                <path d="M46 69 V99 M74 69 V99" stroke="#2c2230" stroke-width="1.4" opacity="0.45"/>
+                <path d="M55 77 H65 L60 85 Z" fill="#5bc4f0" stroke="${ink}" stroke-width="1"/>`;
+    } else if (oid === 'teen_y2k_cargo') {
+      // Top Y2K con mariposa/estrellas + cintura marcada
+      detail = `<path d="M51 69 Q60 75 69 69" fill="none" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M60 80 L55 76 Q53 81 56 84 L60 82 L64 84 Q67 81 65 76 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1"/>
+                <rect x="40" y="90" width="40" height="8" rx="2" fill="#7d8772" stroke="${ink}" stroke-width="1.4"/>
+                <rect x="57" y="90.5" width="6" height="4.5" rx="1" fill="#fce3a1" stroke="${ink}" stroke-width="1"/>`;
+    } else if (oid === 'teen_varsity_skirt') {
+      // Varsity juvenil con franja crema + pollera tableada o jogger
+      detail = `<path d="M49 67.5 Q60 73 71 67.5" fill="none" stroke="#fffdf9" stroke-width="3" stroke-linecap="round"/>
+                <line x1="60" y1="71" x2="60" y2="90" stroke="#fffdf9" stroke-width="1.8"/>
+                <circle cx="68.5" cy="78" r="4.2" fill="#fff3bf" stroke="${ink}" stroke-width="1.1"/>
+                <text x="68.5" y="80.6" text-anchor="middle" font-size="5.8" font-weight="900" fill="${ink}">M</text>
+                ${!isMasc
+                  ? `<path d="M41 88.5 L79 88.5 L85 103.5 Q60 107.5 35 103.5 Z" fill="#3a4563" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+                     <path d="M49 90 L47 103.5 M60 90 L60 104.5 M71 90 L73 103.5" stroke="#fffdf9" stroke-width="1.2" opacity="0.5"/>`
+                  : `<path d="M40 95 Q60 99 80 95" fill="none" stroke="#fffdf9" stroke-width="2.6"/>`}`;
+    } else if (oid === 'teen_grunge_knit') {
+      // Sweater Rayado Indie oversize
+      detail = `<path d="M51 68 Q60 73 69 68" fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round"/>
+                <rect x="41" y="75" width="38" height="4.2" fill="#fffdf9" opacity="0.82"/>
+                <rect x="40" y="84" width="40" height="4.2" fill="#f7a8be" opacity="0.85"/>
+                <rect x="39.5" y="93" width="41" height="4" fill="#fffdf9" opacity="0.82"/>`;
+    } else if (oid === 'teen_coquette_cardigan') {
+      // Cárdigan Cropped con moñitos pastel + falda/pantalón tiro alto
+      detail = `<path d="M53 68 L67 68 L66 90 L54 90 Z" fill="#fffdf9" stroke="${ink}" stroke-width="1.2"/>
+                <path d="M60 74 L55 71.5 L55.5 76 Z M60 74 L65 71.5 L64.5 76 Z" fill="${dark}" stroke="${ink}" stroke-width="0.9"/>
+                <path d="M60 82 L55 79.5 L55.5 84 Z M60 82 L65 79.5 L64.5 84 Z" fill="${dark}" stroke="${ink}" stroke-width="0.9"/>
+                ${!isMasc
+                  ? `<path d="M41 88.5 L79 88.5 L85 103.5 Q60 107.5 35 103.5 Z" fill="#fffaf2" stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"/>
+                     <path d="M41 101 Q60 105 79 101" fill="none" stroke="${color}" stroke-width="2.2"/>`
+                  : ''}`;
+    } else if (oid === 'teen_aesthetic_dress') {
+      // Vestido Babydoll Estrellas juvenil
+      detail = `<path d="M49 71 Q60 77 71 71" fill="none" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M44 82 Q60 86 76 82" fill="none" stroke="#fffdf9" stroke-width="2.4" stroke-linecap="round"/>
+                <g fill="#fff5b8">
+                  <circle cx="48" cy="91" r="1.7"/><circle cx="60" cy="94" r="1.9"/><circle cx="72" cy="90" r="1.6"/>
+                  <circle cx="53" cy="100" r="1.4"/><circle cx="68" cy="100" r="1.5"/>
+                </g>
+                <path d="M35 101 Q47 106 60 101 Q73 106 85 101" fill="none" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round"/>`;
     } else if (isMasc && oid === 'casual') {
       // Hoodie casual masc
       detail = `<path d="M46 68 Q60 76 74 68" fill="none" stroke="${dark}" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
@@ -59298,7 +60875,19 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   }
 
   function renderIntroParaSVG(p, size = 58, moodMode = null, customViewBox = null) {
-    const data = p || (typeof state !== 'undefined' && state.para) || {};
+    const _rawData = p || (typeof state !== 'undefined' && state.para) || {};
+    const _spLook = (_rawData.id && typeof state !== 'undefined' && state && state.romance && state.romance.spouseLooks && state.romance.spouseLooks[_rawData.id]) || null;
+    const data = _spLook ? {
+      ..._rawData,
+      outfitId: _spLook.outfitId || _rawData.outfitId,
+      outfitColor: _spLook.outfitColor || _rawData.outfitColor,
+      outfitCustomColors: _spLook.outfitCustomColors || _rawData.outfitCustomColors,
+      hairStyle: _spLook.hairStyle || _rawData.hairStyle,
+      hairColor: _spLook.hairColor || _rawData.hairColor,
+      glassesId: _spLook.glassesId !== undefined ? _spLook.glassesId : _rawData.glassesId,
+      hatId: _spLook.hatId !== undefined ? _spLook.hatId : _rawData.hatId,
+      _customSpouseLook: !!_spLook.outfitId
+    } : _rawData;
     const s = Number(size) || 58;
     const isMini = s <= 40;
     const isFull = s >= 70;
@@ -59637,7 +61226,12 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   }
 
   function renderOutfitPreviewSVG(basePara, outfitId, size = 58) {
-    const wItem = (typeof WARDROBE_ITEMS !== 'undefined' && WARDROBE_ITEMS.find(x => x.id === outfitId)) || null;
+    const allItems = [
+      ...(typeof WARDROBE_ITEMS !== 'undefined' ? WARDROBE_ITEMS : []),
+      ...(typeof KID_WARDROBE_ITEMS !== 'undefined' ? KID_WARDROBE_ITEMS : []),
+      ...(typeof TEEN_WARDROBE_EXTRA !== 'undefined' ? TEEN_WARDROBE_EXTRA : [])
+    ];
+    const wItem = allItems.find(x => x.id === outfitId) || null;
     const defCol = (wItem && wItem.color) || '#efb08c';
     const p = {
       ...(basePara || {}),
@@ -59711,19 +61305,29 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   function renderIntroChildSVG(ch, size = 38) {
     if (!ch) return '';
     if (ch.stage === 'baby' && _origChildSVG) return _origChildSVG(ch, size);
+    const isKid = ch.stage === 'kid';
     const isPrivate = ch.schoolType === 'private';
+    const atSch = (typeof isChildAtSchool === 'function') && isChildAtSchool();
+    const useUniform = isPrivate && (atSch || ch.wearUniform);
+    const defaultId = isKid
+      ? ((ch.gender === 'm') ? 'kid_overalls' : 'kid_pinafore')
+      : ((ch.gender === 'm') ? 'teen_oversize_hoodie' : 'teen_coquette_cardigan');
+    const oid = useUniform ? 'designer_tux' : (ch.outfitId || defaultId);
     const fake = {
+      id: '__child__',
       skin: ch.skin || '#fde2cc',
       hairColor: ch.hairColor || ch.hair || '#594336',
       hairStyle: ch.hairStyle || 'bob',
       gender: ch.gender || 'f',
-      outfitId: isPrivate ? 'designer_tux' : 'casual',
-      outfitColor: isPrivate ? '#3c5678' : (ch.outfitColor || '#f2a6b8'),
+      outfitId: oid,
+      outfitColor: useUniform ? '#3c5678' : (ch.outfitColor || undefined),
+      outfitCustomColors: useUniform ? null : (ch.outfitCustomColors || null),
       glassesId: ch.glassesId || 'none',
       hatId: ch.hatId || 'none',
       dir: 'down'
     };
-    return renderIntroParaSVG(fake, size, 'neutral');
+    const vb = isKid ? '4 -4 112 138' : '0 0 120 132';
+    return renderIntroParaSVG(fake, size, 'neutral', vb);
   }
 
   /* =====================================================================
@@ -59762,20 +61366,25 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
     const isVisitingHome = !!(state.visitor && state.visitor.id === nid);
     const isMovedInSpouse = !!(state.romance && state.romance.movedIn && state.romance.marriedTo === nid);
+    const isDatingNow = !!(state.romance && state.romance.datingId === nid && !isMovedInSpouse);
+    const activeSq = isMovedInSpouse ? (typeof ensureDailySpouseQuest === 'function' ? ensureDailySpouseQuest() : state.spouseQuest) : null;
+    const sqKind = (activeSq && !activeSq.done) ? activeSq.kind : null;
+    const sqMark = (matches) => matches ? ' is-quest-match' : '';
+    const sqStar = (matches) => matches ? ' ⭐' : '';
     if (sub === 'root') {
       items = [
-        { label: '💬 Amistoso',  cls: 'cat-friendly', op: 'sub', val: 'friendly' },
+        { label: '💬 Amistoso' + sqStar(sqKind === 'walk'), cls: 'cat-friendly' + sqMark(sqKind === 'walk'), op: 'sub', val: 'friendly' },
         romEligible
-          ? { label: '💘 Romántico', cls: 'cat-romantic', op: 'sub', val: 'romantic' }
+          ? { label: '💘 Romántico' + sqStar(sqKind === 'date'), cls: 'cat-romantic' + sqMark(sqKind === 'date'), op: 'sub', val: 'romantic' }
           : { label: '🚶 Pasear',    cls: 'cat-friendly', op: 'walk' },
         isVisitingHome
           ? { label: '👋 Despedir',  cls: 'cat-argue',  op: 'dismiss_visitor' }
           : isMovedInSpouse
-          ? { label: '🏡 Hogar',     cls: 'cat-home',   op: 'spouse_hub' }
+          ? { label: '🏡 Pareja' + sqStar(['hug','chat','cook','movie','photo','clean','date'].includes(sqKind)), cls: 'cat-home' + sqMark(['hug','chat','cook','movie','photo','clean','date'].includes(sqKind)), op: 'sub', val: 'spouse' }
           : { label: '🏠 Invitar',   cls: 'cat-home',   op: 'invite_home' },
         { label: '🚪 Visitar',   cls: 'cat-visit',    op: 'visit_house' },
-        { label: '🎮 Jugar',     cls: 'cat-games',    op: 'sub', val: 'games' },
-        { label: '🎁 Regalar',   cls: 'cat-gift',     op: 'gift' },
+        { label: '🎮 Jugar' + sqStar(sqKind === 'game'), cls: 'cat-games' + sqMark(sqKind === 'game'), op: 'sub', val: 'games' },
+        { label: '🎁 Regalar' + sqStar(sqKind === 'gift'), cls: 'cat-gift' + sqMark(sqKind === 'gift'), op: 'gift' },
         { label: '💢 Discutir',  cls: 'cat-argue',    op: 'sub', val: 'argue' },
         { label: '📋 Perfil',    cls: 'cat-profile',  op: 'profile' }
       ];
@@ -59849,7 +61458,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           ? { label: '🤝 Dar la mano',  cls: 'cat-romantic', op: 'live', val: 'hold_hands' }
           : { label: '🔒 Mano (45+)',   cls: 'cat-romantic is-locked', op: 'locked', val: '💛 Amigo cercano (45+)' },
         isFriend
-          ? { label: '🥂 Cita (45🪙)',  cls: 'cat-romantic', op: 'date' }
+          ? { label: '🥂 Cita (3 lugares)', cls: 'cat-romantic', op: 'date' }
           : { label: '🔒 Cita (30+)',   cls: 'cat-romantic is-locked', op: 'locked', val: '💛 Amigo (30+)' },
         isCouple
           ? { label: '💋 Besar',        cls: 'cat-romantic', op: 'live', val: 'kiss' }
@@ -59867,6 +61476,33 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           : { label: '🔒 Hogar (💍)', cls: 'cat-romantic is-locked', op: 'locked', val: '💍 Casados' },
         { label: '💍 Avanzar',      cls: 'cat-romantic', op: 'profile' }
       ];
+      if (isDatingNow) {
+        items.push({ label: '🌙 Dormir acá', cls: 'cat-home', op: 'partner_sleepover' });
+      }
+      if (isMarried && isMovedInSpouse) {
+        items.push({ label: '💔 Divorcio', cls: 'cat-argue', op: 'spouse_act', val: 'divorce' });
+      }
+    } else if (sub === 'spouse') {
+      centerLabel = '↩️ Volver'; centerAct = 'back';
+      const preg = state.family && state.family.pregnancy && state.family.pregnancy.active ? state.family.pregnancy : null;
+      const ch = state.family && state.family.child ? state.family.child : null;
+      const famLbl = preg
+        ? (preg.stage >= 3 ? '👶 ¡Nacer!' : `🤰 Día ${preg.stage}`)
+        : (ch ? `${ch.stage === 'baby' ? '👶' : (ch.stage === 'teen' ? '🎧' : '🎒')} ${ch.name.slice(0, 7)}` : '👶 Bebé');
+      const needReconcile = !!(activeSq && (activeSq.neglectDays || 0) >= 1);
+      items = [
+        { label: '🤗 Abrazar' + sqStar(sqKind === 'hug'),   cls: 'cat-romantic' + sqMark(sqKind === 'hug'),   op: 'spouse_act', val: 'hug' },
+        { label: '🧉 Mates' + sqStar(sqKind === 'chat'),    cls: 'cat-friendly' + sqMark(sqKind === 'chat'),  op: 'spouse_act', val: 'chat' },
+        { label: '🍽️ Convidar' + sqStar(sqKind === 'cook'), cls: 'cat-gift' + sqMark(sqKind === 'cook'),      op: 'spouse_act', val: 'feed' },
+        { label: '🥂 Cita' + sqStar(sqKind === 'date'),     cls: 'cat-romantic' + sqMark(sqKind === 'date'),  op: 'date' },
+        { label: '🎬 Ver peli' + sqStar(sqKind === 'movie'),cls: 'cat-games' + sqMark(sqKind === 'movie'),    op: 'spouse_act', val: 'movie' },
+        { label: '📸 Selfie' + sqStar(sqKind === 'photo'),  cls: 'cat-friendly' + sqMark(sqKind === 'photo'), op: 'spouse_act', val: 'photo' },
+        needReconcile
+          ? { label: '💞 Reconciliar', cls: 'cat-romantic is-quest-match', op: 'spouse_act', val: 'reconcile' }
+          : { label: '🧹 Ordenar' + sqStar(sqKind === 'clean'), cls: 'cat-home' + sqMark(sqKind === 'clean'), op: 'spouse_act', val: 'clean' },
+        { label: famLbl,        cls: 'cat-romantic', op: 'spouse_act', val: 'family' }
+      ];
+      items.push({ label: '👗 Su Look', cls: 'cat-profile', op: 'spouse_act', val: 'wardrobe' });
     } else if (sub === 'argue') {
       centerLabel = '↩️ Volver'; centerAct = 'back';
       items = [
@@ -59914,7 +61550,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     }
 
     const count = items.length;
-    const radius = count >= 7 ? 124 : (count <= 4 ? 108 : 116);
+    const radius = count >= 9 ? 130 : (count >= 7 ? 124 : (count <= 4 ? 108 : 116));
     const startAngle = count >= 7 ? (-Math.PI / 2) : (-Math.PI / 2 - (count === 6 ? Math.PI / 6 : Math.PI / 4));
     const ring8Cls = count >= 7 ? ' is-ring8' : '';
     const btnsHtml = items.map((it, idx) => {
@@ -59956,6 +61592,31 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 
 
+    let spouseQuestHtml = '';
+    if (isMovedInSpouse) {
+      const sq = activeSq || (state.spouseQuest || {});
+      const bond = typeof getCoupleBondStatus === 'function' ? getCoupleBondStatus() : { label: '💛 Estables', cls: 'ok' };
+      const neg = sq.neglectDays || 0;
+      const negTag = neg >= 2
+        ? `<span class="mp-sq-warn danger">🚨 Reconciliá hoy</span>`
+        : (neg === 1 ? `<span class="mp-sq-warn">⚠️ Distantes</span>` : '');
+      spouseQuestHtml = `
+        <div class="mp-radial-spouse-quest ${sq.done ? 'is-done' : ''}">
+          <span class="mp-sq-badge bond-${bond.cls}">${bond.label}</span>
+          <span style="flex:1;min-width:0;line-height:1.2;overflow-wrap:break-word;">${sq.done ? '✅ Misión cumplida' : `💌 ${escapeHtml(sq.label || 'Compartir un momento')} (+${sq.reward || 40}🪙)`}</span>
+          ${negTag}
+        </div>`;
+    } else if (isDatingNow) {
+      const dCount = r.dates || 0;
+      const hasR = !!(state.romance && state.romance.hasRing);
+      const readyWed = dCount >= 3 && hasR && score >= 90;
+      spouseQuestHtml = `
+        <div class="mp-radial-spouse-quest ${readyWed ? 'is-done' : ''}">
+          <span class="mp-sq-badge">💘 Noviazgo</span>
+          <span style="flex:1;min-width:0;line-height:1.2;">🥂 Citas ${dCount}/3 · 💍 Anillo ${hasR ? '✅' : '❌'}${readyWed ? ' · ¡Listos para casarse!' : ''}</span>
+        </div>`;
+    }
+
     ov.innerHTML = `
       <div class="mp-radial-header">
         <div style="flex:1;min-width:0;">
@@ -59964,6 +61625,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
             <span class="rel-tag" style="background:${rel.bg};font-size:9.8px;">${rel.label} (${score})</span>
           </div>
           <div class="mp-radial-bar"><div class="mp-radial-bar-fill ${barCls}" style="width:${barPct}%;"></div></div>
+          ${spouseQuestHtml}
           ${checkHtml}
         </div>
       </div>
@@ -60210,6 +61872,10 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       state.stats.fun = clamp(state.stats.fun + 14, 0, 100);
       advanceClockMinutes(10);
       sfx.happy();
+      if (typeof completeSpouseQuestIfMatch === 'function') {
+        if (['kiss', 'dance_rom', 'hold_hands'].includes(actionKey)) completeSpouseQuestIfMatch(nid, 'hug');
+        else if (['future_talk', 'serenade'].includes(actionKey)) completeSpouseQuestIfMatch(nid, 'chat');
+      }
       markProgress('social'); renderHUD(); renderHood(); saveState();
       const bIcon = actionKey === 'kiss' ? '💋' : (actionKey === 'dance_rom' ? '💃' : (actionKey === 'serenade' ? '💌' : '💕'));
       return { ok: true, delta: gainR, badge: `++${bIcon} +${gainR}`, cls: 'love', line: getSocialReplyLine(nid, actionKey, true) };
@@ -60237,6 +61903,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     state.stats.social = clamp(state.stats.social + 14, 0, 100);
     if (actionKey === 'gossip' || actionKey === 'compliment') {
       state.stats.fun = clamp(state.stats.fun + 9, 0, 100);
+    }
+    if (typeof completeSpouseQuestIfMatch === 'function') {
+      if (actionKey === 'hug') completeSpouseQuestIfMatch(nid, 'hug');
+      else if (['chat', 'weather_talk', 'likes_talk', 'joke', 'secret'].includes(actionKey)) completeSpouseQuestIfMatch(nid, 'chat');
+      else if (actionKey === 'selfie') completeSpouseQuestIfMatch(nid, 'photo');
     }
     advanceClockMinutes(10);
     sfx.happy();
@@ -60638,7 +62309,40 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       return;
     }
     if (op === 'spouse_hub') {
-      if (typeof openSpouseHub === 'function') openSpouseHub();
+      if (typeof openSimsRadialMenu === 'function') openSimsRadialMenu(nid, ctx || 'room');
+      return;
+    }
+    if (op === 'spouse_act') {
+      if (val === 'hug') { if (typeof spouseQuickInteract === 'function') spouseQuickInteract('hug'); }
+      else if (val === 'chat') { if (typeof spouseQuickInteract === 'function') spouseQuickInteract('chat'); }
+      else if (val === 'movie') { if (typeof spouseExtraAction === 'function') spouseExtraAction('movie'); }
+      else if (val === 'photo') { if (typeof spouseExtraAction === 'function') spouseExtraAction('photo'); }
+      else if (val === 'clean') { if (typeof spouseExtraAction === 'function') spouseExtraAction('clean'); }
+      else if (val === 'feed') { if (typeof openVisitorFeedPicker === 'function') openVisitorFeedPicker(nid); }
+      else if (val === 'family') {
+        const preg = state.family && state.family.pregnancy && state.family.pregnancy.active ? state.family.pregnancy : null;
+        const ch = state.family && state.family.child ? state.family.child : null;
+        if (preg) {
+          if (preg.stage >= 3 && typeof openBirthModal === 'function') openBirthModal();
+          else if (typeof openPregnancyStatusModal === 'function') openPregnancyStatusModal();
+        } else if (ch) {
+          if (typeof openChildModal === 'function') openChildModal('main');
+        } else if (typeof startPregnancy === 'function') {
+          startPregnancy();
+        }
+      } else if (val === 'reconcile') {
+        if (typeof openSpouseReconcileModal === 'function') openSpouseReconcileModal(nid);
+      } else if (val === 'wardrobe') {
+        if (typeof openSpouseWardrobeModal === 'function') openSpouseWardrobeModal(nid);
+      } else if (val === 'divorce') {
+        if (nid && confirm('¿Seguro/a que querés pedir el divorcio? Tu pareja se mudará de vuelta y bajará la relación.')) {
+          if (typeof triggerSpouseDivorce === 'function') triggerSpouseDivorce(nid, false);
+        }
+      }
+      return;
+    }
+    if (op === 'partner_sleepover') {
+      if (typeof startPartnerSleepover === 'function') startPartnerSleepover(nid);
       return;
     }
     if (op === 'v40_board_deliver') {
@@ -70495,7 +72199,7 @@ function v40bwSyncCinemaArcadePill() {
   const pill = document.getElementById('cine-arcade-pill');
   const box = document.getElementById('room-box');
   if (!pill || !box) return;
-  if (visitingHouseId !== 'bw_lot_cinema') {
+  if (visitingHouseId !== 'bw_lot_cinema' || (typeof activeDate !== 'undefined' && activeDate)) {
     pill.classList.remove('show');
     return;
   }
